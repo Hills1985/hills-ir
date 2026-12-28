@@ -1,0 +1,41 @@
+{
+  "schema": "HILLS_V43_AEROSPACE_GRADE_FULL_REWRITE_COLAB_CERT",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "gpu_name": "NVIDIA L4",
+  "semantic_sha256": "0d785849e1f3559112c630f18c5dc9c8ef45c49219bae1aec67ec385308565c2",
+  "nasa_jpl_power_of_ten": {
+    "aerospacePowerOfTenCompliant": true,
+    "violations": [],
+    "staticWcetMaxOps": 90,
+    "branchDecisions": 2,
+    "dynamicHeapBytes": 0,
+    "recursionAllowed": false
+  },
+  "pedantic_zero_warning_compilers": {
+    "gcc_c99_Wall_Wextra_Werror_Wpedantic_Wvla": "PASS_0_WARNINGS",
+    "rustc_forbid_unsafe_D_warnings": "PASS_0_WARNINGS",
+    "c99_vs_rust_33p5km_outputs_mm": [
+      32800440,
+      33500000,
+      33500000,
+      12030000,
+      0
+    ],
+    "cross_compiler_bit_diff": 0
+  },
+  "hardware_3lane_tmr_10000_cosmic_ray_seu_rtl": {
+    "seu_injections_tested": 10000,
+    "voted_output_0bit_masked": 10000,
+    "exact_faulty_processor_lane_diagnosed": 10000,
+    "masking_and_diagnosis_accuracy_pct": 100.0
+  },
+  "gpu_10_million_state_46hr_equivalent_stress_audit": {
+    "states_verified": 10000000,
+    "equivalent_60hz_operation_hours": 46.3,
+    "safety_invariant_violations": 0,
+    "gpu_kernel_elapsed_ms": 0.166,
+    "sampled_state_xor_digest": "0x75b01c"
+  },
+  "total_wall_seconds": 2.67,
+  "certificate_sha256": "23d232468c4121b5b61b7734de1f500cbf01e437d6b18d24e907b8a5932c71b1"
+}
