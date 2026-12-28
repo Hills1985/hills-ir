@@ -9,6 +9,7 @@ on:
 jobs:
   verify-lockstep-and-formal:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -17,17 +18,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Set up Python 3.11 & Formal Solvers (Z3 + YoWASP Yosys)
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Z3, YoWASP Yosys, GCC, Rust & Icarus Verilog
+      - name: Install Z3, CVC5, YoWASP Yosys, GCC, Rust & Icarus Verilog
         run: |
-          python -m pip install --upgrade pip z3-solver yowasp-yosys
+          python -m pip install --upgrade pip z3-solver cvc5 yowasp-yosys
           sudo apt-get update && sudo apt-get install -y gcc rustc iverilog
 
-      - name: Run HILLS v1.0..v4.0 Narrow-Waist Z3 BMC Proofs, 9-Target Lockstep, Yosys SAT, Lossless 200x & Omni-Mind Suite
+      - name: v1.0 - v4.3 formal proofs, 9-target lockstep, Yosys SAT, lossless & aerospace suites
         run: |
           python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
@@ -39,13 +40,19 @@ jobs:
           python proofs/verify_aerospace_ev_robotics_v42.py --compact
           python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
 
-      - name: Compile & Execute Generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
+      - name: v4.4 exact progressive LoD, v4.5 Python bridge, v4.6 AI operators (Z3 + CVC5 + C99 parity)
+        run: |
+          python proofs/verify_exact_100pct_v44.py --compact
+          python proofs/verify_python_bridge_v45.py --compact
+          python proofs/verify_ai_ops_v46.py --compact
+
+      - name: Compile & execute generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |
           node -e '
             import("./src/hills_narrow_waist.mjs").then(m => {
               const fs = require("node:fs");
               const src = "@ensures(-32768, 32767)\nkernel reflex_control(p: i32, v: i32, lo: i32, hi: i32) -> i32 { let kp: i32 = qmul16(p, -26214); let ai: i32 = (tdot8(13641, lo, hi) << 4); return clamp((kp + ai), -32768, 32767); }";
-              const b = m.compileNarrowWaistAll8(src);
+              const b = m.compileNarrowWaistAll9(src);
               fs.writeFileSync("/tmp/hc.c", b.targets.c99 + "\n#include <stdio.h>\nint main(){printf(\"%d\\n\", reflex_control(65536,0,169108475,217587277));return 0;}\n");
               fs.writeFileSync("/tmp/hr.rs", b.targets.rust + "\nfn main(){println!(\"{}\", reflex_control(65536,0,169108475,217587277));}\n");
               fs.writeFileSync("/tmp/hv.v", b.targets.verilog2005);
@@ -55,3 +62,10 @@ jobs:
           rustc -O /tmp/hr.rs -o /tmp/hr_bin
           test "$(/tmp/hc_bin)" = "$(/tmp/hr_bin)"
           iverilog -g2005 -o /tmp/hv.vvp /tmp/hv.v
+
+      - name: Upload proof reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hills-proof-reports
+          path: proofs/*.json

@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "4.5.0";
+export declare const HILLS_VERSION: "4.6.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;
@@ -179,3 +179,14 @@ export declare function exactMultiLayerSpeculativeDecode(
   verifySweeps: number;
   headColdBandwidthSavedRatio: number;
 };
+
+export declare const EXP2_FRAC_Q15: readonly number[];
+export declare function softmaxIntQ15(logits: ArrayLike<number>, scoreShift?: number): Int32Array;
+export declare function rmsNormInt8(x: ArrayLike<number>, gammaQ16: ArrayLike<number>): Int8Array;
+export declare function causalAttentionInt8(
+  q: ArrayLike<number>, kCache: ArrayLike<ArrayLike<number>>, vCache: ArrayLike<ArrayLike<number>>,
+  t: number, scoreShift?: number
+): Int8Array;
+export declare function divRoundAway(a: number, b: number): number;
+export declare function isqrtInt(n: number): number;
+export declare function requantInt8(acc: number, shift: number): number;

@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export const HILLS_VERSION = "4.5.0";
+export const HILLS_VERSION = "4.6.0";
 
 export * from "./hills_core.mjs";
 export * from "./hills_narrow_waist.mjs";
@@ -13,3 +13,4 @@ export * from "./hills_lossless_accel.mjs";
 export * from "./hills_v4_omni_mind.mjs";
 export * from "./hills_host_shell_v43.mjs";
 export * from "./hills_v44_exact_100pct.mjs";
+export * from "./hills_ai_ops_v46.mjs";

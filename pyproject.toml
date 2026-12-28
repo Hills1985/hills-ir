@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hills-ir"
-version = "4.5.0"
+version = "4.6.0"
 description = "HILLS: Hardware-Integrated Lossless Lowering Specification â€” 0-bit deterministic narrow-waist IR and ternary AI reference runtime."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,8 +24,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-formal = ["z3-solver>=4.12.0", "yowasp-yosys>=0.70"]
+formal = ["z3-solver>=4.12.0", "cvc5>=1.0", "yowasp-yosys>=0.70"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-py-modules = ["hills_reference", "hills_bridge"]
+py-modules = ["hills_reference", "hills_bridge", "hills_ai_ops"]

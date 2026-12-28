@@ -1,0 +1,86 @@
+{
+  "schema": "HILLS_V46_AI_OPS_REPORT",
+  "version": "4.6.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "smt_lemmas": {
+    "z3": {
+      "softmax_lut_index_in_range": "UNSAT",
+      "softmax_denominator_positive": "UNSAT",
+      "softmax_sum_bounds_n4": "UNSAT",
+      "softmax_monotone": "UNSAT",
+      "rmsnorm_round_half_away_error_le_half_ulp_all_127_denominators": "UNSAT",
+      "rmsnorm_rms_bounded_nonzero": "UNSAT",
+      "attention_causal_kv_index_safe": "UNSAT",
+      "attention_output_within_int8_without_clamp_n3": "UNSAT",
+      "_elapsed_s": 1.88
+    },
+    "cvc5": {
+      "softmax_lut_index_in_range": "UNSAT",
+      "softmax_denominator_positive": "UNSAT",
+      "softmax_sum_bounds_n4": "UNKNOWN",
+      "softmax_monotone": "UNSAT",
+      "rmsnorm_round_half_away_error_le_half_ulp_all_127_denominators": "UNSAT",
+      "rmsnorm_rms_bounded_nonzero": "UNSAT",
+      "attention_causal_kv_index_safe": "UNSAT",
+      "attention_output_within_int8_without_clamp_n3": "UNSAT",
+      "_elapsed_s": 21.55
+    }
+  },
+  "exhaustive_checks": {
+    "exp2_lut_monotone_d_0_to_299": true,
+    "exp2_lut_zero_beyond_255": true,
+    "exp2_lut_head_is_32768": true,
+    "python_isqrt_all_reachable_inputs_1_to_16130": true,
+    "js_isqrt_all_reachable_inputs": true
+  },
+  "parity": {
+    "cases": 6005,
+    "js_vs_python_mismatches": 0,
+    "c99_vs_python_mismatches": null,
+    "c99_status": "skipped: gcc not found on this machine (runs in CI)"
+  },
+  "mini_transformer_2layer": {
+    "prompt": [
+      1,
+      2,
+      3
+    ],
+    "new_tokens": 24,
+    "tokens": [
+      1,
+      2,
+      3,
+      49,
+      59,
+      48,
+      10,
+      36,
+      8,
+      33,
+      19,
+      21,
+      40,
+      36,
+      8,
+      33,
+      19,
+      21,
+      40,
+      36,
+      8,
+      33,
+      19,
+      21,
+      40,
+      36,
+      8
+    ],
+    "js_vs_python_token_mismatches": 0,
+    "js_vs_python_hidden_digest_mismatches": 0,
+    "steps": 26,
+    "js_ms": 13.5,
+    "python_ms": 65.9
+  },
+  "measured_on": "local CPU",
+  "report_sha256": "2e5520420ec02b869307ce7ff61b5478fc3607cfbfb18abaf3df68aad5b9bd28"
+}
