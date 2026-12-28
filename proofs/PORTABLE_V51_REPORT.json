@@ -1,0 +1,211 @@
+{
+  "schema": "HILLS_V51_PORTABLE_REPORT",
+  "version": "5.1.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "bundle": {
+    "file": "dist/hills_portable.py",
+    "bytes": 52693,
+    "sha256": "e3a0c5eecbd29a694c48b61a97efdc5998262091d5c41dfd062f4d0fb7ad741d",
+    "stdlib_only_selftest": {
+      "selftest": "TESTED",
+      "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
+    }
+  },
+  "ai_mistake_cases": [
+    {
+      "id": "float_literal",
+      "expected": "E_FLOAT",
+      "got": "E_FLOAT",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use integers only; for fractions use fixed point (e.g. x * 3 // 4, or Q16 with qmul16).",
+      "ok": true
+    },
+    {
+      "id": "true_division",
+      "expected": "E_TRUE_DIV",
+      "got": "E_TRUE_DIV",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use // for integer division (HILLS truncates toward zero).",
+      "ok": true
+    },
+    {
+      "id": "while_loop",
+      "expected": "E_WHILE",
+      "got": "E_WHILE",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use for i in range(N) with a constant N <= 64.",
+      "ok": true
+    },
+    {
+      "id": "import",
+      "expected": "E_IMPORT",
+      "got": "E_IMPORT",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Remove the import; only built-in integer operations are available.",
+      "ok": true
+    },
+    {
+      "id": "missing_clamp",
+      "expected": "ensures",
+      "got": "ensures",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "When a = 55, b = 96: the function returns 1004, outside @ensures(0, 1000). Fix: wrap the final value with clamp(value, 0, 1000), or restrict inputs with @requires(...).",
+      "ok": true
+    },
+    {
+      "id": "overflow_no_requires",
+      "expected": "overflow",
+      "got": "overflow",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "TESTED",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "When a = 64356352, b = 0: the '*' on line 3 gives 64356352000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "ok": true
+    },
+    {
+      "id": "loop_bound_param",
+      "expected": "E_LOOP_BOUND",
+      "got": "E_LOOP_BOUND",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use for i in range(N) or range(A, B) with literal numbers (at most 64 iterations).",
+      "ok": true
+    },
+    {
+      "id": "recursion",
+      "expected": "E_RECURSION",
+      "got": "E_RECURSION",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Rewrite with a bounded for loop.",
+      "ok": true
+    },
+    {
+      "id": "string",
+      "expected": "E_STRING",
+      "got": "E_STRING",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use integer codes instead of strings.",
+      "ok": true
+    },
+    {
+      "id": "list",
+      "expected": "E_UNSUPPORTED_SYNTAX",
+      "got": "E_UNSUPPORTED_SYNTAX",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Use plain int variables only (no lists, dicts, attributes).",
+      "ok": true
+    },
+    {
+      "id": "reserved_name",
+      "expected": "E_NAME",
+      "got": "E_NAME",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Rename 'int' (no leading underscore, avoid C/Rust/Luau/Verilog keywords), e.g. 'int_v'.",
+      "ok": true
+    },
+    {
+      "id": "missing_return_path",
+      "expected": "E_MISSING_RETURN",
+      "got": "E_MISSING_RETURN",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "Make sure the function always ends with return <int expression>.",
+      "ok": true
+    }
+  ],
+  "z3_vs_no_z3_agreement": "12/12",
+  "parity_vs_real_hills_compiler": [
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "k",
+      "cases": 1516,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "mix",
+      "cases": 1843,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "hash32",
+      "cases": 1549,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "divmix",
+      "cases": 1549,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "nest",
+      "cases": 1549,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "bigmul",
+      "cases": 1549,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    }
+  ],
+  "hlp_in_stdlib_bundle": {
+    "valid_package_rc": 0,
+    "valid": true,
+    "smtlib2": {
+      "HLP_CERT_01_NO_INT64_ACCUMULATOR_OVERFLOW": "SKIPPED (z3 not installed)",
+      "HLP_CERT_02_CAUSAL_KV_AND_VOCAB_INDEX_SAFETY": "SKIPPED (z3 not installed)",
+      "HLP_CERT_03_GENERAL_VOCAB_SOFTMAX_SUM_INVARIANT": "SKIPPED (z3 not installed)"
+    },
+    "tampered_rc": 1,
+    "tampered_rejected": true
+  },
+  "prompt_card": {
+    "chars": 1822,
+    "estimated_tokens_chars_div_4": 456
+  },
+  "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
+  "report_sha256": "36c8ce3b376fae7c2ff5037af5d46648ac78e97d0da63777bc0c571492958b13"
+}

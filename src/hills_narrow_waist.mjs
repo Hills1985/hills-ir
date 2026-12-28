@@ -981,6 +981,7 @@ export function emitWgsl(ir) {
     `fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { return min(max(x, lo), hi); }`,
     `fn hills_sadd32(a: i32, b: i32) -> i32 { let s = i32(u32(a) + u32(b)); let ov = ((~(a ^ b)) & (a ^ s)) < 0; return select(s, select(2147483647, -2147483648, a < 0), ov); }`,
     `fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { return select(f, t, c != 0); }`,
+    `fn hills_abs(x: i32) -> i32 { return select(select(x, -x, x < 0), 2147483647, x == (-2147483647 - 1)); }`,
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
     `  let al = a & 65535; let ah = a >> 16; let bl = b & 65535; let bh = b >> 16;`,
     `  return (ah * bh << 16) + ah * bl + al * bh + (i32(u32(al * bl) >> 16u));`,
@@ -1015,7 +1016,9 @@ export function emitLuau(ir) {
       const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `_i32(${a} + ${b})`;
       if (e.fn === "-") return `_i32(${a} - ${b})`;
-      if (e.fn === "*") return `_i32(${a} * ${b})`;
+      if (e.fn === "*") return `_imul(${a}, ${b})`;
+      if (e.fn === "/") return `_sdiv(${a}, ${b})`;
+      if (e.fn === "%") return `_srem(${a}, ${b})`;
       if (e.fn === "&") return `_i32(bit32.band(${a}, ${b}))`;
       if (e.fn === "|") return `_i32(bit32.bor(${a}, ${b}))`;
       if (e.fn === "^") return `_i32(bit32.bxor(${a}, ${b}))`;
@@ -1061,6 +1064,10 @@ export function emitLuau(ir) {
     `local function _clamp(x: number, lo: number, hi: number): number return if x < lo then lo elseif x > hi then hi else x end`,
     `local function _sadd32(a: number, b: number): number local s = a + b return if s > 2147483647 then 2147483647 elseif s < -2147483648 then -2147483648 else s end`,
     `local function _ct_select(c: number, t: number, f: number): number return if c ~= 0 then t else f end`,
+    `local function _imul(a: number, b: number): number local ua, ub = bit32.band(a, 0xFFFFFFFF), bit32.band(b, 0xFFFFFFFF) local al, ah, bl, bh = bit32.band(ua, 0xFFFF), bit32.rshift(ua, 16), bit32.band(ub, 0xFFFF), bit32.rshift(ub, 16) return _i32(bit32.lshift(bit32.band(ah * bl + al * bh, 0xFFFF), 16) + al * bl) end`,
+    `local function _sdiv(a: number, b: number): number if b == 0 then return 0 end if a == -2147483648 and b == -1 then return -2147483648 end local q = a / b return if q < 0 then math.ceil(q) else math.floor(q) end`,
+    `local function _srem(a: number, b: number): number if b == 0 or (a == -2147483648 and b == -1) then return 0 end return _i32(a - _sdiv(a, b) * b) end`,
+    `local function _abs(x: number): number return if x == -2147483648 then 2147483647 elseif x < 0 then -x else x end`,
     `local function _qmul16(a: number, b: number): number return _i32(math.floor((a * b) / 65536)) end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
     `  local _mem = table.create(${ir.mem_words || DEFAULT_MEM_WORDS}, 0)`,
@@ -1097,6 +1104,8 @@ export function emitVerilog2005(ir) {
     if (e.op === "bin") {
       const a = emitE(e.a, curEnv, curMem), b = emitE(e.b, curEnv, curMem);
       if (["+", "-", "*", "&", "|", "^"].includes(e.fn)) return newWire(`$signed(${a} ${e.fn} ${b})`);
+      if (e.fn === "/") return newWire(`((${b} == 32'sd0) ? 32'sd0 : (((${a} == $signed(32'h80000000)) && (${b} == -32'sd1)) ? $signed(32'h80000000) : $signed($signed(${a}) / $signed(${b}))))`);
+      if (e.fn === "%") return newWire(`(((${b} == 32'sd0) || ((${a} == $signed(32'h80000000)) && (${b} == -32'sd1))) ? 32'sd0 : $signed($signed(${a}) % $signed(${b})))`);
       if (e.fn === "<<") return newWire(`$signed(${a} << (${b} & 32'sd31))`);
       if (e.fn === ">>") return newWire(`$signed($signed(${a}) >>> (${b} & 32'sd31))`);
       if (e.fn === ">>>") return newWire(`$signed($unsigned(${a}) >> (${b} & 32'sd31))`);
@@ -1130,6 +1139,7 @@ export function emitVerilog2005(ir) {
         return newWire(`($signed(__cl${id}_x) < $signed(__cl${id}_lo)) ? __cl${id}_lo : (($signed(__cl${id}_x) > $signed(__cl${id}_hi)) ? __cl${id}_hi : __cl${id}_x)`);
       }
       if (e.fn === "ct_select") return newWire(`((${args[0]} != 32'sd0) ? ${args[1]} : ${args[2]})`);
+      if (e.fn === "abs") return newWire(`((${args[0]} == $signed(32'h80000000)) ? 32'sd2147483647 : (($signed(${args[0]}) < 32'sd0) ? $signed(-${args[0]}) : ${args[0]}))`);
       if (e.fn === "tdot8") {
         const id = uid++;
         const w = `__td${id}`;
@@ -1257,10 +1267,10 @@ export function emitWasmBinary(ir) {
   ir.params.forEach((p, idx) => localIndex.set(p, idx));
   locals.forEach((l, idx) => localIndex.set(l, ir.params.length + idx));
 
-  const baseScratch = ir.params.length + locals.length;
-  const L_M = baseScratch, L_LO = baseScratch + 1, L_HI = baseScratch + 2, L_ACC = baseScratch + 3;
-  const L_X = baseScratch + 4, L_B = baseScratch + 5, L_C = baseScratch + 6;
-  const numI32Locals = locals.length + 7;
+  // Fresh scratch locals per call site, so nested calls (e.g. clamp(x, clamp(...), hi)) never clobber each other.
+  let nextTemp = ir.params.length + locals.length;
+  const tmp = () => nextTemp++;
+  const INT_MIN = -2147483648, INT_MAX = 2147483647;
 
   const code = [];
   // Zero-clear scratch arena [0 .. memWords*4) on entry so repeat calls have deterministic clean arena!
@@ -1286,6 +1296,20 @@ export function emitWasmBinary(ir) {
       if (e.fn === ">") { code.push(0x4a); return; }
       if (e.fn === "<=") { code.push(0x4c); return; }
       if (e.fn === ">=") { code.push(0x4e); return; }
+      if (e.fn === "/" || e.fn === "%") {
+        // HILLS semantics: x / 0 = 0, x % 0 = 0, INT_MIN / -1 = INT_MIN, INT_MIN % -1 = 0 (never traps)
+        const LB = tmp(), LA = tmp();
+        code.push(0x21, ...uleb(LB), 0x21, ...uleb(LA));
+        code.push(0x20, ...uleb(LB), 0x45, 0x04, 0x7f, 0x41, 0x00, 0x05); // if (b == 0) 0 else
+        if (e.fn === "/") {
+          code.push(0x20, ...uleb(LA), 0x41, ...sleb32(INT_MIN), 0x46, 0x20, ...uleb(LB), 0x41, ...sleb32(-1), 0x46, 0x71);
+          code.push(0x04, 0x7f, 0x41, ...sleb32(INT_MIN), 0x05, 0x20, ...uleb(LA), 0x20, ...uleb(LB), 0x6d, 0x0b);
+        } else {
+          code.push(0x20, ...uleb(LA), 0x20, ...uleb(LB), 0x6f); // i32.rem_s: INT_MIN % -1 = 0 by spec
+        }
+        code.push(0x0b);
+        return;
+      }
       throw new Error(`HILLS_WASM_ERR: unsupported bin '${e.fn}'`);
     }
     if (e.op === "call") {
@@ -1301,10 +1325,17 @@ export function emitWasmBinary(ir) {
         code.push(0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7);
         return;
       }
+      if (e.fn === "abs") {
+        const LX = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LX));
+        code.push(0x41, ...sleb32(INT_MAX));
+        code.push(0x41, 0x00, 0x20, ...uleb(LX), 0x6b, 0x20, ...uleb(LX), 0x20, ...uleb(LX), 0x41, 0x00, 0x48, 0x1b);
+        code.push(0x20, ...uleb(LX), 0x41, ...sleb32(INT_MIN), 0x46, 0x1b);
+        return;
+      }
       if (e.fn === "sadd32") {
-        // 64-bit signed intermediate addition clamped to [-2147483648, 2147483647], then i32.wrap_i64
-        // Stack algorithm without extra i64 local:
-        // max(min(i64(a)+i64(b), 2147483647), -2147483648) using branch `if (s > MAX) MAX else if (s < MIN) MIN else i32(s)`
+        // 64-bit signed intermediate addition clamped to [-2147483648, 2147483647]
+        const L_X = tmp(), L_B = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
         emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
         // if (i64(L_X) + i64(L_B) > 2147483647n) -> 2147483647
@@ -1321,6 +1352,7 @@ export function emitWasmBinary(ir) {
         return;
       }
       if (e.fn === "clamp") {
+        const L_X = tmp(), L_B = tmp(), L_C = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
         emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
         emitE(e.args[2]); code.push(0x21, ...uleb(L_C));
@@ -1334,6 +1366,7 @@ export function emitWasmBinary(ir) {
         return;
       }
       if (e.fn === "tdot8") {
+        const L_M = tmp(), L_LO = tmp(), L_HI = tmp(), L_ACC = tmp(), L_X = tmp(), L_B = tmp(), L_C = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(L_M));
         emitE(e.args[1]); code.push(0x21, ...uleb(L_LO));
         emitE(e.args[2]); code.push(0x21, ...uleb(L_HI));
@@ -1407,6 +1440,7 @@ export function emitWasmBinary(ir) {
     ...uleb(nameBytes.length), ...nameBytes, 0x00, 0x00,
     ...uleb(memNameBytes.length), ...memNameBytes, 0x02, 0x00,
   ]);
+  const numI32Locals = nextTemp - ir.params.length;
   const localsDecl = [0x01, ...uleb(numI32Locals), 0x7f];
   const fnBody = [...localsDecl, ...code];
   const codeSec = section(10, [0x01, ...uleb(fnBody.length), ...fnBody]);

@@ -8,7 +8,7 @@
     "thm1_positive_slew_le_8_unsat": true,
     "thm2_hram_thermal_clamp_le_4_unsat": true,
     "thm3_global_bounds_and_zero_oob_unsat": true,
-    "ms": 42.9
+    "ms": 49.9
   },
   "sw_hw_5engine_lockstep": {
     "expected_trajectory": [
@@ -59,13 +59,13 @@
     "records": 256,
     "unbatched_write_syscalls": 256,
     "unbatched_open_close_ops": 512,
-    "unbatched_ms": 131.91,
+    "unbatched_ms": 163.1,
     "coalesced_write_syscalls": 2,
     "coalesced_open_close_ops": 2,
     "coalesced_aligned_bytes": 786432,
-    "coalesced_ms": 5.5,
+    "coalesced_ms": 4.95,
     "iops_reduction_x": 128,
-    "wall_speedup_x": 23.98,
+    "wall_speedup_x": 32.95,
     "streamer_readback_first_len_ok": true
   }
 }

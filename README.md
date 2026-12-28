@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.0.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.1.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -83,6 +83,12 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **Zero `UNKNOWN` Dual-Solver Formal Proofs (`14/14 Z3 UNSAT` + `14/14 CVC5 UNSAT`):** Eliminates fixed-$n$ and nonlinear solver timeouts via Euclidean division remainder identities, proving general-$N$ (`N, T <= 65,536`) softmax probability sum bounds, general-$T$ attention Int8 output bounds, RoPE exact `pos = 0` identity & $90^\circ$ orthogonality, SiLU/GELU rational LUT antisymmetry, Top-K/Top-P nucleus sampling bounds & `topK = 1` argmax reduction, and full multi-layer `INT64` overflow safety (`proofs/COMPLETE_FORMAL_V50_REPORT.json`).
    - **5-Substrate Integer AI ISA (`RoPE` + `SiLU/GELU` + `Top-K/Top-P` + `Softmax` + `RMSNorm` + `Causal Attention`):** Implemented bit-identically across JavaScript (`src/hills_ai_ops_v46.mjs`), Python (`src/hills_ai_ops.py`), ANSI C99 (`src/hills_ai_ops_v46.c`), `#![forbid(unsafe_code)]` Safe Rust (`src/hills_ai_ops_v50.rs`), and native NVIDIA CUDA C++ (`src/hills_ai_ops_v50.cu`), verified on Colab `NVIDIA L4` (`proofs/COLAB_5SUBSTRATE_V50_CERT.json`) with `0` bit mismatches across all `5,120+` operator vectors and `327,680` GPU batch elements.
    - **`.hlp` Proof-Carrying Package & `.safetensors / PyTorch / ONNX` Importer (`src/hills_importer.py`):** Converts `.safetensors` binaries, live PyTorch `nn.Module` / `state_dict`, or ONNX initializers into cryptographically sealed `.hlp` v1 bundles embedding standalone **SMT-LIB2 (`.smt2`)** proof scripts independently verified `UNSAT` by Z3 and CVC5 (`hills import-hlp` / `hills verify-hlp`), plus a 12-suite one-command master runner (`npm test` -> `proofs/verify_master_suite_v50.py`).
+14. **Portable Single-File Checker for Any AI (`v5.1.0`)**
+   - `dist/hills_portable.py` (about 52 KB, Python standard library only; built by `tools/build_portable.py` from the tested sources): an AI writes one restricted Python function with `@requires` / `@ensures`; the lenient front end lowers it (e.g. `min(max(x, lo), hi)` becomes `clamp`), emits canonical `.hills`, and checks 32-bit overflow and `@ensures`. With `z3-solver` installed it gives a bit-vector proof; without it, exhaustive checking when the input domain is small, otherwise boundary + random testing labelled `TESTED` (not proven). Every failure returns a concrete failing input and a fix instruction. It also verifies `.hlp` packages (SMT-LIB2 checks are skipped when Z3 is absent).
+   - `docs/HILLS_AI_PROMPT_CARD.md` (about 456 tokens, estimated as characters / 4) for pasting into any AI.
+   - Verification (`proofs/PORTABLE_V51_REPORT.json`): 12 typical AI mistakes are each caught and a corrected version passes; Z3 and no-Z3 modes agree 12/12; the portable interpreter matches the real HILLS compiler's `.wasm` and compiled Python targets over 17,135 inputs with 0 differences; a 1-weight `.hlp` tamper is rejected in a no-site-packages Python.
+   - Compiler fixes found by this work: `.wasm` now supports `/`, `%`, `abs` and uses fresh scratch locals per call site (nested `clamp` / `sadd32` previously shared scratch locals); Luau gains `/`, `%`, `abs` and exact 32-bit multiplication; Verilog and WGSL gain `abs` (Verilog also `/`, `%`). Luau, Verilog, WGSL, C99, Rust and C# outputs of these new operations are generated but were not executed in this suite.
+   - Not measured yet: how often each AI model writes a passing kernel on the first attempt.
 
 ---
 
@@ -112,9 +118,10 @@ python proofs/verify_python_bridge_v45.py --compact
 python proofs/verify_ai_ops_v46.py --compact
 python proofs/verify_v50_complete_formal.py --compact
 python proofs/verify_master_suite_v50.py --compact
+python dist/hills_portable.py selftest
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json), [`proofs/PYTHON_BRIDGE_V45_REPORT.json`](./proofs/PYTHON_BRIDGE_V45_REPORT.json), [`proofs/AI_OPS_V46_REPORT.json`](./proofs/AI_OPS_V46_REPORT.json), [`proofs/COMPLETE_FORMAL_V50_REPORT.json`](./proofs/COMPLETE_FORMAL_V50_REPORT.json), [`proofs/COLAB_5SUBSTRATE_V50_CERT.json`](./proofs/COLAB_5SUBSTRATE_V50_CERT.json), and [`proofs/MASTER_SUITE_V50_REPORT.json`](./proofs/MASTER_SUITE_V50_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json), [`proofs/PYTHON_BRIDGE_V45_REPORT.json`](./proofs/PYTHON_BRIDGE_V45_REPORT.json), [`proofs/AI_OPS_V46_REPORT.json`](./proofs/AI_OPS_V46_REPORT.json), [`proofs/COMPLETE_FORMAL_V50_REPORT.json`](./proofs/COMPLETE_FORMAL_V50_REPORT.json), [`proofs/COLAB_5SUBSTRATE_V50_CERT.json`](./proofs/COLAB_5SUBSTRATE_V50_CERT.json), [`proofs/PORTABLE_V51_REPORT.json`](./proofs/PORTABLE_V51_REPORT.json), and [`proofs/MASTER_SUITE_V50_REPORT.json`](./proofs/MASTER_SUITE_V50_REPORT.json).
 
 ---
 
@@ -125,7 +132,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {5.0.0},
+  version      = {5.1.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }
