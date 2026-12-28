@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "HILLS: Hardware-Integrated Lossless Lowering Specification"
+message: "If you use HILLS in academic work or software, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Chan"
+    given-names: "Wing Hong"
+    affiliation: "Independent Researcher, Hong Kong"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: "MIT"
+keywords:
+  - "intermediate representation"
+  - "bit-exact determinism"
+  - "ternary neural networks"
+  - "BitNet"
+  - "fixed-point arithmetic"
+  - "hardware-software co-design"
+  - "Verilog synthesis"
+abstract: >-
+  HILLS (Hardware-Integrated Lossless Lowering Specification) is a deterministic,
+  zero-floating-point-drift intermediate representation and kernel runtime for
+  cross-target simulation and ternary (BitNet b1.58) edge/sharded inference across
+  JavaScript/WebAssembly, Python, ANSI C99, Safe Rust, and synthesizable Verilog-2005 RTL.

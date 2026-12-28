@@ -1,0 +1,70 @@
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v1.0.0`)
+
+**Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
+**License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
+
+**HILLS** is a deterministic, zero-floating-point-drift intermediate specification and kernel runtime for cross-target simulation and ternary (`{-1, 0, +1}`, BitNet b1.58) neural inference across **JavaScript / WebAssembly**, **Python 3**, **ANSI C99 / Safe Rust**, and **synthesizable Verilog-2005 RTL**.
+
+---
+
+## 1. Design Philosophy: Four-Layer Anti-Regression Precision
+
+Discarding floating-point precision indiscriminately causes numerical collapse during gradient training or spatial integration. HILLS prevents precision regression by assigning bit-widths strictly by mathematical sensitivity:
+
+| Layer | Precision | Responsibility |
+| :--- | :--- | :--- |
+| **1. Upstream Training** | `FP32 / BF16` (PyTorch QAT) | Preserves small gradient updates during backpropagation before ternary export |
+| **2. Spatial & Physics** | `Q32.32` (64-bit) & `Q16.16` (32-bit) | Uniform sub-nanometer (`2^-32 m`) fixed-point resolution with `0-bit` cross-platform drift |
+| **3. Neural Skeleton & Accumulators** | `Int8 / Int16` activations + `Int32` lossless accumulators + `Q16.16` scales | Protects dynamic range in embeddings, `Int_RMSNorm`, attention scores, and output heads |
+| **4. Bulk Linear & Conv Weights** | Ternary `{-1, 0, +1}` (Antithetic Gray-Delta packed) | Eliminates hardware multipliers and shrinks bulk weight memory footprint |
+
+---
+
+## 2. Key Technical Contributions
+
+1. **Dual-Mode Lowering (`<= 4,096` vs `> 4,096` Weights + 64-Bit Sharded Addressing)**
+   - Micro-kernels (`<= 4,096` weights) lower to zero-loop, zero-pruned `tdot8` expressions suitable for single-cycle (`II = 1`) Verilog pipelines.
+   - Medium-to-large models (`> 4,096` weights) lower to an `O(1)` code-size boundary-tiled loop equipped with a **64-bit sharded tensor descriptor** (`byteOffset64`), eliminating instruction-cache bloat and 32-bit (`4 GB`) addressing limits for sharded Mixture-of-Experts (MoE) weights.
+2. **Physics-Inspired Antithetic Gray-Delta LUT + 162-Byte Boundary Tile + Zero-State Short-Circuit**
+   - **Minimal state-update cost:** Orders the 40 canonical positive 4-trit states along a minimum-Hamming-delta path and mirrors the 40 negative states (`b[k + 40] = -b[k]`, `b[0] = 0`), reducing per-group table construction from `243` arithmetic operations to **`41` additions**.
+   - **Boundary-minimized L1 residency:** Replaces per-layer multi-kilobyte lookup buffers with a single **`162-byte` L1-resident tile** swept across output channels.
+   - **Zero-state short-circuit:** Skips table construction and inner accumulation whenever a 4-activation group is all zero (`(a0 | a1 | a2 | a3) == 0`).
+3. **Six Deterministic Integer AI Operators (`0-bit` Cross-Runtime Drift)**
+   - `tiledGemvGray`, `conv2dTernary`, `intRmsNormToInt8` (via exact `isqrt64`), `lutSiluQ16`, `intAttentionSingleHead` (base-2 shift-exp table), and `intGruCellQ16`.
+4. **Formal SMT & Hardware SAT Verification**
+   - **Z3 Bit-Vector Proof (`81 x 2^32` states):** Exhaustively proves zero counterexamples (`UNSAT`) between the 41-addition Antithetic Gray-Delta LUT and exact mathematical $\sum_{k=0}^3 t_k a_k$.
+   - **Z3 + Yosys 0.72 SAT Proof (`2^80` states):** Exhaustively proves equivalence of the operand-isolated zero-gated `hills_tdot8_zg` Verilog-2005 datapath against behavioral specification and measures gate-level CMOS primitive reduction against an 8-lane `int8` MAC (`int8_mac8_ref`).
+
+---
+
+## 3. Scope & Physical Boundaries
+
+- **Not a replacement for GPU Tensor-Core training:** Large-batch dense training and high-concurrency FP8/FP16 server batching remain better served by native GPU Tensor Cores (`cuBLAS` / `PyTorch`).
+- **Capacity vs. peak batch compute:** On memory-constrained devices (browsers, edge CPUs, single-GPU VRAM cliffs, FPU-less microcontrollers, and custom FPGAs/ASICs), ternary compression reduces memory-bandwidth traffic and gate area; at ultra-large compute-bound GPU batch sizes, software unpacking cannot exceed native hardwired FP8 Tensor-Core peak FLOP/s.
+
+---
+
+## 4. One-Command Reproduction
+
+Requirements: Node.js `>= 20`, Python `>= 3.10`, `pip install z3-solver yowasp-yosys`.
+
+```bash
+python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which python)" --compact
+```
+
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json).
+
+---
+
+## Citation
+
+```bibtex
+@software{chan2026hills,
+  author       = {Chan, Wing Hong},
+  title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
+  year         = {2026},
+  version      = {1.0.0},
+  note         = {Independent Researcher, Hong Kong},
+  license      = {MIT}
+}
+```
