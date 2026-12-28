@@ -1,0 +1,117 @@
+{
+  "schema": "COLAB_FLAGSHIP_GPU_HILLS_V31_CERT",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "gpu_vram_gib": 39.49,
+  "gpu_sm": "8.0",
+  "nvcc_arch_flag": "sm_80",
+  "nvcc_compile_seconds": 2.21,
+  "total_wall_seconds": 6.18,
+  "cuda_0bit_diff": 0,
+  "cross_arch_golden_tdot8_77": 77,
+  "h1_smem_dp4a_vs_fp16_and_fp8_curve": [
+    {
+      "batch": 1,
+      "cublas_fp16_ms": 0.1034,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 0.0664,
+      "speedup_vs_fp16_x": 1.556,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 59.9,
+      "hills_watts": 59.9,
+      "hills_mj_per_call": 3.98
+    },
+    {
+      "batch": 2,
+      "cublas_fp16_ms": 0.1039,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 0.1287,
+      "speedup_vs_fp16_x": 0.808,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 135.8,
+      "hills_watts": 135.8,
+      "hills_mj_per_call": 17.472
+    },
+    {
+      "batch": 4,
+      "cublas_fp16_ms": 0.1055,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 0.1742,
+      "speedup_vs_fp16_x": 0.606,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 100.8,
+      "hills_watts": 100.8,
+      "hills_mj_per_call": 17.561
+    },
+    {
+      "batch": 8,
+      "cublas_fp16_ms": 0.1047,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 0.289,
+      "speedup_vs_fp16_x": 0.362,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 100.8,
+      "hills_watts": 84.9,
+      "hills_mj_per_call": 24.54
+    },
+    {
+      "batch": 16,
+      "cublas_fp16_ms": 0.1069,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 0.4613,
+      "speedup_vs_fp16_x": 0.232,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 134.0,
+      "hills_watts": 123.8,
+      "hills_mj_per_call": 57.111
+    },
+    {
+      "batch": 64,
+      "cublas_fp16_ms": 0.1,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 1.7055,
+      "speedup_vs_fp16_x": 0.059,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 123.8,
+      "hills_watts": 260.8,
+      "hills_mj_per_call": 444.807
+    },
+    {
+      "batch": 256,
+      "cublas_fp16_ms": 0.1636,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 6.666,
+      "speedup_vs_fp16_x": 0.025,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 271.0,
+      "hills_watts": 230.8,
+      "hills_mj_per_call": 1538.518
+    },
+    {
+      "batch": 512,
+      "cublas_fp16_ms": 0.2546,
+      "tensorcore_fp8_e4m3_ms": null,
+      "hills_smem_2bit_dp4a_ms": 13.2869,
+      "speedup_vs_fp16_x": 0.019,
+      "speedup_vs_fp8_x": null,
+      "fp16_watts": 262.5,
+      "hills_watts": 263.4,
+      "hills_mj_per_call": 3499.778
+    }
+  ],
+  "h2_flagship_single_card_cliff_and_16b_active_moe": {
+    "resident_model_scale_billion": 64,
+    "resident_ternary_parameters": 64005079040,
+    "fp16_required_gib": 119.22,
+    "fp16_fits_single_card": false,
+    "fp8_required_gib": 59.61,
+    "fp8_fits_single_card": false,
+    "fp8_120b_111p8gib_fits_single_card": false,
+    "hills_2bit_fits_single_card": true,
+    "hills_2bit_peak_vram_gib": 14.944,
+    "free_vram_remaining_for_kv_cache_gib": 24.55,
+    "full_16b_active_moe_token_step_ms": 16.554,
+    "full_16b_active_moe_tokens_per_sec": 60.41
+  },
+  "certificate_sha256": "bb561915d884087a5d111890df638838fae58a9b989da59aa6119bbfb49a5d6f"
+}
