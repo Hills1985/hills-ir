@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.3.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.4.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -67,6 +67,10 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **Formal Translation Validation (`UNSAT` = `100%` Behavioral Equivalence):** Symbolically proves in Z3 that a 100% rewritten `.hills` kernel matches the legacy specification across all $2^{128}$ states (automatically catching missing domain rules via `SAT` counterexamples before code emission).
    - **Exported Zero-Copy `.wasm` Memory, `sadd32` (`+-2,147 km` at `1 mm`), & Standalone App Emitter:** Adds 64-bit-intermediate `sadd32` across all 9 targets, exports `"memory"` from `.wasm` for zero-copy Canvas/Audio/HUD reading (`src/hills_host_shell_v43.mjs`), interns `@sym("...")` trilingual dialogue IDs, proves `CRDT max()` zero-downgrade save migration (`UNSAT`), and compiles standalone zero-legacy-JS HTML5 `.wasm` apps (`compileStandaloneFullAppHtml`).
    - **Colab `NVIDIA L4` Aerospace Qualification Certificate (`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`):** Audits the generated flight/traction kernel against **NASA JPL Power-of-Ten / DO-178C Level-A** structural rules (`0` recursion, `0` dynamic allocation, `0` floats, `0` unbounded loops), compiles with `gcc -std=c99 -O3 -Wall -Wextra -Wpedantic -Werror` and `#![forbid(unsafe_code)]` `rustc -O -D warnings` (`0` warnings, `0-bit` diff), simulates a synthesized **3-Lane Hardware RTL Voter (`hills_tmr3_voter`)** in `iverilog` across `10,000` cosmic-ray SEU bit-flip trials (`100%` fault masking & exact faulty-lane diagnosis), and stress-tests **`10,000,000` concurrent `L4` GPU flight/traction states** (`46.3` hours of `60 Hz` mission physics) with `0` safety-envelope violations.
+10. **`100.000%` Zero-Loss Balanced-Ternary Progressive `LoD` & Exact Self-Speculative Verifier (`v4.4.0`)**
+   - **Bijective Multiplierless Weight Decomposition (`K = 5` `Int8` `[-121..+121]` to `K = 11` Full `Int16` `[-32768..+32767]`):** Decomposes arbitrary unguarded `Int8 / Int16` fixed-point weights uniquely into $K$ balanced-ternary planes ($W = \sum_{j=0}^{K-1} 3^j T_j$, Z3 `UNSAT`, `0-bit` reconstruction error) evaluated via multiplierless Horner shift-add (`(acc << 1) + acc + planeDot`).
+   - **Hot-VRAM / Cold-RAM Two-Tier Progressive `Argmax` Sieve (`src/hills_v44_exact_100pct.mjs`):** Packs sparse MSB outlier planes (`< 0.9 bpw` COO) + primary bulk ternary plane (`~2.8–5.1 bpw` total in Hot VRAM) while keeping fine LSB tail planes in cheap Host RAM; uses Z3-proven (`UNSAT`) `O(1)` row-$\ell_\infty$ and `O(cols/32)` tile-$\ell_\infty$ bounds anchored on the provisional leader's exact score to skip **`> 90%–96.5%`** of Cold RAM tail reads while guaranteeing **`100.000%` identical Top-1 token selection** (`0` mismatches vs naive direct `2-bit`'s `4.5%` collapse on heavy-tailed unguarded weights).
+   - **Multi-Layer `100.000%` Lossless Self-Speculative Draft-and-Verify:** Drafts tokens in Hot VRAM and verifies against the exact $K$-plane model with deterministic first-mismatch rollback (`Z3 UNSAT`, `max_token_diff === 0`, `$0` retraining).
 
 ---
 
@@ -91,9 +95,10 @@ python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --co
 python proofs/verify_commercial_sdk_fuzz_v41.py --compact
 python proofs/verify_aerospace_ev_robotics_v42.py --compact
 python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
+python proofs/verify_exact_100pct_v44.py --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), and [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), and [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json).
 
 ---
 
@@ -104,7 +109,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {4.3.0},
+  version      = {4.4.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

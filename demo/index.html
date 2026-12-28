@@ -169,6 +169,7 @@ static inline int32_t hills_tdot8(int32_t m, int32_t lo, int32_t hi) {
 }
 int32_t hills_code_to_4d(int32_t x_q16, int32_t y_q16, int32_t z_q16, int32_t t_q16) {
   int32_t _mem[256] = {0};
+  (void)_mem;
   int32_t wave = 0, cx = 0, ax = 0, ay = 0, az = 0, sdf_octa = 0, modal_pulse = 0;
   wave = hills_qmul16(((int32_t)((uint32_t)t_q16 &amp; (uint32_t)((int32_t)65535))), ((int32_t)16384));
   cx = ((int32_t)((uint32_t)x_q16 - (uint32_t)wave));

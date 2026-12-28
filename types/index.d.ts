@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "4.3.0";
+export declare const HILLS_VERSION: "4.4.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;
@@ -115,3 +115,67 @@ export declare class HillsDeterministicBlockCache {
 }
 
 export declare const HILLS_CODE_TO_4D_KERNEL_SRC: string;
+
+export interface HillsBalancedTernaryProgressiveLoD {
+  rows: number;
+  cols: number;
+  groups4: number;
+  tileCols: number;
+  numTiles: number;
+  numPlanesK: number;
+  hotStages: number;
+  coldStages: number;
+  maxRepresentableAbs: number;
+  maxObservedAbs: number;
+  stageScales: Float64Array;
+  blockSparseStages: HillsBlockSparseMatrix[];
+  rowBase3Stages: Uint8Array[];
+  rowMaxTailAbsByStage: Uint32Array[];
+  tileMaxTailAbsByStage: Uint32Array[];
+  memoryStats: {
+    origFp16Bytes: number;
+    hotVramBytes: number;
+    coldRamBytes: number;
+    hotVramEffectiveBitsPerWeight: number;
+    hotVramCompressionVsFp16: number;
+  };
+}
+
+export declare function maxBalancedTernaryAbs(numPlanesK: number): number;
+export declare function decomposeIntBalancedTernary(w: number, numPlanesK: number, outTrits?: Int8Array | null): Int8Array;
+export declare function packBalancedTernaryProgressiveLoD(
+  weights2D: ArrayLike<ArrayLike<number>>,
+  opts?: { numPlanesK?: number; hotStages?: number; tileCols?: number; blockRows?: number }
+): HillsBalancedTernaryProgressiveLoD;
+export declare function exactBalancedTernaryGemv(
+  actsInt8: Int8Array,
+  packedLoD: HillsBalancedTernaryProgressiveLoD,
+  biasFlat?: ArrayLike<number> | null,
+  outFloat64?: Float64Array | null
+): Float64Array;
+export declare function progressiveExactArgmaxSieve(
+  actsInt8: Int8Array,
+  packedLoD: HillsBalancedTernaryProgressiveLoD,
+  biasFlat?: ArrayLike<number> | null
+): {
+  argmaxIndex: number;
+  exactMaxScore: number;
+  coldRowStageReads: number;
+  totalColdRowStageReadsPossible: number;
+  coldBandwidthSavedRatio: number;
+  survivingRowsTouchedInColdRam: number;
+};
+export declare function exactMultiLayerSpeculativeDecode(
+  initialStateInt8: Int8Array,
+  hiddenLayersLoD: HillsBalancedTernaryProgressiveLoD[],
+  lmHeadLoD: HillsBalancedTernaryProgressiveLoD,
+  numTokensToGenerate: number,
+  draftWindow?: number
+): {
+  tokens: number[];
+  draftProposed: number;
+  draftAccepted: number;
+  draftAcceptanceRate: number;
+  verifySweeps: number;
+  headColdBandwidthSavedRatio: number;
+};

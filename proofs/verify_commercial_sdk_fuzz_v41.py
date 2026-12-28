@@ -544,7 +544,8 @@ console.log(JSON.stringify({
     # Verify CLI `bin/hills.mjs info` and `bin/hills.mjs demo-4d`
     cli_info = json.loads(subprocess.check_output(["node", "bin/hills.mjs", "info"], cwd=str(ROOT), text=True))
     cli_demo = json.loads(subprocess.check_output(["node", "bin/hills.mjs", "demo-4d"], cwd=str(ROOT), text=True))
-    assert cli_info["version"] == "4.3.0"
+    pkg_ver = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+    assert cli_info["version"] == pkg_ver
     assert cli_demo["wasmBytes"] in (240, 249)
 
     report = {
