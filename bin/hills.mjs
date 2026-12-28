@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import {
   HILLS_VERSION,
   compileNarrowWaistAll9,
+  compileNarrowWaistAll11,
   HILLS_CODE_TO_4D_KERNEL_SRC,
 } from "../src/index.mjs";
 
@@ -27,8 +28,8 @@ if (cmd === "info" || cmd === "--version" || cmd === "-v") {
     version: HILLS_VERSION,
     author: "Wing Hong Chan (Independent Researcher, Hong Kong)",
     license: "MIT",
-    frontends: ["hills", "python", "typescript", "c99"],
-    targets: ["wasm", "csharp", "js", "python", "c99", "rust", "wgsl", "luau", "verilog2005"],
+    frontends: ["hills", "python", "typescript", "c99", "java"],
+    targets: ["wasm", "csharp", "java", "go", "js", "python", "c99", "rust", "wgsl", "luau", "verilog2005"],
   }, null, 2));
   process.exit(0);
 }
@@ -60,7 +61,7 @@ if (cmd === "compile") {
     else if (args[i] === "--out" && args[i + 1]) outFile = args[++i];
   }
   const src = fs.readFileSync(inFile, "utf8");
-  const bundle = compileNarrowWaistAll9(src, "auto");
+  const bundle = compileNarrowWaistAll11(src, "auto");
   if (!(target in bundle.targets)) {
     console.error(`Unknown target '${target}'. Available: ${Object.keys(bundle.targets).join(", ")}`);
     process.exit(2);

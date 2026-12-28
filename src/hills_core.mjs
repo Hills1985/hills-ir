@@ -22,8 +22,8 @@ export function i32(x) {
 }
 
 export function clampI32(x, lo, hi) {
-  const v = x | 0;
-  return v < lo ? (lo | 0) : (v > hi ? (hi | 0) : v);
+  const v = x | 0, l = lo | 0, h = hi | 0;
+  return v < l ? l : (v > h ? h : v);
 }
 
 export function q16Mul(a, b) {
@@ -315,18 +315,17 @@ export const EXP2_NEG_FRAC16_Q16 = new Int32Array([
 ]);
 
 export function exp2NegQ4ToQ16(diffQ4) {
-  const d = diffQ4 < 0 ? 0 : (diffQ4 | 0);
-  const intShift = d >>> 4;
-  if (intShift >= 16) return 0;
-  const frac = d & 15;
-  return EXP2_NEG_FRAC16_Q16[frac] >>> intShift;
+  if (diffQ4 <= 0) return 65536;
+  if (diffQ4 >= 256) return 0;
+  const d = diffQ4 | 0;
+  return EXP2_NEG_FRAC16_Q16[d & 15] >>> (d >>> 4);
 }
 
 /** Op 5: Deterministic Integer Scaled Dot-Product Attention (`Int8` Q, K, V -> `Int16` output). */
 export function intAttentionSingleHead(qInt8, kSeqInt8, vSeqInt8, dHead, scoreShift = 5) {
   const seqLen = kSeqInt8.length;
   const scoresQ4 = new Int32Array(seqLen);
-  let maxScore = -0x7fffffff;
+  let maxScore = -0x80000000;
   for (let t = 0; t < seqLen; t++) {
     const kt = kSeqInt8[t];
     let dot = 0;
@@ -370,15 +369,15 @@ export function intGruCellQ16(xInt8, hPrevQ16, packedWz, packedWr, packedWh) {
   gatedConcat.set(xInt8, 0);
   const zGateQ16 = new Int32Array(dH);
   for (let i = 0; i < dH; i++) {
-    // Piecewise linear hard-sigmoid in Q16.16: clamp((raw << 9) + 32768, 0, 65536)
-    zGateQ16[i] = clampI32((zRaw[i] << 9) + 32768, 0, 65536);
-    const rGateQ16 = clampI32((rRaw[i] << 9) + 32768, 0, 65536);
+    // Piecewise linear hard-sigmoid in Q16.16: pre-clamp raw to [-256, 256] so (raw << 9) never wraps 32-bit signed!
+    zGateQ16[i] = clampI32((clampI32(zRaw[i], -256, 256) << 9) + 32768, 0, 65536);
+    const rGateQ16 = clampI32((clampI32(rRaw[i], -256, 256) << 9) + 32768, 0, 65536);
     gatedConcat[xInt8.length + i] = clampI32((hInt8[i] * rGateQ16) >> 16, -127, 127);
   }
   const candRaw = tiledGemvGray(gatedConcat, packedWh);
   const hNext = new Int32Array(dH);
   for (let i = 0; i < dH; i++) {
-    const candQ16 = clampI32(candRaw[i] << 9, -65536, 65536); // hard-tanh in [-1, 1] Q16.16
+    const candQ16 = clampI32(clampI32(candRaw[i], -256, 256) << 9, -65536, 65536); // hard-tanh in [-1, 1] Q16.16
     const oneMinusZ = 65536 - zGateQ16[i];
     hNext[i] = (q16Mul(oneMinusZ, hPrevQ16[i]) + q16Mul(zGateQ16[i], candQ16)) | 0;
   }

@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 55001,
-    "sha256": "a09f8ada2525f05c4024f2dac2841e00ab9fa6346ad0d898e49e40ce6e7f16da",
+    "bytes": 55731,
+    "sha256": "1e4df1bc0ecba4a0e9182da1143b8d8d428188fc0438984f3354767beac4e30c",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -139,11 +139,21 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 1065352935, b = 536914145: the 'qmul16' on line 3 gives 8728074038982, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = 1065352935, b = 536927905: the 'qmul16' on line 3 gives 8728297721483, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "ok": true
+    },
+    {
+      "id": "shift_count_out_of_range",
+      "expected": "overflow",
+      "got": "overflow",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "PROVEN",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "When a = 0, s = 32: shift count on line 3 is 32, outside [0, 31] (undefined behavior in C99/C++, panic in debug Rust, and Python x>>32=0 disagrees with JVM/JS/WASM x>>(32&31)=x). Fix: clamp or mask the shift count to 0..31 (e.g. clamp(sh, 0, 31) or (sh & 31)), or restrict it in @requires(...).",
       "ok": true
     }
   ],
-  "z3_vs_no_z3_agreement": "13/13",
+  "z3_vs_no_z3_agreement": "14/14",
   "targeted_hints": {
     "t20_wrap_intent_hint": true,
     "t08_floor_shift_hint": true,
@@ -233,9 +243,9 @@
     "tampered_rejected": true
   },
   "prompt_card": {
-    "chars": 2153,
-    "estimated_tokens_chars_div_4": 538
+    "chars": 2295,
+    "estimated_tokens_chars_div_4": 574
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "b686739ad9ac8fe9468f043695ac10c9b7ec6a1ed05514021aac41b85e7aad72"
+  "report_sha256": "33a150390e77d868c69bb378e4717cb1c62189ea24eb0ccc380aaf6ec3b46515"
 }

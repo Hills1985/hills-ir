@@ -1,0 +1,55 @@
+{
+  "schema": "HILLS_V53_JAVA10_AND_10BUGFIXES_REPORT",
+  "version": "5.3.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "five_surface_dialects": [
+    "hills",
+    "python",
+    "typescript",
+    "c99",
+    "java"
+  ],
+  "converged_semantic_sha256": "96164ba0a7c951a92702686649f58917e48bea46e117dce53aae985b6a666a6b",
+  "eleven_targets": [
+    "wasm",
+    "csharp",
+    "js",
+    "python",
+    "c99",
+    "rust",
+    "wgsl",
+    "luau",
+    "verilog2005",
+    "java",
+    "go"
+  ],
+  "vectors_tested": 2048,
+  "live_executed_substrates": {
+    "wasm_v8": true,
+    "javascript_v8": true,
+    "python_cpython": true,
+    "java_openjdk": true,
+    "csharp_dotnet_clr": true,
+    "verilog2005_yosys_synth": false
+  },
+  "z3_proofs": {
+    "wgsl_luau_qmul16_16bit_limb_2pow64": "UNSAT",
+    "wgsl_sdiv_srem_intmin_and_div0_2pow64": "UNSAT"
+  },
+  "twelve_bugs_verified_fixed": [
+    "1_clampI32_unsigned_bound_coercion",
+    "2_exp2NegQ4ToQ16_2pow31_wrap_and_crash",
+    "3_intAttentionSingleHead_INT32_MIN_init",
+    "4_intGruCellQ16_shl9_32bit_wrap",
+    "5_wgsl_qmul16_cross_limb_carry_and_i32_overflow",
+    "6_luau_qmul16_ieee754_2pow53_precision_loss",
+    "7_wgsl_sdiv_srem_INT32_MIN_div_neg1_guard",
+    "8_python_frontend_bitwise_precedence_and_floordiv_comment_bug",
+    "9_INT32_MIN_literal_lowering_across_verilog_csharp_java_rust_wgsl",
+    "10_portable_checker_shift_count_out_of_range",
+    "11_cross_language_keyword_and_builtin_shadowing_sanitizer",
+    "12_cpp_extern_c_linkage_and_go_target11_shift_mask_and_unused_var_guard"
+  ],
+  "max_bit_diff": 0,
+  "report_sha256": "a5d425983ff55739edd82d8a49eeb7d90e5b6b010287b21296c6c09b54cecd7b"
+}

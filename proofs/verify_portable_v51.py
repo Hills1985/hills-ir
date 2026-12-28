@@ -64,6 +64,8 @@ CASES = [
      HDR + "def k(a: int, b: int) -> int:\n    if a > b:\n        return a\n    return b\n"),
     ("qmul16_overflow", "@requires(a=(-2000000000, 2000000000), b=(-2000000000, 2000000000))\ndef k(a: int, b: int) -> int:\n    return qmul16(a, b)\n", "overflow",
      "@requires(a=(-1000000, 1000000), b=(-100000, 100000))\ndef k(a: int, b: int) -> int:\n    return qmul16(a, b)\n"),
+    ("shift_count_out_of_range", "@requires(a=(0, 1000), s=(0, 32))\ndef k(a: int, s: int) -> int:\n    return a >> s\n", "overflow",
+     "@requires(a=(0, 1000), s=(0, 31))\ndef k(a: int, s: int) -> int:\n    return a >> s\n"),
 ]
 
 PARITY_KERNELS = [

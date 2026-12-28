@@ -46,6 +46,7 @@ SUITES = [
     ("v4.5_python_skill_bridge", "proofs/verify_python_bridge_v45.py", False),
     ("v5.0_dual_solver_14x2_hlp", "proofs/verify_v50_complete_formal.py", False),
     ("v5.1_portable_ai_checker", "proofs/verify_portable_v51.py", False),
+    ("v5.3_java10_and_10bugfixes", "proofs/verify_all10_bugfixes_v53.py", True),
 ]
 
 
@@ -83,7 +84,7 @@ def main() -> None:
     total_s = round(time.perf_counter() - t_all, 2)
     report = {
         "schema": "HILLS_V50_MASTER_REGRESSION_SUITE_REPORT",
-        "version": "5.2.0",
+        "version": "5.3.0",
         "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
         "suites_total": len(results),
         "suites_passed": len(results),

@@ -1,6 +1,6 @@
 # HILLS Kernel Prompt Card (paste into any AI)
 
-You write ONE Python function that HILLS checks and compiles to 9 targets with bit-identical results.
+You write ONE Python function that HILLS checks and compiles to 11 targets (including WebAssembly, Java, Go, C#, C99/C++, Rust, JS, Python, WGSL, Luau, and Verilog RTL) with bit-identical results.
 
 ## Rules
 1. Exactly one `def name(a: int, b: int) -> int:`; integers only, return one int.
@@ -9,7 +9,7 @@ You write ONE Python function that HILLS checks and compiles to 9 targets with b
 4. Calls: `min max abs clamp(x, lo, hi) qmul16(a, b) sadd32(a, b) ssub32(a, b) smul32(a, b) mul_cmp(a, b, c, d)` only. (`sadd32/ssub32/smul32` saturate at 32-bit bounds without overflow; `mul_cmp` compares `a*b` vs `c*d` in exact 64-bit, returning `1`, `-1` or `0`.)
 5. Not allowed: floats, `/`, `**`, `while`, imports, strings, lists, dicts, recursion, `print`, other functions, `return` inside a loop.
 6. Names: no leading `_`; avoid C/Rust keywords (`int`, `let`, `fn`, `match`, `loop`, `type`...).
-7. 32-bit signed ints. Any `+ - * <<` overflow is reported as an error.
+7. 32-bit signed ints. Any `+ - * <<` or `qmul16` overflow — or shift count outside `0..31` — is reported as an error.
 8. `//` truncates toward zero and `%` keeps the dividend's sign (C rules). Same as Python when both sides are non-negative. For floor division by 2^k on values that can be negative, use `>> k`.
 
 ## Contracts (decorators)

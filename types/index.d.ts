@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "5.2.0";
+export declare const HILLS_VERSION: "5.3.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;
@@ -46,6 +46,14 @@ export interface HillsCompiledTargets9 {
   verilog2005: string;
 }
 
+export interface HillsCompiledTargets10 extends HillsCompiledTargets9 {
+  java: string;
+}
+
+export interface HillsCompiledTargets11 extends HillsCompiledTargets10 {
+  go: string;
+}
+
 export interface HillsNarrowWaistBundle {
   dialect: string;
   semanticSha256: string;
@@ -73,13 +81,42 @@ export declare function tiledGemvGray(
 
 export declare function parseSurfaceToCanonicalIr(
   source: string,
-  dialect?: "auto" | "hills" | "python" | "typescript" | "c99"
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99" | "java"
 ): { dialect: string; semanticSha256: string; ir: Record<string, unknown>; alphaIr: Record<string, unknown> };
+
+export interface HillsNarrowWaistBundle10 {
+  dialect: string;
+  semanticSha256: string;
+  ir: Record<string, unknown>;
+  alphaIr: Record<string, unknown>;
+  targets: HillsCompiledTargets10;
+}
+
+export interface HillsNarrowWaistBundle11 {
+  dialect: string;
+  semanticSha256: string;
+  ir: Record<string, unknown>;
+  alphaIr: Record<string, unknown>;
+  targets: HillsCompiledTargets11;
+}
+
+export declare function emitJava(ir: Record<string, unknown>, className?: string): string;
+export declare function emitGo(ir: Record<string, unknown>, pkgName?: string): string;
 
 export declare function compileNarrowWaistAll9(
   source: string,
-  dialect?: "auto" | "hills" | "python" | "typescript" | "c99"
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99" | "java"
 ): HillsNarrowWaistBundle;
+
+export declare function compileNarrowWaistAll10(
+  source: string,
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99" | "java"
+): HillsNarrowWaistBundle10;
+
+export declare function compileNarrowWaistAll11(
+  source: string,
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99" | "java"
+): HillsNarrowWaistBundle11;
 
 export declare function packTernaryBlockSparseGray(
   weights2D: ArrayLike<ArrayLike<number>>,

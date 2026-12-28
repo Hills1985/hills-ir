@@ -3,12 +3,12 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "all_passed": true,
   "unified_sw_hw_anti_surge_sha256_converged": true,
-  "semantic_sha256": "c50ffc8d709370164882e878fa48ed88a5e6c6eb5a5ba4c7011fd7171d36870e",
+  "semantic_sha256": "138c0c11bf3ccec7dbdbbe31e619f13187b1b3472e654dfc2bc55ab8c97b1d18",
   "z3_formal_surge_theorems": {
     "thm1_positive_slew_le_8_unsat": true,
     "thm2_hram_thermal_clamp_le_4_unsat": true,
     "thm3_global_bounds_and_zero_oob_unsat": true,
-    "ms": 46.6
+    "ms": 65.0
   },
   "sw_hw_5engine_lockstep": {
     "expected_trajectory": [
@@ -59,13 +59,13 @@
     "records": 256,
     "unbatched_write_syscalls": 256,
     "unbatched_open_close_ops": 512,
-    "unbatched_ms": 127.94,
+    "unbatched_ms": 211.88,
     "coalesced_write_syscalls": 2,
     "coalesced_open_close_ops": 2,
     "coalesced_aligned_bytes": 786432,
-    "coalesced_ms": 5.17,
+    "coalesced_ms": 10.63,
     "iops_reduction_x": 128,
-    "wall_speedup_x": 24.75,
+    "wall_speedup_x": 19.93,
     "streamer_readback_first_len_ok": true
   }
 }

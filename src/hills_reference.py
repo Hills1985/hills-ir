@@ -21,8 +21,8 @@ def i32(x: int) -> int:
 
 
 def clamp_i32(x: int, lo: int, hi: int) -> int:
-    v = i32(x)
-    return lo if v < lo else (hi if v > hi else v)
+    v, l, h = i32(x), i32(lo), i32(hi)
+    return l if v < l else (h if v > h else v)
 
 
 def q16_mul(a: int, b: int) -> int:
@@ -195,11 +195,12 @@ def lut_silu_q16(x_q16: int) -> int:
 
 
 def exp2_neg_q4_to_q16(diff_q4: int) -> int:
-    d = 0 if diff_q4 < 0 else i32(diff_q4)
-    sh = d >> 4
-    if sh >= 16:
+    if diff_q4 <= 0:
+        return 65536
+    if diff_q4 >= 256:
         return 0
-    return EXP2_NEG_FRAC16_Q16[d & 15] >> sh
+    d = int(diff_q4)
+    return EXP2_NEG_FRAC16_Q16[d & 15] >> (d >> 4)
 
 
 def int_attention_single_head(q_i8: list[int], k_seq: list[list[int]], v_seq: list[list[int]],
@@ -225,15 +226,15 @@ def int_gru_cell_q16(x_i8: list[int], h_prev_q16: list[int], wz: dict, wr: dict,
     concat = list(x_i8) + h_i8
     z_raw = tiled_gemv_gray(concat, wz)
     r_raw = tiled_gemv_gray(concat, wr)
-    z_gate = [clamp_i32((z_raw[i] << 9) + 32768, 0, 65536) for i in range(dh)]
+    z_gate = [clamp_i32((clamp_i32(z_raw[i], -256, 256) << 9) + 32768, 0, 65536) for i in range(dh)]
     gated = list(x_i8)
     for i in range(dh):
-        r_gate = clamp_i32((r_raw[i] << 9) + 32768, 0, 65536)
+        r_gate = clamp_i32((clamp_i32(r_raw[i], -256, 256) << 9) + 32768, 0, 65536)
         gated.append(clamp_i32((h_i8[i] * r_gate) >> 16, -127, 127))
     cand_raw = tiled_gemv_gray(gated, wh)
     out = []
     for i in range(dh):
-        cand_q16 = clamp_i32(cand_raw[i] << 9, -65536, 65536)
+        cand_q16 = clamp_i32(clamp_i32(cand_raw[i], -256, 256) << 9, -65536, 65536)
         out.append(i32(q16_mul(65536 - z_gate[i], h_prev_q16[i]) + q16_mul(z_gate[i], cand_q16)))
     return out
 
