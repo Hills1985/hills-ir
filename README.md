@@ -62,6 +62,7 @@ Requirements: Node.js `>= 20`, Python `>= 3.10`, `pip install z3-solver yowasp-y
 python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_narrow_waist_v3.py --yosys-python "$(which yowasp-yosys)" --compact
+python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
 ```
 
 Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), and [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json).
