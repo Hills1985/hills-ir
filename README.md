@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v3.2.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.0.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -50,6 +50,11 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
      - **S2:** Dual-Zero Block-Sparse Skipping (`0 * W === 0` and `x * 0 === 0` `32 x 4` tile indexing);
      - **S3:** Cache-Line-Interleaved (`[r * K + lane]`) Multi-Token Lossless Speculative Batch-Verify (`Batch=1 === Batch=K` integer ring invariance, eliminating IEEE-754 batch reduction drift, paired with hardware-aware adaptive window selection and exact first-mismatch rollback);
      - **S4:** Collision-Free Exact-Key Deterministic Block Memoization (full byte-key equality check on tag hits, `0%` hash-collision risk).
+6. **Neuro-Symbolic `v4.0.0` Upgrade (`10D` Tensor-Train, Training-Free Conformal `LoD` Occlusion Culling, `Code-to-4D`, & Zero-Backprop Mind Crystallization)**
+   - **`10D` Ternary Tensor-Train (`4^5 x 4^5`):** Folds structured `1024 x 1024` (`4.19 MB` FP32) operators into `224 Bytes` of L1-resident ternary cores (`18,724x` memory reduction, `0-bit` drift vs unfolded 2D).
+   - **Training-Free Split-Conformal `LoD-0 / LoD-1` + Exact Tensor Occlusion Culling:** Protects the top `~1–2%` conformal outlier channels in `Int8/Q12` and decomposes bulk weights into `LoD-0` + `LoD-1` residual ternary matrices (`$0` retraining), using Z3-proven (`UNSAT`) blockwise Hölder bounds to skip `LoD-1` evaluation on occluded rows without changing `argmax`.
+   - **`Code-to-4D` World & Acoustic Synthesis:** Compiles a `596-Byte` `.hills` procedural 4D SDF + modal audio kernel to `.wasm` (`240 Bytes`), `.NET` C#, JS, Python, and `1,613` Yosys CMOS gates with `max_bit_diff == 0`.
+   - **Zero-Backprop Counterfactual Mind Crystallization & Native Hardware SIMD Benchmark:** Trains discrete ternary controllers via `1-opt / 2-opt` causal interventions (`0` FP32 autograd), crystallizes them into Z3-verified `.hills` instinct kernels, and benchmarks head-to-head against compiled Release `.NET` 8-lane Hardware `Vector<float>` SIMD.
 
 ---
 
@@ -70,9 +75,10 @@ python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" -
 python proofs/verify_narrow_waist_v3.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_lossless_200x_v32.py --compact
+python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), and [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), and [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json).
 
 ---
 
@@ -83,7 +89,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {3.2.0},
+  version      = {4.0.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

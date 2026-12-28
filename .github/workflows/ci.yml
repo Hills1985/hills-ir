@@ -27,13 +27,14 @@ jobs:
           python -m pip install --upgrade pip z3-solver yowasp-yosys
           sudo apt-get update && sudo apt-get install -y gcc rustc iverilog
 
-      - name: Run HILLS v1.0..v3.2 Narrow-Waist Z3 BMC Proofs, 9-Target Lockstep, Yosys SAT & Lossless 200x Suite
+      - name: Run HILLS v1.0..v4.0 Narrow-Waist Z3 BMC Proofs, 9-Target Lockstep, Yosys SAT, Lossless 200x & Omni-Mind Suite
         run: |
           python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_narrow_waist_v3.py --yosys-python "$(which yowasp-yosys)" --skip-csharp --compact
           python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_lossless_200x_v32.py --compact
+          python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
 
       - name: Compile & Execute Generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |

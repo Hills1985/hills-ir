@@ -1,0 +1,120 @@
+{
+  "spec_version": "HILLS v4.0.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "z3_version": "5.5.0",
+  "formal_proofs": {
+    "lod_occlusion_culling_exact_argmax": {
+      "status": "UNSAT",
+      "counterexamples": 0,
+      "time_ms": 373.47
+    },
+    "code_to_4d_world_2pow128_bmc": {
+      "termination_guaranteed": true,
+      "unrolled_loop_iterations": 0,
+      "memory_oob_unsat_proven": true,
+      "ensures_unsat_proven": true,
+      "input_space_bits": 128,
+      "ms": 33.5
+    },
+    "crystallized_mind_2pow64_safety": {
+      "termination_guaranteed": true,
+      "unrolled_loop_iterations": 0,
+      "memory_oob_unsat_proven": true,
+      "ensures_unsat_proven": true,
+      "input_space_bits": 64,
+      "ms": 12.9
+    }
+  },
+  "pillar1_10d_ternary_tensor_train": {
+    "axes_10d": "4^5_out x 4^5_in (1024 x 1024)",
+    "dense_2d_fp32_bytes": 4194304,
+    "packed_10d_2bit_bytes": 224,
+    "memory_compression_x": 18724.6,
+    "max_bit_diff_vs_unfolded_2d": 0,
+    "cold_turn1_2d_fp32_ms": 1.7473,
+    "cold_turn1_10d_tt_ms": 0.3253,
+    "cold_turn1_speedup_x": 5.37
+  },
+  "pillar2_training_free_conformal_lod_and_occlusion": {
+    "retraining_cost_usd": 0,
+    "salient_outlier_channels_kept": "9/512 (1.76%)",
+    "audio_dsp_deadzone_exact_zero_ratio": 0.0865,
+    "naive_blind_2bit_ptq_rel_l2_error": 0.8372,
+    "hills_v4_conformal_lod_rel_l2_error": 0.0406,
+    "naive_blind_2bit_top1_agreement": 0.0156,
+    "hills_v4_conformal_lod_top1_agreement": 0.9531,
+    "occlusion_culled_lod1_rows_ratio": 0.7924,
+    "occlusion_culling_argmax_mismatches": 0
+  },
+  "pillar3_code_to_4d_five_engines": {
+    "z3_2pow128_bmc": {
+      "termination_guaranteed": true,
+      "unrolled_loop_iterations": 0,
+      "memory_oob_unsat_proven": true,
+      "ensures_unsat_proven": true,
+      "input_space_bits": 128,
+      "ms": 33.5
+    },
+    "hills_source_bytes": 596,
+    "wasm_binary_bytes": 240,
+    "payload_compression_vs_raw_4d_voxels_x": 69905,
+    "five_engine_outputs": [
+      -12288,
+      10752,
+      3072,
+      58368,
+      -6144
+    ],
+    "yosys_cmos_cells": 1613,
+    "five_engine_max_bit_diff": 0
+  },
+  "pillar4_zero_backprop_mind_crystallization": {
+    "backprop_fp32_gradients_used": 0,
+    "train_time_cpu_ms": 6.45,
+    "accepted_causal_interventions": 16,
+    "learned_trits": [
+      1,
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      0,
+      -1
+    ],
+    "teacher_trits": [
+      1,
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      0,
+      -1
+    ],
+    "unseen_test_acc_before": 0.3333,
+    "unseen_test_acc_after": 1,
+    "crystallized_wasm_test_acc": 1,
+    "crystallized_wasm_bytes": 611,
+    "z3_2pow64_safety_contract": {
+      "termination_guaranteed": true,
+      "unrolled_loop_iterations": 0,
+      "memory_oob_unsat_proven": true,
+      "ensures_unsat_proven": true,
+      "input_space_bits": 64,
+      "ms": 12.9
+    }
+  },
+  "pillar5_native_dotnet_hardware_simd_head_to_head": {
+    "hardware_simd_accelerated": true,
+    "simd_float_lanes": 8,
+    "max_token_diff": 0,
+    "native_simd_fp32_ms": 281.35,
+    "native_hills_s2_cold_ms": 20.941,
+    "native_hills_s4_multiturn_ms": 13.223,
+    "speedup_s2_vs_native_simd_x": 13.44,
+    "speedup_s4_vs_native_simd_x": 21.28
+  },
+  "total_elapsed_s": 7.504,
+  "report_sha256_16": "2acb85dacfd959b6"
+}
