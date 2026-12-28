@@ -1,0 +1,117 @@
+/**
+ * HILLS v4.1.0 — TypeScript Type Declarations
+ * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * License: MIT
+ */
+
+export declare const HILLS_VERSION: "4.1.0";
+
+export interface HillsShardDescriptor64 {
+  shardId: number;
+  expertId: number;
+  byteOffset64: bigint;
+  byteLength64: bigint;
+  rows: number;
+  cols: number;
+  groups4: number;
+}
+
+export interface HillsPackedGrayMatrix {
+  descriptor64: HillsShardDescriptor64;
+  data: Uint8Array;
+}
+
+export interface HillsBlockSparseMatrix {
+  descriptor64: HillsShardDescriptor64;
+  blockRows: number;
+  totalCandidateTiles: number;
+  nnzTiles: number;
+  zeroTileSkipRatio: number;
+  groupPtr: Uint32Array;
+  tileRowBase: Uint32Array;
+  tileRowLen: Uint8Array;
+  tileSymOffset: Uint32Array;
+  nzSymbols: Uint8Array;
+}
+
+export interface HillsCompiledTargets9 {
+  wasm: Uint8Array;
+  csharp: string;
+  js: string;
+  python: string;
+  c99: string;
+  rust: string;
+  wgsl: string;
+  luau: string;
+  verilog2005: string;
+}
+
+export interface HillsNarrowWaistBundle {
+  dialect: string;
+  semanticSha256: string;
+  ir: Record<string, unknown>;
+  alphaIr: Record<string, unknown>;
+  targets: HillsCompiledTargets9;
+}
+
+export declare function i32(x: number): number;
+export declare function clampI32(x: number, lo: number, hi: number): number;
+export declare function q16Mul(a: number, b: number): number;
+export declare function isqrt64(n: bigint | number): bigint;
+export declare function packTernary8Mask16(trits8: ArrayLike<number>): number;
+export declare function tdot8(mask16: number, inLo32: number, inHi32: number): number;
+export declare function packTernaryMatrixGray(
+  weights2D: ArrayLike<ArrayLike<number>>,
+  meta?: Partial<HillsShardDescriptor64>
+): HillsPackedGrayMatrix;
+export declare function tiledGemvGray(
+  actsInt8: Int8Array,
+  packed: HillsPackedGrayMatrix,
+  biasInt32?: Int32Array | null,
+  outInt32?: Int32Array | null
+): Int32Array;
+
+export declare function parseSurfaceToCanonicalIr(
+  source: string,
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99"
+): { dialect: string; semanticSha256: string; ir: Record<string, unknown>; alphaIr: Record<string, unknown> };
+
+export declare function compileNarrowWaistAll9(
+  source: string,
+  dialect?: "auto" | "hills" | "python" | "typescript" | "c99"
+): HillsNarrowWaistBundle;
+
+export declare function packTernaryBlockSparseGray(
+  weights2D: ArrayLike<ArrayLike<number>>,
+  blockRows?: number,
+  meta?: Partial<HillsShardDescriptor64>
+): HillsBlockSparseMatrix;
+
+export declare function tiledGemvBlockSparseGray(
+  actsInt8: Int8Array,
+  bsPacked: HillsBlockSparseMatrix,
+  biasInt32?: Int32Array | null,
+  outInt32?: Int32Array | null,
+  scratchTile162B?: Int16Array | null
+): Int32Array;
+
+export declare function tiledGemmBlockSparseBatchK(
+  batchActsFlatInt8: Int8Array,
+  batchCount: number,
+  bsPacked: HillsBlockSparseMatrix,
+  biasInt32?: Int32Array | null,
+  batchOutFlatInt32?: Int32Array | null,
+  scratchBatchTiles?: Int16Array | null,
+  scratchInterleavedOut?: Int32Array | null
+): Int32Array;
+
+export declare class HillsDeterministicBlockCache {
+  readonly capacity: number;
+  hits: number;
+  misses: number;
+  constructor(opts: { capacity?: number; keyCols: number; outRows: number });
+  lookupTokenAndLogits(actsInt8: Int8Array, offset?: number, outLogits?: Int32Array | null, outOffset?: number): number;
+  insert(actsInt8: Int8Array, actOffset: number, logitsInt32: Int32Array, logitOffset: number, argmaxToken: number): void;
+}
+
+export declare const HILLS_CODE_TO_4D_KERNEL_SRC: string;

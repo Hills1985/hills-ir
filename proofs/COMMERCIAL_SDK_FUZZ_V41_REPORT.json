@@ -1,0 +1,22 @@
+{
+  "spec_version": "HILLS v4.1.0 Commercial SDK",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "sdk_entrypoints_verified": {
+    "npm_package_json": true,
+    "typescript_declarations": true,
+    "pypi_pyproject_toml": true,
+    "cli_hills_info": "4.1.0",
+    "cli_demo_4d_origin_q16": -12288
+  },
+  "adversarial_fuzzing_105k": {
+    "version": "4.1.0",
+    "total_fuzz_cases_passed": 105000,
+    "hostile_syntax_inputs_cleanly_rejected": 5000,
+    "uncaught_crashes": 0,
+    "demo_html_bytes": 18589,
+    "embedded_wasm_4d_bytes": 240,
+    "embedded_wasm_mind_bytes": 611
+  },
+  "elapsed_s": 2.852,
+  "report_sha256_16": "5d18a89735127f4f"
+}

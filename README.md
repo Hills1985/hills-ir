@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.0.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.1.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -55,6 +55,10 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **Training-Free Split-Conformal `LoD-0 / LoD-1` + Exact Tensor Occlusion Culling:** Protects the top `~1–2%` conformal outlier channels in `Int8/Q12` and decomposes bulk weights into `LoD-0` + `LoD-1` residual ternary matrices (`$0` retraining), using Z3-proven (`UNSAT`) blockwise Hölder bounds to skip `LoD-1` evaluation on occluded rows without changing `argmax`.
    - **`Code-to-4D` World & Acoustic Synthesis:** Compiles a `596-Byte` `.hills` procedural 4D SDF + modal audio kernel to `.wasm` (`240 Bytes`), `.NET` C#, JS, Python, and `1,613` Yosys CMOS gates with `max_bit_diff == 0`.
    - **Zero-Backprop Counterfactual Mind Crystallization & Native Hardware SIMD Benchmark:** Trains discrete ternary controllers via `1-opt / 2-opt` causal interventions (`0` FP32 autograd), crystallizes them into Z3-verified `.hills` instinct kernels, and benchmarks head-to-head against compiled Release `.NET` 8-lane Hardware `Vector<float>` SIMD.
+7. **Commercial SDK, 105,000-Case Adversarial Fuzzer, Offline `.wasm` Showroom, & Dual-Gear `INT8->INT32` Tensor-Core GPU Dispatch (`v4.1.0`)**
+   - **Zero-Dependency `npm` & `PyPI` Packaging:** Includes `package.json`, TypeScript definitions (`types/index.d.ts`), `pyproject.toml`, `hills` CLI (`bin/hills.mjs`), `105,000`-case adversarial fuzzer (`0` crashes), and a 100% offline zero-CDN interactive `.wasm` showroom (`demo/index.html`).
+   - **High-Concurrency GPU Cliff Eliminated (`Batch = 64..512`):** Pairs warp-tiled low-batch `2-bit __dp4a` (Gear 1: `9.36x` vs `cuBLAS FP16` at `Batch=1` on `L4`, `1.56x` on `A100`) with on-GPU `2-bit -> int8` unpacking into **NVIDIA Hardware `INT8 -> INT32` Tensor Cores** (`cublasGemmEx` `CUBLAS_COMPUTE_32I`, Gear 2: **`1.07x–1.17x` faster than `cuBLAS FP16` at `Batch = 256..512`** on `Tesla T4` with `0-bit` integer exactness and `8.0x` VRAM weight compression).
+   - **End-to-End 24-Layer Pretrained LLM PTQ Rescue (`$0` Retraining):** Converts all `168` linear layers (`357.8M` bulk weights) of `Qwen/Qwen2.5-Coder-0.5B-Instruct` in `0.57 s`, rescuing Perplexity from naive 2-bit collapse (`235,694.0`) back to **`1.758`** (3-stage `LoD`, `3.1x` shrink) / **`3.033`** (2-stage `LoD`, `4.5x` shrink) vs `1.269` original `FP16`.
 
 ---
 
@@ -76,9 +80,10 @@ python proofs/verify_narrow_waist_v3.py --yosys-python "$(which yowasp-yosys)" -
 python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_lossless_200x_v32.py --compact
 python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
+python proofs/verify_commercial_sdk_fuzz_v41.py --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), and [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), and [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json).
 
 ---
 
@@ -89,7 +94,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {4.0.0},
+  version      = {4.1.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

@@ -1,0 +1,52 @@
+{
+  "name": "hills-ir",
+  "version": "4.1.0",
+  "description": "HILLS: Hardware-Integrated Lossless Lowering Specification — Z3-proven 0-bit deterministic 9-target narrow-waist compiler, ternary AI runtime, 10D tensor-train, and surge-bounded storage/silicon toolkit.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "hills": "./bin/hills.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./core": "./src/hills_core.mjs",
+    "./narrow-waist": "./src/hills_narrow_waist.mjs",
+    "./storage": "./src/hills_storage_antisurge.mjs",
+    "./accel": "./src/hills_lossless_accel.mjs",
+    "./omni-mind": "./src/hills_v4_omni_mind.mjs"
+  },
+  "files": [
+    "src/*.mjs",
+    "src/*.py",
+    "types/",
+    "bin/",
+    "demo/",
+    "LICENSE",
+    "README.md",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "python proofs/verify_commercial_sdk_fuzz_v41.py --compact"
+  },
+  "keywords": [
+    "compiler",
+    "intermediate-representation",
+    "webassembly",
+    "verilog",
+    "bitnet",
+    "ternary-neural-network",
+    "fixed-point",
+    "deterministic",
+    "formal-verification",
+    "z3"
+  ],
+  "author": "Wing Hong Chan",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

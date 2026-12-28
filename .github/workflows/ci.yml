@@ -35,6 +35,7 @@ jobs:
           python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_lossless_200x_v32.py --compact
           python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
+          python proofs/verify_commercial_sdk_fuzz_v41.py --compact
 
       - name: Compile & Execute Generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |

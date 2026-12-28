@@ -1,0 +1,115 @@
+{
+  "schema": "HILLS_V41_COMMERCIAL_COLAB_SOLVE_ALL_CERT",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "gpu_name": "Tesla T4",
+  "gpu_vram_gib": 14.56,
+  "gpu_arch": "sm_75",
+  "stage1_dual_gear_int8_tensorcore_high_batch_fix": {
+    "matrix_shape": [
+      4096,
+      14336
+    ],
+    "resident_2bit_weight_mib": 14.0,
+    "fp16_weight_mib": 112.0,
+    "vram_compression_x": 8.0,
+    "gear1_dp4a_0bit_diff": 0,
+    "gear2_int8_tensorcore_0bit_diff": 0,
+    "batch_1_to_512_curve": [
+      {
+        "batch": 1,
+        "gear": "Gear1_2bit_dp4a",
+        "cublas_fp16_ms": 0.4972,
+        "hills_dual_gear_ms": 1.5898,
+        "speedup_vs_fp16_x": 0.313
+      },
+      {
+        "batch": 4,
+        "gear": "Gear1_2bit_dp4a",
+        "cublas_fp16_ms": 0.5284,
+        "hills_dual_gear_ms": 1.9357,
+        "speedup_vs_fp16_x": 0.273
+      },
+      {
+        "batch": 8,
+        "gear": "Gear2_Unpack+INT8_TensorCore_s32",
+        "cublas_fp16_ms": 0.5227,
+        "hills_dual_gear_ms": 0.7577,
+        "speedup_vs_fp16_x": 0.69
+      },
+      {
+        "batch": 16,
+        "gear": "Gear2_Unpack+INT8_TensorCore_s32",
+        "cublas_fp16_ms": 0.536,
+        "hills_dual_gear_ms": 1.1842,
+        "speedup_vs_fp16_x": 0.453
+      },
+      {
+        "batch": 64,
+        "gear": "Gear2_Unpack+INT8_TensorCore_s32",
+        "cublas_fp16_ms": 0.6399,
+        "hills_dual_gear_ms": 0.6961,
+        "speedup_vs_fp16_x": 0.919
+      },
+      {
+        "batch": 256,
+        "gear": "Gear2_Unpack+INT8_TensorCore_s32",
+        "cublas_fp16_ms": 1.3152,
+        "hills_dual_gear_ms": 1.233,
+        "speedup_vs_fp16_x": 1.067
+      },
+      {
+        "batch": 512,
+        "gear": "Gear2_Unpack+INT8_TensorCore_s32",
+        "cublas_fp16_ms": 2.1652,
+        "hills_dual_gear_ms": 1.8559,
+        "speedup_vs_fp16_x": 1.167
+      }
+    ]
+  },
+  "stage2_real_pretrained_24layer_llm_benchmark": {
+    "model_id": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "total_parameters": 494032768,
+    "converted_linear_layers": 168,
+    "converted_bulk_parameters": 357826560,
+    "retraining_cost_usd": 0,
+    "eval_corpus": "built_in_technical_prose_and_code_corpus",
+    "perplexity": {
+      "original_fp16_ppl": 1.2694,
+      "naive_blind_2bit_ptq_ppl": 235694.0312,
+      "hills_v41_2stage_lod_4p5x_shrink_ppl": 3.0332,
+      "hills_v41_3stage_lod_3p1x_shrink_ppl": 1.758
+    },
+    "conversion_wall_seconds": {
+      "2stage_lod_sec": 0.607,
+      "3stage_lod_sec": 0.572
+    },
+    "live_python_code_generation_unit_test": {
+      "prompt": "is_prime(n: int) -> bool",
+      "original_fp16_passes_7_unit_tests": false,
+      "naive_blind_2bit_passes_7_unit_tests": false,
+      "hills_v41_2stage_lod_passes_7_unit_tests": false,
+      "hills_v41_3stage_lod_passes_7_unit_tests": false,
+      "naive_2bit_sample_preview": "@section on@section@section@section@section@section@section@section@section@section@section@section@section@section@section@section@section@",
+      "hills_v41_generated_code": "Certainly! Here's the Python function `is_prime(n: int) that checks if a number is a prime number:\n\n```python\ndef is_prime(n: int):\n    return True if (n % 2 == 0) else False\n\n`` This function takes an integer `n` as input and returns True if it is a prime number, and False otherwise. The function uses the modulo operator to check if the number is divisible by 2. If the result is"
+    }
+  },
+  "stage3_cross_os_linux_gcc_avx2_code_to_4d": {
+    "linux_gcc_o3_avx2_outputs": [
+      -12288,
+      10752,
+      3072,
+      58368,
+      -6144
+    ],
+    "windows_wasm_yosys_golden": [
+      -12288,
+      10752,
+      3072,
+      58368,
+      -6144
+    ],
+    "cross_os_max_bit_diff": 0
+  },
+  "total_wall_seconds": 67.07,
+  "certificate_sha256": "767729f16ed772a1785f9913f223e1c81fbf63df65392fced6dcabbf6e866275"
+}
