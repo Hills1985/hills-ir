@@ -79,6 +79,9 @@ PARITY_KERNELS = [
     "def nest(x: int, y: int) -> int:\n    return clamp(clamp(x, -100, 100) - y, clamp(y, -50, 0), clamp(x, 0, 50))\n",
     "@allow_wrap\n@requires(a=(-2147483648, 2147483647), b=(-2147483648, 2147483647))\n"
     "def bigmul(a: int, b: int) -> int:\n    return a * b + sadd32(a, b)\n",
+    "@ensures(0, 44721)\n@requires(n=(0, 2000000000))\n"
+    "def isqrt_floor(n: int) -> int:\n    lo = 0\n    hi = 46341\n    for i in range(32):\n        if lo < hi:\n"
+    "            mid = (lo + hi + 1) // 2\n            if mid <= n // mid:\n                lo = mid\n            else:\n                hi = mid - 1\n    return lo\n",
 ]
 
 

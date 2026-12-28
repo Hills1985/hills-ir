@@ -45,7 +45,7 @@ _RESERVED = {
     "var", "new", "delete", "this", "class", "public", "private", "kernel", "i32", "u32", "i64",
     "true", "false", "mem", "mem_load", "mem_store", "result", "hills_ret", "module", "input", "output",
     "wire", "reg", "begin", "assign", "always", "initial", "integer",
-} | _ALLOWED_CALLS | {"tdot8", "lo", "hi"}
+} | _ALLOWED_CALLS | {"tdot8"}
 _AUG = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.FloorDiv: "/", ast.Mod: "%",
         ast.LShift: "<<", ast.RShift: ">>", ast.BitAnd: "&", ast.BitOr: "|", ast.BitXor: "^"}
 _CMP = {ast.Lt: "<", ast.LtE: "<=", ast.Gt: ">", ast.GtE: ">=", ast.Eq: "==", ast.NotEq: "!="}

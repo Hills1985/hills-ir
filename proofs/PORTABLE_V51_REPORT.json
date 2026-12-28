@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 52693,
-    "sha256": "e3a0c5eecbd29a694c48b61a97efdc5998262091d5c41dfd062f4d0fb7ad741d",
+    "bytes": 52681,
+    "sha256": "711b534f51adde7d395d9335d7bcb85cdd1ab5511c73ffc113ed9a84982ba78a",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -189,6 +189,11 @@
       "kernel": "bigmul",
       "cases": 1549,
       "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "isqrt_floor",
+      "cases": 1504,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
     }
   ],
   "hlp_in_stdlib_bundle": {
@@ -207,5 +212,5 @@
     "estimated_tokens_chars_div_4": 456
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "36c8ce3b376fae7c2ff5037af5d46648ac78e97d0da63777bc0c571492958b13"
+  "report_sha256": "781f99d2995662ef3d92398b5f25513aa485e0bab6efa421746b233756a93823"
 }

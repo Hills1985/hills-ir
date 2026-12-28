@@ -1,0 +1,2020 @@
+{
+  "reference": {
+    "model": "reference",
+    "groups": {
+      "A": {
+        "tasks": 20,
+        "correct_round1": 20,
+        "correct_final": 20,
+        "silent_bugs_round1": 0,
+        "silent_bugs_final": 0,
+        "caught_final_not_shipped": 0,
+        "false_alarms_final": 0,
+        "rows": [
+          {
+            "task": "T01",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T02",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T03",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T04",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T05",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T06",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T07",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T08",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T09",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T10",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T11",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T12",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T13",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T14",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T15",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T16",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T17",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T18",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T19",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T20",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "1/1 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "1/1 own tests pass",
+              "first_failure": null
+            }
+          }
+        ]
+      },
+      "B": {
+        "tasks": 20,
+        "correct_round1": 20,
+        "correct_final": 20,
+        "silent_bugs_round1": 0,
+        "silent_bugs_final": 0,
+        "caught_final_not_shipped": 0,
+        "false_alarms_final": 0,
+        "rows": [
+          {
+            "task": "T01",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T02",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T03",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T04",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T05",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T06",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T07",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T08",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T09",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T10",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T11",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T12",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T13",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T14",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T15",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T16",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T17",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T18",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T19",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T20",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "naive_SIMULATED": {
+    "model": "naive_SIMULATED",
+    "groups": {
+      "A": {
+        "tasks": 20,
+        "correct_round1": 10,
+        "correct_final": 10,
+        "silent_bugs_round1": 10,
+        "silent_bugs_final": 10,
+        "caught_final_not_shipped": 0,
+        "false_alarms_final": 0,
+        "rows": [
+          {
+            "task": "T01",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "hits": 0,
+                    "misses": 1
+                  },
+                  "expected": 0,
+                  "got": -30
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "hits": 0,
+                  "misses": 1
+                },
+                "expected": 0,
+                "got": -30
+              }
+            }
+          },
+          {
+            "task": "T02",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T03",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": -2000000000,
+                    "b": -2000000000
+                  },
+                  "expected": -2000000000,
+                  "got": {
+                    "err": "32-bit overflow (-4000000000)"
+                  }
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": -2000000000,
+                  "b": -2000000000
+                },
+                "expected": -2000000000,
+                "got": {
+                  "err": "32-bit overflow (-4000000000)"
+                }
+              }
+            }
+          },
+          {
+            "task": "T04",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": -1000000,
+                    "b": 3
+                  },
+                  "expected": -333333,
+                  "got": -333334
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": -1000000,
+                  "b": 3
+                },
+                "expected": -333333,
+                "got": -333334
+              }
+            }
+          },
+          {
+            "task": "T05",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": -1000000,
+                    "b": 3
+                  },
+                  "expected": -1,
+                  "got": 2
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": -1000000,
+                  "b": 3
+                },
+                "expected": -1,
+                "got": 2
+              }
+            }
+          },
+          {
+            "task": "T06",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T07",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "x1": -1000000000,
+                    "y1": -1000000000,
+                    "x2": -360,
+                    "y2": 999999999
+                  },
+                  "expected": 2147483647,
+                  "got": {
+                    "err": "32-bit overflow (2999999639)"
+                  }
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "x1": -1000000000,
+                  "y1": -1000000000,
+                  "x2": -360,
+                  "y2": 999999999
+                },
+                "expected": 2147483647,
+                "got": {
+                  "err": "32-bit overflow (2999999639)"
+                }
+              }
+            }
+          },
+          {
+            "task": "T08",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T09",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T10",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T11",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T12",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T13",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": -46000,
+                    "b": -46000,
+                    "c": -46000,
+                    "d": 1
+                  },
+                  "expected": 1,
+                  "got": -1
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": -46000,
+                  "b": -46000,
+                  "c": -46000,
+                  "d": 1
+                },
+                "expected": 1,
+                "got": -1
+              }
+            }
+          },
+          {
+            "task": "T14",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "hp": 0,
+                    "dmg": -999,
+                    "armor": 1
+                  },
+                  "expected": 989,
+                  "got": 990
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "hp": 0,
+                  "dmg": -999,
+                  "armor": 1
+                },
+                "expected": 989,
+                "got": 990
+              }
+            }
+          },
+          {
+            "task": "T15",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T16",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": -2147483648,
+                    "b": -2147483648
+                  },
+                  "expected": 2147483647,
+                  "got": {
+                    "err": "32-bit overflow (4611686018427387904)"
+                  }
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": -2147483648,
+                  "b": -2147483648
+                },
+                "expected": 2147483647,
+                "got": {
+                  "err": "32-bit overflow (4611686018427387904)"
+                }
+              }
+            }
+          },
+          {
+            "task": "T17",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "month": 2,
+                    "year": 100
+                  },
+                  "expected": 28,
+                  "got": 29
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "month": 2,
+                  "year": 100
+                },
+                "expected": 28,
+                "got": 29
+              }
+            }
+          },
+          {
+            "task": "T18",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T19",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T20",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "0/0 own tests pass",
+                "first_failure": {
+                  "args": {
+                    "a": 0,
+                    "b": 0,
+                    "c": 0,
+                    "d": 46340
+                  },
+                  "expected": -1257982716,
+                  "got": {
+                    "err": "32-bit overflow (3036938240)"
+                  }
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "0/0 own tests pass",
+              "first_failure": {
+                "args": {
+                  "a": 0,
+                  "b": 0,
+                  "c": 0,
+                  "d": 46340
+                },
+                "expected": -1257982716,
+                "got": {
+                  "err": "32-bit overflow (3036938240)"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "B": {
+        "tasks": 20,
+        "correct_round1": 12,
+        "correct_final": 12,
+        "silent_bugs_round1": 1,
+        "silent_bugs_final": 1,
+        "caught_final_not_shipped": 7,
+        "false_alarms_final": 1,
+        "rows": [
+          {
+            "task": "T01",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "hits": 0,
+                    "misses": 1
+                  },
+                  "expected": 0,
+                  "got": -30
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "hits": 0,
+                  "misses": 1
+                },
+                "expected": 0,
+                "got": -30
+              }
+            }
+          },
+          {
+            "task": "T02",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T03",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "a": -2000000000,
+                    "b": -2000000000
+                  },
+                  "expected": -2000000000,
+                  "got": 147483648
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "a": -2000000000,
+                  "b": -2000000000
+                },
+                "expected": -2000000000,
+                "got": 147483648
+              }
+            }
+          },
+          {
+            "task": "T04",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T05",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T06",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "deg": -100000
+                  },
+                  "expected": 80,
+                  "got": -280
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "deg": -100000
+                },
+                "expected": 80,
+                "got": -280
+              }
+            }
+          },
+          {
+            "task": "T07",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "x1": -1000000000,
+                    "y1": -1000000000,
+                    "x2": -360,
+                    "y2": 999999999
+                  },
+                  "expected": 2147483647,
+                  "got": -1294967657
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "x1": -1000000000,
+                  "y1": -1000000000,
+                  "x2": -360,
+                  "y2": 999999999
+                },
+                "expected": 2147483647,
+                "got": -1294967657
+              }
+            }
+          },
+          {
+            "task": "T08",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "SILENT_BUG",
+                "correct": false,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": {
+                  "args": {
+                    "a": -29999,
+                    "b": -30000,
+                    "t": 1
+                  },
+                  "expected": -30000,
+                  "got": -29999
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "SILENT_BUG",
+              "correct": false,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": {
+                "args": {
+                  "a": -29999,
+                  "b": -30000,
+                  "t": 1
+                },
+                "expected": -30000,
+                "got": -29999
+              }
+            }
+          },
+          {
+            "task": "T09",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T10",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "n": 1073741824
+                  },
+                  "expected": 32768,
+                  "got": 65536
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "n": 1073741824
+                },
+                "expected": 32768,
+                "got": 65536
+              }
+            }
+          },
+          {
+            "task": "T11",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T12",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T13",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T14",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T15",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "TESTED",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "TESTED",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T16",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "a": -2147483648,
+                    "b": -2147483648
+                  },
+                  "expected": 2147483647,
+                  "got": 0
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "a": -2147483648,
+                  "b": -2147483648
+                },
+                "expected": 2147483647,
+                "got": 0
+              }
+            }
+          },
+          {
+            "task": "T17",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T18",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "caught",
+                "correct": false,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": {
+                  "args": {
+                    "x": -1000000,
+                    "width": 3
+                  },
+                  "expected": 2,
+                  "got": -4
+                }
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "caught",
+              "correct": false,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": {
+                "args": {
+                  "x": -1000000,
+                  "width": 3
+                },
+                "expected": 2,
+                "got": -4
+              }
+            }
+          },
+          {
+            "task": "T19",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "correct_shipped",
+                "correct": true,
+                "shipped": true,
+                "own_validation": "PROVEN",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "correct_shipped",
+              "correct": true,
+              "shipped": true,
+              "own_validation": "PROVEN",
+              "first_failure": null
+            }
+          },
+          {
+            "task": "T20",
+            "rounds": [
+              {
+                "round": 1,
+                "class": "false_alarm",
+                "correct": true,
+                "shipped": false,
+                "own_validation": "FAIL",
+                "first_failure": null
+              }
+            ],
+            "final": {
+              "round": 1,
+              "class": "false_alarm",
+              "correct": true,
+              "shipped": false,
+              "own_validation": "FAIL",
+              "first_failure": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}
