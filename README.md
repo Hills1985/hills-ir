@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.4.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.5.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -71,6 +71,10 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **Bijective Multiplierless Weight Decomposition (`K = 5` `Int8` `[-121..+121]` to `K = 11` Full `Int16` `[-32768..+32767]`):** Decomposes arbitrary unguarded `Int8 / Int16` fixed-point weights uniquely into $K$ balanced-ternary planes ($W = \sum_{j=0}^{K-1} 3^j T_j$, Z3 `UNSAT`, `0-bit` reconstruction error) evaluated via multiplierless Horner shift-add (`(acc << 1) + acc + planeDot`).
    - **Hot-VRAM / Cold-RAM Two-Tier Progressive `Argmax` Sieve (`src/hills_v44_exact_100pct.mjs`):** Packs sparse MSB outlier planes (`< 0.9 bpw` COO) + primary bulk ternary plane (`~2.8–5.1 bpw` total in Hot VRAM) while keeping fine LSB tail planes in cheap Host RAM; uses Z3-proven (`UNSAT`) `O(1)` row-$\ell_\infty$ and `O(cols/32)` tile-$\ell_\infty$ bounds anchored on the provisional leader's exact score to skip **`> 90%–96.5%`** of Cold RAM tail reads while guaranteeing **`100.000%` identical Top-1 token selection** (`0` mismatches vs naive direct `2-bit`'s `4.5%` collapse on heavy-tailed unguarded weights).
    - **Multi-Layer `100.000%` Lossless Self-Speculative Draft-and-Verify:** Drafts tokens in Hot VRAM and verifies against the exact $K$-plane model with deterministic first-mismatch rollback (`Z3 UNSAT`, `max_token_diff === 0`, `$0` retraining).
+   - **Scope note:** exactness is relative to the `Int8 / Int16` fixed-point model (not the original FP16), the sieve applies to the final `argmax` head (greedy decoding), and benchmarks use synthetic heavy-tailed weights; real-model wall-clock results are pending.
+11. **Python Bridge & JSON Shell for Hybrid AI Skills (`v4.5.0`)**
+   - `src/hills_bridge.py`: `load_kernel("k.hills")` returns a Python callable (strict `i32` argument checks); `call_json` accepts `{"args"}`, `{"named"}` or `{"batch"}`; CLI `run / parity / info` prints JSON for skills in any language. Generated Python is cached by source SHA-256, so Node.js is needed only for the first compile.
+   - Verified Python target vs `.wasm` target over `6,014` boundary + random cases with `0` mismatches (`proofs/PYTHON_BRIDGE_V45_REPORT.json`); example hybrid skill in `examples/hybrid_skill/` (natural-language `SKILL.md` + Python glue + verified `.hills` scoring rule).
 
 ---
 
@@ -96,9 +100,10 @@ python proofs/verify_commercial_sdk_fuzz_v41.py --compact
 python proofs/verify_aerospace_ev_robotics_v42.py --compact
 python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_exact_100pct_v44.py --compact
+python proofs/verify_python_bridge_v45.py --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), and [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json), and [`proofs/PYTHON_BRIDGE_V45_REPORT.json`](./proofs/PYTHON_BRIDGE_V45_REPORT.json).
 
 ---
 
@@ -109,7 +114,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {4.4.0},
+  version      = {4.5.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

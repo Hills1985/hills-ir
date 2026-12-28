@@ -1,10 +1,10 @@
 /**
- * HILLS v4.1.0 — TypeScript Type Declarations
+ * HILLS v4.1.0 â€” TypeScript Type Declarations
  * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "4.4.0";
+export declare const HILLS_VERSION: "4.5.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;

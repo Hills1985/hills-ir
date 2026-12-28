@@ -1,0 +1,38 @@
+{
+  "schema": "HILLS_V45_PYTHON_BRIDGE_REPORT",
+  "version": "4.5.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "parity_python_vs_wasm": {
+    "game_score": {
+      "kernel": "game_score",
+      "cases": 3007,
+      "mismatches": 0,
+      "first_mismatch": null
+    },
+    "hills_code_to_4d": {
+      "cases": 3007,
+      "mismatches": 0
+    }
+  },
+  "cache": {
+    "cold_compile_ms": 93.3,
+    "warm_cached_load_ms": 2.2
+  },
+  "json_shell": {
+    "args": 1140,
+    "named": 1140,
+    "batch": [
+      0,
+      1000000,
+      0
+    ]
+  },
+  "strict_arg_rejections": "4/4",
+  "hybrid_skill_demo": {
+    "score": 1140,
+    "kernel_sha256": "c55857ca13e0119826f046e93b25f0e09da1696471441bbf14f5ca674c5c5e6f",
+    "parity_mismatches": 0
+  },
+  "measured_on": "local CPU (Python target vs Node V8 .wasm target)",
+  "report_sha256": "61b302879dd9cde20f6b30ce772683e97ed8e577a6c24c1e9d8f1cb9ec32a41a"
+}

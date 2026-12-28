@@ -1,0 +1,15 @@
+@ensures(0, 1000000)
+kernel game_score(hits: i32, misses: i32, combo: i32, time_left: i32) -> i32 {
+  let h: i32 = clamp(hits, 0, 9999);
+  let m: i32 = clamp(misses, 0, 9999);
+  let c: i32 = clamp(combo, 0, 999);
+  let t: i32 = clamp(time_left, 0, 600);
+  let s: i32 = ((((h * 100) - (m * 50)) + (c * 10)) + t);
+  if (s < 0) {
+    s = 0;
+  }
+  if (s > 1000000) {
+    s = 1000000;
+  }
+  return s;
+}

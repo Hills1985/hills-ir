@@ -1,10 +1,10 @@
 /**
- * HILLS v4.1.0 — Commercial SDK Unified Barrel Entry Point
+ * HILLS v4.1.0 â€” Commercial SDK Unified Barrel Entry Point
  * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
  * License: MIT
  */
 
-export const HILLS_VERSION = "4.4.0";
+export const HILLS_VERSION = "4.5.0";
 
 export * from "./hills_core.mjs";
 export * from "./hills_narrow_waist.mjs";
