@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v3.0.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v3.2.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -44,6 +44,12 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
 4. **Formal SMT & Hardware SAT Verification**
    - **Z3 Bit-Vector Proof (`81 x 2^32` states):** Exhaustively proves zero counterexamples (`UNSAT`) between the 41-addition Antithetic Gray-Delta LUT and exact mathematical $\sum_{k=0}^3 t_k a_k$.
    - **Z3 + Yosys 0.72 SAT Proof (`2^80` states):** Exhaustively proves equivalence of the operand-isolated zero-gated `hills_tdot8_zg` Verilog-2005 datapath against behavioral specification and measures gate-level CMOS primitive reduction against an 8-lane `int8` MAC (`int8_mac8_ref`).
+5. **Four-Stage Lossless Acceleration Stack (`v3.2.0`, `> 200x` / `> 20,000%` on Multi-Turn Structured Streams with `0-Bit` Drift)**
+   - Composes four Z3-verified (`UNSAT`) algebraically exact integer optimizations in `src/hills_lossless_accel.mjs`:
+     - **S1:** `162-Byte` L1 Antithetic Gray-Delta ternary GEMV (`16x` weight compression vs FP32);
+     - **S2:** Dual-Zero Block-Sparse Skipping (`0 * W === 0` and `x * 0 === 0` `32 x 4` tile indexing);
+     - **S3:** Cache-Line-Interleaved (`[r * K + lane]`) Multi-Token Lossless Speculative Batch-Verify (`Batch=1 === Batch=K` integer ring invariance, eliminating IEEE-754 batch reduction drift, paired with hardware-aware adaptive window selection and exact first-mismatch rollback);
+     - **S4:** Collision-Free Exact-Key Deterministic Block Memoization (full byte-key equality check on tag hits, `0%` hash-collision risk).
 
 ---
 
@@ -63,9 +69,10 @@ python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys
 python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_narrow_waist_v3.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --compact
+python proofs/verify_lossless_200x_v32.py --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), and [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), and [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json).
 
 ---
 
@@ -76,7 +83,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {1.0.0},
+  version      = {3.2.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

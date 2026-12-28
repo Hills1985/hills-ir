@@ -1,0 +1,108 @@
+{
+  "spec_version": "HILLS v3.2.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "z3_version": "5.5.0",
+  "formal_proofs": {
+    "S2_dual_zero_block_skip_equiv": {
+      "status": "UNSAT",
+      "state_space": "2^64_x_3^4_inductive",
+      "counterexamples": 0,
+      "time_ms": 101.45
+    },
+    "S3_batch_ring_and_arbitrary_oracle_speculative_rollback": {
+      "batch_ring_invariance": "UNSAT",
+      "speculative_arbitrary_oracle_rollback": "UNSAT",
+      "counterexamples": 0,
+      "time_ms": 4.48
+    },
+    "S4_collision_free_exact_key_memoization": {
+      "status": "UNSAT",
+      "counterexamples": 0,
+      "time_ms": 3.61
+    }
+  },
+  "runtime_verification_and_ablation": {
+    "node_python_lockstep_32steps_adversarial_draft": "PASS_0BIT",
+    "ieee754_fp32_batch_reduction_drift_demo": {
+      "driftedRows": 64,
+      "maxUlpDiff": 121
+    },
+    "weight_footprint_bytes": {
+      "S0_fp32_bytes": 33554432,
+      "S1_hills_dense_gray_bytes": 2097152,
+      "S2_hills_block_sparse_bytes": 673796
+    },
+    "profileA_multi_turn_structured": {
+      "profile": "Multi_Turn_Agent_And_Structured_Code_4x32",
+      "matrix_shape": [
+        4096,
+        2048
+      ],
+      "steps": 128,
+      "total_macs": 1073741824,
+      "max_token_diff": 0,
+      "max_logit_bit_diff": 0,
+      "latency_ms": {
+        "S0_dense_fp32_single_token": 3622.86,
+        "S1_hills_gray_162b": 88.885,
+        "S2_dual_zero_block_skip": 30.516,
+        "S3_forced_batch4_interleaved": 25.676,
+        "S3_adaptive_speculative": 24.751,
+        "S4_deterministic_exact_key_memo": 14.355
+      },
+      "speedup_vs_S0": {
+        "S1_x": 40.76,
+        "S2_x": 118.72,
+        "S3_batch4_x": 141.1,
+        "S3_x": 146.37,
+        "S4_x": 252.38,
+        "S4_faster_percent": 25138.5
+      },
+      "diagnostics": {
+        "adaptive_window_k_selected": 4,
+        "weight_zero_tile_skip_ratio": 0.75,
+        "s3_batch4_target_sweeps_for_128_tokens": 35,
+        "s3_batch4_draft_accept_rate": 0.9688,
+        "s4_target_sweeps_for_128_tokens": 17,
+        "s4_exact_key_cache_hits": 72
+      }
+    },
+    "profileB_cold_uncached_novel": {
+      "profile": "Cold_Turn1_Uncached_Novel_Stream_128",
+      "matrix_shape": [
+        4096,
+        2048
+      ],
+      "steps": 128,
+      "total_macs": 1073741824,
+      "max_token_diff": 0,
+      "max_logit_bit_diff": 0,
+      "latency_ms": {
+        "S0_dense_fp32_single_token": 3712.341,
+        "S1_hills_gray_162b": 88.729,
+        "S2_dual_zero_block_skip": 31.651,
+        "S3_forced_batch4_interleaved": 37.368,
+        "S3_adaptive_speculative": 35.99,
+        "S4_deterministic_exact_key_memo": 38.964
+      },
+      "speedup_vs_S0": {
+        "S1_x": 41.84,
+        "S2_x": 117.29,
+        "S3_batch4_x": 99.35,
+        "S3_x": 103.15,
+        "S4_x": 95.28,
+        "S4_faster_percent": 9427.7
+      },
+      "diagnostics": {
+        "adaptive_window_k_selected": 4,
+        "weight_zero_tile_skip_ratio": 0.75,
+        "s3_batch4_target_sweeps_for_128_tokens": 43,
+        "s3_batch4_draft_accept_rate": 0.8019,
+        "s4_target_sweeps_for_128_tokens": 43,
+        "s4_exact_key_cache_hits": 0
+      }
+    }
+  },
+  "total_elapsed_s": 14.37,
+  "report_sha256_16": "5c3c88ae4886f222"
+}

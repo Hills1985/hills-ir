@@ -236,3 +236,153 @@ def int_gru_cell_q16(x_i8: list[int], h_prev_q16: list[int], wz: dict, wr: dict,
         cand_q16 = clamp_i32(cand_raw[i] << 9, -65536, 65536)
         out.append(i32(q16_mul(65536 - z_gate[i], h_prev_q16[i]) + q16_mul(z_gate[i], cand_q16)))
     return out
+
+
+# ---------------------------------------------------------------------------
+# HILLS v3.2.0 — Python Reference Mirror of Four-Stage Lossless Acceleration
+# ---------------------------------------------------------------------------
+
+def argmax_deterministic_i32(logits: list[int]) -> int:
+    best_idx = 0
+    best_val = i32(logits[0])
+    for idx in range(1, len(logits)):
+        v = i32(logits[idx])
+        if v > best_val:
+            best_val = v
+            best_idx = idx
+    return best_idx
+
+
+def pack_ternary_block_sparse_gray(weights_2d: list[list[int]], block_rows: int = 32) -> dict:
+    rows = len(weights_2d)
+    cols = len(weights_2d[0]) if rows else 0
+    assert cols % 4 == 0
+    ng = cols // 4
+    group_ptr = [0] * (ng + 1)
+    tile_row_base: list[int] = []
+    tile_row_len: list[int] = []
+    tile_sym_off: list[int] = []
+    nz_syms: list[int] = []
+    t_idx = 0
+    for g in range(ng):
+        group_ptr[g] = t_idx
+        b = g * 4
+        for r_base in range(0, rows, block_rows):
+            ln = min(block_rows, rows - r_base)
+            loc = []
+            any_nz = False
+            for i in range(ln):
+                row = weights_2d[r_base + i]
+                c = (row[b] + 1) + (row[b + 1] + 1) * 3 + (row[b + 2] + 1) * 9 + (row[b + 3] + 1) * 27
+                s = CODE81_TO_SYM[c]
+                loc.append(s)
+                if s != 0:
+                    any_nz = True
+            if any_nz:
+                tile_row_base.append(r_base)
+                tile_row_len.append(ln)
+                tile_sym_off.append(len(nz_syms))
+                nz_syms.extend(loc)
+                t_idx += 1
+    group_ptr[ng] = t_idx
+    return {
+        "rows": rows,
+        "cols": cols,
+        "groups4": ng,
+        "block_rows": block_rows,
+        "nnz_tiles": t_idx,
+        "group_ptr": group_ptr,
+        "tile_row_base": tile_row_base,
+        "tile_row_len": tile_row_len,
+        "tile_sym_off": tile_sym_off,
+        "nz_syms": nz_syms,
+    }
+
+
+def tiled_gemm_block_sparse_batch_k(
+    batch_acts: list[list[int]], bs_packed: dict, bias_int32: list[int] | None = None
+) -> list[list[int]]:
+    rows, ng = bs_packed["rows"], bs_packed["groups4"]
+    k_cnt = len(batch_acts)
+    out = [[i32(bias_int32[r]) for r in range(rows)] if bias_int32 else [0] * rows for _ in range(k_cnt)]
+    g_ptr = bs_packed["group_ptr"]
+    r_bases = bs_packed["tile_row_base"]
+    r_lens = bs_packed["tile_row_len"]
+    s_offs = bs_packed["tile_sym_off"]
+    nz_syms = bs_packed["nz_syms"]
+
+    for g in range(ng):
+        t0, t1 = g_ptr[g], g_ptr[g + 1]
+        if t0 == t1:
+            continue
+        b = g * 4
+        tiles = []
+        any_act = False
+        for k in range(k_cnt):
+            ak = batch_acts[k]
+            a0, a1, a2, a3 = ak[b], ak[b + 1], ak[b + 2], ak[b + 3]
+            if (a0 | a1 | a2 | a3) == 0:
+                tiles.append([0] * 81)
+            else:
+                any_act = True
+                tiles.append(fill_tile_162b(a0, a1, a2, a3))
+        if not any_act:
+            continue
+        for t in range(t0, t1):
+            rb = r_bases[t]
+            ln = r_lens[t]
+            so = s_offs[t]
+            for i in range(ln):
+                sym = nz_syms[so + i]
+                if sym == 0:
+                    continue
+                r = rb + i
+                for k in range(k_cnt):
+                    out[k][r] = i32(out[k][r] + tiles[k][sym])
+    return out
+
+
+def generate_lossless_autoregressive_py(
+    initial_token: int,
+    steps: int,
+    bs_packed: dict,
+    bias_int32: list[int] | None,
+    build_act_fn,
+    draft_fn,
+    window_k: int = 8,
+    enable_memo: bool = True,
+) -> list[int]:
+    emitted: list[int] = []
+    memo: dict[tuple[int, ...], int] = {}
+    prev_tok = initial_token
+    cursor = 0
+    while cursor < steps:
+        act0 = build_act_fn(prev_tok, cursor)
+        key0 = tuple(act0)
+        if enable_memo and key0 in memo:
+            gold = memo[key0]
+            emitted.append(gold)
+            prev_tok = gold
+            cursor += 1
+            continue
+        cur_k = min(window_k, steps - cursor)
+        batch_acts = []
+        draft_toks = []
+        sim_prev = prev_tok
+        for k in range(cur_k):
+            ak = build_act_fn(sim_prev, cursor + k)
+            batch_acts.append(ak)
+            dt = draft_fn(sim_prev, cursor + k)
+            draft_toks.append(dt)
+            sim_prev = dt
+        batch_logits = tiled_gemm_block_sparse_batch_k(batch_acts, bs_packed, bias_int32)
+        for k in range(cur_k):
+            gold = argmax_deterministic_i32(batch_logits[k])
+            if enable_memo:
+                memo[tuple(batch_acts[k])] = gold
+            emitted.append(gold)
+            prev_tok = gold
+            cursor += 1
+            if k < cur_k - 1 and gold != draft_toks[k]:
+                break
+    return emitted
