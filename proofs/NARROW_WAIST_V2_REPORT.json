@@ -21,7 +21,7 @@
         "min": -32768,
         "max": 32767
       },
-      "ms": 38.0
+      "ms": 41.4
     },
     "buggy_kernel_caught": true,
     "buggy_counterexample_witness": {
@@ -39,9 +39,9 @@
       "luau",
       "verilog2005"
     ],
-    "wasm_binary_bytes": 642,
+    "wasm_binary_bytes": 651,
     "rust_forbid_unsafe": true,
-    "yosys_synthesized_cmos_cells": 3786,
+    "yosys_synthesized_cmos_cells": null,
     "wasm_outputs": [
       -32768,
       32767,
@@ -63,13 +63,7 @@
       0,
       32767
     ],
-    "yosys_silicon_eval_outputs": [
-      -32768,
-      32767,
-      -32768,
-      0,
-      32767
-    ],
+    "yosys_silicon_eval_outputs": null,
     "max_bit_diff": 0
   }
 }

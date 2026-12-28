@@ -15,8 +15,8 @@
     }
   },
   "cache": {
-    "cold_compile_ms": 97.4,
-    "warm_cached_load_ms": 2.33
+    "cold_compile_ms": 95.4,
+    "warm_cached_load_ms": 2.02
   },
   "json_shell": {
     "args": 1140,
@@ -34,5 +34,5 @@
     "parity_mismatches": 0
   },
   "measured_on": "local CPU (Python target vs Node V8 .wasm target)",
-  "report_sha256": "134ab07d7b87c7775a08d1d3c47c8b00ade0a9a65c252b6c905bd4ffaf158045"
+  "report_sha256": "0f2c130027a6a852066bf347794df961e5fb8f4a542b2289c073894debd79c8d"
 }

@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "4.6.0";
+export declare const HILLS_VERSION: "5.0.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;
@@ -190,3 +190,14 @@ export declare function causalAttentionInt8(
 export declare function divRoundAway(a: number, b: number): number;
 export declare function isqrtInt(n: number): number;
 export declare function requantInt8(acc: number, shift: number): number;
+export declare function ropeInt8(x: ArrayLike<number>, cosQ15: ArrayLike<number>, sinQ15: ArrayLike<number>): Int8Array;
+export declare function sigmoidQ15(x: number, slopeQ5?: number): number;
+export declare function siluInt8(vec: ArrayLike<number>): Int8Array;
+export declare function geluInt8(vec: ArrayLike<number>): Int8Array;
+export declare function sampleExactTopKTopP(
+  logits: ArrayLike<number>,
+  tempShift?: number,
+  topK?: number,
+  topPQ15?: number,
+  u16Seed?: number
+): number;

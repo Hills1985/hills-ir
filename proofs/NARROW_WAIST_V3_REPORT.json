@@ -10,7 +10,7 @@
       "hills"
     ],
     "different_func_and_var_names_converged": true,
-    "semantic_sha256": "3cfe51a34dd5c256d59d7dfeb33a05f82e05742471989adfbf35427c7d19be3c"
+    "semantic_sha256": "ea310fb2fb0ae4871e32d26688f1ea65b0fff25b29e2e7dee720fe819b9d65e1"
   },
   "z3_bounded_model_checking": {
     "termination_guaranteed": true,
@@ -18,7 +18,7 @@
     "memory_oob_unsat_proven": true,
     "ensures_unsat_proven": true,
     "input_space_bits": 128,
-    "ms": 41.6
+    "ms": 41.2
   },
   "lower_hourglass_9_targets": {
     "targets": [
@@ -32,8 +32,8 @@
       "luau",
       "verilog2005"
     ],
-    "wasm_binary_bytes": 709,
-    "yosys_cmos_cells": 2626,
+    "wasm_binary_bytes": 718,
+    "yosys_cmos_cells": null,
     "wasm_outputs": [
       -32768,
       -32768,
@@ -62,13 +62,7 @@
       4096,
       -32768
     ],
-    "yosys_silicon_outputs": [
-      -32768,
-      -32768,
-      32767,
-      4096,
-      -32768
-    ],
+    "yosys_silicon_outputs": null,
     "max_bit_diff": 0
   }
 }

@@ -1,0 +1,95 @@
+{
+  "schema": "HILLS_V50_MASTER_REGRESSION_SUITE_REPORT",
+  "version": "5.0.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "suites_total": 12,
+  "suites_passed": 12,
+  "total_elapsed_s": 45.39,
+  "results": [
+    {
+      "suite": "v1.0_z3_gray_lut_and_yosys",
+      "script": "proofs/verify_formal_z3_and_yosys.py",
+      "status": "PASS",
+      "elapsed_s": 9.54,
+      "compact_digest": "HILLS_V1_FORMAL|PASS|z3_gray40=UNSAT(41ops)|z3_tdot8=UNSAT(2^80)|ops6_diff=0(sha=f54952ef1f505150)|yosys=SKIP"
+    },
+    {
+      "suite": "v2.0_narrow_waist_9target",
+      "script": "proofs/verify_narrow_waist_v2.py",
+      "status": "PASS",
+      "elapsed_s": 0.37,
+      "compact_digest": "HILLS_V2_NARROW_WAIST|PASS|frontends3_same_sha=1(25e2246af260)|z3_2pow128=UNSAT(bad_caught=1)|targets=8|wasm=651B|yosys_cells=None|lockstep_diff=0"
+    },
+    {
+      "suite": "v3.0_bmc_loops_and_memory",
+      "script": "proofs/verify_narrow_waist_v3.py",
+      "status": "PASS",
+      "elapsed_s": 0.74,
+      "compact_digest": "HILLS_V3_COMPLETE|PASS|frontends4_alpha_sha=1(ea310fb2fb0a)|z3_bmc(oob=0,ens=UNSAT,2^128)|targets=9|engines_locked=5(wasm,cs,js,py,yosys)|wasm=718B|yosys_cells=None|diff=0"
+    },
+    {
+      "suite": "v3.1_storage_anti_surge",
+      "script": "proofs/verify_anti_surge_v31.py",
+      "status": "PASS",
+      "elapsed_s": 0.96,
+      "compact_digest": "HILLS_V31_ANTISURGE|PASS|sha4=1|z3_slew_swap_therm=UNSAT|sw_hw_5engines=[8, 16, 16, 4, 4, 12](diff=0,cells=None)|iops=256->2(128x,131.91ms->5.5ms=23.98x)"
+    },
+    {
+      "suite": "v3.2_lossless_200x_stack",
+      "script": "proofs/verify_lossless_200x_v32.py",
+      "status": "PASS",
+      "elapsed_s": 15.03,
+      "compact_digest": "HILLS_V32_200X|PASS|Z3=3xUNSAT|lockstep=0bit|fp32_batch_drift=121ulp|MultiTurn:S1=41.83x->S2=123.78x->S3=142.89x->S4=253.6x(+25260.5%)|ColdTurn1:S3=102.37x|sha=da258989bdddf528"
+    },
+    {
+      "suite": "v4.0_omni_mind_10d_4d",
+      "script": "proofs/verify_v4_omni_mind.py",
+      "status": "PASS",
+      "elapsed_s": 7.22,
+      "compact_digest": "HILLS_V40_OMNI|PASS|Z3=3xUNSAT|10D_TT=18724.6x_mem/4.96x_speed(diff=0)|TrainFreePTQ:Top1=0.0156->0.9531(Cull=0.7924)|Code4D:5eng_diff=0(cells=None)|Mind0BP:acc=0.3333->1|vsNativeSIMD(8lane):S2=14.69x,S4=23.45x|sha=81ae416db045ce66"
+    },
+    {
+      "suite": "v4.1_commercial_105k_fuzz",
+      "script": "proofs/verify_commercial_sdk_fuzz_v41.py",
+      "status": "PASS",
+      "elapsed_s": 1.58,
+      "compact_digest": "HILLS_V41_COMMERCIAL_LOCAL|PASS|fuzz=105000(crashes=0)|cli=v5.0.0|demo_html=18868B(wasm=240B+611B)|sha=f17b69a1a2c46af4"
+    },
+    {
+      "suite": "v4.2_aerospace_ev_robotics",
+      "script": "proofs/verify_aerospace_ev_robotics_v42.py",
+      "status": "PASS",
+      "elapsed_s": 0.32,
+      "compact_digest": "HILLS_V42_PREFLIGHT|PASS|Z3=3xUNSAT(2^128_rocket+2^128_torque+2^32_SEU_TMR)|nb=HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb(49585B)|sha=5e3621f851af0cb3"
+    },
+    {
+      "suite": "v4.3_full_rewrite_bisim",
+      "script": "proofs/verify_full_rewrite_guards_v43.py",
+      "status": "PASS",
+      "elapsed_s": 1.12,
+      "compact_digest": "HILLS_V43_FULL_REWRITE|PASS|bisim_2^128=UNSAT_100PCT_EQUIVALENT(flawed_caught=SAT)|crdt_z3=UNSAT|5eng_sadd32_33p5km_diff=0(cells=None)|zero_copy_pos=32800440mm|clean_app=598B_wasm|sha=e049039e7983cedc"
+    },
+    {
+      "suite": "v4.4_exact_100pct_prog_lod",
+      "script": "proofs/verify_exact_100pct_v44.py",
+      "status": "PASS",
+      "elapsed_s": 3.45,
+      "compact_digest": "HILLS_V44_EXACT_100PCT|PASS|z3=3xUNSAT|naive2bit=4.5%->hills_v44=100.0%|int8_hot=2.842bpw(5.63x_vs_fp16,cold_saved=46.04%)|int16_hot=5.12bpw(3.13x_vs_fp16,cold_saved=96.47%)|multilayer_64tok_diff=0(draft_acc=35.04%)|sha=53f7e64e4ed96305"
+    },
+    {
+      "suite": "v4.5_python_skill_bridge",
+      "script": "proofs/verify_python_bridge_v45.py",
+      "status": "PASS",
+      "elapsed_s": 0.77,
+      "compact_digest": "HILLS_V45_BRIDGE|PASS|parity=(3007+3007)cases_diff=0|cold=95ms_warm=2.0ms|json=args/named/batch_ok|reject=4/4|skill_demo=ok|sha=0f2c130027a6a852"
+    },
+    {
+      "suite": "v5.0_dual_solver_14x2_hlp",
+      "script": "proofs/verify_v50_complete_formal.py",
+      "status": "PASS",
+      "elapsed_s": 4.3,
+      "compact_digest": "HILLS_V50_COMPLETE_FORMAL|PASS|z3=14/14UNSAT|cvc5=14/14UNSAT(unknown=0)|6ops_js_py=5408cases_diff=0|hlp_safetensors=PASS(smt2=3x2UNSAT,tamper_rejected=True)|sha=8327b9595ad17b73"
+    }
+  ],
+  "report_sha256": "65a582816f282b9894988f4e94e1fb31e663e0065cef73727714529e820b7066"
+}

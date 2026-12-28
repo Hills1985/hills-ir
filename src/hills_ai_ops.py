@@ -90,6 +90,101 @@ def argmax_lowest_index(v) -> int:
     return bi
 
 
+def rope_int8(x: Sequence[int], cos_q15: Sequence[int], sin_q15: Sequence[int]) -> list[int]:
+    n = len(x)
+    _check(n, 2, 4096, "rope length")
+    if (n & 1) != 0:
+        raise ValueError("rope_int8 requires an even vector length")
+    pairs = n >> 1
+    if len(cos_q15) != pairs or len(sin_q15) != pairs:
+        raise ValueError("cos_q15/sin_q15 length must equal len(x) // 2")
+    out = [0] * n
+    for p in range(pairs):
+        x0, x1 = x[2 * p], x[2 * p + 1]
+        c, s = cos_q15[p], sin_q15[p]
+        _check(x0, -127, 127, f"x[{2*p}]")
+        _check(x1, -127, 127, f"x[{2*p+1}]")
+        _check(c, -32768, 32768, f"cos_q15[{p}]")
+        _check(s, -32768, 32768, f"sin_q15[{p}]")
+        r0 = (x0 * c - x1 * s + 16384) // 32768
+        r1 = (x0 * s + x1 * c + 16384) // 32768
+        out[2 * p] = max(-127, min(127, r0))
+        out[2 * p + 1] = max(-127, min(127, r1))
+    return out
+
+
+def sigmoid_q15(x: int, slope_q5: int = 23) -> int:
+    _check(x, -127, 127, "sigmoid x")
+    _check(slope_q5, 1, 64, "slope_q5")
+    if x == 0:
+        return 16384
+    ax = abs(x)
+    d = min(256, (ax * slope_q5 + 16) // 32)
+    e = exp2_neg_q4(d)
+    sig_pos = div_round_away(1073741824, 32768 + e)
+    return sig_pos if x > 0 else 32768 - sig_pos
+
+
+def silu_scalar_int8(x: int) -> int:
+    return max(-127, min(127, div_round_away(x * sigmoid_q15(x, 23), 32768)))
+
+
+def gelu_scalar_int8(x: int) -> int:
+    return max(-127, min(127, div_round_away(x * sigmoid_q15(x, 39), 32768)))
+
+
+def silu_int8(vec: Sequence[int]) -> list[int]:
+    _check(len(vec), 1, 65536, "silu length")
+    return [silu_scalar_int8(v) for v in vec]
+
+
+def gelu_int8(vec: Sequence[int]) -> list[int]:
+    _check(len(vec), 1, 65536, "gelu length")
+    return [gelu_scalar_int8(v) for v in vec]
+
+
+def sample_exact_topk_topp(
+    logits: Sequence[int],
+    temp_shift: int = 0,
+    top_k: int = 0,
+    top_p_q15: int = 32768,
+    u16_seed: int = 0,
+) -> int:
+    n = len(logits)
+    _check(n, 1, 65536, "sample vocab length")
+    p = softmax_int_q15(logits, temp_shift)
+    k_eff = n if (top_k <= 0 or top_k > n) else top_k
+    p_cut = max(1, min(32768, int(top_p_q15)))
+    seed = int(u16_seed) & 0xFFFF
+
+    order = sorted(range(n), key=lambda idx: (-p[idx], idx))
+    kept_idx: list[int] = []
+    kept_w: list[int] = []
+    cum_mass = 0
+    for r in range(k_eff):
+        idx = order[r]
+        w = p[idx]
+        if r == 0:
+            eff_w = w if w > 0 else 1
+            kept_idx.append(idx)
+            kept_w.append(eff_w)
+            cum_mass = eff_w
+        else:
+            if w <= 0 or cum_mass >= p_cut:
+                break
+            kept_idx.append(idx)
+            kept_w.append(w)
+            cum_mass += w
+
+    target = (seed * cum_mass) // 65536
+    acc = 0
+    for idx, w in zip(kept_idx, kept_w):
+        acc += w
+        if target < acc:
+            return idx
+    return kept_idx[-1]
+
+
 def make_xorshift32(seed: int) -> Callable[[], int]:
     state = [(seed & 0xFFFFFFFF) or 1]
 

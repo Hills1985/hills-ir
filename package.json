@@ -1,6 +1,6 @@
 {
   "name": "hills-ir",
-  "version": "4.6.0",
+  "version": "5.0.0",
   "description": "HILLS: Hardware-Integrated Lossless Lowering Specification â€” Z3-proven 0-bit deterministic 9-target narrow-waist compiler, ternary AI runtime, 10D tensor-train, and surge-bounded storage/silicon toolkit.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -25,6 +25,8 @@
     "src/*.mjs",
     "src/*.py",
     "src/*.c",
+    "src/*.rs",
+    "src/*.cu",
     "types/",
     "bin/",
     "demo/",
@@ -33,7 +35,7 @@
     "CITATION.cff"
   ],
   "scripts": {
-    "test": "python proofs/verify_commercial_sdk_fuzz_v41.py --compact"
+    "test": "python proofs/verify_master_suite_v50.py --compact"
   },
   "keywords": [
     "compiler",

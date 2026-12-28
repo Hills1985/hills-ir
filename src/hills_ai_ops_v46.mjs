@@ -155,6 +155,110 @@ export function argmaxLowestIndex(v) {
   return bi;
 }
 
+export function ropeInt8(x, cosQ15, sinQ15) {
+  const n = x.length;
+  assertInt(n, 2, AI_OPS_LIMITS.maxAttentionDim, "rope length");
+  if ((n & 1) !== 0) throw new RangeError("ropeInt8 requires an even vector length");
+  const pairs = n >> 1;
+  if (cosQ15.length !== pairs || sinQ15.length !== pairs) {
+    throw new RangeError("cosQ15/sinQ15 length must equal x.length / 2");
+  }
+  const out = new Int8Array(n);
+  for (let p = 0; p < pairs; p++) {
+    const x0 = x[2 * p];
+    const x1 = x[2 * p + 1];
+    const c = cosQ15[p];
+    const s = sinQ15[p];
+    assertInt(x0, -127, 127, `x[${2 * p}]`);
+    assertInt(x1, -127, 127, `x[${2 * p + 1}]`);
+    assertInt(c, -32768, 32768, `cosQ15[${p}]`);
+    assertInt(s, -32768, 32768, `sinQ15[${p}]`);
+    const r0 = Math.floor((x0 * c - x1 * s + 16384) / 32768);
+    const r1 = Math.floor((x0 * s + x1 * c + 16384) / 32768);
+    out[2 * p] = r0 > 127 ? 127 : r0 < -127 ? -127 : r0;
+    out[2 * p + 1] = r1 > 127 ? 127 : r1 < -127 ? -127 : r1;
+  }
+  return out;
+}
+
+export function sigmoidQ15(x, slopeQ5 = 23) {
+  assertInt(x, -127, 127, "sigmoid x");
+  assertInt(slopeQ5, 1, 64, "slopeQ5");
+  if (x === 0) return 16384;
+  const ax = Math.abs(x);
+  const d = Math.min(256, Math.floor((ax * slopeQ5 + 16) / 32));
+  const e = exp2NegQ4(d);
+  const sigPos = divRoundAway(1073741824, 32768 + e);
+  return x > 0 ? sigPos : 32768 - sigPos;
+}
+
+export function siluScalarInt8(x) {
+  const s = sigmoidQ15(x, 23);
+  const y = divRoundAway(x * s, 32768);
+  return y > 127 ? 127 : y < -127 ? -127 : y;
+}
+
+export function geluScalarInt8(x) {
+  const s = sigmoidQ15(x, 39);
+  const y = divRoundAway(x * s, 32768);
+  return y > 127 ? 127 : y < -127 ? -127 : y;
+}
+
+export function siluInt8(vec) {
+  const n = vec.length;
+  assertInt(n, 1, AI_OPS_LIMITS.maxRmsLen, "silu length");
+  const out = new Int8Array(n);
+  for (let i = 0; i < n; i++) out[i] = siluScalarInt8(vec[i]);
+  return out;
+}
+
+export function geluInt8(vec) {
+  const n = vec.length;
+  assertInt(n, 1, AI_OPS_LIMITS.maxRmsLen, "gelu length");
+  const out = new Int8Array(n);
+  for (let i = 0; i < n; i++) out[i] = geluScalarInt8(vec[i]);
+  return out;
+}
+
+export function sampleExactTopKTopP(logits, tempShift = 0, topK = 0, topPQ15 = 32768, u16Seed = 0) {
+  const n = logits.length;
+  assertInt(n, 1, AI_OPS_LIMITS.maxSoftmaxLen, "sample vocab length");
+  const p = softmaxIntQ15(logits, tempShift);
+  const kEff = topK <= 0 || topK > n ? n : topK;
+  const pCut = topPQ15 < 1 ? 1 : topPQ15 > 32768 ? 32768 : Math.trunc(topPQ15);
+  const seed = u16Seed & 0xffff;
+
+  const order = Array.from({ length: n }, (_, idx) => idx);
+  order.sort((a, b) => (p[a] !== p[b] ? p[b] - p[a] : a - b));
+
+  const keptIdx = [];
+  const keptW = [];
+  let cumMass = 0;
+  for (let r = 0; r < kEff; r++) {
+    const idx = order[r];
+    const w = p[idx];
+    if (r === 0) {
+      const effW = w > 0 ? w : 1;
+      keptIdx.push(idx);
+      keptW.push(effW);
+      cumMass = effW;
+    } else {
+      if (w <= 0 || cumMass >= pCut) break;
+      keptIdx.push(idx);
+      keptW.push(w);
+      cumMass += w;
+    }
+  }
+
+  const target = Math.floor((seed * cumMass) / 65536);
+  let acc = 0;
+  for (let m = 0; m < keptIdx.length; m++) {
+    acc += keptW[m];
+    if (target < acc) return keptIdx[m];
+  }
+  return keptIdx[keptIdx.length - 1];
+}
+
 /** Deterministic xorshift32 shared by the JS / Python / C mini-transformer references. */
 export function makeXorshift32(seed) {
   let s = seed >>> 0 || 1;

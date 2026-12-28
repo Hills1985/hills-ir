@@ -6,11 +6,17 @@
  */
 
 import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import {
   HILLS_VERSION,
   compileNarrowWaistAll9,
   HILLS_CODE_TO_4D_KERNEL_SRC,
 } from "../src/index.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
 
 const args = process.argv.slice(2);
 const cmd = args[0] || "info";
@@ -71,5 +77,44 @@ if (cmd === "compile") {
   process.exit(0);
 }
 
-console.error(`Unknown command '${cmd}'. Use: hills info | hills demo-4d | hills compile <file>`);
+if (cmd === "import-hlp") {
+  const inFile = args[1];
+  const outIdx = args.indexOf("--out");
+  const outFile = outIdx >= 0 && args[outIdx + 1] ? args[outIdx + 1] : "";
+  if (!inFile || !fs.existsSync(inFile)) {
+    console.error("Usage: hills import-hlp <model.safetensors|.pt|.onnx|.json> [--out <bundle.hlp.json>]");
+    process.exit(2);
+  }
+  const pyCode = [
+    "import json, sys, pathlib",
+    "sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / 'src'))",
+    "import hills_importer as imp",
+    "pkg = imp.import_model_to_hlp(sys.argv[2])",
+    "txt = json.dumps(pkg, indent=2)",
+    "if sys.argv[3]: pathlib.Path(sys.argv[3]).write_text(txt + '\\n', encoding='utf-8'); print(json.dumps({'ok': True, 'out': sys.argv[3], 'package_sha256': pkg['package_sha256'], 'semantic_sha256': pkg['semantic_sha256']}))",
+    "else: print(txt)",
+  ].join("; ");
+  const r = spawnSync("python", ["-c", pyCode, REPO_ROOT, path.resolve(inFile), outFile ? path.resolve(outFile) : ""], { stdio: "inherit" });
+  process.exit(r.status ?? 1);
+}
+
+if (cmd === "verify-hlp") {
+  const inFile = args[1];
+  if (!inFile || !fs.existsSync(inFile)) {
+    console.error("Usage: hills verify-hlp <bundle.hlp.json>");
+    process.exit(2);
+  }
+  const pyCode = [
+    "import json, sys, pathlib",
+    "sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / 'src'))",
+    "import hills_importer as imp",
+    "res = imp.verify_hlp_package(sys.argv[2], check_js_runtime=True)",
+    "print(json.dumps(res, indent=2))",
+    "sys.exit(0 if res.get('valid') else 1)",
+  ].join("; ");
+  const r = spawnSync("python", ["-c", pyCode, REPO_ROOT, path.resolve(inFile)], { stdio: "inherit" });
+  process.exit(r.status ?? 1);
+}
+
+console.error(`Unknown command '${cmd}'. Use: hills info | hills demo-4d | hills compile <file> | hills import-hlp <model> | hills verify-hlp <bundle.hlp.json>`);
 process.exit(2);

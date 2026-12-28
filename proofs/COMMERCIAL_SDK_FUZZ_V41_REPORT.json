@@ -5,11 +5,11 @@
     "npm_package_json": true,
     "typescript_declarations": true,
     "pypi_pyproject_toml": true,
-    "cli_hills_info": "4.6.0",
+    "cli_hills_info": "5.0.0",
     "cli_demo_4d_origin_q16": -12288
   },
   "adversarial_fuzzing_105k": {
-    "version": "4.6.0",
+    "version": "5.0.0",
     "total_fuzz_cases_passed": 105000,
     "hostile_syntax_inputs_cleanly_rejected": 5000,
     "uncaught_crashes": 0,
@@ -17,6 +17,6 @@
     "embedded_wasm_4d_bytes": 249,
     "embedded_wasm_mind_bytes": 620
   },
-  "elapsed_s": 1.251,
-  "report_sha256_16": "ef194fb4b14005b7"
+  "elapsed_s": 1.49,
+  "report_sha256_16": "f17b69a1a2c46af4"
 }

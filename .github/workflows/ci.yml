@@ -40,11 +40,12 @@ jobs:
           python proofs/verify_aerospace_ev_robotics_v42.py --compact
           python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
 
-      - name: v4.4 exact progressive LoD, v4.5 Python bridge, v4.6 AI operators (Z3 + CVC5 + C99 parity)
+      - name: v4.4 exact progressive LoD, v4.5 Python bridge, v4.6/v5.0 dual-solver 14x2 AI ISA & .hlp importer
         run: |
           python proofs/verify_exact_100pct_v44.py --compact
           python proofs/verify_python_bridge_v45.py --compact
           python proofs/verify_ai_ops_v46.py --compact
+          python proofs/verify_v50_complete_formal.py --compact
 
       - name: Compile & execute generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |

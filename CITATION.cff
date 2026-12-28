@@ -6,7 +6,7 @@ authors:
   - family-names: "Chan"
     given-names: "Wing Hong"
     affiliation: "Independent Researcher, Hong Kong"
-version: "4.6.0"
+version: "5.0.0"
 date-released: "2026-12-28"
 license: "MIT"
 keywords:

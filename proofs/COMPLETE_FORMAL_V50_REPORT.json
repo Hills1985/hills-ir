@@ -1,0 +1,89 @@
+{
+  "schema": "HILLS_V50_COMPLETE_DUAL_SOLVER_AND_HLP_REPORT",
+  "version": "5.0.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "dual_solver_14_general_theorems": {
+    "z3_unsat_count": "14/14",
+    "cvc5_unsat_count": "14/14",
+    "unknown_or_timeout_count": 0,
+    "z3_details": {
+      "T01_softmax_lut_index_in_range": "UNSAT",
+      "T02_softmax_denominator_positive_general_N": "UNSAT",
+      "T03_softmax_sum_bounds_general_N": "UNSAT",
+      "T04_softmax_monotone": "UNSAT",
+      "T05_rmsnorm_round_half_away_half_ulp_all_127": "UNSAT",
+      "T06_rmsnorm_rms_bounded_nonzero_general_N": "UNSAT",
+      "T07_attention_causal_kv_index_safe_general_T": "UNSAT",
+      "T08_attention_output_within_int8_general_T": "UNSAT",
+      "T09_rope_pos0_exact_identity": "UNSAT",
+      "T10_rope_quarter_turn_exact_orthogonal": "UNSAT",
+      "T11_sigmoid_antisymmetry_and_silu_gelu_bounds": "UNSAT",
+      "T12_sampler_target_strictly_inside_nucleus_mass": "UNSAT",
+      "T13_sampler_topk1_reduces_to_exact_greedy_argmax": "UNSAT",
+      "T14_multilayer_transformer_block_no_int64_overflow": "UNSAT",
+      "_elapsed_s": 1.616
+    },
+    "cvc5_details": {
+      "T01_softmax_lut_index_in_range": "UNSAT",
+      "T02_softmax_denominator_positive_general_N": "UNSAT",
+      "T03_softmax_sum_bounds_general_N": "UNSAT",
+      "T04_softmax_monotone": "UNSAT",
+      "T05_rmsnorm_round_half_away_half_ulp_all_127": "UNSAT",
+      "T06_rmsnorm_rms_bounded_nonzero_general_N": "UNSAT",
+      "T07_attention_causal_kv_index_safe_general_T": "UNSAT",
+      "T08_attention_output_within_int8_general_T": "UNSAT",
+      "T09_rope_pos0_exact_identity": "UNSAT",
+      "T10_rope_quarter_turn_exact_orthogonal": "UNSAT",
+      "T11_sigmoid_antisymmetry_and_silu_gelu_bounds": "UNSAT",
+      "T12_sampler_target_strictly_inside_nucleus_mass": "UNSAT",
+      "T13_sampler_topk1_reduces_to_exact_greedy_argmax": "UNSAT",
+      "T14_multilayer_transformer_block_no_int64_overflow": "UNSAT",
+      "_elapsed_s": 0.7
+    }
+  },
+  "exhaustive_domain_checks": {
+    "exp2_lut_monotone_and_bounded": true,
+    "isqrt_all_1_to_16130": true,
+    "sigmoid_q15_exact_antisymmetry_all_255_inputs": true,
+    "sigmoid_q15_monotone_all_255_inputs": true,
+    "silu_int8_all_255_inputs_bounded_zero_at_0": true,
+    "gelu_int8_all_255_inputs_bounded_zero_at_0": true
+  },
+  "six_operator_parity_js_vs_python": {
+    "total_cases": 5408,
+    "mismatches_by_op": {
+      "softmax": 0,
+      "rmsnorm": 0,
+      "attention": 0,
+      "rope": 0,
+      "silu": 0,
+      "gelu": 0,
+      "sampler": 0
+    },
+    "total_mismatches": 0
+  },
+  "safetensors_hlp_proof_package": {
+    "safetensors_bytes": 44232,
+    "imported_layers": 2,
+    "imported_dim": 32,
+    "imported_vocab": 48,
+    "hlp_package_sha256": "1f51d0c18763bc84871094934d3ac585efa4713da0351e90571fc0e96eaf3900",
+    "smtlib2_certificates": {
+      "HLP_CERT_01_NO_INT64_ACCUMULATOR_OVERFLOW": {
+        "z3": "UNSAT",
+        "cvc5": "UNSAT"
+      },
+      "HLP_CERT_02_CAUSAL_KV_AND_VOCAB_INDEX_SAFETY": {
+        "z3": "UNSAT",
+        "cvc5": "UNSAT"
+      },
+      "HLP_CERT_03_GENERAL_VOCAB_SOFTMAX_SUM_INVARIANT": {
+        "z3": "UNSAT",
+        "cvc5": "UNSAT"
+      }
+    },
+    "js_vs_python_greedy_and_sampled_0bit": true,
+    "tamper_flip_1weight_rejected": true
+  },
+  "report_sha256": "8327b9595ad17b7390df1b94e35ab4e455c6aad09ebe3aab8dbd36639a4eae16"
+}

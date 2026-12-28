@@ -7,19 +7,19 @@
       "theorem": "Unique Bijective K=11 Balanced-Ternary Decomposition & Multiplierless Horner Shift-Add over Full Int16 [-32768, +32767]",
       "z3_result": "UNSAT",
       "max_reconstruction_bit_diff": 0,
-      "elapsed_ms": 41.16
+      "elapsed_ms": 37.05
     },
     "progressive_argmax_sieve_soundness": {
       "theorem": "Two-Tier Progressive Hot-to-Cold Argmax Pruning Soundness (32-bit QF_BV Element Bound + QF_LIA Multi-Tile Tie-Break Invariance)",
       "z3_result": "UNSAT",
       "false_prune_counterexamples": 0,
-      "elapsed_ms": 38.62
+      "elapsed_ms": 40.45
     },
     "multilayer_speculative_exactness": {
       "theorem": "Arbitrary-Oracle 2-Bit Draft + Exact K-Plane First-Mismatch Rollback Multi-Layer Sequence Equivalence",
       "z3_result": "UNSAT",
       "sequence_divergence_counterexamples": 0,
-      "elapsed_ms": 4.48
+      "elapsed_ms": 4.86
     }
   },
   "empirical_benchmarks": {
@@ -45,8 +45,8 @@
       "hot_vram_compression_vs_fp16": 3.13,
       "cold_ram_tail_bandwidth_saved_pct": 96.47,
       "avg_cold_rows_touched_out_of_2048": 415.64,
-      "pack_elapsed_ms": 579.65,
-      "sieve_total_elapsed_ms": 1564.39
+      "pack_elapsed_ms": 590.09,
+      "sieve_total_elapsed_ms": 1562.39
     },
     "multilayer_64tok_speculative_exact_benchmark": {
       "layers": 4,
@@ -57,5 +57,5 @@
       "head_cold_bandwidth_saved_pct": 99.87
     }
   },
-  "report_sha256": "e6f8d1c60bf93c8bb00e122a8fbdb0a7710bceb293f2c06676984e9803d8b8b7"
+  "report_sha256": "53f7e64e4ed963053a7166a5f29908ac4d016e9eb4379772358cd325c8909e84"
 }

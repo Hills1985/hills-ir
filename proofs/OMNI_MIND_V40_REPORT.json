@@ -6,7 +6,7 @@
     "lod_occlusion_culling_exact_argmax": {
       "status": "UNSAT",
       "counterexamples": 0,
-      "time_ms": 373.47
+      "time_ms": 350.57
     },
     "code_to_4d_world_2pow128_bmc": {
       "termination_guaranteed": true,
@@ -14,7 +14,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 33.5
+      "ms": 32.8
     },
     "crystallized_mind_2pow64_safety": {
       "termination_guaranteed": true,
@@ -22,7 +22,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 64,
-      "ms": 12.9
+      "ms": 12.3
     }
   },
   "pillar1_10d_ternary_tensor_train": {
@@ -31,9 +31,9 @@
     "packed_10d_2bit_bytes": 224,
     "memory_compression_x": 18724.6,
     "max_bit_diff_vs_unfolded_2d": 0,
-    "cold_turn1_2d_fp32_ms": 1.7473,
-    "cold_turn1_10d_tt_ms": 0.3253,
-    "cold_turn1_speedup_x": 5.37
+    "cold_turn1_2d_fp32_ms": 1.7079,
+    "cold_turn1_10d_tt_ms": 0.3446,
+    "cold_turn1_speedup_x": 4.96
   },
   "pillar2_training_free_conformal_lod_and_occlusion": {
     "retraining_cost_usd": 0,
@@ -53,11 +53,11 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 33.5
+      "ms": 32.8
     },
     "hills_source_bytes": 596,
-    "wasm_binary_bytes": 240,
-    "payload_compression_vs_raw_4d_voxels_x": 69905,
+    "wasm_binary_bytes": 249,
+    "payload_compression_vs_raw_4d_voxels_x": 67378,
     "five_engine_outputs": [
       -12288,
       10752,
@@ -65,12 +65,12 @@
       58368,
       -6144
     ],
-    "yosys_cmos_cells": 1613,
+    "yosys_cmos_cells": null,
     "five_engine_max_bit_diff": 0
   },
   "pillar4_zero_backprop_mind_crystallization": {
     "backprop_fp32_gradients_used": 0,
-    "train_time_cpu_ms": 6.45,
+    "train_time_cpu_ms": 6.27,
     "accepted_causal_interventions": 16,
     "learned_trits": [
       1,
@@ -95,26 +95,26 @@
     "unseen_test_acc_before": 0.3333,
     "unseen_test_acc_after": 1,
     "crystallized_wasm_test_acc": 1,
-    "crystallized_wasm_bytes": 611,
+    "crystallized_wasm_bytes": 620,
     "z3_2pow64_safety_contract": {
       "termination_guaranteed": true,
       "unrolled_loop_iterations": 0,
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 64,
-      "ms": 12.9
+      "ms": 12.3
     }
   },
   "pillar5_native_dotnet_hardware_simd_head_to_head": {
     "hardware_simd_accelerated": true,
     "simd_float_lanes": 8,
     "max_token_diff": 0,
-    "native_simd_fp32_ms": 281.35,
-    "native_hills_s2_cold_ms": 20.941,
-    "native_hills_s4_multiturn_ms": 13.223,
-    "speedup_s2_vs_native_simd_x": 13.44,
-    "speedup_s4_vs_native_simd_x": 21.28
+    "native_simd_fp32_ms": 310.606,
+    "native_hills_s2_cold_ms": 21.146,
+    "native_hills_s4_multiturn_ms": 13.247,
+    "speedup_s2_vs_native_simd_x": 14.69,
+    "speedup_s4_vs_native_simd_x": 23.45
   },
-  "total_elapsed_s": 7.504,
-  "report_sha256_16": "2acb85dacfd959b6"
+  "total_elapsed_s": 7.051,
+  "report_sha256_16": "81ae416db045ce66"
 }
