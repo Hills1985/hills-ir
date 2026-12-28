@@ -1,0 +1,152 @@
+{
+  "schema": "COLAB_GPU_AND_SKY130_EMPIRICAL_REPORT_V31",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "colab_gpu": {
+    "name": "NVIDIA L4 (Ada Lovelace SM 8.9, Colab Pro+ assigned accelerator)",
+    "vram_gib": 22.03,
+    "compute_capability": "8.9",
+    "runtime_disconnected_after_run": true
+  },
+  "c1_cuda_dp4a_2bit_vs_cublas_fp16_4096x14336": {
+    "cuda_0bit_diff": 0,
+    "batch_curve": [
+      {
+        "batch": 1,
+        "cublas_fp16_ms": 0.4519,
+        "hills_cuda_2bit_dp4a_ms": 0.0483,
+        "speedup_vs_fp16_x": 9.359,
+        "fp16_watts": 23.1,
+        "hills_watts": 23.1,
+        "hills_mj_per_call": 1.115
+      },
+      {
+        "batch": 2,
+        "cublas_fp16_ms": 0.474,
+        "hills_cuda_2bit_dp4a_ms": 0.0859,
+        "speedup_vs_fp16_x": 5.517,
+        "fp16_watts": 25.0,
+        "hills_watts": 25.0,
+        "hills_mj_per_call": 2.148
+      },
+      {
+        "batch": 4,
+        "cublas_fp16_ms": 0.4718,
+        "hills_cuda_2bit_dp4a_ms": 0.1629,
+        "speedup_vs_fp16_x": 2.897,
+        "fp16_watts": 36.3,
+        "hills_watts": 36.3,
+        "hills_mj_per_call": 5.912
+      },
+      {
+        "batch": 8,
+        "cublas_fp16_ms": 0.4745,
+        "hills_cuda_2bit_dp4a_ms": 0.32,
+        "speedup_vs_fp16_x": 1.483,
+        "fp16_watts": 41.6,
+        "hills_watts": 41.6,
+        "hills_mj_per_call": 13.313
+      },
+      {
+        "batch": 16,
+        "cublas_fp16_ms": 0.4786,
+        "hills_cuda_2bit_dp4a_ms": 0.6826,
+        "speedup_vs_fp16_x": 0.701,
+        "fp16_watts": 42.0,
+        "hills_watts": 47.9,
+        "hills_mj_per_call": 32.698
+      },
+      {
+        "batch": 64,
+        "cublas_fp16_ms": 0.5315,
+        "hills_cuda_2bit_dp4a_ms": 2.8722,
+        "speedup_vs_fp16_x": 0.185,
+        "fp16_watts": 52.7,
+        "hills_watts": 60.5,
+        "hills_mj_per_call": 173.767
+      },
+      {
+        "batch": 256,
+        "cublas_fp16_ms": 0.6366,
+        "hills_cuda_2bit_dp4a_ms": 12.628,
+        "speedup_vs_fp16_x": 0.05,
+        "fp16_watts": 67.1,
+        "hills_watts": 75.9,
+        "hills_mj_per_call": 958.465
+      },
+      {
+        "batch": 512,
+        "cublas_fp16_ms": 0.8198,
+        "hills_cuda_2bit_dp4a_ms": 25.6927,
+        "speedup_vs_fp16_x": 0.032,
+        "fp16_watts": 76.0,
+        "hills_watts": 68.5,
+        "hills_mj_per_call": 1759.949
+      }
+    ]
+  },
+  "c2_single_card_vram_capacity_cliff_32b": {
+    "gpu_vram_gib": 22.03,
+    "fp16_32b_60gib_fits_vram": false,
+    "fp16_32b_status": "CUDA_OOM_60GiB_EXCEEDS_SINGLE_CARD_VRAM",
+    "hills_2bit_31p5b_7p33gib_fits_vram": true,
+    "hills_2bit_resident_params": 31474057216,
+    "hills_2bit_peak_vram_gib": 7.37,
+    "hills_2bit_32block_1p88b_active_ms": 3.802
+  },
+  "c3_antiregression_empirical": {
+    "controlled_4layer_transformer_350steps": {
+      "fp16_baseline_loss": 2.8798,
+      "fp16_baseline_acc_pct": 6.76,
+      "naive_blind_2bit_ptq_loss": 5.1472,
+      "naive_blind_2bit_ptq_acc_pct": 3.01,
+      "hills_hybrid_qat_2bit_loss": 2.9905,
+      "hills_hybrid_qat_2bit_acc_pct": 5.99,
+      "bulk_weight_memory_shrink_x": 8.0
+    },
+    "pretrained_hf_bitnet_b158": {
+      "loaded": true,
+      "model_id": "1bitllm/bitnet_b1_58-large",
+      "num_parameters": 728707584,
+      "forward_pass_verified_on_gpu": true
+    }
+  },
+  "c4_linux_compilers_and_sky130_liberty_ppa": {
+    "colab_ubuntu_gcc_o3_anti_surge_outputs": [
+      8,
+      16,
+      16,
+      4,
+      4,
+      12
+    ],
+    "colab_ubuntu_rustc_o_anti_surge_outputs": [
+      8,
+      16,
+      16,
+      4,
+      4,
+      12
+    ],
+    "colab_ubuntu_iverilog_vvp_tdot8_golden": 77,
+    "all_9_targets_and_8_engines_0bit_diff": 0,
+    "yosys_072_sky130_130nm_nominal_liberty": {
+      "hills_tdot8_zg": {
+        "cmos_cells": 704,
+        "area_130nm_um2": 5400.0,
+        "longest_topological_levels": 29,
+        "est_crit_path_ns": 1.595,
+        "est_fmax_mhz": 627.0
+      },
+      "int8_mac8_ref": {
+        "cmos_cells": 4351,
+        "area_130nm_um2": 30871.25,
+        "longest_topological_levels": 41,
+        "est_crit_path_ns": 2.255,
+        "est_fmax_mhz": 443.5
+      },
+      "area_shrink_x": 5.72,
+      "fmax_speedup_x": 1.41
+    }
+  },
+  "sha256": "36d93bdb2eda55915196c595c6e3c5c9161ef8b1980ab3a4273727cb0e25a1aa"
+}
