@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.1.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.2.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -59,6 +59,10 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **Zero-Dependency `npm` & `PyPI` Packaging:** Includes `package.json`, TypeScript definitions (`types/index.d.ts`), `pyproject.toml`, `hills` CLI (`bin/hills.mjs`), `105,000`-case adversarial fuzzer (`0` crashes), and a 100% offline zero-CDN interactive `.wasm` showroom (`demo/index.html`).
    - **High-Concurrency GPU Cliff Eliminated (`Batch = 64..512`):** Pairs warp-tiled low-batch `2-bit __dp4a` (Gear 1: `9.36x` vs `cuBLAS FP16` at `Batch=1` on `L4`, `1.56x` on `A100`) with on-GPU `2-bit -> int8` unpacking into **NVIDIA Hardware `INT8 -> INT32` Tensor Cores** (`cublasGemmEx` `CUBLAS_COMPUTE_32I`, Gear 2: **`1.07x–1.17x` faster than `cuBLAS FP16` at `Batch = 256..512`** on `Tesla T4` with `0-bit` integer exactness and `8.0x` VRAM weight compression).
    - **End-to-End 24-Layer Pretrained LLM PTQ Rescue (`$0` Retraining):** Converts all `168` linear layers (`357.8M` bulk weights) of `Qwen/Qwen2.5-Coder-0.5B-Instruct` in `0.57 s`, rescuing Perplexity from naive 2-bit collapse (`235,694.0`) back to **`1.758`** (3-stage `LoD`, `3.1x` shrink) / **`3.033`** (2-stage `LoD`, `4.5x` shrink) vs `1.269` original `FP16`.
+8. **Aerospace TMR/SEU, `32 MiB` On-Chip Automotive SRAM Wall, & Humanoid Robotics Wattmeter Suite (`v4.2.0`)**
+   - **3-Substrate Aerospace TMR (`gcc` C99 + Safe Rust + `iverilog` Verilog RTL):** Achieves `0` bit mismatches over `3,600` 60Hz powered-landing frames (vs `1,222` false hardware-fault alarms starting at frame `19` in 2-compiler `Float32`) and masks `1,000 / 1,000` (`100%`) injected cosmic-ray SEU bit-flips (`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`).
+   - **`32.0 MiB` On-Chip NPU SRAM Wall (`0` `FP8/BF16`):** Compresses a `91.62 MiB` (`45.81 MiB` INT8) 8-camera BEV 12-waypoint planner into **`26.30 MiB`** (`82.2%` of `32 MiB` SRAM) with `0.9496` trajectory cosine agreement vs `0.1529` naive 2-bit.
+   - **Humanoid Visuomotor Hardware Wattmeter & `1,000 Hz` Torque Anti-Surge:** Measured **`4.05x` lower compute energy (`16.75 -> 4.14 J / 1,000 steps`)** and **`4.87x` lower latency** on `NVIDIA L4` hardware power sensors, with `0-bit` C99-vs-Verilog torque slew (`<= 6 Nm/ms`) and `85 °C` thermal derating parity.
 
 ---
 
@@ -81,9 +85,10 @@ python proofs/verify_anti_surge_v31.py --yosys-python "$(which yowasp-yosys)" --
 python proofs/verify_lossless_200x_v32.py --compact
 python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_commercial_sdk_fuzz_v41.py --compact
+python proofs/verify_aerospace_ev_robotics_v42.py --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), and [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), and [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json).
 
 ---
 
@@ -94,7 +99,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {4.1.0},
+  version      = {4.2.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

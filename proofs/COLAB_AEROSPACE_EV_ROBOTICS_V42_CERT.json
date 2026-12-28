@@ -1,0 +1,73 @@
+{
+  "schema": "HILLS_V42_AEROSPACE_EV_ROBOTICS_COLAB_CERT",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "disclaimer": "Open-architecture hardware-constrained benchmark modeling aerospace TMR/SEU, 32 MiB on-chip NPU SRAM limits, and 1kHz robotic visuomotor/torque constraints on Colab GPU & Verilog RTL (no proprietary third-party firmware).",
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gib": 22.03,
+  "scenario1_aerospace_flight_control_tmr_and_seu": {
+    "landing_frames_60hz": 3600,
+    "traditional_float32_tmr_across_compilers": {
+      "frames": 3600,
+      "tmr_false_hardware_fault_alarms": 1222,
+      "first_alarm_frame": 19,
+      "max_ulp_mismatch": 2
+    },
+    "hills_q16_3substrate_tmr_c99_rust_verilog": {
+      "nominal_bit_mismatches_over_3600_frames": 0,
+      "cosmic_ray_seu_injections_tested": 1000,
+      "cosmic_ray_seu_faults_masked_0bit": 1000,
+      "seu_masking_rate_pct": 100.0,
+      "touchdown_state": {
+        "final_alt_m": 2.2089,
+        "final_vel_mps": -0.6891,
+        "final_pitch_deg": 0.0997
+      }
+    }
+  },
+  "scenario2_legacy_ev_32mib_onchip_sram_wall": {
+    "model_architecture": "8-Camera BEV Fusion + 12-Waypoint Trajectory Planner (44.56M params)",
+    "onchip_sram_limit_mib": 32.0,
+    "fp16_weight_mib": 91.62,
+    "fp16_fits_32mib_sram": false,
+    "int8_weight_mib": 45.81,
+    "int8_fits_32mib_sram": false,
+    "hills_conformal_2stage_mib": 26.3,
+    "hills_fits_32mib_sram": true,
+    "hills_sram_utilization_pct": 82.19,
+    "requires_fp8_or_bf16_hardware": false,
+    "retraining_cost_usd": 0,
+    "single_frame_8cam_latency_ms": 0.468,
+    "trajectory_quality": {
+      "naive_blind_2bit_rmse": 33.7704,
+      "naive_blind_2bit_cosine": 0.1529,
+      "hills_conformal_rmse": 10.3511,
+      "hills_conformal_cosine": 0.9496
+    }
+  },
+  "scenario3_humanoid_robotics_energy_and_1khz_torque": {
+    "visuomotor_policy_layer_shape": [
+      4096,
+      8192
+    ],
+    "warp_smem_dp4a_0bit_diff": 0,
+    "live_nvml_wattmeter_steps": 8000,
+    "fp16_per_step_ms": 0.2831,
+    "hills_2bit_per_step_ms": 0.0581,
+    "policy_speedup_x": 4.87,
+    "fp16_avg_gpu_watts": 59.18,
+    "hills_avg_gpu_watts": 71.2,
+    "fp16_joules_per_1000_steps": 16.7509,
+    "hills_joules_per_1000_steps": 4.1383,
+    "compute_energy_reduction_x": 4.05,
+    "joint_torque_1khz_antisurge_nm": [
+      6.0,
+      12.0,
+      20.0,
+      -16.0,
+      12.0
+    ],
+    "c99_vs_verilog_rtl_torque_bit_diff": 0
+  },
+  "total_wall_seconds": 35.21,
+  "certificate_sha256": "53427d0088cdb3b004639e53ef45b7f39e9e80f5e3f5f718a3023f1bd5484cd0"
+}
