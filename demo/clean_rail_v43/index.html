@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HILLS 100% Clean-Slate .WASM Rail Simulator Core</title>
+<style>
+  :root { --bg:#09111f; --panel:#121f38; --line:#29406b; --txt:#f1f5f9; --ok:#34d399; --acc:#38bdf8; --warn:#fbbf24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--txt); min-height:100dvh; padding:14px; }
+  .app { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .radio-bar { background:#172a4a; border:1px solid var(--acc); border-radius:12px; padding:10px 14px; font-size:0.95rem; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  canvas { width:100%; height:240px; background:#050a14; border:1px solid var(--line); border-radius:12px; display:block; }
+  .hud { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .lbl { font-size:0.8rem; color:#94a3b8; }
+  .val { font-size:1.15rem; font-weight:700; font-family:monospace; color:var(--ok); }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; }
+  button { min-height:46px; padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:#1d3158; color:#fff; font-weight:600; font-size:0.93rem; cursor:pointer; }
+  button:hover { border-color:var(--acc); background:#274275; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="radio-bar">
+    <span id="radioText">CTC-1：HILLS 100% .WASM 編譯核心就緒（全線 33.5 km 毫米級零溢位）</span>
+    <span style="font-family:monospace;font-size:0.8rem;color:var(--warn);" id="shaTag">SHA:0d785849e1</span>
+  </div>
+  <canvas id="simCv" width="720" height="220"></canvas>
+  <div class="hud">
+    <div class="card"><div class="lbl">全線里程 (毫米無損 sadd32)</div><div class="val" id="hudPos">0.000 km</div></div>
+    <div class="card"><div class="lbl">列車時速</div><div class="val" id="hudSpd">0.0 km/h</div></div>
+    <div class="card"><div class="lbl">防滑 / 信號保護狀態</div><div class="val" id="hudAws">正常綠燈</div></div>
+    <div class="card"><div class="lbl">CRDT 最高解鎖站級</div><div class="val" id="hudLv">Lv.1</div></div>
+  </div>
+  <div class="controls">
+    <button id="btnPower" type="button">拉電門加速 (+牽引)</button>
+    <button id="btnCoast" type="button">惰行巡航</button>
+    <button id="btnBrake" type="button">常用制動減速</button>
+    <button id="btnJump32k" type="button">測試跨越 32.77km 邊界 (32.7 -> 33.5km)</button>
+    <button id="btnUpgradeLv" type="button">升級車站 Lv (CRDT max 存檔)</button>
+    <button id="btnLang" type="button">切換語言 (繁/簡/EN)</button>
+  </div>
+</div>
+<script>
+(function() {
+  const WASM_BYTES = new Uint8Array([0,97,115,109,1,0,0,0,1,9,1,96,4,127,127,127,127,1,127,3,2,1,0,5,3,1,0,1,7,30,2,17,104,107,114,97,105,108,95,99,108,101,97,110,95,115,116,101,112,0,0,6,109,101,109,111,114,121,2,0,10,151,4,1,148,4,1,13,127,65,0,65,0,65,128,8,252,11,0,32,2,33,14,65,124,33,15,65,4,33,16,32,15,32,14,32,14,32,15,72,27,33,14,32,16,32,14,32,14,32,16,74,27,33,4,32,4,65,220,1,108,33,5,32,1,33,14,32,5,33,15,32,14,172,32,15,172,124,66,255,255,255,255,7,85,4,127,65,255,255,255,255,7,5,32,14,172,32,15,172,124,66,128,128,128,128,120,83,4,127,65,128,128,128,128,120,5,32,14,32,15,106,11,11,33,6,32,6,33,14,65,0,33,15,65,132,178,3,33,16,32,15,32,14,32,14,32,15,72,27,33,14,32,16,32,14,32,14,32,16,74,27,33,7,65,0,33,8,32,3,65,0,71,4,64,65,1,33,8,65,17,65,255,1,113,65,2,116,65,209,189,150,7,54,2,0,5,65,0,33,8,32,0,65,144,155,225,15,78,4,64,65,17,65,255,1,113,65,2,116,65,147,211,130,5,54,2,0,5,65,17,65,255,1,113,65,2,116,65,0,54,2,0,11,11,32,0,33,14,32,7,33,15,32,14,172,32,15,172,124,66,255,255,255,255,7,85,4,127,65,255,255,255,255,7,5,32,14,172,32,15,172,124,66,128,128,128,128,120,83,4,127,65,128,128,128,128,120,5,32,14,32,15,106,11,11,33,14,65,0,33,15,65,224,214,252,15,33,16,32,15,32,14,32,14,32,15,72,27,33,14,32,16,32,14,32,14,32,16,74,27,33,9,65,0,65,255,1,113,65,2,116,32,9,54,2,0,65,1,65,255,1,113,65,2,116,32,7,54,2,0,65,2,65,255,1,113,65,2,116,32,8,54,2,0,65,24,65,255,1,113,65,2,116,65,248,0,32,7,65,8,65,31,113,117,106,54,2,0,65,25,65,255,1,113,65,2,116,65,128,128,1,54,2,0,65,26,65,255,1,113,65,2,116,65,128,192,1,54,2,0,65,27,65,255,1,113,65,2,116,65,1,54,2,0,65,32,65,255,1,113,65,2,116,65,1,54,2,0,65,33,65,255,1,113,65,2,116,65,229,0,54,2,0,65,34,65,255,1,113,65,2,116,65,224,18,54,2,0,65,35,65,255,1,113,65,2,116,32,9,65,255,31,113,54,2,0,65,36,65,255,1,113,65,2,116,65,255,1,54,2,0,32,9,15,65,0,11]);
+  const EVENTS = {"10529171":{"id":10529171,"key":"RADIO_MAY_450M","speaker":"梁淑芬 STN-2","zhHK":"前方 450 米抵達羅湖終點站（跨越 32.77km 無溢位），準備對準綠光線停車！","zhCN":"前方 450 米抵达罗湖终点站（跨越 32.77km 无溢位），准备对准绿光线停车！","en":"450m to Lo Wu terminus (past 32.77km with 0 overflow) — align with green stop mark!","autonym":""},"15048401":{"id":15048401,"key":"RADIO_KEN_GENTLE_AWS","speaker":"鄧兆榮 CTC-1","zhHK":"AWS 已自動溫和確認，保持車速繼續安心駕駛！","zhCN":"AWS 已自动温和确认，保持车速继续安心驾驶！","en":"AWS gently acknowledged automatically — keep cruising smoothly!","autonym":""}};
+  const SAVE_KEY = "hills_v43_clean_rail_save";
+  const ROUTE_MAX_MM = 33500000;
+  const LANGS = ["zhHK", "zhCN", "en"];
+  let langIdx = 0;
+  let posMm = 0, velMmS = 0, notch = 0, rainSlip = 0, stationLv = 1;
+  let wasmFn = null, wasmI32 = null;
+
+  function loadCrdtSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        stationLv = Math.min(4, Math.max(stationLv, Number(obj.stationLv) || 1));
+      }
+    } catch (_) {}
+    document.getElementById("hudLv").textContent = "Lv." + stationLv;
+  }
+  function saveCrdtMax(newLv) {
+    stationLv = Math.min(4, Math.max(stationLv, newLv));
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ stationLv })); } catch (_) {}
+    document.getElementById("hudLv").textContent = "Lv." + stationLv;
+  }
+
+  function renderFrame(drawZ, modalHz) {
+    const cv = document.getElementById("simCv");
+    const ctx = cv.getContext("2d");
+    const w = cv.width, h = cv.height;
+    ctx.fillStyle = "#060c18";
+    ctx.fillRect(0, 0, w, h);
+    // Perspective sleepers & rails driven 100% by WASM millimeter state
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.46, 70); ctx.lineTo(w * 0.22, h);
+    ctx.moveTo(w * 0.54, 70); ctx.lineTo(w * 0.78, h);
+    ctx.stroke();
+    const phase = (posMm % 2000) / 2000;
+    ctx.strokeStyle = "#475569";
+    for (let i = 0; i < 8; i++) {
+      const t = ((i + phase) / 8);
+      const y = 74 + t * t * (h - 74);
+      const half = 18 + t * t * 185;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - half, y);
+      ctx.lineTo(w * 0.5 + half, y);
+      ctx.stroke();
+    }
+    // Trackside beacon from WASM zero-copy draw command slot
+    const bx = w * 0.5 + 45 + (drawZ & 63);
+    ctx.fillStyle = "#34d399";
+    ctx.fillRect(bx, 88, 12, 36);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "12px monospace";
+    ctx.fillText("WASM Modal Rail Synth: " + modalHz + " Hz | Zero-Copy Mem[0..36]", 14, 22);
+  }
+
+  function stepSim(ticks) {
+    if (!wasmFn) return;
+    let lastEv = 0, modalHz = 0, drawZ = 0;
+    for (let i = 0; i < ticks; i++) {
+      posMm = wasmFn(posMm, velMmS, notch, rainSlip) | 0;
+      velMmS = wasmI32[1] | 0;
+      const awsGentle = wasmI32[2] | 0;
+      if (wasmI32[17] !== 0) lastEv = wasmI32[17] | 0;
+      modalHz = wasmI32[24] | 0;
+      drawZ = wasmI32[35] | 0;
+      document.getElementById("hudAws").textContent = awsGentle ? "溫和保護 (永不重開)" : "正常綠燈";
+    }
+    document.getElementById("hudPos").textContent = (posMm / 1000000).toFixed(4) + " km";
+    document.getElementById("hudSpd").textContent = ((velMmS * 3.6) / 1000).toFixed(1) + " km/h";
+    if (lastEv && EVENTS[lastEv]) {
+      const lg = LANGS[langIdx];
+      const e = EVENTS[lastEv];
+      document.getElementById("radioText").textContent = (e.speaker ? e.speaker + "：" : "") + (e[lg] || e.zhHK);
+    }
+    renderFrame(drawZ, modalHz);
+  }
+
+  document.getElementById("btnPower").addEventListener("click", () => { notch = 4; stepSim(30); });
+  document.getElementById("btnCoast").addEventListener("click", () => { notch = 0; stepSim(30); });
+  document.getElementById("btnBrake").addEventListener("click", () => { notch = -3; stepSim(30); });
+  document.getElementById("btnJump32k").addEventListener("click", () => {
+    posMm = 32700000; velMmS = 45000; notch = 3; stepSim(25);
+  });
+  document.getElementById("btnUpgradeLv").addEventListener("click", () => saveCrdtMax(stationLv + 1));
+  document.getElementById("btnLang").addEventListener("click", () => {
+    langIdx = (langIdx + 1) % LANGS.length;
+    stepSim(1);
+  });
+
+  loadCrdtSave();
+  WebAssembly.instantiate(WASM_BYTES).then(({ instance }) => {
+    wasmFn = instance.exports["hkrail_clean_step"];
+    wasmI32 = new Int32Array(instance.exports.memory.buffer, 0, 256);
+    notch = 2;
+    stepSim(10);
+  });
+})();
+</script>
+</body>
+</html>

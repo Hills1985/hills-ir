@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "4.2.0";
+export declare const HILLS_VERSION: "4.3.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;

@@ -132,6 +132,12 @@ def z3_eval_expr(node: dict, env: dict[str, z3.BitVecRef], mem: z3.ArrayRef, mas
             return z3.Select(mem, masked)
         if fn == "qmul16":
             return z3.Extract(47, 16, z3.SignExt(32, args[0]) * z3.SignExt(32, args[1]))
+        if fn == "sadd32":
+            s64 = z3.SignExt(32, args[0]) + z3.SignExt(32, args[1])
+            hi64 = z3.BitVecVal(2147483647, 64)
+            lo64 = z3.BitVecVal(-2147483648 & 0xFFFFFFFFFFFFFFFF, 64)
+            c1 = z3.If(s64 > hi64, hi64, z3.If(s64 < lo64, lo64, s64))
+            return z3.Extract(31, 0, c1)
         if fn == "clamp":
             x, lo, hi = args
             t1 = z3.If(x < lo, lo, x)

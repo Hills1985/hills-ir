@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.2.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v4.3.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -63,6 +63,9 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - **3-Substrate Aerospace TMR (`gcc` C99 + Safe Rust + `iverilog` Verilog RTL):** Achieves `0` bit mismatches over `3,600` 60Hz powered-landing frames (vs `1,222` false hardware-fault alarms starting at frame `19` in 2-compiler `Float32`) and masks `1,000 / 1,000` (`100%`) injected cosmic-ray SEU bit-flips (`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`).
    - **`32.0 MiB` On-Chip NPU SRAM Wall (`0` `FP8/BF16`):** Compresses a `91.62 MiB` (`45.81 MiB` INT8) 8-camera BEV 12-waypoint planner into **`26.30 MiB`** (`82.2%` of `32 MiB` SRAM) with `0.9496` trajectory cosine agreement vs `0.1529` naive 2-bit.
    - **Humanoid Visuomotor Hardware Wattmeter & `1,000 Hz` Torque Anti-Surge:** Measured **`4.05x` lower compute energy (`16.75 -> 4.14 J / 1,000 steps`)** and **`4.87x` lower latency** on `NVIDIA L4` hardware power sensors, with `0-bit` C99-vs-Verilog torque slew (`<= 6 Nm/ms`) and `85 °C` thermal derating parity.
+9. **100% Clean-Slate App Rewrite Compiler & Z3 `2^128` Bisimulation Equivalence Gate (`v4.3.0`)**
+   - **Formal Translation Validation (`UNSAT` = `100%` Behavioral Equivalence):** Symbolically proves in Z3 that a 100% rewritten `.hills` kernel matches the legacy specification across all $2^{128}$ states (automatically catching missing domain rules via `SAT` counterexamples before code emission).
+   - **Exported Zero-Copy `.wasm` Memory, `sadd32` (`+-2,147 km` at `1 mm`), & Standalone App Emitter:** Adds 64-bit-intermediate `sadd32` across all 9 targets, exports `"memory"` from `.wasm` for zero-copy Canvas/Audio/HUD reading (`src/hills_host_shell_v43.mjs`), interns `@sym("...")` trilingual dialogue IDs, proves `CRDT max()` zero-downgrade save migration (`UNSAT`), and compiles standalone zero-legacy-JS HTML5 `.wasm` apps (`compileStandaloneFullAppHtml`).
 
 ---
 
@@ -86,9 +89,10 @@ python proofs/verify_lossless_200x_v32.py --compact
 python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
 python proofs/verify_commercial_sdk_fuzz_v41.py --compact
 python proofs/verify_aerospace_ev_robotics_v42.py --compact
+python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), and [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), and [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json).
 
 ---
 
@@ -99,7 +103,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {4.2.0},
+  version      = {4.3.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }

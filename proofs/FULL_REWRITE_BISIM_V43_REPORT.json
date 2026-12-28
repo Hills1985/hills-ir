@@ -1,0 +1,118 @@
+{
+  "spec_version": "HILLS v4.3.0 Full-Rewrite & 100% Bisimulation Suite",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "z3_version": "5.5.0",
+  "z3_bisimulation_catch_and_100pct_equivalence": {
+    "flawed_rewrite_caught": "SAT_COUNTEREXAMPLE_BLOCKED",
+    "caught_counterexample": {
+      "pos_mm": 8175686,
+      "vel_mm_s": 5117,
+      "aws_flag": -1
+    },
+    "repaired_rewrite_bisimulation_2pow128": "UNSAT_100PCT_EQUIVALENT",
+    "counterexamples_remaining": 0,
+    "do178c_mcdc_coverage_pct": 100.0,
+    "do178c_dead_branches": 0,
+    "do178c_mcdc_vectors": [
+      {
+        "branch": "D1_AWS_TRUE",
+        "vec": [
+          10000000,
+          25000,
+          2,
+          -1
+        ]
+      },
+      {
+        "branch": "D1_AWS_FALSE_D2_APPROACH_FALSE",
+        "vec": [
+          10000000,
+          25000,
+          2,
+          0
+        ]
+      },
+      {
+        "branch": "D1_AWS_FALSE_D2_APPROACH_TRUE",
+        "vec": [
+          33292288,
+          20000,
+          0,
+          0
+        ]
+      },
+      {
+        "branch": "BOUNDARY_32P77KM_CROSSING",
+        "vec": [
+          32760000,
+          40000,
+          2,
+          0
+        ]
+      }
+    ],
+    "bmc_33p5km_overflow_and_oob": {
+      "termination_guaranteed": true,
+      "unrolled_loop_iterations": 0,
+      "memory_oob_unsat_proven": true,
+      "ensures_unsat_proven": true,
+      "input_space_bits": 128,
+      "ms": 20.6
+    },
+    "elapsed_ms": 403.96
+  },
+  "z3_crdt_max_zero_downgrade_lattice": {
+    "status": "UNSAT",
+    "counterexamples": 0,
+    "time_ms": 10.98
+  },
+  "five_engine_sadd32_and_33p5km_lockstep": {
+    "outputs_mm": [
+      32800440,
+      33500000,
+      33500000,
+      12030000,
+      0
+    ],
+    "yosys_cmos_cells": 1850,
+    "five_engine_max_bit_diff": 0
+  },
+  "zero_copy_wasm_host_bridge": {
+    "crossed_32p77km_pos_mm": 32800440,
+    "radio_450m_localized": {
+      "id": 10529171,
+      "key": "RADIO_MAY_450M",
+      "speaker": "\u6881\u6dd1\u82ac STN-2",
+      "text": "\u524d\u65b9 450 \u7c73\u62b5\u9054\u7f85\u6e56\u7d42\u9ede\u7ad9\uff08\u8de8\u8d8a 32.77km \u7121\u6ea2\u4f4d\uff09\uff0c\u6e96\u5099\u5c0d\u6e96\u7da0\u5149\u7dda\u505c\u8eca\uff01"
+    },
+    "gentle_aws_kept_vel_mm_s": 20220,
+    "modal_rail_synth_hz": 256,
+    "draw_cmd_count": 1
+  },
+  "shadow_lockstep_auto_rollback": {
+    "frames_survived_without_crash": 100,
+    "rollbacks_triggered": 1,
+    "failure_caught": "SIMULATED_BROWSER_EXTENSION_FAULT"
+  },
+  "crdt_save_preserved": {
+    "KWN_kept_Lv4": 4,
+    "SHT_upgraded_Lv4": 4,
+    "s1_kept_S_plus": "S+",
+    "vault_coins_kept": 18500
+  },
+  "standalone_clean_slate_wasm_app": {
+    "wasm_bytes": 598,
+    "html_bytes": 9444
+  },
+  "nasa_jpl_power_of_ten_audit": {
+    "aerospacePowerOfTenCompliant": true,
+    "violations": [],
+    "staticWcetMaxOps": 90,
+    "branchDecisions": 2,
+    "dynamicHeapBytes": 0,
+    "recursionAllowed": false
+  },
+  "asset_sha256_freeze_verified": true,
+  "elapsed_s": 1.666,
+  "report_sha256_16": "4dd6bc741e19195d"
+}

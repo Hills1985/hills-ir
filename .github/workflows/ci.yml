@@ -37,6 +37,7 @@ jobs:
           python proofs/verify_v4_omni_mind.py --yosys-python "$(which yowasp-yosys)" --compact
           python proofs/verify_commercial_sdk_fuzz_v41.py --compact
           python proofs/verify_aerospace_ev_robotics_v42.py --compact
+          python proofs/verify_full_rewrite_guards_v43.py --yosys-python "$(which yowasp-yosys)" --compact
 
       - name: Compile & Execute Generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |

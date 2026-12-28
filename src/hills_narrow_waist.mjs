@@ -24,7 +24,7 @@
  */
 import crypto from "node:crypto";
 
-export const HILLS_WAIST_VERSION = "3.0.0";
+export const HILLS_WAIST_VERSION = "4.3.0";
 export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
 export const MAX_STATIC_LOOP_TRIP = 64;
 
@@ -321,7 +321,13 @@ function alphaNormalizeIr(ir) {
       return { op: "bin", fn, a, b };
     }
     if (e.op === "call") {
-      return { op: "call", fn: e.fn, args: e.args.map(normExpr) };
+      const normArgs = e.args.map(normExpr);
+      if (e.fn === "sadd32" && normArgs.length === 2) {
+        const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
+        const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
+        if (ka > kb) normArgs.reverse();
+      }
+      return { op: "call", fn: e.fn, args: normArgs };
     }
     throw new Error(`HILLS_NORM_ERR: ${e.op}`);
   }
@@ -371,8 +377,25 @@ function alphaNormalizeIr(ir) {
   };
 }
 
-export function parseSurfaceToCanonicalIr(source, dialect = "auto") {
-  const raw = source.replace(/\r\n/g, "\n").trim();
+export function deterministicSymbolId(name) {
+  // Deterministic positive 24-bit FNV-1a event/string ID in [1 .. 16777215] (0 reserved for NONE)
+  let h = 0x811c9dc5;
+  for (let i = 0; i < name.length; i++) {
+    h ^= name.charCodeAt(i) & 0xff;
+    h = Math.imul(h, 0x01000193);
+  }
+  return ((h >>> 0) & 0x00ffffff) || 1;
+}
+
+export function parseSurfaceToCanonicalIr(source, dialect = "auto", symbolTable = null) {
+  // Pre-expand `@sym("EVENT_KEY")` symbolic event/dialogue constants into deterministic `i32` IDs
+  const expanded = source.replace(/@sym\(\s*"([A-Za-z0-9_.:-]+)"\s*\)/g, (_, key) => {
+    if (symbolTable && typeof symbolTable.resolveId === "function") {
+      return String(symbolTable.resolveId(key));
+    }
+    return String(deterministicSymbolId(key));
+  });
+  const raw = expanded.replace(/\r\n/g, "\n").trim();
   let detected = dialect;
   if (detected === "auto") {
     if (/^\s*(?:@ensures[^\n]*\n\s*)*kernel\s+/m.test(raw)) detected = "hills";
@@ -529,6 +552,7 @@ export function emitJs(ir) {
       const args = e.args.map(emitE);
       if (e.fn === "mem_load") return `(__mem[(${args[0]}) & ${mask}] | 0)`;
       if (e.fn === "qmul16") return `__qmul16(${args[0]}, ${args[1]})`;
+      if (e.fn === "sadd32") return `__sadd32(${args[0]}, ${args[1]})`;
       if (e.fn === "clamp") return `__clamp(${args[0]}, ${args[1]}, ${args[2]})`;
       if (e.fn === "ct_select") return `(${args[0]} !== 0 ? ${args[1]} : ${args[2]})`;
       if (e.fn === "tdot8") return `__tdot8(${args[0]}, ${args[1]}, ${args[2]})`;
@@ -563,6 +587,7 @@ export function emitJs(ir) {
     `const __sdiv = (a, b) => { a|=0; b|=0; if (b===0) return 0; if (a===-2147483648 && b===-1) return -2147483648; return (a/b)|0; };`,
     `const __srem = (a, b) => { a|=0; b|=0; if (b===0 || (a===-2147483648 && b===-1)) return 0; return (a%b)|0; };`,
     `const __qmul16 = (a, b) => Number((BigInt(a|0) * BigInt(b|0)) >> 16n) | 0;`,
+    `const __sadd32 = (a, b) => { const s = BigInt(a|0) + BigInt(b|0); return s > 2147483647n ? 2147483647 : (s < -2147483648n ? -2147483648 : Number(s)|0); };`,
     `const __clamp = (x, lo, hi) => { x|=0; lo|=0; hi|=0; return x < lo ? lo : (x > hi ? hi : x); };`,
     `const __abs32 = (x) => { x|=0; return x === -2147483648 ? 2147483647 : (x < 0 ? (-x)|0 : x); };`,
     `const __tdot8 = (m, lo, hi) => {`,
@@ -646,6 +671,9 @@ export function emitPython(ir) {
     `    if b == 0 or (a == -2147483648 and b == -1): return 0`,
     `    return _i32(a - _sdiv(a, b) * b)`,
     `def _qmul16(a: int, b: int) -> int: return _i32((_i32(a) * _i32(b)) >> 16)`,
+    `def _sadd32(a: int, b: int) -> int:`,
+    `    s = _i32(a) + _i32(b)`,
+    `    return 2147483647 if s > 2147483647 else (-2147483648 if s < -2147483648 else s)`,
     `def _clamp(x: int, lo: int, hi: int) -> int:`,
     `    x, lo, hi = _i32(x), _i32(lo), _i32(hi)`,
     `    return lo if x < lo else (hi if x > hi else x)`,
@@ -722,6 +750,7 @@ export function emitCSharp(ir, className = "HillsKernel") {
     `  private static int _Sdiv(int a, int b) { if (b == 0) return 0; if (a == int.MinValue && b == -1) return int.MinValue; return a / b; }`,
     `  private static int _Srem(int a, int b) { if (b == 0 || (a == int.MinValue && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return unchecked((int)(((long)a * (long)b) >> 16)); }`,
+    `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
     `  private static int _clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `  private static int _ct_select(int c, int t, int f) { return c != 0 ? t : f; }`,
     `  private static int _abs(int x) { return x == int.MinValue ? int.MaxValue : (x < 0 ? -x : x); }`,
@@ -799,6 +828,7 @@ export function emitC99(ir) {
     `static inline int32_t hills_sdiv(int32_t a, int32_t b) { if (b == 0) return 0; if (a == (-2147483647 - 1) && b == -1) return a; return a / b; }`,
     `static inline int32_t hills_srem(int32_t a, int32_t b) { if (b == 0 || (a == (-2147483647 - 1) && b == -1)) return 0; return a % b; }`,
     `static inline int32_t hills_qmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return (int32_t)(p < 0 ? ~((~(uint64_t)p) >> 16) : ((uint64_t)p >> 16)); }`,
+    `static inline int32_t hills_sadd32(int32_t a, int32_t b) { int64_t s = (int64_t)a + (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `static inline int32_t hills_clamp(int32_t x, int32_t lo, int32_t hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `static inline int32_t hills_ct_select(int32_t c, int32_t t, int32_t f) { return c != 0 ? t : f; }`,
     `static inline int32_t hills_abs(int32_t x) { return x == (-2147483647 - 1) ? 2147483647 : (x < 0 ? -x : x); }`,
@@ -875,6 +905,7 @@ export function emitRust(ir) {
     `#[inline] fn hills_sdiv(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_div(b) } }`,
     `#[inline] fn hills_srem(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_rem(b) } }`,
     `#[inline] fn hills_qmul16(a: i32, b: i32) -> i32 { (((a as i64) * (b as i64)) >> 16) as i32 }`,
+    `#[inline] fn hills_sadd32(a: i32, b: i32) -> i32 { a.saturating_add(b) }`,
     `#[inline] fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { if x < lo { lo } else if x > hi { hi } else { x } }`,
     `#[inline] fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { if c != 0 { t } else { f } }`,
     `#[inline] fn hills_abs(x: i32) -> i32 { if x == i32::MIN { i32::MAX } else { x.abs() } }`,
@@ -947,6 +978,7 @@ export function emitWgsl(ir) {
   return [
     `// Generated by HILLS v3.0 Narrow-Waist Compiler (WebGPU WGSL Target)`,
     `fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { return min(max(x, lo), hi); }`,
+    `fn hills_sadd32(a: i32, b: i32) -> i32 { let s = i32(u32(a) + u32(b)); let ov = ((~(a ^ b)) & (a ^ s)) < 0; return select(s, select(2147483647, -2147483648, a < 0), ov); }`,
     `fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { return select(f, t, c != 0); }`,
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
     `  let al = a & 65535; let ah = a >> 16; let bl = b & 65535; let bh = b >> 16;`,
@@ -1026,6 +1058,7 @@ export function emitLuau(ir) {
     `-- Generated by HILLS v3.0 Narrow-Waist Compiler (Roblox Luau Target)`,
     `local function _i32(x: number): number local u = bit32.band(x, 0xFFFFFFFF) return if u >= 0x80000000 then u - 0x100000000 else u end`,
     `local function _clamp(x: number, lo: number, hi: number): number return if x < lo then lo elseif x > hi then hi else x end`,
+    `local function _sadd32(a: number, b: number): number local s = a + b return if s > 2147483647 then 2147483647 elseif s < -2147483648 then -2147483648 else s end`,
     `local function _ct_select(c: number, t: number, f: number): number return if c ~= 0 then t else f end`,
     `local function _qmul16(a: number, b: number): number return _i32(math.floor((a * b) / 65536)) end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
@@ -1083,6 +1116,12 @@ export function emitVerilog2005(ir) {
         decls.push(`  wire signed [31:0] __qm${id}_a = ${args[0]}, __qm${id}_b = ${args[1]};`);
         decls.push(`  wire signed [63:0] __qm${id}_f = $signed({{32{__qm${id}_a[31]}}, __qm${id}_a}) * $signed({{32{__qm${id}_b[31]}}, __qm${id}_b});`);
         return newWire(`__qm${id}_f[47:16]`);
+      }
+      if (e.fn === "sadd32") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __sa${id}_a = ${args[0]}, __sa${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [32:0] __sa${id}_s = $signed({__sa${id}_a[31], __sa${id}_a}) + $signed({__sa${id}_b[31], __sa${id}_b});`);
+        return newWire(`(__sa${id}_s > 33'sd2147483647) ? 32'sd2147483647 : ((__sa${id}_s < -33'sd2147483648) ? -32'sd2147483648 : __sa${id}_s[31:0])`);
       }
       if (e.fn === "clamp") {
         const id = uid++;
@@ -1261,6 +1300,25 @@ export function emitWasmBinary(ir) {
         code.push(0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7);
         return;
       }
+      if (e.fn === "sadd32") {
+        // 64-bit signed intermediate addition clamped to [-2147483648, 2147483647], then i32.wrap_i64
+        // Stack algorithm without extra i64 local:
+        // max(min(i64(a)+i64(b), 2147483647), -2147483648) using branch `if (s > MAX) MAX else if (s < MIN) MIN else i32(s)`
+        emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
+        emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
+        // if (i64(L_X) + i64(L_B) > 2147483647n) -> 2147483647
+        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, 0x7c, 0x42, ...sleb64Big(2147483647n), 0x55); // i64.gt_s
+        code.push(0x04, 0x7f); // if (result i32)
+        code.push(0x41, ...sleb32(2147483647));
+        code.push(0x05); // else
+        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, 0x7c, 0x42, ...sleb64Big(-2147483648n), 0x53); // i64.lt_s
+        code.push(0x04, 0x7f); // if (result i32)
+        code.push(0x41, ...sleb32(-2147483648));
+        code.push(0x05); // else
+        code.push(0x20, ...uleb(L_X), 0x20, ...uleb(L_B), 0x6a); // exact wrapping i32.add safe within bounds
+        code.push(0x0b, 0x0b); // end inner if, end outer if
+        return;
+      }
       if (e.fn === "clamp") {
         emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
         emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
@@ -1341,7 +1399,13 @@ export function emitWasmBinary(ir) {
   const funcSec = section(3, [0x01, 0x00]);
   const memSec = section(5, [0x01, 0x00, 0x01]); // 1 page (64 KiB) linear memory
   const nameBytes = Array.from(Buffer.from(ir.name, "utf8"));
-  const expSec = section(7, [0x01, ...uleb(nameBytes.length), ...nameBytes, 0x00, 0x00]);
+  const memNameBytes = Array.from(Buffer.from("memory", "utf8"));
+  // Export BOTH the compiled kernel function (`0x00, 0x00`) AND zero-copy linear memory `"memory"` (`0x02, 0x00`)!
+  const expSec = section(7, [
+    0x02,
+    ...uleb(nameBytes.length), ...nameBytes, 0x00, 0x00,
+    ...uleb(memNameBytes.length), ...memNameBytes, 0x02, 0x00,
+  ]);
   const localsDecl = [0x01, ...uleb(numI32Locals), 0x7f];
   const fnBody = [...localsDecl, ...code];
   const codeSec = section(10, [0x01, ...uleb(fnBody.length), ...fnBody]);
@@ -1349,8 +1413,8 @@ export function emitWasmBinary(ir) {
   return new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, ...typeSec, ...funcSec, ...memSec, ...expSec, ...codeSec]);
 }
 
-export function compileNarrowWaistAll9(source, dialect = "auto") {
-  const parsed = parseSurfaceToCanonicalIr(source, dialect);
+export function compileNarrowWaistAll9(source, dialect = "auto", symbolTable = null) {
+  const parsed = parseSurfaceToCanonicalIr(source, dialect, symbolTable);
   const { ir } = parsed;
   return {
     ...parsed,
