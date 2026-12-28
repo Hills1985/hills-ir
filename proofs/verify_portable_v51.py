@@ -62,6 +62,8 @@ CASES = [
      HDR + "def k(a: int, b: int) -> int:\n    total = a + b\n    return total\n"),
     ("missing_return_path", HDR + "def k(a: int, b: int) -> int:\n    if a > b:\n        return a\n", "E_MISSING_RETURN",
      HDR + "def k(a: int, b: int) -> int:\n    if a > b:\n        return a\n    return b\n"),
+    ("qmul16_overflow", "@requires(a=(-2000000000, 2000000000), b=(-2000000000, 2000000000))\ndef k(a: int, b: int) -> int:\n    return qmul16(a, b)\n", "overflow",
+     "@requires(a=(-1000000, 1000000), b=(-100000, 100000))\ndef k(a: int, b: int) -> int:\n    return qmul16(a, b)\n"),
 ]
 
 PARITY_KERNELS = [
@@ -82,6 +84,11 @@ PARITY_KERNELS = [
     "@ensures(0, 44721)\n@requires(n=(0, 2000000000))\n"
     "def isqrt_floor(n: int) -> int:\n    lo = 0\n    hi = 46341\n    for i in range(32):\n        if lo < hi:\n"
     "            mid = (lo + hi + 1) // 2\n            if mid <= n // mid:\n                lo = mid\n            else:\n                hi = mid - 1\n    return lo\n",
+    "@ensures(-2147483648, 2147483647)\n@requires(a=(-2147483648, 2147483647), b=(-2147483648, 2147483647))\n"
+    "def sat_arith(a: int, b: int) -> int:\n    return sadd32(smul32(a, b), ssub32(a, b))\n",
+    "@ensures(-1, 1)\n@requires(a=(-2147483648, 2147483647), b=(-2147483648, 2147483647), c=(-2147483648, 2147483647), d=(-2147483648, 2147483647))\n"
+    "def cmp_frac_full32(a: int, b: int, c: int, d: int) -> int:\n    if b == 0 or d == 0:\n        return 0\n"
+    "    s = mul_cmp(a, d, c, b)\n    if (b < 0) != (d < 0):\n        s = 0 - s\n    return s\n",
 ]
 
 
@@ -137,6 +144,37 @@ def main() -> None:
     t08_hint = any(">> 8" in w["fix"] for w in t08.get("warnings", []))
     assert t20_hint and t08_hint, (t20, t08)
     hints = {"t20_wrap_intent_hint": t20_hint, "t08_floor_shift_hint": t08_hint}
+
+    # 4c. Z3 2^64 algebraic limb proof of the 32-bit 16-bit-limb mul64 algorithm used by WGSL & Luau mul_cmp
+    #     (avoids 64-bit SAT multiplier bit-blasting timeout while proving exactness + zero u32 limb overflow over ALL 2^64 pairs!)
+    import z3
+    s64 = z3.Solver()
+    s64.set("timeout", 10000)
+    a0, a1, b0, b1 = z3.Int("a0"), z3.Int("a1"), z3.Int("b0"), z3.Int("b1")
+    p0_hi, p0_lo, m1_hi, m1_lo, m2_hi, m2_lo = z3.Ints("p0_hi p0_lo m1_hi m1_lo m2_hi m2_lo")
+    for limb in (a0, a1, b0, b1, p0_lo, m1_lo, m2_lo):
+        s64.add(limb >= 0, limb <= 65535)
+    for qh in (p0_hi, m1_hi, m2_hi):
+        s64.add(qh >= 0, qh <= 65535)
+    ua, ub = 65536 * a1 + a0, 65536 * b1 + b0
+    sa = z3.If(a1 >= 32768, ua - 4294967296, ua)
+    sb = z3.If(b1 >= 32768, ub - 4294967296, ub)
+    p0 = a0 * b0
+    s64.add(p0 == 65536 * p0_hi + p0_lo)
+    m1 = a1 * b0 + p0_hi
+    s64.add(m1 == 65536 * m1_hi + m1_lo)
+    m2 = a0 * b1 + m1_lo
+    s64.add(m2 == 65536 * m2_hi + m2_lo)
+    lo_u = 65536 * m2_lo + p0_lo
+    hi_s = (
+        a1 * b1 + m1_hi + m2_hi
+        - z3.If(a1 >= 32768, ub, 0)
+        - z3.If(b1 >= 32768, ua, 0)
+        + z3.If(z3.And(a1 >= 32768, b1 >= 32768), 4294967296, 0)
+    )
+    s64.add(z3.Or(m1 > 4294967295, m2 > 4294967295, hi_s < -2147483648, hi_s > 2147483647, hi_s * 4294967296 + lo_u != sa * sb))
+    assert s64.check() == z3.unsat, "WGSL/Luau 16-bit-limb mul64 Z3 2^64 proof failed!"
+    hints["wgsl_luau_mul64_limb_z3_2pow64"] = "UNSAT"
 
     # 5. parity vs the real HILLS compiler (.wasm) via hills_bridge
     import hills_bridge as hb

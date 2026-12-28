@@ -6,7 +6,7 @@ You write ONE Python function that HILLS checks and compiles to 9 targets with b
 1. Exactly one `def name(a: int, b: int) -> int:`; integers only, return one int.
 2. Allowed: `=`, `+=` etc., `if/elif/else`, `for i in range(N)` or `range(A, B)` with literal numbers (at most 64 iterations), `return`.
 3. Operators: `+ - * // % << >> & | ^`, comparisons, `and`/`or`/`not` between comparisons, `x if c else y`.
-4. Calls: `min max abs clamp(x, lo, hi) qmul16(a, b) sadd32(a, b)` only.
+4. Calls: `min max abs clamp(x, lo, hi) qmul16(a, b) sadd32(a, b) ssub32(a, b) smul32(a, b) mul_cmp(a, b, c, d)` only. (`sadd32/ssub32/smul32` saturate at 32-bit bounds without overflow; `mul_cmp` compares `a*b` vs `c*d` in exact 64-bit, returning `1`, `-1` or `0`.)
 5. Not allowed: floats, `/`, `**`, `while`, imports, strings, lists, dicts, recursion, `print`, other functions, `return` inside a loop.
 6. Names: no leading `_`; avoid C/Rust keywords (`int`, `let`, `fn`, `match`, `loop`, `type`...).
 7. 32-bit signed ints. Any `+ - * <<` overflow is reported as an error.

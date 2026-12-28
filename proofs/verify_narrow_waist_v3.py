@@ -132,12 +132,21 @@ def z3_eval_expr(node: dict, env: dict[str, z3.BitVecRef], mem: z3.ArrayRef, mas
             return z3.Select(mem, masked)
         if fn == "qmul16":
             return z3.Extract(47, 16, z3.SignExt(32, args[0]) * z3.SignExt(32, args[1]))
-        if fn == "sadd32":
-            s64 = z3.SignExt(32, args[0]) + z3.SignExt(32, args[1])
+        if fn in ("sadd32", "ssub32", "smul32"):
+            a64, b64 = z3.SignExt(32, args[0]), z3.SignExt(32, args[1])
+            s64 = (a64 + b64) if fn == "sadd32" else ((a64 - b64) if fn == "ssub32" else (a64 * b64))
             hi64 = z3.BitVecVal(2147483647, 64)
             lo64 = z3.BitVecVal(-2147483648 & 0xFFFFFFFFFFFFFFFF, 64)
             c1 = z3.If(s64 > hi64, hi64, z3.If(s64 < lo64, lo64, s64))
             return z3.Extract(31, 0, c1)
+        if fn == "mul_cmp":
+            l64 = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
+            r64 = z3.SignExt(32, args[2]) * z3.SignExt(32, args[3])
+            return z3.If(l64 > r64, z3.BitVecVal(1, 32), z3.If(l64 < r64, z3.BitVecVal(-1, 32), z3.BitVecVal(0, 32)))
+        if fn == "abs":
+            imin = z3.BitVecVal(-2147483648 & 0xFFFFFFFF, 32)
+            imax = z3.BitVecVal(2147483647, 32)
+            return z3.If(args[0] == imin, imax, z3.If(args[0] < z3.BitVecVal(0, 32), -args[0], args[0]))
         if fn == "clamp":
             x, lo, hi = args
             t1 = z3.If(x < lo, lo, x)

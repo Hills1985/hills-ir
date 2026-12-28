@@ -322,7 +322,7 @@ function alphaNormalizeIr(ir) {
     }
     if (e.op === "call") {
       const normArgs = e.args.map(normExpr);
-      if (e.fn === "sadd32" && normArgs.length === 2) {
+      if ((e.fn === "sadd32" || e.fn === "smul32") && normArgs.length === 2) {
         const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
         const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
         if (ka > kb) normArgs.reverse();
@@ -553,6 +553,9 @@ export function emitJs(ir) {
       if (e.fn === "mem_load") return `(__mem[(${args[0]}) & ${mask}] | 0)`;
       if (e.fn === "qmul16") return `__qmul16(${args[0]}, ${args[1]})`;
       if (e.fn === "sadd32") return `__sadd32(${args[0]}, ${args[1]})`;
+      if (e.fn === "ssub32") return `__ssub32(${args[0]}, ${args[1]})`;
+      if (e.fn === "smul32") return `__smul32(${args[0]}, ${args[1]})`;
+      if (e.fn === "mul_cmp") return `__mul_cmp(${args[0]}, ${args[1]}, ${args[2]}, ${args[3]})`;
       if (e.fn === "clamp") return `__clamp(${args[0]}, ${args[1]}, ${args[2]})`;
       if (e.fn === "ct_select") return `(${args[0]} !== 0 ? ${args[1]} : ${args[2]})`;
       if (e.fn === "tdot8") return `__tdot8(${args[0]}, ${args[1]}, ${args[2]})`;
@@ -588,6 +591,9 @@ export function emitJs(ir) {
     `const __srem = (a, b) => { a|=0; b|=0; if (b===0 || (a===-2147483648 && b===-1)) return 0; return (a%b)|0; };`,
     `const __qmul16 = (a, b) => Number((BigInt(a|0) * BigInt(b|0)) >> 16n) | 0;`,
     `const __sadd32 = (a, b) => { const s = BigInt(a|0) + BigInt(b|0); return s > 2147483647n ? 2147483647 : (s < -2147483648n ? -2147483648 : Number(s)|0); };`,
+    `const __ssub32 = (a, b) => { const s = BigInt(a|0) - BigInt(b|0); return s > 2147483647n ? 2147483647 : (s < -2147483648n ? -2147483648 : Number(s)|0); };`,
+    `const __smul32 = (a, b) => { const p = BigInt(a|0) * BigInt(b|0); return p > 2147483647n ? 2147483647 : (p < -2147483648n ? -2147483648 : Number(p)|0); };`,
+    `const __mul_cmp = (a, b, c, d) => { const l = BigInt(a|0) * BigInt(b|0), r = BigInt(c|0) * BigInt(d|0); return l > r ? 1 : (l < r ? -1 : 0); };`,
     `const __clamp = (x, lo, hi) => { x|=0; lo|=0; hi|=0; return x < lo ? lo : (x > hi ? hi : x); };`,
     `const __abs32 = (x) => { x|=0; return x === -2147483648 ? 2147483647 : (x < 0 ? (-x)|0 : x); };`,
     `const __tdot8 = (m, lo, hi) => {`,
@@ -674,6 +680,15 @@ export function emitPython(ir) {
     `def _sadd32(a: int, b: int) -> int:`,
     `    s = _i32(a) + _i32(b)`,
     `    return 2147483647 if s > 2147483647 else (-2147483648 if s < -2147483648 else s)`,
+    `def _ssub32(a: int, b: int) -> int:`,
+    `    s = _i32(a) - _i32(b)`,
+    `    return 2147483647 if s > 2147483647 else (-2147483648 if s < -2147483648 else s)`,
+    `def _smul32(a: int, b: int) -> int:`,
+    `    p = _i32(a) * _i32(b)`,
+    `    return 2147483647 if p > 2147483647 else (-2147483648 if p < -2147483648 else p)`,
+    `def _mul_cmp(a: int, b: int, c: int, d: int) -> int:`,
+    `    l, r = _i32(a) * _i32(b), _i32(c) * _i32(d)`,
+    `    return 1 if l > r else (-1 if l < r else 0)`,
     `def _clamp(x: int, lo: int, hi: int) -> int:`,
     `    x, lo, hi = _i32(x), _i32(lo), _i32(hi)`,
     `    return lo if x < lo else (hi if x > hi else x)`,
@@ -751,6 +766,9 @@ export function emitCSharp(ir, className = "HillsKernel") {
     `  private static int _Srem(int a, int b) { if (b == 0 || (a == int.MinValue && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return unchecked((int)(((long)a * (long)b) >> 16)); }`,
     `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
+    `  private static int _ssub32(int a, int b) { long s = (long)a - (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
+    `  private static int _smul32(int a, int b) { long p = (long)a * (long)b; return p > int.MaxValue ? int.MaxValue : (p < int.MinValue ? int.MinValue : (int)p); }`,
+    `  private static int _mul_cmp(int a, int b, int c, int d) { long l = (long)a * (long)b, r = (long)c * (long)d; return l > r ? 1 : (l < r ? -1 : 0); }`,
     `  private static int _clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `  private static int _ct_select(int c, int t, int f) { return c != 0 ? t : f; }`,
     `  private static int _abs(int x) { return x == int.MinValue ? int.MaxValue : (x < 0 ? -x : x); }`,
@@ -829,6 +847,9 @@ export function emitC99(ir) {
     `static inline int32_t hills_srem(int32_t a, int32_t b) { if (b == 0 || (a == (-2147483647 - 1) && b == -1)) return 0; return a % b; }`,
     `static inline int32_t hills_qmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return (int32_t)(p < 0 ? ~((~(uint64_t)p) >> 16) : ((uint64_t)p >> 16)); }`,
     `static inline int32_t hills_sadd32(int32_t a, int32_t b) { int64_t s = (int64_t)a + (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
+    `static inline int32_t hills_ssub32(int32_t a, int32_t b) { int64_t s = (int64_t)a - (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
+    `static inline int32_t hills_smul32(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return p > 2147483647LL ? 2147483647 : (p < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)p); }`,
+    `static inline int32_t hills_mul_cmp(int32_t a, int32_t b, int32_t c, int32_t d) { int64_t l = (int64_t)a * (int64_t)b, r = (int64_t)c * (int64_t)d; return l > r ? 1 : (l < r ? -1 : 0); }`,
     `static inline int32_t hills_clamp(int32_t x, int32_t lo, int32_t hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `static inline int32_t hills_ct_select(int32_t c, int32_t t, int32_t f) { return c != 0 ? t : f; }`,
     `static inline int32_t hills_abs(int32_t x) { return x == (-2147483647 - 1) ? 2147483647 : (x < 0 ? -x : x); }`,
@@ -907,6 +928,9 @@ export function emitRust(ir) {
     `#[inline] fn hills_srem(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_rem(b) } }`,
     `#[inline] fn hills_qmul16(a: i32, b: i32) -> i32 { (((a as i64) * (b as i64)) >> 16) as i32 }`,
     `#[inline] fn hills_sadd32(a: i32, b: i32) -> i32 { a.saturating_add(b) }`,
+    `#[inline] fn hills_ssub32(a: i32, b: i32) -> i32 { a.saturating_sub(b) }`,
+    `#[inline] fn hills_smul32(a: i32, b: i32) -> i32 { a.saturating_mul(b) }`,
+    `#[inline] fn hills_mul_cmp(a: i32, b: i32, c: i32, d: i32) -> i32 { let l = (a as i64) * (b as i64); let r = (c as i64) * (d as i64); if l > r { 1 } else if l < r { -1 } else { 0 } }`,
     `#[inline] fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { if x < lo { lo } else if x > hi { hi } else { x } }`,
     `#[inline] fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { if c != 0 { t } else { f } }`,
     `#[inline] fn hills_abs(x: i32) -> i32 { if x == i32::MIN { i32::MAX } else { x.abs() } }`,
@@ -980,6 +1004,11 @@ export function emitWgsl(ir) {
     `// Generated by HILLS v3.0 Narrow-Waist Compiler (WebGPU WGSL Target)`,
     `fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { return min(max(x, lo), hi); }`,
     `fn hills_sadd32(a: i32, b: i32) -> i32 { let s = i32(u32(a) + u32(b)); let ov = ((~(a ^ b)) & (a ^ s)) < 0; return select(s, select(2147483647, -2147483648, a < 0), ov); }`,
+    `fn hills_ssub32(a: i32, b: i32) -> i32 { let d = i32(u32(a) - u32(b)); let ov = ((a ^ b) & (a ^ d)) < 0; return select(d, select(2147483647, -2147483648, a < 0), ov); }`,
+    `fn hills_smul32(a: i32, b: i32) -> i32 { if (a == 0 || b == 0) { return 0; } let imin = -2147483647 - 1; if (a == imin || b == imin) { let o = select(a, b, a == imin); if (o == 1) { return imin; } return select(imin, 2147483647, o < 0); } let ua = select(a, -a, a < 0); let ub = select(b, -b, b < 0); if (ua > 2147483647 / ub) { return select(2147483647, imin, (a < 0) != (b < 0)); } return i32(u32(a) * u32(b)); }`,
+    `fn hills_mul64_hi(a: i32, b: i32) -> i32 { let ua = u32(a); let ub = u32(b); let p0 = (ua & 65535u) * (ub & 65535u); let m1 = (ua >> 16u) * (ub & 65535u) + (p0 >> 16u); let m2 = (ua & 65535u) * (ub >> 16u) + (m1 & 65535u); var hi = (ua >> 16u) * (ub >> 16u) + (m1 >> 16u) + (m2 >> 16u); if (a < 0) { hi = hi - ub; } if (b < 0) { hi = hi - ua; } return i32(hi); }`,
+    `fn hills_mul64_lo(a: i32, b: i32) -> u32 { let ua = u32(a); let ub = u32(b); let p0 = (ua & 65535u) * (ub & 65535u); let m1 = (ua >> 16u) * (ub & 65535u) + (p0 >> 16u); let m2 = (ua & 65535u) * (ub >> 16u) + (m1 & 65535u); return ((m2 & 65535u) << 16u) | (p0 & 65535u); }`,
+    `fn hills_mul_cmp(a: i32, b: i32, c: i32, d: i32) -> i32 { let hl = hills_mul64_hi(a, b); let hr = hills_mul64_hi(c, d); if (hl != hr) { return select(-1, 1, hl > hr); } let ll = hills_mul64_lo(a, b); let lr = hills_mul64_lo(c, d); if (ll != lr) { return select(-1, 1, ll > lr); } return 0; }`,
     `fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { return select(f, t, c != 0); }`,
     `fn hills_abs(x: i32) -> i32 { return select(select(x, -x, x < 0), 2147483647, x == (-2147483647 - 1)); }`,
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
@@ -1063,11 +1092,15 @@ export function emitLuau(ir) {
     `local function _i32(x: number): number local u = bit32.band(x, 0xFFFFFFFF) return if u >= 0x80000000 then u - 0x100000000 else u end`,
     `local function _clamp(x: number, lo: number, hi: number): number return if x < lo then lo elseif x > hi then hi else x end`,
     `local function _sadd32(a: number, b: number): number local s = a + b return if s > 2147483647 then 2147483647 elseif s < -2147483648 then -2147483648 else s end`,
+    `local function _ssub32(a: number, b: number): number local s = a - b return if s > 2147483647 then 2147483647 elseif s < -2147483648 then -2147483648 else s end`,
     `local function _ct_select(c: number, t: number, f: number): number return if c ~= 0 then t else f end`,
     `local function _imul(a: number, b: number): number local ua, ub = bit32.band(a, 0xFFFFFFFF), bit32.band(b, 0xFFFFFFFF) local al, ah, bl, bh = bit32.band(ua, 0xFFFF), bit32.rshift(ua, 16), bit32.band(ub, 0xFFFF), bit32.rshift(ub, 16) return _i32(bit32.lshift(bit32.band(ah * bl + al * bh, 0xFFFF), 16) + al * bl) end`,
     `local function _sdiv(a: number, b: number): number if b == 0 then return 0 end if a == -2147483648 and b == -1 then return -2147483648 end local q = a / b return if q < 0 then math.ceil(q) else math.floor(q) end`,
     `local function _srem(a: number, b: number): number if b == 0 or (a == -2147483648 and b == -1) then return 0 end return _i32(a - _sdiv(a, b) * b) end`,
     `local function _abs(x: number): number return if x == -2147483648 then 2147483647 elseif x < 0 then -x else x end`,
+    `local function _smul32(a: number, b: number): number local p = a * b return if p > 2147483647 then 2147483647 elseif p < -2147483648 then -2147483648 else _imul(a, b) end`,
+    `local function _mul64(a: number, b: number): (number, number) local ua, ub = bit32.band(a, 0xFFFFFFFF), bit32.band(b, 0xFFFFFFFF) local a0, a1, b0, b1 = bit32.band(ua, 0xFFFF), bit32.rshift(ua, 16), bit32.band(ub, 0xFFFF), bit32.rshift(ub, 16) local p0 = a0 * b0 local m1 = a1 * b0 + math.floor(p0 / 65536) local m2 = a0 * b1 + (m1 % 65536) local lo = (m2 % 65536) * 65536 + (p0 % 65536) local hi = (a1 * b1 + math.floor(m1 / 65536) + math.floor(m2 / 65536) - (if a < 0 then ub else 0) - (if b < 0 then ua else 0)) % 4294967296 return _i32(hi), lo end`,
+    `local function _mul_cmp(a: number, b: number, c: number, d: number): number local hl, ll = _mul64(a, b) local hr, lr = _mul64(c, d) return if hl ~= hr then (if hl > hr then 1 else -1) elseif ll ~= lr then (if ll > lr then 1 else -1) else 0 end`,
     `local function _qmul16(a: number, b: number): number return _i32(math.floor((a * b) / 65536)) end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
     `  local _mem = table.create(${ir.mem_words || DEFAULT_MEM_WORDS}, 0)`,
@@ -1132,6 +1165,25 @@ export function emitVerilog2005(ir) {
         decls.push(`  wire signed [31:0] __sa${id}_a = ${args[0]}, __sa${id}_b = ${args[1]};`);
         decls.push(`  wire signed [32:0] __sa${id}_s = $signed({__sa${id}_a[31], __sa${id}_a}) + $signed({__sa${id}_b[31], __sa${id}_b});`);
         return newWire(`(__sa${id}_s > 33'sd2147483647) ? 32'sd2147483647 : ((__sa${id}_s < -33'sd2147483648) ? -32'sd2147483648 : __sa${id}_s[31:0])`);
+      }
+      if (e.fn === "ssub32") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __ss${id}_a = ${args[0]}, __ss${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [32:0] __ss${id}_s = $signed({__ss${id}_a[31], __ss${id}_a}) - $signed({__ss${id}_b[31], __ss${id}_b});`);
+        return newWire(`(__ss${id}_s > 33'sd2147483647) ? 32'sd2147483647 : ((__ss${id}_s < -33'sd2147483648) ? -32'sd2147483648 : __ss${id}_s[31:0])`);
+      }
+      if (e.fn === "smul32") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __sm${id}_a = ${args[0]}, __sm${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [63:0] __sm${id}_p = $signed({{32{__sm${id}_a[31]}}, __sm${id}_a}) * $signed({{32{__sm${id}_b[31]}}, __sm${id}_b});`);
+        return newWire(`(__sm${id}_p > 64'sd2147483647) ? 32'sd2147483647 : ((__sm${id}_p < -64'sd2147483648) ? -32'sd2147483648 : __sm${id}_p[31:0])`);
+      }
+      if (e.fn === "mul_cmp") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __mc${id}_a = ${args[0]}, __mc${id}_b = ${args[1]}, __mc${id}_c = ${args[2]}, __mc${id}_d = ${args[3]};`);
+        decls.push(`  wire signed [63:0] __mc${id}_l = $signed({{32{__mc${id}_a[31]}}, __mc${id}_a}) * $signed({{32{__mc${id}_b[31]}}, __mc${id}_b});`);
+        decls.push(`  wire signed [63:0] __mc${id}_r = $signed({{32{__mc${id}_c[31]}}, __mc${id}_c}) * $signed({{32{__mc${id}_d[31]}}, __mc${id}_d});`);
+        return newWire(`(__mc${id}_l > __mc${id}_r) ? 32'sd1 : ((__mc${id}_l < __mc${id}_r) ? -32'sd1 : 32'sd0)`);
       }
       if (e.fn === "clamp") {
         const id = uid++;
@@ -1333,22 +1385,33 @@ export function emitWasmBinary(ir) {
         code.push(0x20, ...uleb(LX), 0x41, ...sleb32(INT_MIN), 0x46, 0x1b);
         return;
       }
-      if (e.fn === "sadd32") {
-        // 64-bit signed intermediate addition clamped to [-2147483648, 2147483647]
+      if (e.fn === "sadd32" || e.fn === "ssub32" || e.fn === "smul32") {
+        // 64-bit signed intermediate op clamped to [-2147483648, 2147483647]
+        const op64 = e.fn === "sadd32" ? 0x7c : (e.fn === "ssub32" ? 0x7d : 0x7e);
+        const op32 = e.fn === "sadd32" ? 0x6a : (e.fn === "ssub32" ? 0x6b : 0x6c);
         const L_X = tmp(), L_B = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
         emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
-        // if (i64(L_X) + i64(L_B) > 2147483647n) -> 2147483647
-        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, 0x7c, 0x42, ...sleb64Big(2147483647n), 0x55); // i64.gt_s
-        code.push(0x04, 0x7f); // if (result i32)
-        code.push(0x41, ...sleb32(2147483647));
-        code.push(0x05); // else
-        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, 0x7c, 0x42, ...sleb64Big(-2147483648n), 0x53); // i64.lt_s
-        code.push(0x04, 0x7f); // if (result i32)
-        code.push(0x41, ...sleb32(-2147483648));
-        code.push(0x05); // else
-        code.push(0x20, ...uleb(L_X), 0x20, ...uleb(L_B), 0x6a); // exact wrapping i32.add safe within bounds
-        code.push(0x0b, 0x0b); // end inner if, end outer if
+        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, op64, 0x42, ...sleb64Big(2147483647n), 0x55);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05);
+        code.push(0x20, ...uleb(L_X), 0xac, 0x20, ...uleb(L_B), 0xac, op64, 0x42, ...sleb64Big(-2147483648n), 0x53);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-2147483648), 0x05);
+        code.push(0x20, ...uleb(L_X), 0x20, ...uleb(L_B), op32);
+        code.push(0x0b, 0x0b);
+        return;
+      }
+      if (e.fn === "mul_cmp") {
+        const LA = tmp(), LB = tmp(), LC = tmp(), LD = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        emitE(e.args[2]); code.push(0x21, ...uleb(LC));
+        emitE(e.args[3]); code.push(0x21, ...uleb(LD));
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e);
+        code.push(0x20, ...uleb(LC), 0xac, 0x20, ...uleb(LD), 0xac, 0x7e, 0x55); // l > r
+        code.push(0x04, 0x7f, 0x41, ...sleb32(1), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e);
+        code.push(0x20, ...uleb(LC), 0xac, 0x20, ...uleb(LD), 0xac, 0x7e, 0x53); // l < r
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-1), 0x05, 0x41, 0x00, 0x0b, 0x0b);
         return;
       }
       if (e.fn === "clamp") {

@@ -23,7 +23,7 @@ import random
 import sys
 from typing import Any
 
-PORTABLE_VERSION = "5.1.0"
+PORTABLE_VERSION = "5.2.0"
 I32_MIN, I32_MAX = -(2**31), 2**31 - 1
 MAX_LOOP_TRIP = 64
 EXHAUSTIVE_LIMIT = 200_000
@@ -34,7 +34,7 @@ try:  # dev mode: separate module; bundled mode: injected by tools/build_portabl
 except ImportError:  # pragma: no cover
     _ops = None
 
-_ALLOWED_CALLS = {"min", "max", "abs", "clamp", "qmul16", "sadd32", "ct_select"}
+_ALLOWED_CALLS = {"min", "max", "abs", "clamp", "qmul16", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select"}
 _RESERVED = {
     "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
     "extern", "float", "for", "goto", "if", "inline", "int", "long", "register", "restrict", "return",
@@ -96,6 +96,21 @@ def _clamp(x: int, lo: int, hi: int) -> int:
 def _sadd32(a: int, b: int) -> int:
     s = a + b
     return I32_MAX if s > I32_MAX else (I32_MIN if s < I32_MIN else s)
+
+
+def _ssub32(a: int, b: int) -> int:
+    s = a - b
+    return I32_MAX if s > I32_MAX else (I32_MIN if s < I32_MIN else s)
+
+
+def _smul32(a: int, b: int) -> int:
+    p = a * b
+    return I32_MAX if p > I32_MAX else (I32_MIN if p < I32_MIN else p)
+
+
+def _mul_cmp(a: int, b: int, c: int, d: int) -> int:
+    l, r = a * b, c * d
+    return 1 if l > r else (-1 if l < r else 0)
 
 
 def _abs(x: int) -> int:
@@ -423,7 +438,8 @@ class _Lower:
             if f not in _ALLOWED_CALLS:
                 self.err("E_UNSUPPORTED_CALL", n, f"'{f}' is not available", f"Allowed: {', '.join(sorted(_ALLOWED_CALLS))}.")
                 return ("c", 0)
-            arity = {"min": 2, "max": 2, "abs": 1, "clamp": 3, "qmul16": 2, "sadd32": 2, "ct_select": 3}[f]
+            arity = {"min": 2, "max": 2, "abs": 1, "clamp": 3, "qmul16": 2,
+                     "sadd32": 2, "ssub32": 2, "smul32": 2, "mul_cmp": 4, "ct_select": 3}[f]
             if len(n.args) != arity:
                 self.err("E_UNSUPPORTED_CALL", n, f"{f} takes exactly {arity} arguments", f"Call {f} with {arity} arguments (nest for more).")
                 return ("c", 0)
@@ -556,9 +572,18 @@ def _eval(e: Any, env: dict, track: bool) -> int:
     if f == "abs":
         return _abs(args[0])
     if f == "qmul16":
-        return _qmul16(*args)
+        raw = (args[0] * args[1]) >> 16
+        if track and (raw < I32_MIN or raw > I32_MAX):
+            raise _Overflow(e[3], "qmul16", raw)
+        return _w(raw)
     if f == "sadd32":
         return _sadd32(*args)
+    if f == "ssub32":
+        return _ssub32(*args)
+    if f == "smul32":
+        return _smul32(*args)
+    if f == "mul_cmp":
+        return _mul_cmp(*args)
     raise ValueError(f"unknown call {f}")
 
 
@@ -606,8 +631,10 @@ def _violation(ir: dict, args: list[int]) -> dict | None:
 def _fix_hint(v: dict, ir: dict) -> str:
     args = ", ".join(f"{k} = {val}" for k, val in v["args"].items())
     if v["kind"] == "overflow":
+        sat_tip = {"+": "sadd32(a, b)", "-": "ssub32(a, b)", "*": "smul32(a, b) or mul_cmp(a, b, c, d)"}.get(v["op"], "")
+        sat_clause = f" use {sat_tip} if saturation/64-bit comparison is wanted," if sat_tip else ""
         base = (f"When {args}: the '{v['op']}' on line {v['line']} gives {v['exact_value']}, which does not fit in 32-bit int "
-                f"(it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, "
+                f"(it would silently wrap to a wrong value). Fix: limit inputs with @requires(...),{sat_clause} clamp intermediate values, "
                 f"or add @allow_wrap only if wrapping is intended (e.g. hashing).")
         if v["op"] == "<<":
             base += (" Note: if the spec asks for a signed 32-bit / two's-complement result (checksums, hashes, packing bits "
@@ -715,10 +742,20 @@ def _z3_check(ir: dict, timeout_ms: int = 10_000) -> tuple[str, dict | None]:
             return z3.If(x == MINV, MAXV, z3.If(x < 0, -x, x))
         if f == "qmul16":
             p = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
-            return z3.Extract(31, 0, p >> 16)
-        if f == "sadd32":
-            s = z3.SignExt(1, args[0]) + z3.SignExt(1, args[1])
+            q64 = p >> 16
+            overflows.append(z3.And(pc, z3.Or(q64 < z3.BitVecVal(I32_MIN, 64), q64 > z3.BitVecVal(I32_MAX, 64))))
+            return z3.Extract(31, 0, q64)
+        if f in ("sadd32", "ssub32"):
+            s = (z3.SignExt(1, args[0]) + z3.SignExt(1, args[1])) if f == "sadd32" else (z3.SignExt(1, args[0]) - z3.SignExt(1, args[1]))
             return z3.If(s > z3.SignExt(1, MAXV), MAXV, z3.If(s < z3.SignExt(1, MINV), MINV, z3.Extract(31, 0, s)))
+        if f == "smul32":
+            p64 = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
+            hi64, lo64 = z3.BitVecVal(I32_MAX, 64), z3.BitVecVal(I32_MIN, 64)
+            return z3.If(p64 > hi64, MAXV, z3.If(p64 < lo64, MINV, z3.Extract(31, 0, p64)))
+        if f == "mul_cmp":
+            l64 = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
+            r64 = z3.SignExt(32, args[2]) * z3.SignExt(32, args[3])
+            return z3.If(l64 > r64, BV(1), z3.If(l64 < r64, BV(-1), BV(0)))
         raise ValueError(f)
 
     def ex(stmts, env, pc):

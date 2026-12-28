@@ -11,7 +11,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 35.9
+      "ms": 34.3
     },
     "optimus_torque_guard_2pow128_bmc": {
       "termination_guaranteed": true,
@@ -19,14 +19,14 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 18.7
+      "ms": 18.0
     },
     "tmr_any_32bit_seu_fault_masking": {
       "status": "UNSAT",
       "counterexamples": 0,
-      "time_ms": 24.61
+      "time_ms": 17.73
     }
   },
   "generated_colab_notebook": "HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb",
-  "report_sha256_16": "0f7d59f60586f3f5"
+  "report_sha256_16": "d7bdff7c1803c5d4"
 }

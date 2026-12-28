@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 53281,
-    "sha256": "b6cb7c1aa4e611d53f3d2584c04f3d488e89ec0da15b9fd1d0139c994e1a63cc",
+    "bytes": 55001,
+    "sha256": "a09f8ada2525f05c4024f2dac2841e00ab9fa6346ad0d898e49e40ce6e7f16da",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -69,7 +69,7 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 64356352, b = 0: the '*' on line 3 gives 64356352000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = 64356352, b = 0: the '*' on line 3 gives 64356352000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
       "ok": true
     },
     {
@@ -131,12 +131,23 @@
       "bundle_stdlib_only_rc": 0,
       "fix_message": "Make sure the function always ends with return <int expression>.",
       "ok": true
+    },
+    {
+      "id": "qmul16_overflow",
+      "expected": "overflow",
+      "got": "overflow",
+      "repaired_status_z3": "PROVEN",
+      "repaired_status_no_z3": "TESTED",
+      "bundle_stdlib_only_rc": 0,
+      "fix_message": "When a = 1065352935, b = 536914145: the 'qmul16' on line 3 gives 8728074038982, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "ok": true
     }
   ],
-  "z3_vs_no_z3_agreement": "12/12",
+  "z3_vs_no_z3_agreement": "13/13",
   "targeted_hints": {
     "t20_wrap_intent_hint": true,
-    "t08_floor_shift_hint": true
+    "t08_floor_shift_hint": true,
+    "wgsl_luau_mul64_limb_z3_2pow64": "UNSAT"
   },
   "parity_vs_real_hills_compiler": [
     {
@@ -198,6 +209,16 @@
       "kernel": "isqrt_floor",
       "cases": 1504,
       "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "sat_arith",
+      "cases": 1549,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
+    },
+    {
+      "kernel": "cmp_frac_full32",
+      "cases": 3901,
+      "interpreter_vs_wasm_vs_compiled_python_mismatches": 0
     }
   ],
   "hlp_in_stdlib_bundle": {
@@ -212,9 +233,9 @@
     "tampered_rejected": true
   },
   "prompt_card": {
-    "chars": 1959,
-    "estimated_tokens_chars_div_4": 490
+    "chars": 2153,
+    "estimated_tokens_chars_div_4": 538
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "b63aa0733fb182d0b9a2709db8c0c5b29e7add66517641e36ffbcf94b46a4e6a"
+  "report_sha256": "b686739ad9ac8fe9468f043695ac10c9b7ec6a1ed05514021aac41b85e7aad72"
 }
