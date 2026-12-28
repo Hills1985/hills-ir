@@ -25,13 +25,26 @@ jobs:
       - name: Install Z3, YoWASP Yosys, GCC, Rust & Icarus Verilog
         run: |
           python -m pip install --upgrade pip z3-solver yowasp-yosys
-          sudo apt-get update && sudo apt-get install -y gcc iverilog
+          sudo apt-get update && sudo apt-get install -y gcc rustc iverilog
 
-      - name: Run Z3 Bit-Vector Proofs, 6-Operator Cross-Runtime Lockstep & Yosys SAT Equivalence
+      - name: Run HILLS v1.0 & v2.0 Narrow-Waist Z3 Proofs, 8-Target Lockstep & Yosys SAT
         run: |
           python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys)" --compact
+          python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
 
-      - name: Run Icarus Verilog Simulation Check on HILLS Zero-Gated tdot8 RTL
+      - name: Compile & Execute Generated C99 (gcc), Safe Rust (rustc) & Verilog-2005 (iverilog)
         run: |
-          node -e 'import("./src/hills_core.mjs").then(m=>process.stdout.write(m.emitTdot8ZeroGatedVerilog("hills_tdot8_zg")))' > /tmp/hills_tdot8_zg.v
-          iverilog -g2005 -o /tmp/tdot8.vvp /tmp/hills_tdot8_zg.v
+          node -e '
+            import("./src/hills_narrow_waist.mjs").then(m => {
+              const fs = require("node:fs");
+              const src = "@ensures(-32768, 32767)\nkernel reflex_control(p: i32, v: i32, lo: i32, hi: i32) -> i32 { let kp: i32 = qmul16(p, -26214); let ai: i32 = (tdot8(13641, lo, hi) << 4); return clamp((kp + ai), -32768, 32767); }";
+              const b = m.compileNarrowWaistAll8(src);
+              fs.writeFileSync("/tmp/hc.c", b.targets.c99 + "\n#include <stdio.h>\nint main(){printf(\"%d\\n\", reflex_control(65536,0,169108475,217587277));return 0;}\n");
+              fs.writeFileSync("/tmp/hr.rs", b.targets.rust + "\nfn main(){println!(\"{}\", reflex_control(65536,0,169108475,217587277));}\n");
+              fs.writeFileSync("/tmp/hv.v", b.targets.verilog2005);
+            });
+          '
+          gcc -O2 -Wall -Werror /tmp/hc.c -o /tmp/hc_bin
+          rustc -O /tmp/hr.rs -o /tmp/hr_bin
+          test "$(/tmp/hc_bin)" = "$(/tmp/hr_bin)"
+          iverilog -g2005 -o /tmp/hv.vvp /tmp/hv.v

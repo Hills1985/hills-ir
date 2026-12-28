@@ -1,0 +1,75 @@
+{
+  "hills_version": "2.0.0",
+  "architecture": "Hourglass Narrow-Waist (3 Frontends -> Z3 Proof-Carrying IR -> 8 Backends)",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "all_passed": true,
+  "frontend_convergence": {
+    "dialects": [
+      "python",
+      "typescript",
+      "hills"
+    ],
+    "identical_canonical_sha256": true,
+    "canonical_ir_sha256": "e0155d1b9262e6e69658908c3f00b0cd00c34652cf468d6b9d55635d8ed474ae"
+  },
+  "narrow_waist_z3_proof": {
+    "valid_kernel": {
+      "verified": true,
+      "status": "Z3_UNSAT_PROVEN",
+      "input_space_bits": 128,
+      "ensures": {
+        "min": -32768,
+        "max": 32767
+      },
+      "ms": 38.6
+    },
+    "buggy_kernel_caught": true,
+    "buggy_counterexample_witness": {
+      "pos_q16": -2144224493
+    }
+  },
+  "lower_hourglass_8_targets": {
+    "targets": [
+      "wasm",
+      "js",
+      "python",
+      "c99",
+      "rust",
+      "wgsl",
+      "luau",
+      "verilog2005"
+    ],
+    "wasm_binary_bytes": 624,
+    "rust_forbid_unsafe": true,
+    "yosys_synthesized_cmos_cells": 3786,
+    "wasm_outputs": [
+      -32768,
+      32767,
+      -32768,
+      0,
+      32767
+    ],
+    "js_outputs": [
+      -32768,
+      32767,
+      -32768,
+      0,
+      32767
+    ],
+    "python_outputs": [
+      -32768,
+      32767,
+      -32768,
+      0,
+      32767
+    ],
+    "yosys_silicon_eval_outputs": [
+      -32768,
+      32767,
+      -32768,
+      0,
+      32767
+    ],
+    "max_bit_diff": 0
+  }
+}

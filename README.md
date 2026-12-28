@@ -1,9 +1,19 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v1.0.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v2.0.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
 
-**HILLS** is a deterministic, zero-floating-point-drift intermediate specification and kernel runtime for cross-target simulation and ternary (`{-1, 0, +1}`, BitNet b1.58) neural inference across **JavaScript / WebAssembly**, **Python 3**, **ANSI C99 / Safe Rust**, and **synthesizable Verilog-2005 RTL**.
+**HILLS** is a **Narrow-Waist Proof-Carrying Intermediate Specification** ("書同文": *many surface dialects, one formally verified core*) and deterministic runtime for cross-target simulation and ternary (`{-1, 0, +1}`, BitNet b1.58) neural inference across **W3C WebAssembly (`.wasm`)**, **JavaScript (`.mjs`)**, **Python 3 (`.py`)**, **Portable ANSI C99 (`.c`)**, **`#![forbid(unsafe_code)]` Safe Rust (`.rs`)**, **WebGPU (`.wgsl`)**, **Luau (`.luau`)**, and **synthesizable `II = 1` Verilog-2005 RTL (`.v`)**.
+
+---
+
+## 0. Hourglass Narrow-Waist Architecture (`v2.0.0`)
+
+Instead of forcing every domain to adopt one monolithic surface language, HILLS keeps host OS/UI shells in their native languages while unifying deterministic compute and ternary AI kernels at a formally verified narrow waist:
+
+1. **Upper Hourglass (3 Surface Frontends → 1 Canonical IR SHA-256):** Identical kernels authored in Python, TypeScript/JS, or `.hills` normalize to a bit-identical Canonical HILLS-IR AST (`src/hills_narrow_waist.mjs`).
+2. **Proof-Carrying Narrow Waist (Z3 SMT Gate):** Translates Canonical HILLS-IR into 32/64-bit Z3 bit-vectors to exhaustively prove `@ensures(min, max)` bounds and undefined-behavior freedom before code generation, emitting concrete counterexample witnesses for invalid kernels.
+3. **Lower Hourglass (1 Proven IR → 8 Lossless Targets):** Lowers the verified IR to `.wasm` binary, `.mjs`, `.py`, `.c`, `.rs`, `.wgsl`, `.luau`, and `.v` Verilog-2005 with `max_bit_diff == 0` verified across V8 WebAssembly, JS, Python 3, and Yosys 0.72 CMOS synthesis (`proofs/verify_narrow_waist_v2.py`).
 
 ---
 
@@ -49,10 +59,11 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
 Requirements: Node.js `>= 20`, Python `>= 3.10`, `pip install z3-solver yowasp-yosys`.
 
 ```bash
-python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which python)" --compact
+python proofs/verify_formal_z3_and_yosys.py --yosys-python "$(which yowasp-yosys)" --compact
+python proofs/verify_narrow_waist_v2.py --yosys-python "$(which yowasp-yosys)" --compact
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json) and [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json).
 
 ---
 
