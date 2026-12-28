@@ -1,0 +1,74 @@
+{
+  "hills_version": "3.0.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "all_passed": true,
+  "alpha_canonical_4_frontends": {
+    "dialects": [
+      "python",
+      "typescript",
+      "c99",
+      "hills"
+    ],
+    "different_func_and_var_names_converged": true,
+    "semantic_sha256": "3cfe51a34dd5c256d59d7dfeb33a05f82e05742471989adfbf35427c7d19be3c"
+  },
+  "z3_bounded_model_checking": {
+    "termination_guaranteed": true,
+    "unrolled_loop_iterations": 4,
+    "memory_oob_unsat_proven": true,
+    "ensures_unsat_proven": true,
+    "input_space_bits": 128,
+    "ms": 41.6
+  },
+  "lower_hourglass_9_targets": {
+    "targets": [
+      "wasm",
+      "csharp",
+      "js",
+      "python",
+      "c99",
+      "rust",
+      "wgsl",
+      "luau",
+      "verilog2005"
+    ],
+    "wasm_binary_bytes": 709,
+    "yosys_cmos_cells": 2626,
+    "wasm_outputs": [
+      -32768,
+      -32768,
+      32767,
+      4096,
+      -32768
+    ],
+    "csharp_clr_native_outputs": [
+      -32768,
+      -32768,
+      32767,
+      4096,
+      -32768
+    ],
+    "js_outputs": [
+      -32768,
+      -32768,
+      32767,
+      4096,
+      -32768
+    ],
+    "python_outputs": [
+      -32768,
+      -32768,
+      32767,
+      4096,
+      -32768
+    ],
+    "yosys_silicon_outputs": [
+      -32768,
+      -32768,
+      32767,
+      4096,
+      -32768
+    ],
+    "max_bit_diff": 0
+  }
+}

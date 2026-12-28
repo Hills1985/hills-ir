@@ -10,7 +10,7 @@
       "hills"
     ],
     "identical_canonical_sha256": true,
-    "canonical_ir_sha256": "e0155d1b9262e6e69658908c3f00b0cd00c34652cf468d6b9d55635d8ed474ae"
+    "canonical_ir_sha256": "25e2246af2606edcd9fae634e657c7366f59c22f6e53efc42cc30174a14b48c2"
   },
   "narrow_waist_z3_proof": {
     "valid_kernel": {
@@ -21,7 +21,7 @@
         "min": -32768,
         "max": 32767
       },
-      "ms": 38.6
+      "ms": 38.0
     },
     "buggy_kernel_caught": true,
     "buggy_counterexample_witness": {
@@ -39,7 +39,7 @@
       "luau",
       "verilog2005"
     ],
-    "wasm_binary_bytes": 624,
+    "wasm_binary_bytes": 642,
     "rust_forbid_unsafe": true,
     "yosys_synthesized_cmos_cells": 3786,
     "wasm_outputs": [

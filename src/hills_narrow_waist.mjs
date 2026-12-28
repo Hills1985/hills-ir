@@ -1,47 +1,36 @@
 /**
- * HILLS v2.0 — Hourglass Narrow-Waist Compiler (Many Frontends -> 1 Canonical IR -> 8 Backends)
+ * HILLS v3.0 — Hourglass Narrow-Waist Complete Kernel Compiler
  * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
  * License: MIT
  *
- * Implements the "書同文" (Unified Written Core) Narrow-Waist Architecture:
- *   - Upper Hourglass (3 Surface Dialects -> 1 Canonical HILLS-IR + Deterministic SHA-256):
- *       1. Canonical `.hills` specification (`kernel fn(a: i32) -> i32 { ... }`)
- *       2. Python subset (`def fn(a: int) -> int: ...`)
- *       3. TypeScript / JavaScript subset (`export function fn(a: number): number { ... }`)
- *   - Narrow Waist (Total, UB-Free 32-bit Two's-Complement + Q16.16 + Ternary `tdot8` Semantics):
- *       Every operation has total deterministic semantics (division-by-zero & INT32_MIN/-1 guarded,
- *       shifts masked `& 31`, arithmetic wrapping 32-bit signed, `qmul16`, `clamp`, `ct_select`, `tdot8`).
- *   - Lower Hourglass (1 Canonical IR -> 8 Lossless Target Dialects, `max_bit_diff == 0`):
- *       1. W3C WebAssembly 1.0 Binary (`.wasm`)
- *       2. ES2022 JavaScript (`.mjs`)
- *       3. Python 3 (`.py`)
- *       4. Portable ANSI C99 (`.c` + `.h`)
- *       5. `#![no_std] #![forbid(unsafe_code)]` Safe Rust (`.rs`)
- *       6. WebGPU Compute Shader (`.wgsl`)
- *       7. Roblox `Luau` (`.luau`)
- *       8. Synthesizable Single-Cycle (`II=1`) Verilog-2005 RTL (`.v`)
+ * Major v3.0 Upgrades over v2.0:
+ *   1. Four Surface Frontends -> Single Alpha-Normalized Semantic Narrow-Waist IR:
+ *      - `.hills` specification, Python (`def`), TypeScript/JS (`function`), and ANSI C (`int32_t fn(...)`).
+ *      - Alpha-canonical semantic hashing (`semanticSha256`): even when different authors or AI agents
+ *        use different function names, parameter names, or local variable names, identical algorithms
+ *        produce the EXACT same `semanticSha256` ("語不同音，書同文").
+ *   2. Bounded Loops (`for`), Structured Conditionals (`if / else`), Mutable Locals, and
+ *      Zero-OOB Masked Linear Memory (`mem_load(idx)` / `mem_store(idx, val)` with `MEM_WORDS = 256`).
+ *   3. Nine Lossless Target Backends (`max_bit_diff == 0`):
+ *      - `.wasm` (W3C WebAssembly 1.0 binary with Linear Memory, `block`/`loop`/`br_if`, `if`/`else`)
+ *      - `.cs`   (C# / .NET CLR native compiled target)
+ *      - `.mjs`  (ES2022 JavaScript)
+ *      - `.py`   (Python 3)
+ *      - `.c`    (Portable UB-Free ANSI C99)
+ *      - `.rs`   (`#![no_std] #![forbid(unsafe_code)]` Safe Rust)
+ *      - `.wgsl` (WebGPU Compute Shader)
+ *      - `.luau` (Game Engine Luau)
+ *      - `.v`    (Synthesizable Single-Cycle `II=1` Loop-Unrolled Verilog-2005 RTL)
  */
 import crypto from "node:crypto";
 
-// ---------------------------------------------------------------------------
-// 1. Canonical Narrow-Waist Tokenizer & Expression Parser (Shared by 3 Dialects)
-// ---------------------------------------------------------------------------
-const TOK_RX = /\s*(?:(\/\/[^\n]*|#[^\n]*)|(->>|->|<<|>>>|>>|<=|>=|==|!=|\+|\-|\*|\/|%|\&|\||\^|\(|\)|,|:|;|=|\{|\})|([A-Za-z_][A-Za-z0-9_]*)|(-?\d+))/gy;
+export const HILLS_WAIST_VERSION = "3.0.0";
+export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
+export const MAX_STATIC_LOOP_TRIP = 64;
 
-function tokenizeExpr(src) {
-  const toks = [];
-  TOK_RX.lastIndex = 0;
-  while (TOK_RX.lastIndex < src.length) {
-    const m = TOK_RX.exec(src);
-    if (!m) throw new Error(`HILLS_PARSE_ERR: unexpected token near '${src.slice(TOK_RX.lastIndex, TOK_RX.lastIndex + 24)}'`);
-    if (m[1]) continue;
-    if (m[2]) toks.push({ k: "op", v: m[2] });
-    else if (m[3]) toks.push({ k: "id", v: m[3] });
-    else if (m[4]) toks.push({ k: "num", v: Number(m[4]) | 0 });
-  }
-  return toks;
-}
-
+// ---------------------------------------------------------------------------
+// 1. Expression Tokenizer & Precedence Parser
+// ---------------------------------------------------------------------------
 const PREC = {
   "|": 1, "^": 2, "&": 3,
   "==": 4, "!=": 4, "<": 5, "<=": 5, ">": 5, ">=": 5,
@@ -50,7 +39,20 @@ const PREC = {
   "*": 8, "/": 8, "%": 8,
 };
 
-function parseExprTokens(toks) {
+const COMMUTATIVE_OPS = new Set(["+", "*", "&", "|", "^", "==", "!="]);
+
+export function parseExpr(str) {
+  const s = str.trim();
+  const toks = [];
+  const rx = /\s*(?:(\/\/[^\n]*|#[^\n]*)|(->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|\(|\)|,|:|;|=|\{|\})|([A-Za-z_][A-Za-z0-9_]*)|(-?\d+))/gy;
+  while (rx.lastIndex < s.length) {
+    const m = rx.exec(s);
+    if (!m) throw new Error(`HILLS_EXPR_ERR: near '${s.slice(rx.lastIndex, rx.lastIndex + 24)}'`);
+    if (m[1]) continue;
+    if (m[2]) toks.push({ k: "op", v: m[2] });
+    else if (m[3]) toks.push({ k: "id", v: m[3] });
+    else if (m[4]) toks.push({ k: "num", v: Number(m[4]) | 0 });
+  }
   let pos = 0;
   const peek = () => toks[pos];
   const eat = (v) => {
@@ -59,10 +61,9 @@ function parseExprTokens(toks) {
     pos++;
     return t;
   };
-
   function parsePrimary() {
     const t = peek();
-    if (!t) throw new Error("HILLS_PARSE_ERR: unexpected EOF in expression");
+    if (!t) throw new Error("HILLS_PARSE_ERR: unexpected EOF");
     if (t.k === "op" && t.v === "-") {
       pos++;
       const inner = parsePrimary();
@@ -98,7 +99,6 @@ function parseExprTokens(toks) {
     }
     throw new Error(`HILLS_PARSE_ERR: unexpected token '${t.v}'`);
   }
-
   function parseBinary(minP) {
     let left = parsePrimary();
     while (peek() && peek().k === "op" && PREC[peek().v] >= minP) {
@@ -108,115 +108,338 @@ function parseExprTokens(toks) {
     }
     return left;
   }
-
   const ast = parseBinary(1);
   if (pos !== toks.length) throw new Error(`HILLS_PARSE_ERR: trailing token '${toks[pos].v}'`);
   return ast;
 }
 
-function parseExpr(str) {
-  const s = str.trim();
-  const toks = [];
-  const rx = /\s*(?:(\/\/[^\n]*|#[^\n]*)|(->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|\(|\)|,|:|;|=|\{|\})|([A-Za-z_][A-Za-z0-9_]*)|(-?\d+))/gy;
-  while (rx.lastIndex < s.length) {
-    const m = rx.exec(s);
-    if (!m) throw new Error(`HILLS_EXPR_ERR: near '${s.slice(rx.lastIndex, rx.lastIndex + 24)}'`);
-    if (m[1]) continue;
-    if (m[2]) toks.push({ k: "op", v: m[2] });
-    else if (m[3]) toks.push({ k: "id", v: m[3] });
-    else if (m[4]) toks.push({ k: "num", v: Number(m[4]) | 0 });
+// ---------------------------------------------------------------------------
+// 2. Structured Block Parsers for 4 Surface Dialects (Hills, Python, TS, C99)
+// ---------------------------------------------------------------------------
+function stripLineComments(text, isPython) {
+  return text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((l) => {
+      let s = l.replace(/\/\/.*$/, "");
+      if (isPython) s = s.replace(/#.*$/, "");
+      return s;
+    });
+}
+
+function parseSingleSimpleStmt(line, declaredSet) {
+  const s = line.trim().replace(/;$/, "").trim();
+  if (!s) return null;
+  if (s.startsWith("return ")) {
+    return { type: "return", expr: parseExpr(s.slice(7)) };
   }
-  return parseExprTokens(toks);
+  const ms = s.match(/^mem_store\s*\((.+)\)$/);
+  if (ms) {
+    const callAst = parseExpr(s);
+    if (callAst.op !== "call" || callAst.fn !== "mem_store" || callAst.args.length !== 2) {
+      throw new Error(`HILLS_STMT_ERR: mem_store expects 2 args in '${s}'`);
+    }
+    return { type: "mem_store", idx: callAst.args[0], val: callAst.args[1] };
+  }
+  // C / TS / Hills declaration or assignment: `(let|const|int32_t|int)? name (: type)? = expr`
+  const m = s.match(/^(?:(let|const|int32_t|int)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*[A-Za-z0-9_]+)?\s*=\s*(.+)$/);
+  if (!m) throw new Error(`HILLS_STMT_ERR: unsupported statement '${s}'`);
+  const kw = m[1] || "";
+  const name = m[2];
+  const expr = parseExpr(m[3]);
+  if (kw || !declaredSet.has(name)) {
+    declaredSet.add(name);
+    return { type: "let", name, expr };
+  }
+  return { type: "assign", name, expr };
+}
+
+/** Brace-delimited block parser for `.hills`, TypeScript/JS, and ANSI C99 */
+function parseBraceBody(bodyStr, params) {
+  // Tokenize at statement / brace granularity while keeping headers intact
+  const norm = bodyStr
+    .replace(/\{/g, " {\n")
+    .replace(/\}/g, "\n}\n")
+    .replace(/\}\s*else\s*\{/g, "}\nelse {");
+  const rawLines = [];
+  for (const l of norm.split("\n")) {
+    const t = l.trim();
+    if (!t) continue;
+    if (/^for\s*\(/.test(t) || /^for\s+[A-Za-z_]/.test(t) || /^if\s*[\(\s]/.test(t) || /^else\s*\{$/.test(t) || t === "}") {
+      rawLines.push(t === "}" ? "}" : (/^else\s*\{$/.test(t) ? "else {" : t));
+    } else {
+      for (const part of t.split(";")) {
+        if (part.trim()) rawLines.push(part.trim());
+      }
+    }
+  }
+
+  let idx = 0;
+  const declared = new Set(params);
+
+  function parseBlock(stopAtBrace) {
+    const stmts = [];
+    while (idx < rawLines.length) {
+      const line = rawLines[idx];
+      if (line === "}" || line === "} else {") {
+        if (stopAtBrace) break;
+        throw new Error(`HILLS_BLOCK_ERR: unexpected '${line}'`);
+      }
+      idx++;
+      // Hills `for i in A..B {`
+      let fm = line.match(/^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+(-?\d+)\s*\.\.\s*(-?\d+)\s*\{$/);
+      if (fm) {
+        const iv = fm[1], start = Number(fm[2]) | 0, end = Number(fm[3]) | 0;
+        if (end < start || (end - start) > MAX_STATIC_LOOP_TRIP) throw new Error(`HILLS_LOOP_BOUND_ERR: ${start}..${end}`);
+        declared.add(iv);
+        const body = parseBlock(true);
+        if (rawLines[idx] !== "}") throw new Error("HILLS_BLOCK_ERR: missing '}' after for");
+        idx++;
+        stmts.push({ type: "for", iv, start, end, body });
+        continue;
+      }
+      // TS / C99 `for (let|int32_t|int i = A; i < B; i = i + 1 | i++ | ++i) {`
+      fm = line.match(/^for\s*\(\s*(?:let|int32_t|int)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s*:\s*number)?\s*=\s*(-?\d+)\s*;\s*\1\s*<\s*(-?\d+)\s*;\s*(?:\1\s*=\s*\1\s*\+\s*1|\1\+\+|\+\+\1)\s*\)\s*\{$/);
+      if (fm) {
+        const iv = fm[1], start = Number(fm[2]) | 0, end = Number(fm[3]) | 0;
+        if (end < start || (end - start) > MAX_STATIC_LOOP_TRIP) throw new Error(`HILLS_LOOP_BOUND_ERR: ${start}..${end}`);
+        declared.add(iv);
+        const body = parseBlock(true);
+        if (rawLines[idx] !== "}") throw new Error("HILLS_BLOCK_ERR: missing '}' after C/TS for");
+        idx++;
+        stmts.push({ type: "for", iv, start, end, body });
+        continue;
+      }
+      // `if (cond) {` or `if cond {`
+      const im = line.match(/^if\s*(?:\((.+)\)|([^{]+))\s*\{$/);
+      if (im) {
+        const condStr = (im[1] || im[2]).trim();
+        const cond = parseExpr(condStr);
+        const thenBody = parseBlock(true);
+        if (rawLines[idx] !== "}") throw new Error("HILLS_BLOCK_ERR: missing '}' after if-then");
+        idx++;
+        let elseBody = [];
+        if (rawLines[idx] === "else {") {
+          idx++;
+          elseBody = parseBlock(true);
+          if (rawLines[idx] !== "}") throw new Error("HILLS_BLOCK_ERR: missing '}' after else");
+          idx++;
+        }
+        stmts.push({ type: "if", cond, thenBody, elseBody });
+        continue;
+      }
+      const simple = parseSingleSimpleStmt(line, declared);
+      if (simple) stmts.push(simple);
+    }
+    return stmts;
+  }
+
+  return parseBlock(false);
+}
+
+/** Indentation-based block parser for Python subset */
+function parsePythonBody(lines, params) {
+  const clean = [];
+  for (const raw of lines) {
+    if (!raw.trim() || raw.trim().startsWith("#") || raw.trim().startsWith("@")) continue;
+    const indent = raw.match(/^(\s*)/)[1].replace(/\t/g, "    ").length;
+    clean.push({ indent, text: raw.trim() });
+  }
+  let idx = 0;
+  const declared = new Set(params);
+
+  function parseSuite(minIndent) {
+    const stmts = [];
+    while (idx < clean.length && clean[idx].indent >= minIndent) {
+      const { indent, text } = clean[idx];
+      if (text === "else:") break;
+      idx++;
+      let fm = text.match(/^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+range\(\s*(-?\d+)(?:\s*,\s*(-?\d+))?\s*\)\s*:$/);
+      if (fm) {
+        const iv = fm[1];
+        const start = fm[3] !== undefined ? (Number(fm[2]) | 0) : 0;
+        const end = fm[3] !== undefined ? (Number(fm[3]) | 0) : (Number(fm[2]) | 0);
+        if (end < start || (end - start) > MAX_STATIC_LOOP_TRIP) throw new Error(`HILLS_LOOP_BOUND_ERR: ${start}..${end}`);
+        declared.add(iv);
+        const childIndent = idx < clean.length ? clean[idx].indent : indent + 4;
+        const body = parseSuite(childIndent);
+        stmts.push({ type: "for", iv, start, end, body });
+        continue;
+      }
+      const im = text.match(/^if\s+(.+):$/);
+      if (im) {
+        const cond = parseExpr(im[1]);
+        const childIndent = idx < clean.length ? clean[idx].indent : indent + 4;
+        const thenBody = parseSuite(childIndent);
+        let elseBody = [];
+        if (idx < clean.length && clean[idx].indent === indent && clean[idx].text === "else:") {
+          idx++;
+          const elseIndent = idx < clean.length ? clean[idx].indent : indent + 4;
+          elseBody = parseSuite(elseIndent);
+        }
+        stmts.push({ type: "if", cond, thenBody, elseBody });
+        continue;
+      }
+      const simple = parseSingleSimpleStmt(text, declared);
+      if (simple) stmts.push(simple);
+    }
+    return stmts;
+  }
+
+  return parseSuite(clean.length ? clean[0].indent : 0);
 }
 
 // ---------------------------------------------------------------------------
-// 2. Three Surface Frontends -> Single Canonical Narrow-Waist IR (`HILLS-IR`)
+// 3. Alpha-Canonical Semantic Normalizer ("真・書同文": Name-Invariant Hashing!)
 // ---------------------------------------------------------------------------
-/**
- * Parses `.hills`, Python (`def ...:`), or TypeScript/JS (`export function ...`)
- * into a single canonical SSA-like Straight-Line Kernel IR with `@ensures(lo, hi)` contract.
- */
+function alphaNormalizeIr(ir) {
+  const map = new Map();
+  let pCount = 0, vCount = 0;
+  const normParams = ir.params.map((p) => {
+    const np = `$p${pCount++}`;
+    map.set(p, np);
+    return np;
+  });
+
+  function normExpr(e) {
+    if (e.op === "const") return { op: "const", val: e.val | 0 };
+    if (e.op === "var") {
+      if (!map.has(e.name)) throw new Error(`HILLS_UNBOUND_VAR: '${e.name}'`);
+      return { op: "var", name: map.get(e.name) };
+    }
+    if (e.op === "bin") {
+      let a = normExpr(e.a), b = normExpr(e.b);
+      let fn = e.fn;
+      // Total comparison canonicalization: rewrite all `x > y` -> `y < x` and `x >= y` -> `y <= x`
+      if (fn === ">") { fn = "<"; [a, b] = [b, a]; }
+      else if (fn === ">=") { fn = "<="; [a, b] = [b, a]; }
+      else if (COMMUTATIVE_OPS.has(fn)) {
+        const ka = (a.op === "const" ? "1:" : "0:") + JSON.stringify(a);
+        const kb = (b.op === "const" ? "1:" : "0:") + JSON.stringify(b);
+        if (ka > kb) [a, b] = [b, a];
+      }
+      return { op: "bin", fn, a, b };
+    }
+    if (e.op === "call") {
+      return { op: "call", fn: e.fn, args: e.args.map(normExpr) };
+    }
+    throw new Error(`HILLS_NORM_ERR: ${e.op}`);
+  }
+
+  function normBlock(stmts) {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let") {
+        const ex = normExpr(s.expr);
+        const nv = `$v${vCount++}`;
+        map.set(s.name, nv);
+        out.push({ type: "let", name: nv, expr: ex });
+      } else if (s.type === "assign") {
+        const ex = normExpr(s.expr);
+        if (!map.has(s.name)) throw new Error(`HILLS_UNBOUND_ASSIGN: '${s.name}'`);
+        out.push({ type: "assign", name: map.get(s.name), expr: ex });
+      } else if (s.type === "mem_store") {
+        out.push({ type: "mem_store", idx: normExpr(s.idx), val: normExpr(s.val) });
+      } else if (s.type === "for") {
+        const nv = `$i${vCount++}`;
+        const prev = map.get(s.iv);
+        map.set(s.iv, nv);
+        const body = normBlock(s.body);
+        if (prev !== undefined) map.set(s.iv, prev);
+        else map.delete(s.iv);
+        out.push({ type: "for", iv: nv, start: s.start, end: s.end, body });
+      } else if (s.type === "if") {
+        out.push({
+          type: "if",
+          cond: normExpr(s.cond),
+          thenBody: normBlock(s.thenBody),
+          elseBody: normBlock(s.elseBody),
+        });
+      } else if (s.type === "return") {
+        out.push({ type: "return", expr: normExpr(s.expr) });
+      }
+    }
+    return out;
+  }
+
+  return {
+    hills_ir_version: HILLS_WAIST_VERSION,
+    mem_words: ir.mem_words || DEFAULT_MEM_WORDS,
+    params: normParams,
+    ensures: ir.ensures,
+    body: normBlock(ir.body),
+  };
+}
+
 export function parseSurfaceToCanonicalIr(source, dialect = "auto") {
-  const text = source.replace(/\r\n/g, "\n").trim();
+  const raw = source.replace(/\r\n/g, "\n").trim();
   let detected = dialect;
   if (detected === "auto") {
-    if (/^\s*(?:@ensures[^\n]*\n\s*)*kernel\s+/m.test(text)) detected = "hills";
-    else if (/^\s*(?:#[^\n]*\n\s*)*def\s+/m.test(text)) detected = "python";
-    else if (/(?:export\s+)?function\s+/.test(text)) detected = "typescript";
+    if (/^\s*(?:@ensures[^\n]*\n\s*)*kernel\s+/m.test(raw)) detected = "hills";
+    else if (/^\s*(?:#[^\n]*\n\s*)*def\s+/m.test(raw)) detected = "python";
+    else if (/(?:export\s+)?function\s+/.test(raw)) detected = "typescript";
+    else if (/(?:int32_t|int)\s+[A-Za-z_][A-Za-z0-9_]*\s*\(/.test(raw)) detected = "c99";
     else throw new Error("HILLS_FRONTEND_ERR: unable to auto-detect surface dialect");
   }
 
-  // Extract optional @ensures(minVal, maxVal) contract from comments or decorators
   let ensures = null;
-  const ensMatch = text.match(/@ensures\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/);
-  if (ensMatch) {
-    ensures = { min: Number(ensMatch[1]) | 0, max: Number(ensMatch[2]) | 0 };
-  }
+  const ensMatch = raw.match(/@ensures\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/);
+  if (ensMatch) ensures = { min: Number(ensMatch[1]) | 0, max: Number(ensMatch[2]) | 0 };
 
-  let fnName = "";
-  let params = [];
-  let bodyLines = [];
-
-  if (detected === "hills") {
-    const m = text.match(/kernel\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*->\s*i32\s*\{([\s\S]*)\}/);
-    if (!m) throw new Error("HILLS_FRONTEND_ERR: invalid .hills kernel header");
-    fnName = m[1];
-    params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
-    bodyLines = m[3].split(/[;\n]/);
-  } else if (detected === "python") {
-    const lines = text.split("\n").filter((l) => !l.trim().startsWith("#") && !l.trim().startsWith("@") && l.trim() !== "");
-    const hdr = lines[0].match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*[A-Za-z0-9_]+\s*)?:/);
+  let fnName = "", params = [], body = [];
+  if (detected === "python") {
+    const lines = stripLineComments(raw, true);
+    const hdrIdx = lines.findIndex((l) => /^\s*def\s+/.test(l));
+    if (hdrIdx < 0) throw new Error("HILLS_FRONTEND_ERR: missing Python def");
+    const hdr = lines[hdrIdx].trim().match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*[A-Za-z0-9_]+\s*)?:$/);
     if (!hdr) throw new Error("HILLS_FRONTEND_ERR: invalid Python def header");
     fnName = hdr[1];
     params = hdr[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
-    bodyLines = lines.slice(1);
-  } else if (detected === "typescript") {
-    const m = text.match(/(?:export\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?::\s*[A-Za-z0-9_]+\s*)?\{([\s\S]*)\}/);
-    if (!m) throw new Error("HILLS_FRONTEND_ERR: invalid TypeScript/JS function header");
-    fnName = m[1];
-    params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
-    bodyLines = m[3].split(/[;\n]/);
+    body = parsePythonBody(lines.slice(hdrIdx + 1), params);
   } else {
-    throw new Error(`HILLS_FRONTEND_ERR: unknown dialect '${detected}'`);
-  }
-
-  // Alpha-canonicalize bindings into sequential SSA slots ($t0, $t1, ...) OR canonical named bindings
-  // Keeping canonical binding names + canonical AST JSON ensures identical algorithms across Python/TS/.hills hash identically!
-  const stmts = [];
-  let retExpr = null;
-  for (let raw of bodyLines) {
-    let line = raw.replace(/\/\/.*$/, "").replace(/#.*$/, "").trim();
-    if (!line) continue;
-    if (line.endsWith(";")) line = line.slice(0, -1).trim();
-    if (!line) continue;
-
-    if (line.startsWith("return ")) {
-      retExpr = parseExpr(line.slice(7));
-      break;
+    const clean = stripLineComments(raw, false).filter((l) => !l.trim().startsWith("@")).join("\n").trim();
+    let m = null;
+    if (detected === "hills") {
+      m = clean.match(/kernel\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*->\s*i32\s*\{([\s\S]*)\}$/);
+      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
+    } else if (detected === "typescript") {
+      m = clean.match(/(?:export\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?::\s*[A-Za-z0-9_]+\s*)?\{([\s\S]*)\}$/);
+      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
+    } else if (detected === "c99") {
+      m = clean.match(/(?:int32_t|int)\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*\{([\s\S]*)\}$/);
+      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(/\s+/).pop().trim());
     }
-    const letM = line.match(/^(?:(?:let|const)\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*[A-Za-z0-9_]+)?\s*=\s*(.+)$/);
-    if (!letM) throw new Error(`HILLS_FRONTEND_ERR: unsupported statement '${line}'`);
-    stmts.push({ name: letM[1], expr: parseExpr(letM[2]) });
+    if (!m) throw new Error(`HILLS_FRONTEND_ERR: invalid ${detected} header`);
+    fnName = m[1];
+    body = parseBraceBody(m[3], params);
   }
-  if (!retExpr) throw new Error("HILLS_FRONTEND_ERR: missing return statement");
 
-  const canonicalIr = {
-    hills_ir_version: "2.0.0",
+  // Backward-compatible `stmts` + `ret` projection for straight-line tools + full v3 `body`
+  const lastStmt = body[body.length - 1];
+  if (!lastStmt || lastStmt.type !== "return") {
+    throw new Error("HILLS_FRONTEND_ERR: kernel must end with a top-level return statement");
+  }
+  const ir = {
+    hills_ir_version: HILLS_WAIST_VERSION,
     name: fnName,
+    mem_words: DEFAULT_MEM_WORDS,
     params,
     ensures,
-    stmts,
-    ret: retExpr,
+    body,
+    // v2 compatibility fields when straight-line
+    stmts: body.slice(0, -1).every((s) => s.type === "let") ? body.slice(0, -1) : [],
+    ret: lastStmt.expr,
   };
-  const canonicalJson = JSON.stringify(canonicalIr);
+
+  const alphaIr = alphaNormalizeIr(ir);
+  const semanticJson = JSON.stringify(alphaIr);
+  const semanticSha256 = crypto.createHash("sha256").update(semanticJson).digest("hex");
+  const canonicalJson = JSON.stringify({ name: ir.name, params: ir.params, ensures: ir.ensures, body: ir.body });
   const sha256 = crypto.createHash("sha256").update(canonicalJson).digest("hex");
-  return { dialect: detected, ir: canonicalIr, canonicalJson, sha256 };
+  return { dialect: detected, ir, alphaIr, canonicalJson, sha256, semanticSha256 };
 }
 
 export function formatCanonicalHillsText(ir) {
-  const lines = [];
-  if (ir.ensures) lines.push(`@ensures(${ir.ensures.min}, ${ir.ensures.max})`);
-  lines.push(`kernel ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> i32 {`);
   const fmtE = (e) => {
     if (e.op === "const") return String(e.val);
     if (e.op === "var") return e.name;
@@ -224,23 +447,70 @@ export function formatCanonicalHillsText(ir) {
     if (e.op === "call") return `${e.fn}(${e.args.map(fmtE).join(", ")})`;
     throw new Error(`unknown op ${e.op}`);
   };
-  for (const s of ir.stmts) lines.push(`  let ${s.name}: i32 = ${fmtE(s.expr)};`);
-  lines.push(`  return ${fmtE(ir.ret)};`);
+  const fmtBlock = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let") out.push(`${pad}let ${s.name}: i32 = ${fmtE(s.expr)};`);
+      else if (s.type === "assign") out.push(`${pad}${s.name} = ${fmtE(s.expr)};`);
+      else if (s.type === "mem_store") out.push(`${pad}mem_store(${fmtE(s.idx)}, ${fmtE(s.val)});`);
+      else if (s.type === "for") {
+        out.push(`${pad}for ${s.iv} in ${s.start}..${s.end} {`);
+        out.push(...fmtBlock(s.body, pad + "  "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if (${fmtE(s.cond)}) {`);
+        out.push(...fmtBlock(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...fmtBlock(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${fmtE(s.expr)};`);
+    }
+    return out;
+  };
+  const lines = [];
+  if (ir.ensures) lines.push(`@ensures(${ir.ensures.min}, ${ir.ensures.max})`);
+  lines.push(`kernel ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> i32 {`);
+  lines.push(...fmtBlock(ir.body, "  "));
   lines.push(`}`);
   return lines.join("\n") + "\n";
 }
 
+function collectAllLocals(ir) {
+  const params = new Set(ir.params);
+  const locals = [];
+  const seen = new Set();
+  function walk(stmts) {
+    for (const s of stmts) {
+      if ((s.type === "let" || s.type === "assign") && !params.has(s.name) && !seen.has(s.name)) {
+        seen.add(s.name);
+        locals.push(s.name);
+      }
+      if (s.type === "for") {
+        if (!seen.has(s.iv)) { seen.add(s.iv); locals.push(s.iv); }
+        walk(s.body);
+      }
+      if (s.type === "if") { walk(s.thenBody); walk(s.elseBody); }
+    }
+  }
+  walk(ir.body);
+  return locals;
+}
+
 // ---------------------------------------------------------------------------
-// 3. Lower Hourglass: 8 Lossless Backends (`max_bit_diff == 0`)
+// 4. Nine Lossless Backends (`max_bit_diff == 0`)
 // ---------------------------------------------------------------------------
 
 /** Backend 1: ES2022 JavaScript (`.mjs`) */
 export function emitJs(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `(${e.val})`;
     if (e.op === "var") return `(${e.name} | 0)`;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `((${a} + ${b}) | 0)`;
       if (e.fn === "-") return `((${a} - ${b}) | 0)`;
       if (e.fn === "*") return `Math.imul(${a}, ${b})`;
@@ -256,18 +526,40 @@ export function emitJs(ir) {
       }
     }
     if (e.op === "call") {
-      const args = e.args.map(emit);
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `(__mem[(${args[0]}) & ${mask}] | 0)`;
       if (e.fn === "qmul16") return `__qmul16(${args[0]}, ${args[1]})`;
       if (e.fn === "clamp") return `__clamp(${args[0]}, ${args[1]}, ${args[2]})`;
       if (e.fn === "ct_select") return `(${args[0]} !== 0 ? ${args[1]} : ${args[2]})`;
       if (e.fn === "tdot8") return `__tdot8(${args[0]}, ${args[1]}, ${args[2]})`;
       if (e.fn === "abs") return `__abs32(${args[0]})`;
-      throw new Error(`HILLS_JS_ERR: unknown intrinsic ${e.fn}`);
+      throw new Error(`HILLS_JS_ERR: unknown call ${e.fn}`);
     }
-    throw new Error(`HILLS_JS_ERR: unknown node ${e.op}`);
+    throw new Error(`HILLS_JS_ERR: ${e.op}`);
+  };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)} | 0;`);
+      else if (s.type === "mem_store") out.push(`${pad}__mem[(${emitE(s.idx)}) & ${mask}] = ${emitE(s.val)} | 0;`);
+      else if (s.type === "for") {
+        out.push(`${pad}for (${s.iv} = ${s.start}; ${s.iv} < ${s.end}; ${s.iv} = (${s.iv} + 1) | 0) {`);
+        out.push(...emitB(s.body, pad + "  "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if (${emitE(s.cond)} !== 0) {`);
+        out.push(...emitB(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...emitB(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)} | 0;`);
+    }
+    return out;
   };
   return [
-    `// Generated by HILLS v2.0 Narrow-Waist Compiler (ES2022 Target)`,
+    `// Generated by HILLS v3.0 Narrow-Waist Compiler (ES2022 Target)`,
     `const __sdiv = (a, b) => { a|=0; b|=0; if (b===0) return 0; if (a===-2147483648 && b===-1) return -2147483648; return (a/b)|0; };`,
     `const __srem = (a, b) => { a|=0; b|=0; if (b===0 || (a===-2147483648 && b===-1)) return 0; return (a%b)|0; };`,
     `const __qmul16 = (a, b) => Number((BigInt(a|0) * BigInt(b|0)) >> 16n) | 0;`,
@@ -284,20 +576,23 @@ export function emitJs(ir) {
     `  return acc | 0;`,
     `};`,
     `export function ${ir.name}(${ir.params.join(", ")}) {`,
+    `  const __mem = new Int32Array(${ir.mem_words || DEFAULT_MEM_WORDS});`,
     ...ir.params.map((p) => `  ${p} = ${p} | 0;`),
-    ...ir.stmts.map((s) => `  const ${s.name} = ${emit(s.expr)};`),
-    `  return ${emit(ir.ret)} | 0;`,
+    ...(locals.length ? [`  let ${locals.map((l) => `${l} = 0`).join(", ")};`] : []),
+    ...emitB(ir.body, "  "),
     `}`,
   ].join("\n") + "\n";
 }
 
 /** Backend 2: Python 3 (`.py`) */
 export function emitPython(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `(${e.val})`;
     if (e.op === "var") return `_i32(${e.name})`;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `_i32(${a} + ${b})`;
       if (e.fn === "-") return `_i32(${a} - ${b})`;
       if (e.fn === "*") return `_i32(${a} * ${b})`;
@@ -310,13 +605,33 @@ export function emitPython(ir) {
       if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `(1 if (${a} ${e.fn} ${b}) else 0)`;
     }
     if (e.op === "call") {
-      const args = e.args.map(emit);
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `_mem[(${args[0]}) & ${mask}]`;
       return `_${e.fn}(${args.join(", ")})`;
     }
     throw new Error(`HILLS_PY_ERR: ${e.op}`);
   };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = _i32(${emitE(s.expr)})`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[(${emitE(s.idx)}) & ${mask}] = _i32(${emitE(s.val)})`);
+      else if (s.type === "for") {
+        out.push(`${pad}for ${s.iv} in range(${s.start}, ${s.end}):`);
+        out.push(...emitB(s.body, pad + "    "));
+      } else if (s.type === "if") {
+        out.push(`${pad}if ${emitE(s.cond)} != 0:`);
+        out.push(...emitB(s.thenBody, pad + "    "));
+        if (s.elseBody.length) {
+          out.push(`${pad}else:`);
+          out.push(...emitB(s.elseBody, pad + "    "));
+        }
+      } else if (s.type === "return") out.push(`${pad}return _i32(${emitE(s.expr)})`);
+    }
+    return out;
+  };
   return [
-    `# Generated by HILLS v2.0 Narrow-Waist Compiler (Python 3 Target)`,
+    `# Generated by HILLS v3.0 Narrow-Waist Compiler (Python 3 Target)`,
     `def _i32(x: int) -> int:`,
     `    x &= 0xFFFFFFFF`,
     `    return x - 0x100000000 if (x & 0x80000000) else x`,
@@ -348,19 +663,96 @@ export function emitPython(ir) {
     `        if p ^ n: acc = _i32(acc + (-x if n else x))`,
     `    return acc`,
     `def ${ir.name}(${ir.params.join(", ")}) -> int:`,
+    `    _mem = [0] * ${ir.mem_words || DEFAULT_MEM_WORDS}`,
     ...ir.params.map((p) => `    ${p} = _i32(${p})`),
-    ...ir.stmts.map((s) => `    ${s.name} = ${emit(s.expr)}`),
-    `    return _i32(${emit(ir.ret)})`,
+    ...locals.map((l) => `    ${l} = 0`),
+    ...emitB(ir.body, "    "),
   ].join("\n") + "\n";
 }
 
-/** Backend 3: Portable ANSI C99 (`.c`) */
+/** Backend 3: C# / .NET CLR Native Compiled Target (`.cs`) */
+export function emitCSharp(ir, className = "HillsKernel") {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
+    if (e.op === "const") return `(${e.val})`;
+    if (e.op === "var") return e.name;
+    if (e.op === "bin") {
+      const a = emitE(e.a), b = emitE(e.b);
+      if (["+", "-", "*"].includes(e.fn)) return `unchecked(${a} ${e.fn} ${b})`;
+      if (e.fn === "/") return `_Sdiv(${a}, ${b})`;
+      if (e.fn === "%") return `_Srem(${a}, ${b})`;
+      if (e.fn === "<<") return `(${a} << (${b} & 31))`;
+      if (e.fn === ">>") return `(${a} >> (${b} & 31))`;
+      if (e.fn === ">>>") return `unchecked((int)((uint)${a} >> (${b} & 31)))`;
+      if (["&", "|", "^"].includes(e.fn)) return `(${a} ${e.fn} ${b})`;
+      if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `((${a} ${e.fn} ${b}) ? 1 : 0)`;
+    }
+    if (e.op === "call") {
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `_mem[(${args[0]}) & ${mask}]`;
+      return `_${e.fn}(${args.join(", ")})`;
+    }
+    throw new Error(`HILLS_CS_ERR: ${e.op}`);
+  };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)};`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[(${emitE(s.idx)}) & ${mask}] = ${emitE(s.val)};`);
+      else if (s.type === "for") {
+        out.push(`${pad}for (${s.iv} = ${s.start}; ${s.iv} < ${s.end}; ${s.iv}++) {`);
+        out.push(...emitB(s.body, pad + "  "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if (${emitE(s.cond)} != 0) {`);
+        out.push(...emitB(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...emitB(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)};`);
+    }
+    return out;
+  };
+  return [
+    `// Generated by HILLS v3.0 Narrow-Waist Compiler (C# .NET CLR Native Target)`,
+    `public static class ${className} {`,
+    `  private static int _Sdiv(int a, int b) { if (b == 0) return 0; if (a == int.MinValue && b == -1) return int.MinValue; return a / b; }`,
+    `  private static int _Srem(int a, int b) { if (b == 0 || (a == int.MinValue && b == -1)) return 0; return a % b; }`,
+    `  private static int _qmul16(int a, int b) { return unchecked((int)(((long)a * (long)b) >> 16)); }`,
+    `  private static int _clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
+    `  private static int _ct_select(int c, int t, int f) { return c != 0 ? t : f; }`,
+    `  private static int _abs(int x) { return x == int.MinValue ? int.MaxValue : (x < 0 ? -x : x); }`,
+    `  private static int _tdot8(int m, int lo, int hi) {`,
+    `    int acc = 0;`,
+    `    for (int k = 0; k < 8; k++) {`,
+    `      uint w = (uint)(k < 4 ? lo : hi);`,
+    `      int x = (sbyte)((w >> ((k & 3) * 8)) & 0xFFu);`,
+    `      int p = ((int)((uint)m >> k)) & 1, n = ((int)((uint)m >> (k + 8))) & 1;`,
+    `      if ((p ^ n) != 0) acc = unchecked(acc + (n != 0 ? -x : x));`,
+    `    }`,
+    `    return acc;`,
+    `  }`,
+    `  public static int ${ir.name}(${ir.params.map((p) => `int ${p}`).join(", ")}) {`,
+    `    int[] _mem = new int[${ir.mem_words || DEFAULT_MEM_WORDS}];`,
+    ...(locals.length ? [`    int ${locals.map((l) => `${l} = 0`).join(", ")};`] : []),
+    ...emitB(ir.body, "    "),
+    `  }`,
+    `}`,
+  ].join("\n") + "\n";
+}
+
+/** Backend 4: Portable UB-Free ANSI C99 (`.c`) */
 export function emitC99(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `((int32_t)${e.val === -2147483648 ? "(-2147483647 - 1)" : e.val})`;
     if (e.op === "var") return e.name;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `((int32_t)((uint32_t)${a} + (uint32_t)${b}))`;
       if (e.fn === "-") return `((int32_t)((uint32_t)${a} - (uint32_t)${b}))`;
       if (e.fn === "*") return `((int32_t)((uint32_t)${a} * (uint32_t)${b}))`;
@@ -372,11 +764,36 @@ export function emitC99(ir) {
       if (["&", "|", "^"].includes(e.fn)) return `((int32_t)((uint32_t)${a} ${e.fn} (uint32_t)${b}))`;
       if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `((${a} ${e.fn} ${b}) ? 1 : 0)`;
     }
-    if (e.op === "call") return `hills_${e.fn}(${e.args.map(emit).join(", ")})`;
+    if (e.op === "call") {
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `_mem[((uint32_t)(${args[0]})) & ${mask}u]`;
+      return `hills_${e.fn}(${args.join(", ")})`;
+    }
     throw new Error(`HILLS_C99_ERR: ${e.op}`);
   };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)};`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[((uint32_t)(${emitE(s.idx)})) & ${mask}u] = ${emitE(s.val)};`);
+      else if (s.type === "for") {
+        out.push(`${pad}for (${s.iv} = ${s.start}; ${s.iv} < ${s.end}; ${s.iv}++) {`);
+        out.push(...emitB(s.body, pad + "  "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if (${emitE(s.cond)} != 0) {`);
+        out.push(...emitB(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...emitB(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)};`);
+    }
+    return out;
+  };
   return [
-    `/* Generated by HILLS v2.0 Narrow-Waist Compiler (Portable UB-Free ANSI C99 Target) */`,
+    `/* Generated by HILLS v3.0 Narrow-Waist Compiler (Portable UB-Free ANSI C99 Target) */`,
     `#include <stdint.h>`,
     `static inline int32_t hills_sar(int32_t a, int32_t s) { uint32_t sh = (uint32_t)s & 31u; return a < 0 ? (int32_t)(~((~(uint32_t)a) >> sh)) : (int32_t)((uint32_t)a >> sh); }`,
     `static inline int32_t hills_sdiv(int32_t a, int32_t b) { if (b == 0) return 0; if (a == (-2147483647 - 1) && b == -1) return a; return a / b; }`,
@@ -396,19 +813,22 @@ export function emitC99(ir) {
     `  return acc;`,
     `}`,
     `int32_t ${ir.name}(${ir.params.map((p) => `int32_t ${p}`).join(", ")}) {`,
-    ...ir.stmts.map((s) => `  int32_t ${s.name} = ${emit(s.expr)};`),
-    `  return ${emit(ir.ret)};`,
+    `  int32_t _mem[${ir.mem_words || DEFAULT_MEM_WORDS}] = {0};`,
+    ...(locals.length ? [`  int32_t ${locals.map((l) => `${l} = 0`).join(", ")};`] : []),
+    ...emitB(ir.body, "  "),
     `}`,
   ].join("\n") + "\n";
 }
 
-/** Backend 4: Safe `#![no_std] #![forbid(unsafe_code)]` Rust (`.rs`) */
+/** Backend 5: Safe `#![no_std] #![forbid(unsafe_code)]` Rust (`.rs`) */
 export function emitRust(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `(${e.val}i32)`;
     if (e.op === "var") return e.name;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `${a}.wrapping_add(${b})`;
       if (e.fn === "-") return `${a}.wrapping_sub(${b})`;
       if (e.fn === "*") return `${a}.wrapping_mul(${b})`;
@@ -420,12 +840,38 @@ export function emitRust(ir) {
       if (["&", "|", "^"].includes(e.fn)) return `(${a} ${e.fn} ${b})`;
       if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `(if ${a} ${e.fn} ${b} { 1i32 } else { 0i32 })`;
     }
-    if (e.op === "call") return `hills_${e.fn}(${e.args.map(emit).join(", ")})`;
+    if (e.op === "call") {
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `_mem[((${args[0]} as usize) & ${mask})]`;
+      return `hills_${e.fn}(${args.join(", ")})`;
+    }
     throw new Error(`HILLS_RUST_ERR: ${e.op}`);
   };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)};`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[((${emitE(s.idx)} as usize) & ${mask})] = ${emitE(s.val)};`);
+      else if (s.type === "for") {
+        out.push(`${pad}for __it_${s.iv} in ${s.start}i32..${s.end}i32 { ${s.iv} = __it_${s.iv};`);
+        out.push(...emitB(s.body, pad + "    "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if ${emitE(s.cond)} != 0 {`);
+        out.push(...emitB(s.thenBody, pad + "    "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...emitB(s.elseBody, pad + "    "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)};`);
+    }
+    return out;
+  };
   return [
-    `// Generated by HILLS v2.0 Narrow-Waist Compiler (Safe no_std Rust Target)`,
+    `// Generated by HILLS v3.0 Narrow-Waist Compiler (Safe no_std Rust Target)`,
     `#![forbid(unsafe_code)]`,
+    `#![allow(unused_assignments, unused_mut)]`,
     `#[inline] fn hills_sdiv(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_div(b) } }`,
     `#[inline] fn hills_srem(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_rem(b) } }`,
     `#[inline] fn hills_qmul16(a: i32, b: i32) -> i32 { (((a as i64) * (b as i64)) >> 16) as i32 }`,
@@ -446,19 +892,22 @@ export function emitRust(ir) {
     `    acc`,
     `}`,
     `pub fn ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> i32 {`,
-    ...ir.stmts.map((s) => `    let ${s.name}: i32 = ${emit(s.expr)};`),
-    `    ${emit(ir.ret)}`,
+    `    let mut _mem: [i32; ${ir.mem_words || DEFAULT_MEM_WORDS}] = [0; ${ir.mem_words || DEFAULT_MEM_WORDS}];`,
+    ...locals.map((l) => `    let mut ${l}: i32 = 0;`),
+    ...emitB(ir.body, "    "),
     `}`,
   ].join("\n") + "\n";
 }
 
-/** Backend 5: WebGPU Compute Shader (`.wgsl`) */
+/** Backend 6: WebGPU Compute Shader (`.wgsl`) */
 export function emitWgsl(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `i32(${e.val})`;
     if (e.op === "var") return e.name;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (["+", "-", "*", "&", "|", "^"].includes(e.fn)) return `(${a} ${e.fn} ${b})`;
       if (e.fn === "/") return `select(${a} / select(${b}, 1, ${b} == 0), 0, ${b} == 0)`;
       if (e.fn === "%") return `select(${a} % select(${b}, 1, ${b} == 0), 0, ${b} == 0)`;
@@ -467,11 +916,36 @@ export function emitWgsl(ir) {
       if (e.fn === ">>>") return `i32(u32(${a}) >> (u32(${b}) & 31u))`;
       if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `select(0, 1, ${a} ${e.fn} ${b})`;
     }
-    if (e.op === "call") return `hills_${e.fn}(${e.args.map(emit).join(", ")})`;
+    if (e.op === "call") {
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `_mem[u32(${args[0]}) & ${mask}u]`;
+      return `hills_${e.fn}(${args.join(", ")})`;
+    }
     throw new Error(`HILLS_WGSL_ERR: ${e.op}`);
   };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)};`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[u32(${emitE(s.idx)}) & ${mask}u] = ${emitE(s.val)};`);
+      else if (s.type === "for") {
+        out.push(`${pad}for (${s.iv} = ${s.start}; ${s.iv} < ${s.end}; ${s.iv} = ${s.iv} + 1) {`);
+        out.push(...emitB(s.body, pad + "  "));
+        out.push(`${pad}}`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if (${emitE(s.cond)} != 0) {`);
+        out.push(...emitB(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}} else {`);
+          out.push(...emitB(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}}`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)};`);
+    }
+    return out;
+  };
   return [
-    `// Generated by HILLS v2.0 Narrow-Waist Compiler (WebGPU WGSL Target)`,
+    `// Generated by HILLS v3.0 Narrow-Waist Compiler (WebGPU WGSL Target)`,
     `fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { return min(max(x, lo), hi); }`,
     `fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { return select(f, t, c != 0); }`,
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
@@ -490,22 +964,25 @@ export function emitWgsl(ir) {
     `  return acc;`,
     `}`,
     `fn ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> i32 {`,
-    ...ir.stmts.map((s) => `  let ${s.name}: i32 = ${emit(s.expr)};`),
-    `  return ${emit(ir.ret)};`,
+    `  var _mem: array<i32, ${ir.mem_words || DEFAULT_MEM_WORDS}>;`,
+    ...locals.map((l) => `  var ${l}: i32 = 0;`),
+    ...emitB(ir.body, "  "),
     `}`,
   ].join("\n") + "\n";
 }
 
-/** Backend 6: Game Engine `Luau` (`.luau`) */
+/** Backend 7: Game Engine `Luau` (`.luau`) */
 export function emitLuau(ir) {
-  const emit = (e) => {
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const locals = collectAllLocals(ir);
+  const emitE = (e) => {
     if (e.op === "const") return `(${e.val})`;
     if (e.op === "var") return e.name;
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
+      const a = emitE(e.a), b = emitE(e.b);
       if (e.fn === "+") return `_i32(${a} + ${b})`;
       if (e.fn === "-") return `_i32(${a} - ${b})`;
-      if (e.fn === "*") return `_imul(${a}, ${b})`;
+      if (e.fn === "*") return `_i32(${a} * ${b})`;
       if (e.fn === "&") return `_i32(bit32.band(${a}, ${b}))`;
       if (e.fn === "|") return `_i32(bit32.bor(${a}, ${b}))`;
       if (e.fn === "^") return `_i32(bit32.bxor(${a}, ${b}))`;
@@ -517,161 +994,243 @@ export function emitLuau(ir) {
         return `(if ${a} ${lOp} ${b} then 1 else 0)`;
       }
     }
-    if (e.op === "call") return `_${e.fn}(${e.args.map(emit).join(", ")})`;
+    if (e.op === "call") {
+      const args = e.args.map(emitE);
+      if (e.fn === "mem_load") return `(_mem[bit32.band(${args[0]}, ${mask}) + 1] or 0)`;
+      return `_${e.fn}(${args.join(", ")})`;
+    }
     throw new Error(`HILLS_LUAU_ERR: ${e.op}`);
   };
+  const emitB = (stmts, pad) => {
+    const out = [];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") out.push(`${pad}${s.name} = ${emitE(s.expr)}`);
+      else if (s.type === "mem_store") out.push(`${pad}_mem[bit32.band(${emitE(s.idx)}, ${mask}) + 1] = ${emitE(s.val)}`);
+      else if (s.type === "for") {
+        out.push(`${pad}for __it = ${s.start}, ${s.end - 1} do ${s.iv} = __it`);
+        out.push(...emitB(s.body, pad + "  "));
+        out.push(`${pad}end`);
+      } else if (s.type === "if") {
+        out.push(`${pad}if ${emitE(s.cond)} ~= 0 then`);
+        out.push(...emitB(s.thenBody, pad + "  "));
+        if (s.elseBody.length) {
+          out.push(`${pad}else`);
+          out.push(...emitB(s.elseBody, pad + "  "));
+        }
+        out.push(`${pad}end`);
+      } else if (s.type === "return") out.push(`${pad}return ${emitE(s.expr)}`);
+    }
+    return out;
+  };
   return [
-    `-- Generated by HILLS v2.0 Narrow-Waist Compiler (Roblox Luau Target)`,
+    `-- Generated by HILLS v3.0 Narrow-Waist Compiler (Roblox Luau Target)`,
     `local function _i32(x: number): number local u = bit32.band(x, 0xFFFFFFFF) return if u >= 0x80000000 then u - 0x100000000 else u end`,
     `local function _clamp(x: number, lo: number, hi: number): number return if x < lo then lo elseif x > hi then hi else x end`,
     `local function _ct_select(c: number, t: number, f: number): number return if c ~= 0 then t else f end`,
     `local function _qmul16(a: number, b: number): number return _i32(math.floor((a * b) / 65536)) end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
-    ...ir.stmts.map((s) => `  local ${s.name} = ${emit(s.expr)}`),
-    `  return ${emit(ir.ret)}`,
+    `  local _mem = table.create(${ir.mem_words || DEFAULT_MEM_WORDS}, 0)`,
+    ...(locals.length ? [`  local ${locals.map((l) => `${l} = 0`).join(", ")}`] : []),
+    ...emitB(ir.body, "  "),
     `end`,
     `return { ${ir.name} = ${ir.name} }`,
   ].join("\n") + "\n";
 }
 
-/** Backend 7: Synthesizable Single-Cycle (`II=1`) Combinational Verilog-2005 RTL (`.v`) */
+/**
+ * Backend 8: Synthesizable Single-Cycle (`PIPELINE_II = 1`) Verilog-2005 RTL (`.v`)
+ * Symbolically unrolls bounded `for` loops, muxes `if/else` state updates, and lowers
+ * masked `mem_store` / `mem_load` into deterministic combinational SSA wires!
+ */
 export function emitVerilog2005(ir) {
-  let tdotIdx = 0;
-  const helperDecls = [];
-  const emit = (e) => {
-    if (e.op === "const") {
-      if (e.val < 0) return `-32'sd${Math.abs(e.val)}`;
-      return `32'sd${e.val}`;
-    }
-    if (e.op === "var") return e.name;
+  let uid = 0;
+  const mask = (ir.mem_words || DEFAULT_MEM_WORDS) - 1;
+  const decls = [];
+  const env = new Map();
+  for (const p of ir.params) env.set(p, p);
+  // Sparse functional memory representation: list of { idxWire, valWire } writes!
+  let memWrites = [];
+
+  const newWire = (rhs) => {
+    const w = `__w_${uid++}`;
+    decls.push(`  wire signed [31:0] ${w} = ${rhs};`);
+    return w;
+  };
+
+  const emitE = (e, curEnv, curMem) => {
+    if (e.op === "const") return e.val < 0 ? `-32'sd${Math.abs(e.val)}` : `32'sd${e.val}`;
+    if (e.op === "var") return curEnv.get(e.name) ?? "32'sd0";
     if (e.op === "bin") {
-      const a = emit(e.a), b = emit(e.b);
-      if (["+", "-", "*", "&", "|", "^"].includes(e.fn)) return `$signed(${a} ${e.fn} ${b})`;
-      if (e.fn === "<<") return `$signed(${a} << (${b} & 32'sd31))`;
-      if (e.fn === ">>") return `$signed($signed(${a}) >>> (${b} & 32'sd31))`;
-      if (e.fn === ">>>") return `$signed($unsigned(${a}) >> (${b} & 32'sd31))`;
-      if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return `($signed(${a}) ${e.fn} $signed(${b}) ? 32'sd1 : 32'sd0)`;
+      const a = emitE(e.a, curEnv, curMem), b = emitE(e.b, curEnv, curMem);
+      if (["+", "-", "*", "&", "|", "^"].includes(e.fn)) return newWire(`$signed(${a} ${e.fn} ${b})`);
+      if (e.fn === "<<") return newWire(`$signed(${a} << (${b} & 32'sd31))`);
+      if (e.fn === ">>") return newWire(`$signed($signed(${a}) >>> (${b} & 32'sd31))`);
+      if (e.fn === ">>>") return newWire(`$signed($unsigned(${a}) >> (${b} & 32'sd31))`);
+      if (["==", "!=", "<", "<=", ">", ">="].includes(e.fn)) return newWire(`($signed(${a}) ${e.fn} $signed(${b}) ? 32'sd1 : 32'sd0)`);
     }
     if (e.op === "call") {
-      const args = e.args.map(emit);
+      const args = e.args.map((x) => emitE(x, curEnv, curMem));
+      if (e.fn === "mem_load") {
+        const idxW = newWire(`(${args[0]} & 32'sd${mask})`);
+        let val = "32'sd0";
+        for (const wr of curMem) {
+          val = newWire(`((${idxW} == ${wr.idxWire}) ? ${wr.valWire} : ${val})`);
+        }
+        return val;
+      }
       if (e.fn === "qmul16") {
-        const w = `__qm_${tdotIdx++}`;
-        helperDecls.push(`  wire signed [31:0] ${w}_a = ${args[0]}, ${w}_b = ${args[1]};`);
-        helperDecls.push(`  wire signed [63:0] ${w}_full = $signed({{32{${w}_a[31]}}, ${w}_a}) * $signed({{32{${w}_b[31]}}, ${w}_b});`);
-        helperDecls.push(`  wire signed [31:0] ${w} = ${w}_full[47:16];`);
-        return w;
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __qm${id}_a = ${args[0]}, __qm${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [63:0] __qm${id}_f = $signed({{32{__qm${id}_a[31]}}, __qm${id}_a}) * $signed({{32{__qm${id}_b[31]}}, __qm${id}_b});`);
+        return newWire(`__qm${id}_f[47:16]`);
       }
       if (e.fn === "clamp") {
-        const w = `__cl_${tdotIdx++}`;
-        helperDecls.push(`  wire signed [31:0] ${w}_x = ${args[0]}, ${w}_lo = ${args[1]}, ${w}_hi = ${args[2]};`);
-        helperDecls.push(`  wire signed [31:0] ${w} = ($signed(${w}_x) < $signed(${w}_lo)) ? ${w}_lo : (($signed(${w}_x) > $signed(${w}_hi)) ? ${w}_hi : ${w}_x);`);
-        return w;
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __cl${id}_x = ${args[0]}, __cl${id}_lo = ${args[1]}, __cl${id}_hi = ${args[2]};`);
+        return newWire(`($signed(__cl${id}_x) < $signed(__cl${id}_lo)) ? __cl${id}_lo : (($signed(__cl${id}_x) > $signed(__cl${id}_hi)) ? __cl${id}_hi : __cl${id}_x)`);
       }
-      if (e.fn === "ct_select") return `((${args[0]} != 32'sd0) ? ${args[1]} : ${args[2]})`;
+      if (e.fn === "ct_select") return newWire(`((${args[0]} != 32'sd0) ? ${args[1]} : ${args[2]})`);
       if (e.fn === "tdot8") {
-        const id = tdotIdx++;
-        const w = `__td_${id}`;
-        helperDecls.push(`  wire [31:0] ${w}_argm = ${args[0]}, ${w}_arglo = ${args[1]}, ${w}_arghi = ${args[2]};`);
-        helperDecls.push(`  wire [15:0] ${w}_m = ${w}_argm[15:0];`);
-        helperDecls.push(`  wire [63:0] ${w}_bus = {${w}_arghi, ${w}_arglo};`);
+        const id = uid++;
+        const w = `__td${id}`;
+        decls.push(`  wire [31:0] ${w}_am = ${args[0]}, ${w}_alo = ${args[1]}, ${w}_ahi = ${args[2]};`);
+        decls.push(`  wire [15:0] ${w}_m = ${w}_am[15:0];`);
+        decls.push(`  wire [63:0] ${w}_bus = {${w}_ahi, ${w}_alo};`);
         for (let k = 0; k < 8; k++) {
           const hi = k * 8 + 7, lo = k * 8;
-          helperDecls.push(`  wire ${w}_act${k} = ${w}_m[${k}] ^ ${w}_m[${k + 8}];`);
-          helperDecls.push(`  wire signed [7:0] ${w}_x${k} = ${w}_act${k} ? $signed(${w}_bus[${hi}:${lo}]) : 8'sd0;`);
-          helperDecls.push(`  wire signed [11:0] ${w}_t${k} = (${w}_m[${k + 8}] && ${w}_act${k}) ? -$signed({{4{${w}_x${k}[7]}}, ${w}_x${k}}) : $signed({{4{${w}_x${k}[7]}}, ${w}_x${k}});`);
+          decls.push(`  wire ${w}_act${k} = ${w}_m[${k}] ^ ${w}_m[${k + 8}];`);
+          decls.push(`  wire signed [7:0] ${w}_x${k} = ${w}_act${k} ? $signed(${w}_bus[${hi}:${lo}]) : 8'sd0;`);
+          decls.push(`  wire signed [11:0] ${w}_t${k} = (${w}_m[${k + 8}] && ${w}_act${k}) ? -$signed({{4{${w}_x${k}[7]}}, ${w}_x${k}}) : $signed({{4{${w}_x${k}[7]}}, ${w}_x${k}});`);
         }
-        helperDecls.push(`  wire signed [11:0] ${w}_s = ${w}_t0 + ${w}_t1 + ${w}_t2 + ${w}_t3 + ${w}_t4 + ${w}_t5 + ${w}_t6 + ${w}_t7;`);
-        helperDecls.push(`  wire signed [31:0] ${w} = {{20{${w}_s[11]}}, ${w}_s};`);
-        return w;
+        decls.push(`  wire signed [11:0] ${w}_s = ${w}_t0 + ${w}_t1 + ${w}_t2 + ${w}_t3 + ${w}_t4 + ${w}_t5 + ${w}_t6 + ${w}_t7;`);
+        return newWire(`{{20{${w}_s[11]}}, ${w}_s}`);
       }
       throw new Error(`HILLS_VERILOG_ERR: unsupported call ${e.fn}`);
     }
     throw new Error(`HILLS_VERILOG_ERR: ${e.op}`);
   };
 
-  const stmtWires = [];
-  for (const s of ir.stmts) {
-    const rhs = emit(s.expr);
-    stmtWires.push(`  wire signed [31:0] ${s.name} = ${rhs};`);
+  let retWire = "32'sd0";
+  function execBlock(stmts, curEnv, curMem) {
+    let eMap = new Map(curEnv);
+    let mList = [...curMem];
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") {
+        const w = emitE(s.expr, eMap, mList);
+        eMap.set(s.name, w);
+      } else if (s.type === "mem_store") {
+        const iw = newWire(`(${emitE(s.idx, eMap, mList)} & 32'sd${mask})`);
+        const vw = emitE(s.val, eMap, mList);
+        mList.push({ idxWire: iw, valWire: vw });
+      } else if (s.type === "for") {
+        for (let it = s.start; it < s.end; it++) {
+          eMap.set(s.iv, it < 0 ? `-32'sd${Math.abs(it)}` : `32'sd${it}`);
+          const sub = execBlock(s.body, eMap, mList);
+          eMap = sub.eMap;
+          mList = sub.mList;
+        }
+      } else if (s.type === "if") {
+        const cWire = emitE(s.cond, eMap, mList);
+        const tRes = execBlock(s.thenBody, eMap, mList);
+        const fRes = execBlock(s.elseBody, eMap, mList);
+        const keys = new Set([...tRes.eMap.keys(), ...fRes.eMap.keys()]);
+        const merged = new Map();
+        for (const k of keys) {
+          const tv = tRes.eMap.get(k) ?? eMap.get(k) ?? "32'sd0";
+          const fv = fRes.eMap.get(k) ?? eMap.get(k) ?? "32'sd0";
+          merged.set(k, tv === fv ? tv : newWire(`((${cWire} != 32'sd0) ? ${tv} : ${fv})`));
+        }
+        eMap = merged;
+        // Merge memory writes conditionally
+        const baseLen = mList.length;
+        const mergedMem = [...mList];
+        for (let i = baseLen; i < tRes.mList.length; i++) {
+          const wr = tRes.mList[i];
+          const prevVal = emitE({ op: "call", fn: "mem_load", args: [{ op: "var", name: "__tmp_idx" }] }, new Map([["__tmp_idx", wr.idxWire]]), mergedMem);
+          mergedMem.push({ idxWire: wr.idxWire, valWire: newWire(`((${cWire} != 32'sd0) ? ${wr.valWire} : ${prevVal})`) });
+        }
+        for (let i = baseLen; i < fRes.mList.length; i++) {
+          const wr = fRes.mList[i];
+          const prevVal = emitE({ op: "call", fn: "mem_load", args: [{ op: "var", name: "__tmp_idx" }] }, new Map([["__tmp_idx", wr.idxWire]]), mergedMem);
+          mergedMem.push({ idxWire: wr.idxWire, valWire: newWire(`((${cWire} == 32'sd0) ? ${wr.valWire} : ${prevVal})`) });
+        }
+        mList = mergedMem;
+      } else if (s.type === "return") {
+        retWire = emitE(s.expr, eMap, mList);
+      }
+    }
+    return { eMap, mList };
   }
-  const retRhs = emit(ir.ret);
 
+  execBlock(ir.body, env, memWrites);
   const ports = [...ir.params.map((p) => `  input  wire signed [31:0] ${p}`), `  output wire signed [31:0] out_o`];
   return [
-    `// Generated by HILLS v2.0 Narrow-Waist Compiler (Synthesizable II=1 Verilog-2005 RTL)`,
+    `// Generated by HILLS v3.0 Narrow-Waist Compiler (Synthesizable II=1 Loop-Unrolled Verilog-2005 RTL)`,
     `module ${ir.name} #(parameter PIPELINE_II = 1) (`,
     ports.join(",\n"),
     `);`,
-    ...helperDecls,
-    ...stmtWires,
-    `  assign out_o = ${retRhs};`,
+    ...decls,
+    `  assign out_o = ${retWire};`,
     `endmodule`,
   ].join("\n") + "\n";
 }
 
 // ---------------------------------------------------------------------------
-// Backend 8: W3C WebAssembly 1.0 Binary Emitter (`.wasm`, Zero External Tools!)
+// Backend 9: W3C WebAssembly 1.0 Binary Emitter (`.wasm` with Memory + Loops + If/Else!)
 // ---------------------------------------------------------------------------
 function uleb(v) {
   const out = [];
-  do {
-    let b = v & 0x7f;
-    v >>>= 7;
-    if (v !== 0) b |= 0x80;
-    out.push(b);
-  } while (v !== 0);
+  do { let b = v & 0x7f; v >>>= 7; if (v !== 0) b |= 0x80; out.push(b); } while (v !== 0);
   return out;
 }
-
 function sleb32(v) {
   v |= 0;
   const out = [];
   let more = true;
   while (more) {
-    let b = v & 0x7f;
-    v >>= 7;
+    let b = v & 0x7f; v >>= 7;
     if ((v === 0 && (b & 0x40) === 0) || (v === -1 && (b & 0x40) !== 0)) more = false;
     else b |= 0x80;
     out.push(b);
   }
   return out;
 }
-
 function sleb64Big(vBig) {
   let v = BigInt.asIntN(64, BigInt(vBig));
   const out = [];
   let more = true;
   while (more) {
-    let b = Number(v & 0x7fn);
-    v >>= 7n;
+    let b = Number(v & 0x7fn); v >>= 7n;
     if ((v === 0n && (b & 0x40) === 0) || (v === -1n && (b & 0x40) !== 0)) more = false;
     else b |= 0x80;
     out.push(b);
   }
   return out;
 }
-
-function section(id, bytes) {
-  return [id, ...uleb(bytes.length), ...bytes];
-}
+function section(id, bytes) { return [id, ...uleb(bytes.length), ...bytes]; }
 
 export function emitWasmBinary(ir) {
+  const memWords = ir.mem_words || DEFAULT_MEM_WORDS;
+  const mask = memWords - 1;
+  const locals = collectAllLocals(ir);
   const localIndex = new Map();
   ir.params.forEach((p, idx) => localIndex.set(p, idx));
-  ir.stmts.forEach((s, idx) => localIndex.set(s.name, ir.params.length + idx));
-  // Scratch locals for qmul16 / clamp / tdot8
-  const baseScratch = ir.params.length + ir.stmts.length;
+  locals.forEach((l, idx) => localIndex.set(l, ir.params.length + idx));
+
+  const baseScratch = ir.params.length + locals.length;
   const L_M = baseScratch, L_LO = baseScratch + 1, L_HI = baseScratch + 2, L_ACC = baseScratch + 3;
   const L_X = baseScratch + 4, L_B = baseScratch + 5, L_C = baseScratch + 6;
-  const numI32Locals = ir.stmts.length + 7;
+  const numI32Locals = locals.length + 7;
 
   const code = [];
-  const emit = (e) => {
+  // Zero-clear scratch arena [0 .. memWords*4) on entry so repeat calls have deterministic clean arena!
+  code.push(0x41, 0x00, 0x41, 0x00, 0x41, ...sleb32(memWords * 4), 0xfc, 0x0b, 0x00); // memory.fill 0
+
+  const emitE = (e) => {
     if (e.op === "const") { code.push(0x41, ...sleb32(e.val)); return; }
     if (e.op === "var") { code.push(0x20, ...uleb(localIndex.get(e.name))); return; }
     if (e.op === "bin") {
-      emit(e.a);
-      emit(e.b);
+      emitE(e.a); emitE(e.b);
       if (e.fn === "+") { code.push(0x6a); return; }
       if (e.fn === "-") { code.push(0x6b); return; }
       if (e.fn === "*") { code.push(0x6c); return; }
@@ -690,54 +1249,45 @@ export function emitWasmBinary(ir) {
       throw new Error(`HILLS_WASM_ERR: unsupported bin '${e.fn}'`);
     }
     if (e.op === "call") {
+      if (e.fn === "mem_load") {
+        // i32.load offset=0 align=2 from ((idx & mask) << 2)
+        emitE(e.args[0]);
+        code.push(0x41, ...sleb32(mask), 0x71, 0x41, 0x02, 0x74, 0x28, 0x02, 0x00);
+        return;
+      }
       if (e.fn === "qmul16") {
-        // ((i64.extend_i32_s(a) * i64.extend_i32_s(b)) >>_s 16) -> i32.wrap_i64 (0xac = i64.extend_i32_s)
-        emit(e.args[0]); code.push(0xac);
-        emit(e.args[1]); code.push(0xac);
-        code.push(0x7e); // i64.mul
-        code.push(0x42, ...sleb64Big(16n), 0x87); // i64.const 16; i64.shr_s
-        code.push(0xa7); // i32.wrap_i64
+        emitE(e.args[0]); code.push(0xac); // i64.extend_i32_s
+        emitE(e.args[1]); code.push(0xac);
+        code.push(0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7);
         return;
       }
       if (e.fn === "clamp") {
-        emit(e.args[0]); code.push(0x21, ...uleb(L_X));
-        emit(e.args[1]); code.push(0x21, ...uleb(L_B));
-        emit(e.args[2]); code.push(0x21, ...uleb(L_C));
-        // t1 = select(lo, x, x < lo)
-        code.push(0x20, ...uleb(L_B), 0x20, ...uleb(L_X), 0x20, ...uleb(L_X), 0x20, ...uleb(L_B), 0x48, 0x1b);
-        code.push(0x21, ...uleb(L_X));
-        // select(hi, t1, t1 > hi)
+        emitE(e.args[0]); code.push(0x21, ...uleb(L_X));
+        emitE(e.args[1]); code.push(0x21, ...uleb(L_B));
+        emitE(e.args[2]); code.push(0x21, ...uleb(L_C));
+        code.push(0x20, ...uleb(L_B), 0x20, ...uleb(L_X), 0x20, ...uleb(L_X), 0x20, ...uleb(L_B), 0x48, 0x1b, 0x21, ...uleb(L_X));
         code.push(0x20, ...uleb(L_C), 0x20, ...uleb(L_X), 0x20, ...uleb(L_X), 0x20, ...uleb(L_C), 0x4a, 0x1b);
         return;
       }
       if (e.fn === "ct_select") {
-        emit(e.args[1]);
-        emit(e.args[2]);
-        emit(e.args[0]);
-        code.push(0x41, 0x00, 0x47, 0x1b); // i32.const 0; i32.ne; select
+        emitE(e.args[1]); emitE(e.args[2]); emitE(e.args[0]);
+        code.push(0x41, 0x00, 0x47, 0x1b);
         return;
       }
       if (e.fn === "tdot8") {
-        emit(e.args[0]); code.push(0x21, ...uleb(L_M));
-        emit(e.args[1]); code.push(0x21, ...uleb(L_LO));
-        emit(e.args[2]); code.push(0x21, ...uleb(L_HI));
-        code.push(0x41, 0x00, 0x21, ...uleb(L_ACC)); // acc = 0
+        emitE(e.args[0]); code.push(0x21, ...uleb(L_M));
+        emitE(e.args[1]); code.push(0x21, ...uleb(L_LO));
+        emitE(e.args[2]); code.push(0x21, ...uleb(L_HI));
+        code.push(0x41, 0x00, 0x21, ...uleb(L_ACC));
         for (let k = 0; k < 8; k++) {
-          const wLoc = k < 4 ? L_LO : L_HI;
-          const sh = (k & 3) * 8;
-          // L_X = ((w >> sh) << 24) >>_s 24
+          const wLoc = k < 4 ? L_LO : L_HI, sh = (k & 3) * 8;
           code.push(0x20, ...uleb(wLoc));
           if (sh > 0) code.push(0x41, ...sleb32(sh), 0x76);
           code.push(0x41, ...sleb32(24), 0x74, 0x41, ...sleb32(24), 0x75, 0x21, ...uleb(L_X));
-          // L_B = p = (m >>> k) & 1; L_C = n = (m >>> (k+8)) & 1
           code.push(0x20, ...uleb(L_M), 0x41, ...sleb32(k), 0x76, 0x41, 0x01, 0x71, 0x21, ...uleb(L_B));
           code.push(0x20, ...uleb(L_M), 0x41, ...sleb32(k + 8), 0x76, 0x41, 0x01, 0x71, 0x21, ...uleb(L_C));
-          // term = select(-x, x, n != 0), active = (p ^ n) != 0 -> acc += select(term, 0, active)
-          code.push(0x41, 0x00, 0x20, ...uleb(L_X), 0x6b); // -x
-          code.push(0x20, ...uleb(L_X));                   // +x
-          code.push(0x20, ...uleb(L_C), 0x1b);             // select(-x, +x, n)
-          code.push(0x41, 0x00);                           // 0
-          code.push(0x20, ...uleb(L_B), 0x20, ...uleb(L_C), 0x73, 0x1b); // select(term, 0, p^n)
+          code.push(0x41, 0x00, 0x20, ...uleb(L_X), 0x6b, 0x20, ...uleb(L_X), 0x20, ...uleb(L_C), 0x1b);
+          code.push(0x41, 0x00, 0x20, ...uleb(L_B), 0x20, ...uleb(L_C), 0x73, 0x1b);
           code.push(0x20, ...uleb(L_ACC), 0x6a, 0x21, ...uleb(L_ACC));
         }
         code.push(0x20, ...uleb(L_ACC));
@@ -747,25 +1297,59 @@ export function emitWasmBinary(ir) {
     }
   };
 
-  for (const s of ir.stmts) {
-    emit(s.expr);
-    code.push(0x21, ...uleb(localIndex.get(s.name)));
-  }
-  emit(ir.ret);
-  code.push(0x0b); // end
+  const emitB = (stmts) => {
+    for (const s of stmts) {
+      if (s.type === "let" || s.type === "assign") {
+        emitE(s.expr);
+        code.push(0x21, ...uleb(localIndex.get(s.name)));
+      } else if (s.type === "mem_store") {
+        emitE(s.idx);
+        code.push(0x41, ...sleb32(mask), 0x71, 0x41, 0x02, 0x74);
+        emitE(s.val);
+        code.push(0x36, 0x02, 0x00); // i32.store align=2 offset=0
+      } else if (s.type === "for") {
+        const ivLoc = localIndex.get(s.iv);
+        code.push(0x41, ...sleb32(s.start), 0x21, ...uleb(ivLoc));
+        code.push(0x02, 0x40); // block $exit
+        code.push(0x03, 0x40); // loop $cont
+        code.push(0x20, ...uleb(ivLoc), 0x41, ...sleb32(s.end), 0x4e); // iv >= end
+        code.push(0x0d, 0x01); // br_if 1 ($exit)
+        emitB(s.body);
+        code.push(0x20, ...uleb(ivLoc), 0x41, 0x01, 0x6a, 0x21, ...uleb(ivLoc)); // iv = iv + 1
+        code.push(0x0c, 0x00); // br 0 ($cont)
+        code.push(0x0b, 0x0b); // end loop, end block
+      } else if (s.type === "if") {
+        emitE(s.cond);
+        code.push(0x04, 0x40); // if (void)
+        emitB(s.thenBody);
+        if (s.elseBody.length) {
+          code.push(0x05); // else
+          emitB(s.elseBody);
+        }
+        code.push(0x0b); // end if
+      } else if (s.type === "return") {
+        emitE(s.expr);
+        code.push(0x0f); // return
+      }
+    }
+  };
+
+  emitB(ir.body);
+  code.push(0x41, 0x00, 0x0b); // fallback 0 + end
 
   const typeSec = section(1, [0x01, 0x60, ...uleb(ir.params.length), ...ir.params.map(() => 0x7f), 0x01, 0x7f]);
   const funcSec = section(3, [0x01, 0x00]);
+  const memSec = section(5, [0x01, 0x00, 0x01]); // 1 page (64 KiB) linear memory
   const nameBytes = Array.from(Buffer.from(ir.name, "utf8"));
   const expSec = section(7, [0x01, ...uleb(nameBytes.length), ...nameBytes, 0x00, 0x00]);
   const localsDecl = [0x01, ...uleb(numI32Locals), 0x7f];
   const fnBody = [...localsDecl, ...code];
   const codeSec = section(10, [0x01, ...uleb(fnBody.length), ...fnBody]);
 
-  return new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, ...typeSec, ...funcSec, ...expSec, ...codeSec]);
+  return new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, ...typeSec, ...funcSec, ...memSec, ...expSec, ...codeSec]);
 }
 
-export function compileNarrowWaistAll8(source, dialect = "auto") {
+export function compileNarrowWaistAll9(source, dialect = "auto") {
   const parsed = parseSurfaceToCanonicalIr(source, dialect);
   const { ir } = parsed;
   return {
@@ -773,6 +1357,7 @@ export function compileNarrowWaistAll8(source, dialect = "auto") {
     canonicalHills: formatCanonicalHillsText(ir),
     targets: {
       wasm: emitWasmBinary(ir),
+      csharp: emitCSharp(ir),
       js: emitJs(ir),
       python: emitPython(ir),
       c99: emitC99(ir),
@@ -782,4 +1367,11 @@ export function compileNarrowWaistAll8(source, dialect = "auto") {
       verilog2005: emitVerilog2005(ir),
     },
   };
+}
+
+// Keep v2 8-target API 100% backward-compatible
+export function compileNarrowWaistAll8(source, dialect = "auto") {
+  const b9 = compileNarrowWaistAll9(source, dialect);
+  const { csharp, ...targets8 } = b9.targets;
+  return { ...b9, targets: targets8 };
 }
