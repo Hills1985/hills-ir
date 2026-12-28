@@ -1,0 +1,70 @@
+{
+  "schema": "HILLS_V50_5SUBSTRATE_CUDA_RUST_C99_PYTORCH_COLAB_CERT",
+  "version": "5.0.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "gpu_name": "NVIDIA L4",
+  "compilers_verified": {
+    "gcc_pedantic_zero_warning": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "rustc_forbid_unsafe_zero_warning": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+    "nvcc_cuda": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "pytorch": "2.14.1+cu130"
+  },
+  "five_substrate_6op_0bit_parity": {
+    "total_operator_vectors_checked": 5120,
+    "cuda_gpu_elements_verified": 327680,
+    "c99_vs_python_mismatches": 0,
+    "safe_rust_vs_python_mismatches": 0,
+    "cuda_gpu_vs_python_mismatches": 0,
+    "cuda_batch_suite_kernel_ms": 0.4116
+  },
+  "live_pytorch_to_hlp_importer": {
+    "pytorch_module_semantic_sha256": "2901aa7673dab7b60108a35508cf60014c4c4a96e6fae96c3e41073d017ad566",
+    "safetensors_semantic_sha256": "2901aa7673dab7b60108a35508cf60014c4c4a96e6fae96c3e41073d017ad566",
+    "format_agnostic_0bit_identical": true,
+    "greedy_generated_tokens": [
+      1,
+      2,
+      3,
+      11,
+      23,
+      29,
+      24,
+      44,
+      54,
+      49,
+      62,
+      54,
+      49,
+      62,
+      54,
+      49,
+      62,
+      54,
+      49
+    ],
+    "sampled_topk_topp_tokens": [
+      1,
+      2,
+      3,
+      11,
+      23,
+      29,
+      24,
+      44,
+      54,
+      49,
+      62,
+      54,
+      49,
+      62,
+      54,
+      49,
+      62,
+      54,
+      49
+    ],
+    "hlp_package_sha256": "ef26da77bae689299a1d71cd46e4b8e19dd6022141f77ed3cf7c18a1a53de425"
+  },
+  "total_wall_seconds": 33.61,
+  "certificate_sha256": "653652af99fde7342ee2ac655e46f38d590c37027e13719200a0e54f8b643db2"
+}
