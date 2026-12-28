@@ -271,8 +271,7 @@ class _Lower:
             name = s.target.id
             self.read.append((name, s.lineno))
             if isinstance(s.op, ast.FloorDiv):
-                self.warn("W_DIV_TRUNC", s, "// becomes HILLS division, which truncates toward zero (Python floors)",
-                          "Results differ only when signs differ; add @requires(...) non-negative ranges or adjust.")
+                self._div_warn(s, s.value)
             if isinstance(s.op, ast.Mod):
                 self.warn("W_MOD_SIGN", s, "% follows the dividend's sign in HILLS (C-style), not Python's",
                           "Results differ only for negative operands.")
@@ -327,6 +326,16 @@ class _Lower:
                      "Store the value in a variable inside the loop and return once after the loop.")
         return [("for", iv, start, end, body, s.lineno)]
 
+    def _div_warn(self, node: Any, divisor: Any) -> None:
+        k = self._int_const(divisor)
+        if k is not None and k > 1 and (k & (k - 1)) == 0:
+            sh = k.bit_length() - 1
+            self.warn("W_DIV_TRUNC", node, f"// {k} truncates toward zero in HILLS (Python floors)",
+                      f"If the spec says floor (round toward minus infinity) and the value can be negative, use '>> {sh}' instead of '// {k}'.")
+        else:
+            self.warn("W_DIV_TRUNC", node, "// becomes HILLS division, which truncates toward zero (Python floors)",
+                      "Results differ only when signs differ; if the spec says floor and values can be negative, adjust explicitly.")
+
     # ---------------------------------------------------------------- expressions
     def _is_bool(self, n: Any) -> bool:
         return (isinstance(n, (ast.Compare, ast.BoolOp)) or (isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not))
@@ -375,8 +384,7 @@ class _Lower:
                 self.err("E_UNSUPPORTED_SYNTAX", n, "unsupported operator", "Use + - * // % << >> & | ^.")
                 return ("c", 0)
             if isinstance(n.op, ast.FloorDiv):
-                self.warn("W_DIV_TRUNC", n, "// becomes HILLS division, which truncates toward zero (Python floors)",
-                          "Results differ only when signs differ; add non-negative @requires ranges or adjust.")
+                self._div_warn(n, n.right)
             if isinstance(n.op, ast.Mod):
                 self.warn("W_MOD_SIGN", n, "% follows the dividend's sign in HILLS (C-style)", "Results differ only for negative operands.")
             return ("b", _AUG[type(n.op)], self.expr(n.left), self.expr(n.right), ln)
@@ -598,9 +606,13 @@ def _violation(ir: dict, args: list[int]) -> dict | None:
 def _fix_hint(v: dict, ir: dict) -> str:
     args = ", ".join(f"{k} = {val}" for k, val in v["args"].items())
     if v["kind"] == "overflow":
-        return (f"When {args}: the '{v['op']}' on line {v['line']} gives {v['exact_value']}, which does not fit in 32-bit int "
+        base = (f"When {args}: the '{v['op']}' on line {v['line']} gives {v['exact_value']}, which does not fit in 32-bit int "
                 f"(it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, "
                 f"or add @allow_wrap only if wrapping is intended (e.g. hashing).")
+        if v["op"] == "<<":
+            base += (" Note: if the spec asks for a signed 32-bit / two's-complement result (checksums, hashes, packing bits "
+                     "into the top bit), wrap-around IS intended: add @allow_wrap and keep the shift.")
+        return base
     lo, hi = v["ensures"]
     return (f"When {args}: the function returns {v['result']}, outside @ensures({lo}, {hi}). "
             f"Fix: wrap the final value with clamp(value, {lo}, {hi}), or restrict inputs with @requires(...).")

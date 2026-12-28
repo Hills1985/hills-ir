@@ -129,6 +129,15 @@ def main() -> None:
                          "fix_message": fix_text, "ok": ok})
     assert all(m["ok"] for m in mistakes), [m for m in mistakes if not m["ok"]]
 
+    # 4b. targeted hints from the pcs_v1 findings (T20 wrap intent, T08 floor vs truncation)
+    t20 = core.check_source("@requires(a=(0, 65535), b=(0, 65535))\ndef pack(a: int, b: int) -> int:\n    return (b << 16) | a\n")
+    t20_hint = t20["status"] == "FAIL" and "@allow_wrap" in t20.get("fix", "") and "two's-complement" in t20.get("fix", "")
+    t08 = core.check_source("@ensures(-30000, 30000)\n@requires(a=(-30000, 30000), b=(-30000, 30000), t=(0, 256))\n"
+                            "def lerp(a: int, b: int, t: int) -> int:\n    return a + ((b - a) * t) // 256\n")
+    t08_hint = any(">> 8" in w["fix"] for w in t08.get("warnings", []))
+    assert t20_hint and t08_hint, (t20, t08)
+    hints = {"t20_wrap_intent_hint": t20_hint, "t08_floor_shift_hint": t08_hint}
+
     # 5. parity vs the real HILLS compiler (.wasm) via hills_bridge
     import hills_bridge as hb
     parity = []
@@ -184,6 +193,7 @@ def main() -> None:
                    "sha256": hashlib.sha256(BUNDLE.read_bytes()).hexdigest(), "stdlib_only_selftest": selftest},
         "ai_mistake_cases": mistakes,
         "z3_vs_no_z3_agreement": f"{agree}/{len(CASES)}",
+        "targeted_hints": hints,
         "parity_vs_real_hills_compiler": parity,
         "hlp_in_stdlib_bundle": hlp,
         "prompt_card": {"chars": len(card), "estimated_tokens_chars_div_4": est_tokens},

@@ -10,12 +10,12 @@ You write ONE Python function that HILLS checks and compiles to 9 targets with b
 5. Not allowed: floats, `/`, `**`, `while`, imports, strings, lists, dicts, recursion, `print`, other functions, `return` inside a loop.
 6. Names: no leading `_`; avoid C/Rust keywords (`int`, `let`, `fn`, `match`, `loop`, `type`...).
 7. 32-bit signed ints. Any `+ - * <<` overflow is reported as an error.
-8. `//` truncates toward zero and `%` keeps the dividend's sign (C rules). Same as Python when both sides are non-negative.
+8. `//` truncates toward zero and `%` keeps the dividend's sign (C rules). Same as Python when both sides are non-negative. For floor division by 2^k on values that can be negative, use `>> k`.
 
 ## Contracts (decorators)
 - `@requires(x=(lo, hi), ...)`: valid input ranges. Always give them; unbounded ints usually overflow.
 - `@ensures(lo, hi)`: the result must stay in this range. End with `clamp(...)` if needed.
-- `@allow_wrap`: only if wrap-around is intended (hashing).
+- `@allow_wrap`: only if wrap-around is intended (hashes, checksums, or a result defined as signed 32-bit / two's complement).
 
 ## Example
 ```python

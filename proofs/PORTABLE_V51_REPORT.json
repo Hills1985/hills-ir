@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 52681,
-    "sha256": "711b534f51adde7d395d9335d7bcb85cdd1ab5511c73ffc113ed9a84982ba78a",
+    "bytes": 53281,
+    "sha256": "b6cb7c1aa4e611d53f3d2584c04f3d488e89ec0da15b9fd1d0139c994e1a63cc",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -134,6 +134,10 @@
     }
   ],
   "z3_vs_no_z3_agreement": "12/12",
+  "targeted_hints": {
+    "t20_wrap_intent_hint": true,
+    "t08_floor_shift_hint": true
+  },
   "parity_vs_real_hills_compiler": [
     {
       "kernel": "k",
@@ -208,9 +212,9 @@
     "tampered_rejected": true
   },
   "prompt_card": {
-    "chars": 1822,
-    "estimated_tokens_chars_div_4": 456
+    "chars": 1959,
+    "estimated_tokens_chars_div_4": 490
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "781f99d2995662ef3d92398b5f25513aa485e0bab6efa421746b233756a93823"
+  "report_sha256": "b63aa0733fb182d0b9a2709db8c0c5b29e7add66517641e36ffbcf94b46a4e6a"
 }
