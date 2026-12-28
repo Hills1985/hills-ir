@@ -25,6 +25,42 @@ def clamp_i32(x: int, lo: int, hi: int) -> int:
     return l if v < l else (h if v > h else v)
 
 
+def sanitize_host_i32(val: object, name: str = "arg", *, null_as: int | None = None) -> int:
+    """Strict Host I/O Boundary Guard (`v5.5.0`): rejects None/SQL NULL/R NA/bool/float/NaN/out-of-range ints."""
+    if val is None or val in ("NA", "NULL"):
+        if null_as is not None:
+            return sanitize_host_i32(null_as, name)
+        raise TypeError(f"HILLS_HOST_IO_ERR: '{name}' received None/NULL/NA; clean SQL NULL or pass null_as")
+    if isinstance(val, bool):
+        raise TypeError(f"HILLS_HOST_IO_ERR: '{name}' received bool; pass explicit int 0 or 1")
+    if isinstance(val, str):
+        s = val.strip()
+        if not s or not (s.isdigit() or (s[0] == "-" and s[1:].isdigit())):
+            raise TypeError(f"HILLS_HOST_IO_ERR: '{name}'={val!r} is not a clean base-10 integer string")
+        iv = int(s, 10)
+    elif isinstance(val, int):
+        iv = int(val)
+    else:
+        raise TypeError(f"HILLS_HOST_IO_ERR: '{name}'={val!r} must be an exact int (got {type(val).__name__})")
+    if iv < -2147483648 or iv > 2147483647:
+        raise OverflowError(f"HILLS_HOST_IO_ERR: '{name}'={iv} overflows signed 32-bit range [-2147483648, 2147483647]")
+    return iv
+
+
+def det_rand32(seed: int, tick: int) -> int:
+    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.5.0`, matches JS `detRand32`)."""
+    def h32(u: int) -> int:
+        u = (u ^ (u >> 16)) & 0xFFFFFFFF
+        u = (u * 0x85EBCA6B) & 0xFFFFFFFF
+        u = (u ^ (u >> 13)) & 0xFFFFFFFF
+        u = (u * 0xC2B2AE35) & 0xFFFFFFFF
+        return (u ^ (u >> 16)) & 0xFFFFFFFF
+
+    s = sanitize_host_i32(seed, "seed") & 0xFFFFFFFF
+    t = sanitize_host_i32(tick, "tick") & 0xFFFFFFFF
+    return i32(h32((s ^ h32((t ^ 0x9E3779B9) & 0xFFFFFFFF)) & 0xFFFFFFFF))
+
+
 def q16_mul(a: int, b: int) -> int:
     return i32((i32(a) * i32(b)) >> 16)
 

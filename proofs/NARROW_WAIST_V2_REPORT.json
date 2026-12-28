@@ -21,7 +21,7 @@
         "min": -32768,
         "max": 32767
       },
-      "ms": 55.4
+      "ms": 38.8
     },
     "buggy_kernel_caught": true,
     "buggy_counterexample_witness": {
@@ -39,7 +39,7 @@
       "luau",
       "verilog2005"
     ],
-    "wasm_binary_bytes": 651,
+    "wasm_binary_bytes": 641,
     "rust_forbid_unsafe": true,
     "yosys_synthesized_cmos_cells": null,
     "wasm_outputs": [

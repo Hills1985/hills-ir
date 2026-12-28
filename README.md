@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.4.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.5.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -102,6 +102,11 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
      - **`10,000,000,000` vectors (`i = 0 .. 9,999,999,999`):** Verified bit-identical (`128-bit` abelian digest `293748c4ea9e031c3f8b757e58da9a14`, **`0` bit mismatches**) across **6 distinct GPU & compiled substrates** — **NVIDIA `L4` (`sm_89` Ada Lovelace CUDA, `0.988 s`)**, **NVIDIA `Tesla T4` (`sm_75` Turing CUDA, `1.455 s`)**, **ANSI C99 (`gcc -O3 -Wpedantic -Werror`)**, **ISO C++17 (`g++ -O3 -Wpedantic -Werror`)**, **`#![forbid(unsafe_code)]` Safe Rust (`rustc -O`)**, and **Go 1.20+ (`go build`)**.
      - **`100,000,000` vectors (`i = 0 .. 99,999,999`):** Verified bit-identical (`128-bit` digest `9a34676c161a408c70c4ec144d80df9c`, **`0` bit mismatches**) across **all 12 fast/JIT/RTL engines** (the 6 above plus **OpenJDK Java**, **Mono/.NET C#**, **W3C WebAssembly `.wasm`**, **Node V8 JavaScript `.mjs`**, **PyPy3 Python**, **Roblox `luau --codegen` Native JIT**, and **Verilator-compiled Synthesizable Verilog-2005 Hardware RTL**).
      - **`1,000,000` / `200,000` vectors:** Cross-checked against standard **CPython 3** (`1,000,000` vectors, `3e7bc7ed6d5fbc33b0fc2f34cb699910`, `0` mismatches) and **Icarus Verilog (`iverilog -g2005` + `vvp`)** cycle-accurate gate simulation (`200,000` vectors, `0` mismatches).
+18. **Four Specification & Host-Boundary Accuracy Guards (`v5.5.0`)**
+   - **`@golden(...)` Within-Range Specification Contract (`src/hills_portable_core.py`, `dist/hills_portable.py`):** Catches non-overflowing formula/rounding bugs inside valid `@ensures` bounds (e.g. `// 256` truncation-toward-zero vs `>> 8` floor-toward-$-\infty$ on negative inputs) before code emission.
+   - **`.hlp` Quantization Error Audit (`src/hills_importer.py`):** Preserves pre-quantized integer weights with `0.0` loss (`is_exact_lossless_import: true`) while honestly measuring and cryptographically sealing `max_reconstruction_abs_error` and `rmse` inside `package_sha256` when importing floating-point checkpoints.
+   - **Strict Host I/O Dirty-Data Gate (`sanitizeHostI32` / `sanitize_host_i32` / `HillsZeroCopyHostBridge`):** Rejects SQL `NULL`, R `NA`, JS `NaN`/`undefined`/booleans/non-integral floats/scientific strings (`"0e123"`), and `>32-bit` / `>2^53` integers at the WASM and Python bridge boundary (with optional explicit `nullAs` / `null_as` `COALESCE` policy).
+   - **Jitter-Invariant Fixed-Timestep Clock & Stateless `detRand32(seed, tick)` (`HillsDeterministicClock`):** Eliminates `Date.now()` and `Math.random()` divergence across concurrent/multi-node hosts using the `10^{10}`-vector-verified Murmur3 `h32` bijective mixer (`proofs/FOUR_BOUNDARY_GUARDS_V55_REPORT.json`).
 
 ---
 

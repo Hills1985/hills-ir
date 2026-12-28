@@ -546,7 +546,7 @@ console.log(JSON.stringify({
     cli_demo = json.loads(subprocess.check_output(["node", "bin/hills.mjs", "demo-4d"], cwd=str(ROOT), text=True))
     pkg_ver = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     assert cli_info["version"] == pkg_ver
-    assert cli_demo["wasmBytes"] in (240, 249)
+    assert cli_demo["wasmBytes"] in (239, 240, 249)
 
     report = {
         "spec_version": "HILLS v4.1.0 Commercial SDK",

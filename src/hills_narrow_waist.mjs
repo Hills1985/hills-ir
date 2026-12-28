@@ -24,7 +24,7 @@
  */
 import crypto from "node:crypto";
 
-export const HILLS_WAIST_VERSION = "5.4.0";
+export const HILLS_WAIST_VERSION = "5.5.0";
 export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
 export const MAX_STATIC_LOOP_TRIP = 64;
 

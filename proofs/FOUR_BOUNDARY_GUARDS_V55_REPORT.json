@@ -1,0 +1,29 @@
+{
+  "schema": "HILLS_V55_FOUR_BOUNDARY_GUARDS_REPORT",
+  "version": "5.5.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "guard1_golden_formula_contract": {
+    "caught_trunc_vs_floor_bug": true,
+    "repaired_kernel_status": "PROVEN",
+    "stdlib_bundle_cli_verified": true
+  },
+  "guard2_hlp_quantization_audit": {
+    "prequantized_int8_lossless_detected": true,
+    "prequantized_int8_max_abs_err": 0.0,
+    "float32_lossy_detected": true,
+    "float32_measured_max_abs_err": 0.07693366,
+    "audit_tamper_rejected": true
+  },
+  "guard3_host_io_dirty_data_gate": {
+    "dirty_cases_rejected_py": 15,
+    "dirty_cases_rejected_js_and_wasm_bridge": 18,
+    "explicit_sql_null_coalesce_supported": true
+  },
+  "guard4_deterministic_clock_and_rand32": {
+    "seed_tick_pairs_tested": 4096,
+    "js_vs_python_bit_mismatches": 0,
+    "jitter_invariant_fixed_dt_verified": true
+  },
+  "colab_10billion_cert_verified_sha256": "ca80b2fd50bf25bf8b166802a820fad9d410c188ca8f63d5199ed9edbc9df755",
+  "report_sha256": "1ec64f40158ea4840b3174bd04e0f1b94c80ecc9d0a037a31e8c139b70f689d9"
+}

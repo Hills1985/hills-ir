@@ -11,7 +11,7 @@
  *            with 162-Byte L1 boundary-minimized tiling, zero-state short-circuiting, and 64-bit sharded offsets.
  */
 
-export const HILLS_VERSION = "1.0.0";
+export const HILLS_VERSION = "5.5.0";
 export const UNROLLED_WEIGHT_LIMIT = 4096;
 
 // ---------------------------------------------------------------------------
@@ -24,6 +24,49 @@ export function i32(x) {
 export function clampI32(x, lo, hi) {
   const v = x | 0, l = lo | 0, h = hi | 0;
   return v < l ? l : (v > h ? h : v);
+}
+
+export function sanitizeHostI32(val, name = "arg", { nullAs = undefined } = {}) {
+  if (val === null || val === undefined || val === "NA" || val === "NULL") {
+    if (nullAs !== undefined) return sanitizeHostI32(nullAs, name);
+    throw new TypeError(`HILLS_HOST_IO_ERR: '${name}' received null/NA; clean SQL NULL or pass explicit nullAs`);
+  }
+  if (typeof val === "boolean") {
+    throw new TypeError(`HILLS_HOST_IO_ERR: '${name}' received boolean; pass explicit int 0 or 1`);
+  }
+  if (typeof val === "bigint") {
+    if (val < -2147483648n || val > 2147483647n) {
+      throw new RangeError(`HILLS_HOST_IO_ERR: '${name}'=${val} overflows signed 32-bit range [-2147483648, 2147483647]`);
+    }
+    return Number(val) | 0;
+  }
+  if (typeof val === "string") {
+    const s = val.trim();
+    if (!/^-?\d+$/.test(s)) {
+      throw new TypeError(`HILLS_HOST_IO_ERR: '${name}'='${val}' is not a clean base-10 integer string`);
+    }
+    return sanitizeHostI32(BigInt(s), name);
+  }
+  if (typeof val !== "number" || !Number.isFinite(val) || !Number.isInteger(val)) {
+    throw new TypeError(`HILLS_HOST_IO_ERR: '${name}'=${String(val)} must be a finite exact integer (no floats/NaN)`);
+  }
+  if (val < -2147483648 || val > 2147483647) {
+    throw new RangeError(`HILLS_HOST_IO_ERR: '${name}'=${val} overflows signed 32-bit range [-2147483648, 2147483647]`);
+  }
+  return val | 0;
+}
+
+export function detRand32(seed, tick) {
+  const h32 = (u) => {
+    u = (u ^ (u >>> 16)) >>> 0;
+    u = Math.imul(u, 0x85ebca6b) >>> 0;
+    u = (u ^ (u >>> 13)) >>> 0;
+    u = Math.imul(u, 0xc2b2ae35) >>> 0;
+    return (u ^ (u >>> 16)) >>> 0;
+  };
+  const s = sanitizeHostI32(seed, "seed") >>> 0;
+  const t = sanitizeHostI32(tick, "tick") >>> 0;
+  return h32((s ^ h32((t ^ 0x9e3779b9) >>> 0)) >>> 0) | 0;
 }
 
 export function q16Mul(a, b) {

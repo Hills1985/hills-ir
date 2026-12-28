@@ -15,7 +15,42 @@
 
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { compileNarrowWaistAll9, deterministicSymbolId } from "./hills_narrow_waist.mjs";
+import { sanitizeHostI32, detRand32 } from "./hills_core.mjs";
+import { compileNarrowWaistAll9, compileNarrowWaistAll11, deterministicSymbolId } from "./hills_narrow_waist.mjs";
+
+/**
+ * Deterministic Fixed-Timestep & Stateless Counter-PRNG Clock (`v5.5.0`):
+ * Eliminates `Date.now()` / `Math.random()` concurrency & frame-rate divergence across nodes.
+ */
+export class HillsDeterministicClock {
+  constructor({ seed = 1, fixedDtUs = 16667, startTick = 0 } = {}) {
+    this.seed = sanitizeHostI32(seed, "seed");
+    this.fixedDtUs = sanitizeHostI32(fixedDtUs, "fixedDtUs");
+    if (this.fixedDtUs <= 0) throw new RangeError("HILLS_CLOCK_ERR: fixedDtUs must be > 0");
+    this.tick = sanitizeHostI32(startTick, "startTick");
+    this._accumUs = 0;
+  }
+
+  /** Feeds elapsed wall microseconds and returns exact number of fixed-dt steps to run this frame. */
+  consumeElapsedUs(elapsedUs, maxCatchupSteps = 8) {
+    const dt = Math.max(0, sanitizeHostI32(elapsedUs, "elapsedUs"));
+    this._accumUs += dt;
+    let steps = 0;
+    while (this._accumUs >= this.fixedDtUs && steps < maxCatchupSteps) {
+      this._accumUs -= this.fixedDtUs;
+      steps++;
+    }
+    if (this._accumUs >= this.fixedDtUs * maxCatchupSteps) this._accumUs = 0;
+    return steps;
+  }
+
+  /** Advances monotonic tick by 1 and returns `{ tick, rand32 }`. */
+  nextTick() {
+    const cur = this.tick;
+    this.tick = ((cur + 1) & 0x7fffffff);
+    return { tick: cur, rand32: detRand32(this.seed, cur) };
+  }
+}
 
 // ---------------------------------------------------------------------------
 // 1. Trilingual & Origin-Autonym Symbolic Event Table (Solves String/Radio Pain Point)
@@ -71,7 +106,7 @@ export class HillsTrilingualEventTable {
  */
 export class HillsZeroCopyHostBridge {
   static async createFromSource(source, { dialect = "auto", symbolTable = null } = {}) {
-    const bundle = compileNarrowWaistAll9(source, dialect, symbolTable);
+    const bundle = compileNarrowWaistAll11(source, dialect, symbolTable);
     const mod = await WebAssembly.instantiate(bundle.targets.wasm);
     return new HillsZeroCopyHostBridge(bundle, mod.instance, symbolTable);
   }
@@ -88,9 +123,14 @@ export class HillsZeroCopyHostBridge {
     this._drawBatch = Array.from({ length: 48 }, () => ({ assetId: 0, worldXMm: 0, worldZMm: 0, alphaQ8: 0 }));
   }
 
-  /** Executes one deterministic `.wasm` frame and reads all HUD, Radio, Audio, and Draw commands with `0` copies! */
+  /** Executes one deterministic `.wasm` frame with strict `i32` Host I/O validation and `0` copies! */
   stepFrame(...args) {
-    const retCode = this.kernelFn(...args) | 0;
+    const expected = (this.bundle.ir.params || []).length;
+    if (args.length !== expected) {
+      throw new TypeError(`HILLS_HOST_IO_ERR: ${this.bundle.ir.name} expects ${expected} args, got ${args.length}`);
+    }
+    const cleanArgs = args.map((v, idx) => sanitizeHostI32(v, this.bundle.ir.params[idx] || `arg${idx}`));
+    const retCode = this.kernelFn(...cleanArgs) | 0;
     const v = this.i32View;
     const eventId = v[17] | 0;
     const drawCount = Math.min(48, Math.max(0, v[32] | 0));

@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export declare const HILLS_VERSION: "5.4.0";
+export declare const HILLS_VERSION: "5.5.0";
 
 export interface HillsShardDescriptor64 {
   shardId: number;
@@ -64,6 +64,8 @@ export interface HillsNarrowWaistBundle {
 
 export declare function i32(x: number): number;
 export declare function clampI32(x: number, lo: number, hi: number): number;
+export declare function sanitizeHostI32(val: unknown, name?: string, opts?: { nullAs?: number }): number;
+export declare function detRand32(seed: number, tick: number): number;
 export declare function q16Mul(a: number, b: number): number;
 export declare function isqrt64(n: bigint | number): bigint;
 export declare function packTernary8Mask16(trits8: ArrayLike<number>): number;

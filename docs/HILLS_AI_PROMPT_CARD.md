@@ -15,6 +15,7 @@ You write ONE Python function that HILLS checks and compiles to 11 targets (incl
 ## Contracts (decorators)
 - `@requires(x=(lo, hi), ...)`: valid input ranges. Always give them; unbounded ints usually overflow.
 - `@ensures(lo, hi)`: the result must stay in this range. End with `clamp(...)` if needed.
+- `@golden(((arg1, arg2), expected), ...)`: optional specification test vectors checked before proof to catch within-range formula/rounding bugs.
 - `@allow_wrap`: only if wrap-around is intended (hashes, checksums, or a result defined as signed 32-bit / two's complement).
 
 ## Example

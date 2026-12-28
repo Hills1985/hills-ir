@@ -174,15 +174,42 @@ def load_any_tensor_dict(source: Any) -> tuple[str, dict[str, np.ndarray]]:
 
 
 # --------------------------------------------------------------------------- Fixed-point quantization & RoPE tables
-def quantize_matrix_symmetric_int8(arr: np.ndarray, max_q: int = 3) -> tuple[list[list[int]], float]:
-    """Deterministically quantizes a 2D weight matrix to integer range [-max_q, +max_q]."""
-    a = np.asarray(arr, dtype=np.float64)
+def quantize_matrix_symmetric_int8(
+    arr: np.ndarray,
+    max_q: int = 3,
+    *,
+    preserve_exact_integers: bool = True,
+) -> tuple[list[list[int]], float, dict[str, Any]]:
+    """
+    Deterministically quantizes a 2D weight matrix to integer range [-max_q, +max_q].
+    If `arr` already has an integer dtype within [-max_q, +max_q] and `preserve_exact_integers=True`,
+    imports it with 0.0 quantization error (scale = 1.0, exact_lossless = True).
+    Also returns an honest quantization error audit (`max_abs_err`, `rmse`, `exact_lossless`).
+    """
+    raw = np.asarray(arr)
+    a = np.asarray(raw, dtype=np.float64)
     if a.ndim != 2:
         raise ValueError(f"Expected 2D matrix, got shape {a.shape}")
-    amax = float(np.max(np.abs(a)))
-    scale = (amax / max_q) if amax > 1e-12 else 1.0
-    q = np.clip(np.rint(a / scale), -max_q, max_q).astype(np.int32)
-    return q.tolist(), scale
+    amax = float(np.max(np.abs(a))) if a.size else 0.0
+    is_int_dtype = bool(np.issubdtype(raw.dtype, np.integer))
+    if preserve_exact_integers and is_int_dtype and amax <= max_q:
+        q = raw.astype(np.int32)
+        scale = 1.0
+        exact_lossless = True
+    else:
+        scale = (amax / max_q) if amax > 1e-12 else 1.0
+        q = np.clip(np.rint(a / scale), -max_q, max_q).astype(np.int32)
+        exact_lossless = bool(np.max(np.abs(q.astype(np.float64) * scale - a)) == 0.0) if a.size else True
+    recon = q.astype(np.float64) * scale
+    diff = np.abs(recon - a)
+    audit = {
+        "source_dtype": str(raw.dtype),
+        "scale": float(scale),
+        "exact_lossless": exact_lossless,
+        "max_abs_error": float(np.max(diff)) if diff.size else 0.0,
+        "rmse": float(np.sqrt(np.mean(diff * diff))) if diff.size else 0.0,
+    }
+    return q.tolist(), scale, audit
 
 
 def quantize_embed_int8(arr: np.ndarray) -> list[list[int]]:
@@ -460,6 +487,7 @@ def import_model_to_hlp(
     # Discover transformer layers 0..L-1
     layer_idx = 0
     blocks = []
+    tensor_audits: dict[str, dict[str, Any]] = {}
     while True:
         pfx_candidates = [f"layers.{layer_idx}.", f"model.layers.{layer_idx}.", f"blocks.{layer_idx}."]
         pfx = next((p for p in pfx_candidates if any(k.startswith(p) for k in tensors)), None)
@@ -474,19 +502,29 @@ def import_model_to_hlp(
 
         g1 = quantize_gamma_q16(pick("g1", "g1.weight", "input_layernorm.weight"))
         g2 = quantize_gamma_q16(pick("g2", "g2.weight", "post_attention_layernorm.weight"))
-        wq, _ = quantize_matrix_symmetric_int8(pick("wq", "wq.weight", "self_attn.q_proj.weight"), weight_max_q)
-        wk, _ = quantize_matrix_symmetric_int8(pick("wk", "wk.weight", "self_attn.k_proj.weight"), weight_max_q)
-        wv, _ = quantize_matrix_symmetric_int8(pick("wv", "wv.weight", "self_attn.v_proj.weight"), weight_max_q)
-        wo, _ = quantize_matrix_symmetric_int8(pick("wo", "wo.weight", "self_attn.o_proj.weight"), weight_max_q)
-        w1, _ = quantize_matrix_symmetric_int8(pick("w1", "w1.weight", "mlp.up_proj.weight", "mlp.fc1.weight"), weight_max_q)
-        w2, _ = quantize_matrix_symmetric_int8(pick("w2", "w2.weight", "mlp.down_proj.weight", "mlp.fc2.weight"), weight_max_q)
+        wq, _, tensor_audits[f"L{layer_idx}.wq"] = quantize_matrix_symmetric_int8(pick("wq", "wq.weight", "self_attn.q_proj.weight"), weight_max_q)
+        wk, _, tensor_audits[f"L{layer_idx}.wk"] = quantize_matrix_symmetric_int8(pick("wk", "wk.weight", "self_attn.k_proj.weight"), weight_max_q)
+        wv, _, tensor_audits[f"L{layer_idx}.wv"] = quantize_matrix_symmetric_int8(pick("wv", "wv.weight", "self_attn.v_proj.weight"), weight_max_q)
+        wo, _, tensor_audits[f"L{layer_idx}.wo"] = quantize_matrix_symmetric_int8(pick("wo", "wo.weight", "self_attn.o_proj.weight"), weight_max_q)
+        w1, _, tensor_audits[f"L{layer_idx}.w1"] = quantize_matrix_symmetric_int8(pick("w1", "w1.weight", "mlp.up_proj.weight", "mlp.fc1.weight"), weight_max_q)
+        w2, _, tensor_audits[f"L{layer_idx}.w2"] = quantize_matrix_symmetric_int8(pick("w2", "w2.weight", "mlp.down_proj.weight", "mlp.fc2.weight"), weight_max_q)
         blocks.append({"g1": g1, "g2": g2, "wq": wq, "wk": wk, "wv": wv, "wo": wo, "w1": w1, "w2": w2})
         layer_idx += 1
 
     if not blocks:
         raise ValueError("No transformer blocks found in tensor dictionary")
 
-    wout, _ = quantize_matrix_symmetric_int8(tensors[head_key], weight_max_q)
+    wout, _, tensor_audits["wout"] = quantize_matrix_symmetric_int8(tensors[head_key], weight_max_q)
+    all_exact = all(a["exact_lossless"] for a in tensor_audits.values())
+    max_err = max((a["max_abs_error"] for a in tensor_audits.values()), default=0.0)
+    mean_rmse = float(np.mean([a["rmse"] for a in tensor_audits.values()])) if tensor_audits else 0.0
+    quantization_audit = {
+        "is_exact_lossless_import": all_exact,
+        "max_reconstruction_abs_error": round(max_err, 8),
+        "mean_reconstruction_rmse": round(mean_rmse, 8),
+        "cross_substrate_execution_drift_bits": 0,
+        "tensors": tensor_audits,
+    }
     cos_tab, sin_tab = build_rope_tables_q15(max_seq, dim)
 
     model_ir = {
@@ -528,6 +566,7 @@ def import_model_to_hlp(
         "package_kind": "transformer_model",
         "source_format": source_kind,
         "semantic_sha256": semantic_sha,
+        "quantization_audit": quantization_audit,
         "smtlib2_certificates": generate_hlp_smtlib2_certificates(dim, vocab, max_seq, max_weight_abs=weight_max_q),
         "golden_contracts": {
             "prompt_tokens": prompt,

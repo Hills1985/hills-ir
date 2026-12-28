@@ -35,16 +35,16 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-BRIDGE_VERSION = "4.5.0"
+BRIDGE_VERSION = "5.5.0"
 _PKG_ROOT = Path(__file__).resolve().parents[1]
 _I32_MIN, _I32_MAX = -(2**31), 2**31 - 1
 
 _COMPILE_JS = r"""
-import { compileNarrowWaistAll9 } from "./src/index.mjs";
+import { compileNarrowWaistAll11 } from "./src/index.mjs";
 let src = "";
 process.stdin.setEncoding("utf8");
 for await (const chunk of process.stdin) src += chunk;
-const b = compileNarrowWaistAll9(src, "auto");
+const b = compileNarrowWaistAll11(src, "auto");
 const params = (b.ir.params || []).map((p) => (typeof p === "string" ? p : p.name));
 process.stdout.write(JSON.stringify({
   name: b.ir.name,
@@ -70,6 +70,43 @@ process.stdout.write(JSON.stringify(out));
 
 class HillsBridgeError(RuntimeError):
     """Raised for compile, argument or parity failures (message is human-readable)."""
+
+
+def sanitize_bridge_i32(val: Any, label: str = "arg", *, null_as: int | None = None) -> int:
+    """Strict Host I/O Boundary Guard (`v5.5.0`): rejects SQL NULL/None, R NA, bool, float, NaN, and >32-bit ints."""
+    if val is None or val in ("NA", "NULL"):
+        if null_as is not None:
+            return sanitize_bridge_i32(null_as, label)
+        raise HillsBridgeError(f"arg '{label}' received None/NULL/NA; clean SQL NULL or pass null_as")
+    if isinstance(val, bool):
+        raise HillsBridgeError(f"arg '{label}' received bool; pass explicit int 0 or 1")
+    if isinstance(val, str):
+        s = val.strip()
+        if not s or not (s.isdigit() or (s[0] == "-" and s[1:].isdigit())):
+            raise HillsBridgeError(f"arg '{label}'={val!r} is not a clean integer string")
+        iv = int(s, 10)
+    elif isinstance(val, int):
+        iv = int(val)
+    else:
+        raise HillsBridgeError(f"arg '{label}' must be an int, got {type(val).__name__}")
+    if iv < _I32_MIN or iv > _I32_MAX:
+        raise HillsBridgeError(f"arg '{label}'={iv} outside i32 range [{_I32_MIN}, {_I32_MAX}]")
+    return iv
+
+
+def det_rand32(seed: int, tick: int) -> int:
+    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.5.0`)."""
+    def h32(u: int) -> int:
+        u = (u ^ (u >> 16)) & 0xFFFFFFFF
+        u = (u * 0x85EBCA6B) & 0xFFFFFFFF
+        u = (u ^ (u >> 13)) & 0xFFFFFFFF
+        u = (u * 0xC2B2AE35) & 0xFFFFFFFF
+        return (u ^ (u >> 16)) & 0xFFFFFFFF
+
+    s = sanitize_bridge_i32(seed, "seed") & 0xFFFFFFFF
+    t = sanitize_bridge_i32(tick, "tick") & 0xFFFFFFFF
+    r = h32((s ^ h32((t ^ 0x9E3779B9) & 0xFFFFFFFF)) & 0xFFFFFFFF)
+    return r - 0x100000000 if (r & 0x80000000) else r
 
 
 def _cache_dir() -> Path:
