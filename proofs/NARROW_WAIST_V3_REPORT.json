@@ -18,7 +18,7 @@
     "memory_oob_unsat_proven": true,
     "ensures_unsat_proven": true,
     "input_space_bits": 128,
-    "ms": 70.6
+    "ms": 41.2
   },
   "lower_hourglass_9_targets": {
     "targets": [

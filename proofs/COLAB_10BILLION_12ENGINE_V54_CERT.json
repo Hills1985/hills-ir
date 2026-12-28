@@ -1,0 +1,198 @@
+{
+  "schema": "HILLS_V54_COLAB_10BILLION_MUTUAL_CROSSCHECK_CERT",
+  "version": "5.4.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "hardware": {
+    "gpu": "Tesla T4 (15360 MiB)",
+    "gpu_sm": "75",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "vcpus": 2
+  },
+  "five_dialects_converged": {
+    "dialects": [
+      "hills",
+      "python",
+      "typescript",
+      "c99",
+      "java"
+    ],
+    "semanticSha256": "d7c2c4935af822f1d0d91787bfd91d3707e7014174e5db31f77dc79bf8eb10a5",
+    "wasmBytes": 500,
+    "targets": [
+      "wasm",
+      "csharp",
+      "js",
+      "python",
+      "c99",
+      "rust",
+      "wgsl",
+      "luau",
+      "verilog2005",
+      "java",
+      "go"
+    ]
+  },
+  "keyword_collision_compilers_passed": [
+    "gcc_c99",
+    "rustc_nostd",
+    "openjdk_javac",
+    "mono_mcs",
+    "verilator_rtl"
+  ],
+  "tiers": {
+    "tier_10_billion": {
+      "vectors_per_engine": 10000000000,
+      "bits_per_engine": 320000000000,
+      "engines_count": 1,
+      "engines": [
+        "cuda_gpu"
+      ],
+      "unanimous_128bit_digest": "293748c4ea9e031c3f8b757e58da9a14",
+      "bit_mismatches": 0
+    },
+    "tier_100_million": {
+      "vectors_per_engine": 100000000,
+      "bits_per_engine": 3200000000,
+      "engines_count": 12,
+      "engines": [
+        "cuda_gpu",
+        "c99_gcc_openmp",
+        "cpp17_gpp_openmp",
+        "rust_safe_nostd",
+        "go_1_20_goroutines",
+        "java_openjdk_jit",
+        "verilog2005_verilator",
+        "wasm_v8_workers",
+        "javascript_v8_workers",
+        "csharp_mono_clr",
+        "python_pypy3_jit",
+        "luau_native_codegen"
+      ],
+      "unanimous_128bit_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "bit_mismatches": 0
+    },
+    "tier_1_million": {
+      "vectors_per_engine": 1000000,
+      "bits_per_engine": 32000000,
+      "engines_count": 13,
+      "engines": [
+        "cuda_gpu",
+        "c99_gcc_openmp",
+        "cpp17_gpp_openmp",
+        "rust_safe_nostd",
+        "go_1_20_goroutines",
+        "java_openjdk_jit",
+        "verilog2005_verilator",
+        "wasm_v8_workers",
+        "javascript_v8_workers",
+        "csharp_mono_clr",
+        "python_pypy3_jit",
+        "luau_native_codegen",
+        "python_cpython3"
+      ],
+      "unanimous_128bit_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "bit_mismatches": 0
+    }
+  },
+  "per_engine_telemetry": {
+    "cuda_gpu": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.4459,
+      "max_vectors_verified": 10000000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 0.7446,
+      "vectors_10b_digest": "293748c4ea9e031c3f8b757e58da9a14",
+      "t_10b_s": 1.4554
+    },
+    "c99_gcc_openmp": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0351,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 3.2775
+    },
+    "cpp17_gpp_openmp": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0342,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 3.9473
+    },
+    "rust_safe_nostd": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0419,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 3.05
+    },
+    "go_1_20_goroutines": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0353,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 3.3554
+    },
+    "java_openjdk_jit": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.173,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 3.6054
+    },
+    "verilog2005_verilator": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0732,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 8.5159
+    },
+    "wasm_v8_workers": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.2095,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 7.3007
+    },
+    "javascript_v8_workers": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.2718,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 12.2182
+    },
+    "csharp_mono_clr": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 0.0777,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 6.7215
+    },
+    "python_pypy3_jit": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 9.5739,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 142.9346
+    },
+    "luau_native_codegen": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 1.3324,
+      "max_vectors_verified": 100000000,
+      "vectors_100m_digest": "9a34676c161a408c70c4ec144d80df9c",
+      "t_100m_s": 146.9251
+    },
+    "python_cpython3": {
+      "vectors_1m_digest": "3e7bc7ed6d5fbc33b0fc2f34cb699910",
+      "t_1m_s": 23.2815,
+      "max_vectors_verified": 1000000
+    },
+    "verilog2005_iverilog_200k": {
+      "max_vectors_verified": 200000,
+      "vectors_200k_digest": "6d10f853a502e7eda31b6bb2fa4504ec",
+      "mismatches": 0,
+      "t_s": 30.2552
+    }
+  },
+  "total_wall_seconds": 473.05,
+  "cert_sha256": "ca80b2fd50bf25bf8b166802a820fad9d410c188ca8f63d5199ed9edbc9df755"
+}
