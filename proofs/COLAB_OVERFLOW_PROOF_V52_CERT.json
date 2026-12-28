@@ -1,0 +1,30 @@
+{
+  "schema": "HILLS_V52_OVERFLOW_PROOF_C99_RUST_VERILOG_WASM_CERT",
+  "version": "5.2.0",
+  "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
+  "semantic_sha256": "96bf889c50d0b83a3a8e242f73fd9696b15908dc14fcac379c96f02cc9fbb652",
+  "wasm_bytes": 576,
+  "operations_exercised": [
+    "/",
+    "%",
+    "abs",
+    "sadd32",
+    "ssub32",
+    "smul32",
+    "mul_cmp",
+    "nested_clamp"
+  ],
+  "adversarial_32bit_vectors": 2048,
+  "compilers": {
+    "gcc_c99": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "rustc_safe": "rustc 1.75.0 (82e1608df 2023-12-21) (built from a source tarball)",
+    "iverilog_rtl": "Icarus Verilog version 12.0 (stable) ()"
+  },
+  "mismatches_vs_wasm_and_python": {
+    "c99_gcc_pedantic_werror": 0,
+    "safe_rust_forbid_unsafe": 0,
+    "verilog2005_iverilog_rtl": 0
+  },
+  "total_wall_seconds": 28.58,
+  "certificate_sha256": "cd10a86f9e3c01159528cc9065b23460de0695299b0370f242a59b025bf97be6"
+}

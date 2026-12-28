@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.1.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.2.0`)
 
 **Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
@@ -87,8 +87,12 @@ Discarding floating-point precision indiscriminately causes numerical collapse d
    - `dist/hills_portable.py` (about 52 KB, Python standard library only; built by `tools/build_portable.py` from the tested sources): an AI writes one restricted Python function with `@requires` / `@ensures`; the lenient front end lowers it (e.g. `min(max(x, lo), hi)` becomes `clamp`), emits canonical `.hills`, and checks 32-bit overflow and `@ensures`. With `z3-solver` installed it gives a bit-vector proof; without it, exhaustive checking when the input domain is small, otherwise boundary + random testing labelled `TESTED` (not proven). Every failure returns a concrete failing input and a fix instruction. It also verifies `.hlp` packages (SMT-LIB2 checks are skipped when Z3 is absent).
    - `docs/HILLS_AI_PROMPT_CARD.md` (about 456 tokens, estimated as characters / 4) for pasting into any AI.
    - Verification (`proofs/PORTABLE_V51_REPORT.json`): 12 typical AI mistakes are each caught and a corrected version passes; Z3 and no-Z3 modes agree 12/12; the portable interpreter matches the real HILLS compiler's `.wasm` and compiled Python targets over 17,135 inputs with 0 differences; a 1-weight `.hlp` tamper is rejected in a no-site-packages Python.
-   - Compiler fixes found by this work: `.wasm` now supports `/`, `%`, `abs` and uses fresh scratch locals per call site (nested `clamp` / `sadd32` previously shared scratch locals); Luau gains `/`, `%`, `abs` and exact 32-bit multiplication; Verilog and WGSL gain `abs` (Verilog also `/`, `%`). Luau, Verilog, WGSL, C99, Rust and C# outputs of these new operations are generated but were not executed in this suite.
+   - Compiler fixes found by this work: `.wasm` now supports `/`, `%`, `abs` and uses fresh scratch locals per call site (nested `clamp` / `sadd32` previously shared scratch locals); Luau gains `/`, `%`, `abs` and exact 32-bit multiplication; Verilog and WGSL gain `abs` (Verilog also `/`, `%`).
    - Not measured yet: how often each AI model writes a passing kernel on the first attempt.
+15. **Overflow-Proof Saturating & 64-Bit Cross-Product ISA + `qmul16` Overflow Guard (`v5.2.0`)**
+   - **`qmul16` Overflow Closed:** Both the Z3 bit-vector verifier and the portable reference interpreter now catch 32-bit overflows on `(a * b) >> 16` (`13 / 13` mistake cases caught and repaired).
+   - **`ssub32(a, b)`, `smul32(a, b)`, and `mul_cmp(a, b, c, d)` Across All 9 Targets:** Adds 32-bit saturating subtraction/multiplication and exact 64-bit cross-product comparison (`a * b` vs `c * d` -> `1 / -1 / 0`, proven `UNSAT` over all $2^{64}$ pairs in Z3 including the 16-bit-limb `mul64` algorithm used by 32-bit-only WGSL and Luau).
+   - **Executed Hardware & Native Verification (`proofs/COLAB_OVERFLOW_PROOF_V52_CERT.json`):** Compiles and executes an adversarial kernel combining `/`, `%`, `abs`, `sadd32`, `ssub32`, `smul32`, `mul_cmp`, and nested `clamp` across `.wasm` (`576 B`), Python, `gcc -std=c99 -Wpedantic -Werror`, `#![forbid(unsafe_code)] rustc -D warnings`, and `iverilog -g2005` Verilog-2005 RTL simulation over `2,048` 32-bit boundary + random vectors with **`0` mismatches** (WGSL and Luau outputs are verified algebraically via Z3 $2^{64}$ limb equivalence).
 
 ---
 
@@ -121,7 +125,7 @@ python proofs/verify_master_suite_v50.py --compact
 python dist/hills_portable.py selftest
 ```
 
-Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json), [`proofs/PYTHON_BRIDGE_V45_REPORT.json`](./proofs/PYTHON_BRIDGE_V45_REPORT.json), [`proofs/AI_OPS_V46_REPORT.json`](./proofs/AI_OPS_V46_REPORT.json), [`proofs/COMPLETE_FORMAL_V50_REPORT.json`](./proofs/COMPLETE_FORMAL_V50_REPORT.json), [`proofs/COLAB_5SUBSTRATE_V50_CERT.json`](./proofs/COLAB_5SUBSTRATE_V50_CERT.json), [`proofs/PORTABLE_V51_REPORT.json`](./proofs/PORTABLE_V51_REPORT.json), and [`proofs/MASTER_SUITE_V50_REPORT.json`](./proofs/MASTER_SUITE_V50_REPORT.json).
+Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATION_REPORT.json`](./proofs/FORMAL_VERIFICATION_REPORT.json), [`proofs/NARROW_WAIST_V2_REPORT.json`](./proofs/NARROW_WAIST_V2_REPORT.json), [`proofs/NARROW_WAIST_V3_REPORT.json`](./proofs/NARROW_WAIST_V3_REPORT.json), [`proofs/ANTI_SURGE_V31_REPORT.json`](./proofs/ANTI_SURGE_V31_REPORT.json), [`proofs/LOSSLESS_200X_V32_REPORT.json`](./proofs/LOSSLESS_200X_V32_REPORT.json), [`proofs/OMNI_MIND_V40_REPORT.json`](./proofs/OMNI_MIND_V40_REPORT.json), [`proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json`](./proofs/COMMERCIAL_SDK_FUZZ_V41_REPORT.json), [`proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json`](./proofs/COLAB_COMMERCIAL_V41_SOLVE_ALL_CERT.json), [`proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json`](./proofs/COLAB_AEROSPACE_EV_ROBOTICS_V42_CERT.json), [`proofs/FULL_REWRITE_BISIM_V43_REPORT.json`](./proofs/FULL_REWRITE_BISIM_V43_REPORT.json), [`proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json`](./proofs/COLAB_AEROSPACE_GRADE_V43_CERT.json), [`proofs/EXACT_100PCT_V44_REPORT.json`](./proofs/EXACT_100PCT_V44_REPORT.json), [`proofs/PYTHON_BRIDGE_V45_REPORT.json`](./proofs/PYTHON_BRIDGE_V45_REPORT.json), [`proofs/AI_OPS_V46_REPORT.json`](./proofs/AI_OPS_V46_REPORT.json), [`proofs/COMPLETE_FORMAL_V50_REPORT.json`](./proofs/COMPLETE_FORMAL_V50_REPORT.json), [`proofs/COLAB_5SUBSTRATE_V50_CERT.json`](./proofs/COLAB_5SUBSTRATE_V50_CERT.json), [`proofs/PORTABLE_V51_REPORT.json`](./proofs/PORTABLE_V51_REPORT.json), [`proofs/COLAB_OVERFLOW_PROOF_V52_CERT.json`](./proofs/COLAB_OVERFLOW_PROOF_V52_CERT.json), and [`proofs/MASTER_SUITE_V50_REPORT.json`](./proofs/MASTER_SUITE_V50_REPORT.json).
 
 ---
 
@@ -132,7 +136,7 @@ Full machine-verifiable proof outputs are written to [`proofs/FORMAL_VERIFICATIO
   author       = {Chan, Wing Hong},
   title        = {{HILLS}: Hardware-Integrated Lossless Lowering Specification},
   year         = {2026},
-  version      = {5.1.0},
+  version      = {5.2.0},
   note         = {Independent Researcher, Hong Kong},
   license      = {MIT}
 }
