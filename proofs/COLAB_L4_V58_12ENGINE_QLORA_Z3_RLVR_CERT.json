@@ -1,6 +1,6 @@
 {
   "schema": "HILLS_V58_COLAB_L4_12ENGINE_YOSYS_QLORA_Z3_RLVR_CERTIFICATE",
-  "timestamp": "2026-12-30T02:36:09+08:00",
+  "timestamp": "2026-12-30T02:45:52+08:00",
   "hills_version": "5.8.0",
   "c99_multi_include_bugfix_verified_on_linux_gcc_werror_ubsan": true,
   "colab_cell_logs": {
@@ -18,12 +18,12 @@
     "engines_12_bit_diffs": 0,
     "cuda_100m_ms": 2.282,
     "yosys_cells": {
-      "K1": 0,
-      "K2": 0,
-      "K3": 0,
-      "K4": 0,
-      "K5": 0,
-      "K6": 0
+      "K1": 52687,
+      "K2": 46832,
+      "K3": 38747,
+      "K4": 48136,
+      "K5": 30005,
+      "K6": 31038
     },
     "hub_dense_encoded": 1578,
     "dense_router_test_top1": 61.75,
@@ -64,60 +64,96 @@
       "wasm_bytes": 703,
       "verilog_loc": 40,
       "wgsl_chars": 5017,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 52687,
+      "yosys_wires": 18853,
+      "yosys_wire_bits": 82934,
+      "yosys_cells_by_type": {
+        "$_AND_": 22222,
+        "$_MUX_": 6228,
+        "$_NOT_": 3284,
+        "$_OR_": 11385,
+        "$_XOR_": 9568
+      }
     },
     "K2": {
       "fn_name": "cbtc_safe_braking_curve_q16",
       "wasm_bytes": 472,
       "verilog_loc": 28,
       "wgsl_chars": 4663,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 46832,
+      "yosys_wires": 11806,
+      "yosys_wire_bits": 86011,
+      "yosys_cells_by_type": {
+        "$_AND_": 20460,
+        "$_MUX_": 3672,
+        "$_NOT_": 1608,
+        "$_OR_": 9516,
+        "$_XOR_": 11576
+      }
     },
     "K3": {
       "fn_name": "evtol_cbf_safe_actuator_q16",
       "wasm_bytes": 464,
       "verilog_loc": 32,
       "wgsl_chars": 4827,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 38747,
+      "yosys_wires": 11245,
+      "yosys_wire_bits": 67451,
+      "yosys_cells_by_type": {
+        "$_AND_": 16874,
+        "$_MUX_": 3737,
+        "$_NOT_": 1655,
+        "$_OR_": 7982,
+        "$_XOR_": 8499
+      }
     },
     "K4": {
       "fn_name": "mpm_drucker_prager_return_q16",
       "wasm_bytes": 558,
       "verilog_loc": 35,
       "wgsl_chars": 4830,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 48136,
+      "yosys_wires": 12068,
+      "yosys_wire_bits": 87250,
+      "yosys_cells_by_type": {
+        "$_AND_": 21305,
+        "$_MUX_": 3832,
+        "$_NOT_": 1671,
+        "$_OR_": 9630,
+        "$_XOR_": 11698
+      }
     },
     "K5": {
       "fn_name": "myerson_virtual_surplus_q16",
       "wasm_bytes": 396,
       "verilog_loc": 26,
       "wgsl_chars": 4635,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 30005,
+      "yosys_wires": 10793,
+      "yosys_wire_bits": 48378,
+      "yosys_cells_by_type": {
+        "$_AND_": 12729,
+        "$_MUX_": 3609,
+        "$_NOT_": 1642,
+        "$_OR_": 6561,
+        "$_XOR_": 5464
+      }
     },
     "K6": {
       "fn_name": "ieee1789_photosafety_gate",
       "wasm_bytes": 517,
       "verilog_loc": 34,
       "wgsl_chars": 4906,
-      "yosys_synthesized_cells": 0,
-      "yosys_wires": 0,
-      "yosys_wire_bits": 0,
-      "yosys_cells_by_type": {}
+      "yosys_synthesized_cells": 31038,
+      "yosys_wires": 11214,
+      "yosys_wire_bits": 49858,
+      "yosys_cells_by_type": {
+        "$_AND_": 13110,
+        "$_MUX_": 3798,
+        "$_NOT_": 1731,
+        "$_OR_": 6826,
+        "$_XOR_": 5573
+      }
     }
   }
 }
