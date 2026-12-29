@@ -6,7 +6,7 @@
     "lod_occlusion_culling_exact_argmax": {
       "status": "UNSAT",
       "counterexamples": 0,
-      "time_ms": 373.1
+      "time_ms": 359.9
     },
     "code_to_4d_world_2pow128_bmc": {
       "termination_guaranteed": true,
@@ -14,7 +14,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 34.6
+      "ms": 32.1
     },
     "crystallized_mind_2pow64_safety": {
       "termination_guaranteed": true,
@@ -22,7 +22,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 64,
-      "ms": 12.3
+      "ms": 11.8
     }
   },
   "pillar1_10d_ternary_tensor_train": {
@@ -31,9 +31,9 @@
     "packed_10d_2bit_bytes": 224,
     "memory_compression_x": 18724.6,
     "max_bit_diff_vs_unfolded_2d": 0,
-    "cold_turn1_2d_fp32_ms": 1.7243,
-    "cold_turn1_10d_tt_ms": 0.3511,
-    "cold_turn1_speedup_x": 4.91
+    "cold_turn1_2d_fp32_ms": 1.7782,
+    "cold_turn1_10d_tt_ms": 0.3556,
+    "cold_turn1_speedup_x": 5
   },
   "pillar2_training_free_conformal_lod_and_occlusion": {
     "retraining_cost_usd": 0,
@@ -53,7 +53,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 34.6
+      "ms": 32.1
     },
     "hills_source_bytes": 596,
     "wasm_binary_bytes": 239,
@@ -70,7 +70,7 @@
   },
   "pillar4_zero_backprop_mind_crystallization": {
     "backprop_fp32_gradients_used": 0,
-    "train_time_cpu_ms": 6.04,
+    "train_time_cpu_ms": 5.68,
     "accepted_causal_interventions": 16,
     "learned_trits": [
       1,
@@ -102,19 +102,19 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 64,
-      "ms": 12.3
+      "ms": 11.8
     }
   },
   "pillar5_native_dotnet_hardware_simd_head_to_head": {
     "hardware_simd_accelerated": true,
     "simd_float_lanes": 8,
     "max_token_diff": 0,
-    "native_simd_fp32_ms": 299.546,
-    "native_hills_s2_cold_ms": 21.192,
-    "native_hills_s4_multiturn_ms": 13.284,
-    "speedup_s2_vs_native_simd_x": 14.14,
-    "speedup_s4_vs_native_simd_x": 22.55
+    "native_simd_fp32_ms": 275.575,
+    "native_hills_s2_cold_ms": 21.294,
+    "native_hills_s4_multiturn_ms": 13.336,
+    "speedup_s2_vs_native_simd_x": 12.94,
+    "speedup_s4_vs_native_simd_x": 20.66
   },
-  "total_elapsed_s": 7.01,
-  "report_sha256_16": "e0c372d5e964b8c3"
+  "total_elapsed_s": 7.331,
+  "report_sha256_16": "a06fae919bef349b"
 }

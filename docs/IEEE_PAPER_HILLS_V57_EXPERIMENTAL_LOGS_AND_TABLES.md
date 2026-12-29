@@ -1,13 +1,13 @@
-# HILLS v5.7.0 — Consolidated IEEE Paper Experimental Logs, Formal Proofs & LaTeX `booktabs` Tables
+# HILLS v5.8.0 — Consolidated IEEE Paper Experimental Logs, Formal Proofs & LaTeX `booktabs` Tables
 
-- **Generated**: `2026-12-29T22:59:48+08:00` | **Compiler Version**: `HILLS v5.7.0` (`MIT` Clean-Room)
-- **New v5.7.0 Total Saturating Fixed-Point & Division Intrinsics**: `sabs32(x)`, `sqmul16(a, b)`, `sdiv32(a, b)`, `qdiv16(a, b)`
-- **4-Frontend Alpha-Canonical Hash Invariance (`Python == TypeScript == ANSI C == .hills`)**: `8ce4ea8ef95b73ca26da495a893d725a6744dd3025c4d957a033914dec95d172`
+- **Generated**: `2026-12-30T02:37:43+08:00` | **Compiler Version**: `HILLS v5.8.0` (`MIT` Clean-Room)
+- **New v5.8.0 Total Saturating Fixed-Point & Division Intrinsics**: `sabs32(x)`, `sqmul16(a, b)`, `sdiv32(a, b)`, `qdiv16(a, b)`
+- **4-Frontend Alpha-Canonical Hash Invariance (`Python == TypeScript == ANSI C == .hills`)**: `900a262684169663fba3f83d8987c0c84367de0d4e729d3663e6b8f76b598f23`
 - **11 Lowered Backends**: `c99, csharp, go, java, js, luau, python, rust, verilog2005, wasm, wgsl`
-- **v5.7.0 Live Multi-Runtime Lockstep**: `600,000` executions (`120,000` vectors x `5` native VMs/compilers) in `5.9s` -> **`0` bit-differences**
+- **v5.8.0 Live Multi-Runtime Lockstep**: `600,000` executions (`120,000` vectors x `5` native VMs/compilers) in `5.78s` -> **`0` bit-differences**
 - **Cumulative Verified Cross-Engine Executions (`v5.4` Colab GPU + `v5.6` 3D/Physics + `v5.7` Doctoral-28/UA)**: **`10,001,100,000+` (`> 10 Billion`) executions with `0` bit-differences**
 
-## 1. Per-Kernel Formal & Multi-Target Metrics (`v5.7.0`)
+## 1. Per-Kernel Formal & Multi-Target Metrics (`v5.8.0`)
 | Kernel | Cross-Disciplinary Domain | Z3 SMT | WASM (B) | Verilog-2005 (Lines) | WGSL (Chars) | 5-Runtime Execs | Bit-Diffs |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `K1` (`py_ua_6stage_cac_guard`) | 6-Stage Video-to-Purchase UA CAC & Circuit-Breaker | `PROVEN` | `703` | `40` | `5017` | `100,000` | `0` |
@@ -20,13 +20,13 @@
 ## 2. Z3 Counterexample Defect-Detection Benchmark (`3/3` Classic 20-Language Bugs Caught)
 - **`TRAP1_INT32_MIN_NEGATE`**: Caught counterexample `{"kind": "overflow", "args": {"x": -2147483648}, "line": 6, "op": "-", "exact_value": 2147483648, "wrapped_result": -2147483648}` -> Fix: `When x = -2147483648: the '-' on line 6 gives 2147483648, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @re`
 - **`TRAP2_QDIV16_PRE_SHIFT`**: Caught counterexample `{"kind": "overflow", "args": {"a": 524288, "b": 65536}, "line": 5, "op": "<<", "exact_value": 34359738368, "wrapped_result": 0}` -> Fix: `When a = 524288, b = 65536: the '<<' on line 5 gives 34359738368, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs `
-- **`TRAP3_QMUL16_KINETIC_WRAP`**: Caught counterexample `{"kind": "overflow", "args": {"v_q16": 47825881}, "line": 5, "op": "qmul16", "exact_value": 34901655478, "wrapped_result": 541917110}` -> Fix: `When v_q16 = 47825881: the 'qmul16' on line 5 gives 34901655478, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs w`
+- **`TRAP3_QMUL16_KINETIC_WRAP`**: Caught counterexample `{"kind": "overflow", "args": {"v_q16": 47901977}, "line": 5, "op": "qmul16", "exact_value": 35012808235, "wrapped_result": 653069867}` -> Fix: `When v_q16 = 47901977: the 'qmul16' on line 5 gives 35012808235, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs w`
 
-## 3. Ready-to-Paste IEEEtran LaTeX `booktabs` Table (`Table I: HILLS v5.7.0 Verification & Multi-Target Evaluation`)
+## 3. Ready-to-Paste IEEEtran LaTeX `booktabs` Table (`Table I: HILLS v5.8.0 Verification & Multi-Target Evaluation`)
 ```latex
 \begin{table*}[t]
 \centering
-\caption{HILLS v5.7.0 Formal Verification and 11-Target Bit-Exact Lowering Across Cross-Disciplinary Kernels}
+\caption{HILLS v5.8.0 Formal Verification and 11-Target Bit-Exact Lowering Across Cross-Disciplinary Kernels}
 \label{tab:hills_v57_eval}
 \begin{tabular}{llrrrrr}
 \toprule

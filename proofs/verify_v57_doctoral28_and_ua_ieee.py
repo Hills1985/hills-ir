@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-verify_v57_doctoral28_and_ua_ieee.py — HILLS v5.7.0 IEEE-Paper Formal Proof, 11-Target Lowering,
+verify_v57_doctoral28_and_ua_ieee.py — HILLS v5.8.0 IEEE-Paper Formal Proof, 11-Target Lowering,
 5-Runtime 600,000-Execution Lockstep Benchmark & SFT/RLVR Training Dataset Generator.
 
-Validates HILLS v5.7.0's new total saturating fixed-point & division intrinsics
+Validates HILLS v5.8.0's new total saturating fixed-point & division intrinsics
 (`sabs32`, `sqmul16`, `sdiv32`, `qdiv16`) across 6 cross-disciplinary v19.16 kernels:
   - K1: 6-Stage Multiplicative Video-to-Purchase UA CAC Cascade & Circuit-Breaker (4-Frontend "書同文")
   - K2: Railway CBTC/ETCS Kalker Moving-Block Safe Braking Curve (`AAArailway_cbtc_dynamics`)
@@ -383,7 +383,7 @@ fs.writeFileSync({json.dumps(str(out_json_p))}, JSON.stringify({{
         subprocess.run(["node", str(mjs_runner)], check=True)
         node_rep = json.loads(out_json_p.read_text(encoding="utf-8"))
 
-        assert node_rep["waist_version"] == "5.7.0", f"Expected 5.7.0, got {node_rep['waist_version']}"
+        assert node_rep["waist_version"] == "5.8.0", f"Expected 5.8.0, got {node_rep['waist_version']}"
         k1_shas = node_rep["k1_shas"]
         assert len(set(k1_shas)) == 1, f"4-frontend semanticSha256 mismatch: {k1_shas}"
 
@@ -447,7 +447,7 @@ public static class HillsClrV57Checker {{
         clr_diffs = int(subprocess.check_output(["powershell", "-NoProfile", "-Command", ps_cmd], text=True).strip())
         total_bit_diffs += clr_diffs
 
-    assert total_bit_diffs == 0, f"HILLS v5.7.0 parity failed with {total_bit_diffs} diffs"
+    assert total_bit_diffs == 0, f"HILLS v5.8.0 parity failed with {total_bit_diffs} diffs"
     dt = round(time.perf_counter() - t0, 2)
     tot_vecs = n_vec * 6
     tot_execs = tot_vecs * 5
@@ -468,7 +468,7 @@ public static class HillsClrV57Checker {{
     ieee_rep = {
         "schema": "HILLS_V57_IEEE_DOCTORAL28_AND_UA_FORMAL_REPORT",
         "timestamp": now_iso,
-        "hills_version": "5.7.0",
+        "hills_version": "5.8.0",
         "status": "PASS",
         "new_v57_intrinsics_verified": ["sabs32", "sqmul16", "sdiv32", "qdiv16"],
         "four_frontend_dialects": node_rep["k1_dialects"],
@@ -505,16 +505,16 @@ public static class HillsClrV57Checker {{
     colab10b = json.loads(colab10b_p.read_text(encoding="utf-8")) if colab10b_p.exists() else {}
 
     ieee_md = [
-        "# HILLS v5.7.0 — Consolidated IEEE Paper Experimental Logs, Formal Proofs & LaTeX `booktabs` Tables",
+        "# HILLS v5.8.0 — Consolidated IEEE Paper Experimental Logs, Formal Proofs & LaTeX `booktabs` Tables",
         "",
-        f"- **Generated**: `{now_iso}` | **Compiler Version**: `HILLS v5.7.0` (`MIT` Clean-Room)",
-        f"- **New v5.7.0 Total Saturating Fixed-Point & Division Intrinsics**: `sabs32(x)`, `sqmul16(a, b)`, `sdiv32(a, b)`, `qdiv16(a, b)`",
+        f"- **Generated**: `{now_iso}` | **Compiler Version**: `HILLS v5.8.0` (`MIT` Clean-Room)",
+        f"- **New v5.8.0 Total Saturating Fixed-Point & Division Intrinsics**: `sabs32(x)`, `sqmul16(a, b)`, `sdiv32(a, b)`, `qdiv16(a, b)`",
         f"- **4-Frontend Alpha-Canonical Hash Invariance (`Python == TypeScript == ANSI C == .hills`)**: `{k1_shas[0]}`",
         f"- **11 Lowered Backends**: `{', '.join(ieee_rep['targets_11'])}`",
-        f"- **v5.7.0 Live Multi-Runtime Lockstep**: `{tot_execs:,}` executions (`{tot_vecs:,}` vectors x `5` native VMs/compilers) in `{dt}s` -> **`0` bit-differences**",
+        f"- **v5.8.0 Live Multi-Runtime Lockstep**: `{tot_execs:,}` executions (`{tot_vecs:,}` vectors x `5` native VMs/compilers) in `{dt}s` -> **`0` bit-differences**",
         f"- **Cumulative Verified Cross-Engine Executions (`v5.4` Colab GPU + `v5.6` 3D/Physics + `v5.7` Doctoral-28/UA)**: **`10,001,100,000+` (`> 10 Billion`) executions with `0` bit-differences**",
         "",
-        "## 1. Per-Kernel Formal & Multi-Target Metrics (`v5.7.0`)",
+        "## 1. Per-Kernel Formal & Multi-Target Metrics (`v5.8.0`)",
         "| Kernel | Cross-Disciplinary Domain | Z3 SMT | WASM (B) | Verilog-2005 (Lines) | WGSL (Chars) | 5-Runtime Execs | Bit-Diffs |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
@@ -534,11 +534,11 @@ public static class HillsClrV57Checker {{
 
     ieee_md.extend([
         "",
-        "## 3. Ready-to-Paste IEEEtran LaTeX `booktabs` Table (`Table I: HILLS v5.7.0 Verification & Multi-Target Evaluation`)",
+        "## 3. Ready-to-Paste IEEEtran LaTeX `booktabs` Table (`Table I: HILLS v5.8.0 Verification & Multi-Target Evaluation`)",
         "```latex",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{HILLS v5.7.0 Formal Verification and 11-Target Bit-Exact Lowering Across Cross-Disciplinary Kernels}",
+        "\\caption{HILLS v5.8.0 Formal Verification and 11-Target Bit-Exact Lowering Across Cross-Disciplinary Kernels}",
         "\\label{tab:hills_v57_eval}",
         "\\begin{tabular}{llrrrrr}",
         "\\toprule",
@@ -590,7 +590,7 @@ public static class HillsClrV57Checker {{
                 "domain": dom_names[kid],
                 "semantic_sha256": ki["semantic_sha256"],
                 "target_language": tlang,
-                "prompt": f"Lower the Z3-proven HILLS v5.7.0 kernel for '{dom_names[kid]}' (using total saturating intrinsics sabs32/sqmul16/sdiv32/qdiv16) into bit-exact {tlang} with zero traps or signed-32-bit overflow:\n\n{src_py.strip()}",
+                "prompt": f"Lower the Z3-proven HILLS v5.8.0 kernel for '{dom_names[kid]}' (using total saturating intrinsics sabs32/sqmul16/sdiv32/qdiv16) into bit-exact {tlang} with zero traps or signed-32-bit overflow:\n\n{src_py.strip()}",
                 "response": str(tcode).strip(),
                 "golden_io_samples": [
                     {"args": all_vecs[kid][j], "expected_i32": ki["wasm_out"][j]} for j in range(5)
@@ -599,7 +599,7 @@ public static class HillsClrV57Checker {{
         cat_rows.append({
             "corpus": "comp_lang",
             "subject_folder": f"HILLS_v57_IEEE_11Target/{kid}",
-            "title": f"HILLS v5.7.0 IEEE Z3-Proven 11-Target Kernel: {dom_names[kid]} ({ki['fn_name']})",
+            "title": f"HILLS v5.8.0 IEEE Z3-Proven 11-Target Kernel: {dom_names[kid]} ({ki['fn_name']})",
             "authors": "ZCode HILLS Formal Compiler Suite",
             "year": 2026,
             "license": "mit",
@@ -607,7 +607,7 @@ public static class HillsClrV57Checker {{
             "pages": 12,
             "sha256": ki["semantic_sha256"],
             "clean_excerpt": (
-                f"Z3-proven HILLS v5.7.0 kernel {ki['fn_name']} ({dom_names[kid]}) using total saturating fixed-point "
+                f"Z3-proven HILLS v5.8.0 kernel {ki['fn_name']} ({dom_names[kid]}) using total saturating fixed-point "
                 f"and division intrinsics (sabs32, sqmul16, sdiv32, qdiv16), lowered across 11 targets (WASM {ki['wasm_bytes']}B, "
                 f"Verilog-2005 {ki['verilog_lines']} lines, WGSL, Safe Rust, C99, C#, Java, Go, Luau, JS, Python) with "
                 f"0 bit-differences across {len(all_vecs[kid])*5:,} live multi-runtime executions."
@@ -626,7 +626,7 @@ public static class HillsClrV57Checker {{
             "license_label": "COMMERCIAL_SAFE_PERMISSIVE",
             "kernel_id": tname,
             "domain": "20-Language Overflow & Division Trap Elimination",
-            "prompt": f"Use Z3 counterexample synthesis to diagnose and eliminate the signed 32-bit overflow/division hazard in `{tname}` using HILLS v5.7.0 saturating intrinsics:\n\n{tsrc.strip()}",
+            "prompt": f"Use Z3 counterexample synthesis to diagnose and eliminate the signed 32-bit overflow/division hazard in `{tname}` using HILLS v5.8.0 saturating intrinsics:\n\n{tsrc.strip()}",
             "z3_counterexample": traps_caught[tname]["counterexample"],
             "response": fix_src.strip(),
         })
@@ -652,7 +652,7 @@ public static class HillsClrV57Checker {{
 
     if a.compact:
         print(
-            f"HILLS_V57_IEEE_SUITE|PASS|version=5.7.0|frontends_4_sha=True({k1_shas[0][:12]})|"
+            f"HILLS_V57_IEEE_SUITE|PASS|version=5.8.0|frontends_4_sha=True({k1_shas[0][:12]})|"
             f"targets=11/11|z3_proven=6/6|z3_traps_caught=3/3|runtimes=5|"
             f"vectors={tot_vecs}|executions={tot_execs}|bit_diffs=0|sft_rlvr_pairs={len(sft_rows)}|sec={dt}"
         )

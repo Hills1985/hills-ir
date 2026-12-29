@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-BRIDGE_VERSION = "5.7.0"
+BRIDGE_VERSION = "5.8.0"
 _PKG_ROOT = Path(__file__).resolve().parents[1]
 _I32_MIN, _I32_MAX = -(2**31), 2**31 - 1
 
@@ -73,7 +73,7 @@ class HillsBridgeError(RuntimeError):
 
 
 def sanitize_bridge_i32(val: Any, label: str = "arg", *, null_as: int | None = None) -> int:
-    """Strict Host I/O Boundary Guard (`v5.7.0`): rejects SQL NULL/None, R NA, bool, float, NaN, and >32-bit ints."""
+    """Strict Host I/O Boundary Guard (`v5.8.0`): rejects SQL NULL/None, R NA, bool, float, NaN, and >32-bit ints."""
     if val is None or val in ("NA", "NULL"):
         if null_as is not None:
             return sanitize_bridge_i32(null_as, label)
@@ -95,7 +95,7 @@ def sanitize_bridge_i32(val: Any, label: str = "arg", *, null_as: int | None = N
 
 
 def det_rand32(seed: int, tick: int) -> int:
-    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.7.0`)."""
+    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.8.0`)."""
     def h32(u: int) -> int:
         u = (u ^ (u >> 16)) & 0xFFFFFFFF
         u = (u * 0x85EBCA6B) & 0xFFFFFFFF

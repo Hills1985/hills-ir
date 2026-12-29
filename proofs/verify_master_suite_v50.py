@@ -87,7 +87,7 @@ def main() -> None:
     total_s = round(time.perf_counter() - t_all, 2)
     report = {
         "schema": "HILLS_V50_MASTER_REGRESSION_SUITE_REPORT",
-        "version": "5.7.0",
+        "version": "5.8.0",
         "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
         "suites_total": len(results),
         "suites_passed": len(results),

@@ -1,6 +1,6 @@
 {
   "schema": "HILLS_V55_V1915_3D_GRAPHICS_PHYSICS_STRESS_REPORT",
-  "timestamp": "2026-12-29T22:59:42+08:00",
+  "timestamp": "2026-12-30T02:37:37+08:00",
   "hills_version": "5.5.0",
   "status": "PASS",
   "four_frontend_dialects": [
@@ -9,7 +9,7 @@
     "c99",
     "hills"
   ],
-  "four_frontend_semantic_sha256": "72bcb9c962771ca93961ea88de7fc6d1855b4a1162f73c27bcb6c0af208c49b8",
+  "four_frontend_semantic_sha256": "bd024578523059dd38deb5ce4fd76a871e5bfa4dab64971f4f3e1f739dcca1e3",
   "targets_11": [
     "wasm",
     "csharp",
@@ -45,7 +45,7 @@
   "kernels_summary": {
     "K1": {
       "fn_name": "py_threert_voxel_shell",
-      "semantic_sha256": "72bcb9c962771ca93961ea88de7fc6d1855b4a1162f73c27bcb6c0af208c49b8",
+      "semantic_sha256": "bd024578523059dd38deb5ce4fd76a871e5bfa4dab64971f4f3e1f739dcca1e3",
       "wasm_bytes": 529,
       "verilog2005_lines": 40,
       "wgsl_chars": 4795,
@@ -61,7 +61,7 @@
     },
     "K2": {
       "fn_name": "seamflow_weld_and_ode50",
-      "semantic_sha256": "3e6abf5904969cd22362dcffd9f7487a90b5629f664b7f1ccd6556e7c0dd8081",
+      "semantic_sha256": "3e57573ff268a7280ca664c01fcf6206d97090106de1c4bd9e041d870bf05b3c",
       "wasm_bytes": 348,
       "verilog2005_lines": 322,
       "wgsl_chars": 4874,
@@ -77,7 +77,7 @@
     },
     "K3": {
       "fn_name": "anime_pilot_sdf_and_profile",
-      "semantic_sha256": "3f87414298c980162a0d4ce61a0026b04816c24b16af8ddb641819749ed5e0d1",
+      "semantic_sha256": "0d736e01c43ba9d764f33e033571195f30158f512b34e20ecfb21981c9792f6d",
       "wasm_bytes": 523,
       "verilog2005_lines": 44,
       "wgsl_chars": 5140,
@@ -93,7 +93,7 @@
     },
     "K4": {
       "fn_name": "humanoit_plantar_and_iou",
-      "semantic_sha256": "422fbdf8ee71f4d05b1bc71cc90f86ceb7b1aba1f452fa24fec228db957a8e35",
+      "semantic_sha256": "4a129f9ebf6bdca4f096933058e0304d8e14a8aaabd0a0054c0191054208a159",
       "wasm_bytes": 285,
       "verilog2005_lines": 34,
       "wgsl_chars": 5032,
@@ -118,7 +118,7 @@
   "total_vectors": 100000,
   "total_native_executions": 500000,
   "max_bit_diff": 0,
-  "elapsed_sec": 10.05,
+  "elapsed_sec": 9.99,
   "honest_language_findings": {
     "strengths_verified": [
       "100% alpha-canonical semanticSha256 invariance across Python, TypeScript, ANSI C, and .hills frontends",

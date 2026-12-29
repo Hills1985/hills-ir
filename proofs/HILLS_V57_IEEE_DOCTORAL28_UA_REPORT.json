@@ -1,7 +1,7 @@
 {
   "schema": "HILLS_V57_IEEE_DOCTORAL28_AND_UA_FORMAL_REPORT",
-  "timestamp": "2026-12-29T22:59:48+08:00",
-  "hills_version": "5.7.0",
+  "timestamp": "2026-12-30T02:37:43+08:00",
+  "hills_version": "5.8.0",
   "status": "PASS",
   "new_v57_intrinsics_verified": [
     "sabs32",
@@ -15,7 +15,7 @@
     "c99",
     "hills"
   ],
-  "four_frontend_semantic_sha256": "8ce4ea8ef95b73ca26da495a893d725a6744dd3025c4d957a033914dec95d172",
+  "four_frontend_semantic_sha256": "900a262684169663fba3f83d8987c0c84367de0d4e729d3663e6b8f76b598f23",
   "targets_11": [
     "c99",
     "csharp",
@@ -93,21 +93,21 @@
       "counterexample": {
         "kind": "overflow",
         "args": {
-          "v_q16": 47825881
+          "v_q16": 47901977
         },
         "line": 5,
         "op": "qmul16",
-        "exact_value": 34901655478,
-        "wrapped_result": 541917110
+        "exact_value": 35012808235,
+        "wrapped_result": 653069867
       },
-      "fix": "When v_q16 = 47825881: the 'qmul16' on line 5 gives 34901655478, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing)."
+      "fix": "When v_q16 = 47901977: the 'qmul16' on line 5 gives 35012808235, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing)."
     }
   },
   "kernels_metrics": {
     "K1": {
       "fn_name": "py_ua_6stage_cac_guard",
       "domain": "6-Stage Video-to-Purchase UA CAC & Circuit-Breaker",
-      "semantic_sha256": "8ce4ea8ef95b73ca26da495a893d725a6744dd3025c4d957a033914dec95d172",
+      "semantic_sha256": "900a262684169663fba3f83d8987c0c84367de0d4e729d3663e6b8f76b598f23",
       "wasm_bytes": 703,
       "verilog2005_lines": 40,
       "wgsl_chars": 5017,
@@ -118,7 +118,7 @@
     "K2": {
       "fn_name": "cbtc_safe_braking_curve_q16",
       "domain": "Railway CBTC/ETCS Kalker Moving-Block Braking Curve",
-      "semantic_sha256": "54893061b9ecaf970637867ff30108c4db39339c918339a75a204b6055e79264",
+      "semantic_sha256": "a509ca99c9c8d2edeb96de0ab6948fc7c780a415806fd40a4162adc9d315602a",
       "wasm_bytes": 472,
       "verilog2005_lines": 28,
       "wgsl_chars": 4663,
@@ -129,7 +129,7 @@
     "K3": {
       "fn_name": "evtol_cbf_safe_actuator_q16",
       "domain": "eVTOL 6-DoF Control Barrier Function Safe Actuator",
-      "semantic_sha256": "b048f4b24f17a2f5d547d7cbab572fc98166e32381f0897f91fc7f6c95766e9d",
+      "semantic_sha256": "d3813b853a56fadc63bb7f92b2c5abe55c38c78be9eea342ab9511e3b55c3065",
       "wasm_bytes": 464,
       "verilog2005_lines": 32,
       "wgsl_chars": 4827,
@@ -140,7 +140,7 @@
     "K4": {
       "fn_name": "mpm_drucker_prager_return_q16",
       "domain": "MPM Drucker-Prager Fracture Return-Mapping",
-      "semantic_sha256": "f73b8ce9fc79d464b1a4ed15ec59110416c5d6e529b49808108c146e2296aff8",
+      "semantic_sha256": "d4af80e18f947f7ce39cdea7d3cde8f58eb2a7adc706a7617f8c8f87af1ec14e",
       "wasm_bytes": 558,
       "verilog2005_lines": 35,
       "wgsl_chars": 4830,
@@ -151,7 +151,7 @@
     "K5": {
       "fn_name": "myerson_virtual_surplus_q16",
       "domain": "Myerson Optimal Reserve & Hazard Virtual Surplus",
-      "semantic_sha256": "6abd86f32e5d77e32a53581cc2443187cdba16317e0879e1de71a4369b2465bb",
+      "semantic_sha256": "9c8dc78e8c33e201c8a0aaf969c49ceeeaf6257f97c3d383c24bc147f6d8b4f4",
       "wasm_bytes": 396,
       "verilog2005_lines": 26,
       "wgsl_chars": 4635,
@@ -162,7 +162,7 @@
     "K6": {
       "fn_name": "ieee1789_photosafety_gate",
       "domain": "IEEE 1789 Photosensitive Luminance Flicker Safety Gate",
-      "semantic_sha256": "181f201a51252ca65548e7275cc079de002e6dde6f0c86566bc86c00b16b83c2",
+      "semantic_sha256": "6ad0a07590e68c05e9576331308a29cd7683df732b1240238fe61fadaa78f903",
       "wasm_bytes": 517,
       "verilog2005_lines": 34,
       "wgsl_chars": 4906,
@@ -181,5 +181,5 @@
   "total_vectors": 120000,
   "total_native_executions": 600000,
   "max_bit_diff": 0,
-  "elapsed_sec": 5.9
+  "elapsed_sec": 5.78
 }

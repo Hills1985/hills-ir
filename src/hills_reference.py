@@ -26,7 +26,7 @@ def clamp_i32(x: int, lo: int, hi: int) -> int:
 
 
 def sanitize_host_i32(val: object, name: str = "arg", *, null_as: int | None = None) -> int:
-    """Strict Host I/O Boundary Guard (`v5.7.0`): rejects None/SQL NULL/R NA/bool/float/NaN/out-of-range ints."""
+    """Strict Host I/O Boundary Guard (`v5.8.0`): rejects None/SQL NULL/R NA/bool/float/NaN/out-of-range ints."""
     if val is None or val in ("NA", "NULL"):
         if null_as is not None:
             return sanitize_host_i32(null_as, name)
@@ -48,7 +48,7 @@ def sanitize_host_i32(val: object, name: str = "arg", *, null_as: int | None = N
 
 
 def det_rand32(seed: int, tick: int) -> int:
-    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.7.0`, matches JS `detRand32`)."""
+    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.8.0`, matches JS `detRand32`)."""
     def h32(u: int) -> int:
         u = (u ^ (u >> 16)) & 0xFFFFFFFF
         u = (u * 0x85EBCA6B) & 0xFFFFFFFF

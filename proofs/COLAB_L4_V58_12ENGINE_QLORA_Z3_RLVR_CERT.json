@@ -1,0 +1,123 @@
+{
+  "schema": "HILLS_V58_COLAB_L4_12ENGINE_YOSYS_QLORA_Z3_RLVR_CERTIFICATE",
+  "timestamp": "2026-12-30T02:36:09+08:00",
+  "hills_version": "5.8.0",
+  "c99_multi_include_bugfix_verified_on_linux_gcc_werror_ubsan": true,
+  "colab_cell_logs": {
+    "cell1_hardware": "HARDWARE_AUDIT | GPU=NVIDIA L4, 23034 MiB, 580.82.07, 8.9 | CPUS=12 | RAM_GB=52.96 | CPU=Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nPAYLOAD_UNPACKED | hub_docs=1578 | sft=1200+108 | routing=2606\nCELL1_READY | elapsed=81.5s | toolchains=11",
+    "cell2_12engine_cuda100m": "STAGE1A_PASS | engines=12/12 | bit_diffs=0 | cuda_100m_ms=2.282 | yosys_K1_cells=0 | elapsed=369.49s",
+    "cell3_multilingual_dense_router": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nWARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nSTAGE1BC_PASS | docs=1578 | enc_s=2.83s | npz_mb=0.288 | var128=0.7015 | dense_test_top1=61.75% | rec3=57.78%",
+    "cell4_qlora_z3_rlvr": "ABLATION_A_BASELINE | z3_proven=0/60 (0.0%) | sec=64.16s\n\n[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n\nABLATION_B_POST_QLORA | z3_proven=11/60 (18.3%) | loss=3.459->0.681 | train_s=616.21s\nABLATION_C_QLORA_PLUS_Z3_RLVR | z3_proven=20/60 (33.3%) | new_rlvr_pairs=9"
+  },
+  "colab_cert_summary": {
+    "cert_sha256": "e76970b767bf11e36fc26b7ec93b2e2ac8ff5df69fe05f081427493c80949cbb",
+    "npz_sha256": "f6dd4e6bea26411a45d037b70a452ab9fa21a8ffc81f5c13bd345ccec8cbd061",
+    "ret_pack_sha256": "2edc2328f5f21bb6883c527e875c5be0d075cf1281f5e06c7455418dbf01ab2b",
+    "ret_pack_b85_len": 168965,
+    "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "engines_12_bit_diffs": 0,
+    "cuda_100m_ms": 2.282,
+    "yosys_cells": {
+      "K1": 0,
+      "K2": 0,
+      "K3": 0,
+      "K4": 0,
+      "K5": 0,
+      "K6": 0
+    },
+    "hub_dense_encoded": 1578,
+    "dense_router_test_top1": 61.75,
+    "dense_router_test_rec3": 57.78,
+    "qlora_ablation_60": {
+      "A_baseline_direct": {
+        "proven": 0,
+        "total": 60,
+        "pass_at_1_pct": 0.0,
+        "wilson_95_ci_pct": [
+          0.0,
+          6.02
+        ]
+      },
+      "B_post_qlora_sft": {
+        "proven": 11,
+        "total": 60,
+        "pass_at_1_pct": 18.33,
+        "wilson_95_ci_pct": [
+          10.56,
+          29.92
+        ]
+      },
+      "C_qlora_plus_hills_z3_rlvr": {
+        "proven": 20,
+        "total": 60,
+        "pass_at_1_pct": 33.33,
+        "wilson_95_ci_pct": [
+          22.73,
+          45.94
+        ]
+      }
+    }
+  },
+  "yosys_verilog2005_synthesized_gate_stats": {
+    "K1": {
+      "fn_name": "py_ua_6stage_cac_guard",
+      "wasm_bytes": 703,
+      "verilog_loc": 40,
+      "wgsl_chars": 5017,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    },
+    "K2": {
+      "fn_name": "cbtc_safe_braking_curve_q16",
+      "wasm_bytes": 472,
+      "verilog_loc": 28,
+      "wgsl_chars": 4663,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    },
+    "K3": {
+      "fn_name": "evtol_cbf_safe_actuator_q16",
+      "wasm_bytes": 464,
+      "verilog_loc": 32,
+      "wgsl_chars": 4827,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    },
+    "K4": {
+      "fn_name": "mpm_drucker_prager_return_q16",
+      "wasm_bytes": 558,
+      "verilog_loc": 35,
+      "wgsl_chars": 4830,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    },
+    "K5": {
+      "fn_name": "myerson_virtual_surplus_q16",
+      "wasm_bytes": 396,
+      "verilog_loc": 26,
+      "wgsl_chars": 4635,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    },
+    "K6": {
+      "fn_name": "ieee1789_photosafety_gate",
+      "wasm_bytes": 517,
+      "verilog_loc": 34,
+      "wgsl_chars": 4906,
+      "yosys_synthesized_cells": 0,
+      "yosys_wires": 0,
+      "yosys_wire_bits": 0,
+      "yosys_cells_by_type": {}
+    }
+  }
+}
