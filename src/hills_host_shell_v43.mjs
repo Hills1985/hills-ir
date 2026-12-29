@@ -19,7 +19,7 @@ import { sanitizeHostI32, detRand32 } from "./hills_core.mjs";
 import { compileNarrowWaistAll9, compileNarrowWaistAll11, deterministicSymbolId } from "./hills_narrow_waist.mjs";
 
 /**
- * Deterministic Fixed-Timestep & Stateless Counter-PRNG Clock (`v5.5.0`):
+ * Deterministic Fixed-Timestep & Stateless Counter-PRNG Clock (`v5.7.0`):
  * Eliminates `Date.now()` / `Math.random()` concurrency & frame-rate divergence across nodes.
  */
 export class HillsDeterministicClock {

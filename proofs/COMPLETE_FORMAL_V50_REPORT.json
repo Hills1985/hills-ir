@@ -21,7 +21,7 @@
       "T12_sampler_target_strictly_inside_nucleus_mass": "UNSAT",
       "T13_sampler_topk1_reduces_to_exact_greedy_argmax": "UNSAT",
       "T14_multilayer_transformer_block_no_int64_overflow": "UNSAT",
-      "_elapsed_s": 1.749
+      "_elapsed_s": 1.625
     },
     "cvc5_details": {
       "T01_softmax_lut_index_in_range": "UNSAT",
@@ -38,7 +38,7 @@
       "T12_sampler_target_strictly_inside_nucleus_mass": "UNSAT",
       "T13_sampler_topk1_reduces_to_exact_greedy_argmax": "UNSAT",
       "T14_multilayer_transformer_block_no_int64_overflow": "UNSAT",
-      "_elapsed_s": 0.747
+      "_elapsed_s": 0.658
     }
   },
   "exhaustive_domain_checks": {
@@ -85,5 +85,5 @@
     "js_vs_python_greedy_and_sampled_0bit": true,
     "tamper_flip_1weight_rejected": true
   },
-  "report_sha256": "5f18a395ffa759a9492e6ba140e7caafb2b12c0de3621ddfa781bfb04a866e24"
+  "report_sha256": "11f5abb5c330a2c5cc8904bede3149d70be10d3ce176f87649d089c2fd11d358"
 }

@@ -23,7 +23,7 @@ import random
 import sys
 from typing import Any
 
-PORTABLE_VERSION = "5.5.0"
+PORTABLE_VERSION = "5.7.0"
 I32_MIN, I32_MAX = -(2**31), 2**31 - 1
 MAX_LOOP_TRIP = 64
 EXHAUSTIVE_LIMIT = 200_000
@@ -34,7 +34,7 @@ try:  # dev mode: separate module; bundled mode: injected by tools/build_portabl
 except ImportError:  # pragma: no cover
     _ops = None
 
-_ALLOWED_CALLS = {"min", "max", "abs", "clamp", "qmul16", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select"}
+_ALLOWED_CALLS = {"min", "max", "abs", "sabs32", "clamp", "qmul16", "sqmul16", "qdiv16", "sdiv32", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select"}
 _RESERVED = {
     "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
     "extern", "float", "for", "goto", "if", "inline", "int", "long", "register", "restrict", "return",
@@ -121,8 +121,32 @@ def _qmul16(a: int, b: int) -> int:
     return _w((a * b) >> 16)
 
 
+def _sqmul16(a: int, b: int) -> int:
+    q = (a * b) >> 16
+    return I32_MAX if q > I32_MAX else (I32_MIN if q < I32_MIN else q)
+
+
+def _sdiv32(a: int, b: int) -> int:
+    if b == 0:
+        return I32_MAX if a > 0 else (I32_MIN if a < 0 else 0)
+    if a == I32_MIN and b == -1:
+        return I32_MAX
+    q = abs(a) // abs(b)
+    return -q if (a < 0) ^ (b < 0) else q
+
+
+def _qdiv16(a: int, b: int) -> int:
+    if b == 0:
+        return I32_MAX if a > 0 else (I32_MIN if a < 0 else 0)
+    n = a << 16
+    q = abs(n) // abs(b)
+    if (n < 0) ^ (b < 0):
+        q = -q
+    return I32_MAX if q > I32_MAX else (I32_MIN if q < I32_MIN else q)
+
+
 def sanitize_host_i32(val: Any, name: str = "arg", *, null_as: int | None = None) -> int:
-    """Strict Host I/O Boundary Guard (`v5.5.0`): rejects SQL NULL/None, R NA, bool, float, NaN, and >32-bit ints."""
+    """Strict Host I/O Boundary Guard (`v5.7.0`): rejects SQL NULL/None, R NA, bool, float, NaN, and >32-bit ints."""
     if val is None or val in ("NA", "NULL"):
         if null_as is not None:
             return sanitize_host_i32(null_as, name)
@@ -144,7 +168,7 @@ def sanitize_host_i32(val: Any, name: str = "arg", *, null_as: int | None = None
 
 
 def det_rand32(seed: int, tick: int) -> int:
-    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.5.0`)."""
+    """Stateless Counter-Based Deterministic 32-Bit Bijective PRNG (`v5.7.0`)."""
     def h32(u: int) -> int:
         u = (u ^ (u >> 16)) & 0xFFFFFFFF
         u = (u * 0x85EBCA6B) & 0xFFFFFFFF
@@ -501,11 +525,14 @@ class _Lower:
             if f not in _ALLOWED_CALLS:
                 self.err("E_UNSUPPORTED_CALL", n, f"'{f}' is not available", f"Allowed: {', '.join(sorted(_ALLOWED_CALLS))}.")
                 return ("c", 0)
-            arity = {"min": 2, "max": 2, "abs": 1, "clamp": 3, "qmul16": 2,
+            arity = {"min": 2, "max": 2, "abs": 1, "sabs32": 1, "clamp": 3, "qmul16": 2,
+                     "sqmul16": 2, "qdiv16": 2, "sdiv32": 2,
                      "sadd32": 2, "ssub32": 2, "smul32": 2, "mul_cmp": 4, "ct_select": 3}[f]
             if len(n.args) != arity:
                 self.err("E_UNSUPPORTED_CALL", n, f"{f} takes exactly {arity} arguments", f"Call {f} with {arity} arguments (nest for more).")
                 return ("c", 0)
+            if f == "sabs32":
+                return ("call", "abs", [self.expr(n.args[0])], ln)
             if f in ("min", "max"):
                 inner = n.args[0]
                 other = n.args[1]
@@ -643,6 +670,12 @@ def _eval(e: Any, env: dict, track: bool) -> int:
         if track and (raw < I32_MIN or raw > I32_MAX):
             raise _Overflow(e[3], "qmul16", raw)
         return _w(raw)
+    if f == "sqmul16":
+        return _sqmul16(*args)
+    if f == "sdiv32":
+        return _sdiv32(*args)
+    if f == "qdiv16":
+        return _qdiv16(*args)
     if f == "sadd32":
         return _sadd32(*args)
     if f == "ssub32":
@@ -817,6 +850,25 @@ def _z3_check(ir: dict, timeout_ms: int = 10_000) -> tuple[str, dict | None]:
             q64 = p >> 16
             overflows.append(z3.And(pc, z3.Or(q64 < z3.BitVecVal(I32_MIN, 64), q64 > z3.BitVecVal(I32_MAX, 64))))
             return z3.Extract(31, 0, q64)
+        if f == "sqmul16":
+            q64 = (z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])) >> 16
+            hi64, lo64 = z3.BitVecVal(I32_MAX, 64), z3.BitVecVal(I32_MIN, 64)
+            return z3.If(q64 > hi64, MAXV, z3.If(q64 < lo64, MINV, z3.Extract(31, 0, q64)))
+        if f == "sdiv32":
+            za, zb = args[0], args[1]
+            return z3.If(
+                zb == 0,
+                z3.If(za > 0, MAXV, z3.If(za < 0, MINV, BV(0))),
+                z3.If(z3.And(za == MINV, zb == -1), MAXV, za / zb),
+            )
+        if f == "qdiv16":
+            za, zb = args[0], args[1]
+            n64 = z3.SignExt(32, za) << 16
+            d64 = z3.If(zb == 0, z3.BitVecVal(1, 64), z3.SignExt(32, zb))
+            q64 = n64 / d64
+            hi64, lo64 = z3.BitVecVal(I32_MAX, 64), z3.BitVecVal(I32_MIN, 64)
+            sat_q = z3.If(q64 > hi64, MAXV, z3.If(q64 < lo64, MINV, z3.Extract(31, 0, q64)))
+            return z3.If(zb == 0, z3.If(za > 0, MAXV, z3.If(za < 0, MINV, BV(0))), sat_q)
         if f in ("sadd32", "ssub32"):
             s = (z3.SignExt(1, args[0]) + z3.SignExt(1, args[1])) if f == "sadd32" else (z3.SignExt(1, args[0]) - z3.SignExt(1, args[1]))
             return z3.If(s > z3.SignExt(1, MAXV), MAXV, z3.If(s < z3.SignExt(1, MINV), MINV, z3.Extract(31, 0, s)))

@@ -21,7 +21,7 @@
         "min": -32768,
         "max": 32767
       },
-      "ms": 38.3
+      "ms": 40.9
     },
     "buggy_kernel_caught": true,
     "buggy_counterexample_witness": {

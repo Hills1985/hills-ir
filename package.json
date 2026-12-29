@@ -1,6 +1,6 @@
 {
   "name": "hills-ir",
-  "version": "5.5.0",
+  "version": "5.7.0",
   "description": "HILLS: Hardware-Integrated Lossless Lowering Specification â€” Z3-proven 0-bit deterministic 9-target narrow-waist compiler, ternary AI runtime, 10D tensor-train, and surge-bounded storage/silicon toolkit.",
   "type": "module",
   "main": "./src/index.mjs",

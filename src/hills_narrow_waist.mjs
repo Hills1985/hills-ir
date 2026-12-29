@@ -24,7 +24,7 @@
  */
 import crypto from "node:crypto";
 
-export const HILLS_WAIST_VERSION = "5.5.0";
+export const HILLS_WAIST_VERSION = "5.7.0";
 export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
 export const MAX_STATIC_LOOP_TRIP = 64;
 
@@ -143,6 +143,9 @@ export function parseExpr(str, isPython = false) {
         }
         if (t.v === "max" && args.length === 2) {
           return { op: "call", fn: "clamp", args: [args[0], args[1], { op: "const", val: 2147483647 }] };
+        }
+        if (t.v === "sabs32" && args.length === 1) {
+          return { op: "call", fn: "abs", args };
         }
         return { op: "call", fn: t.v, args };
       }
@@ -379,7 +382,7 @@ function alphaNormalizeIr(ir) {
     }
     if (e.op === "call") {
       const normArgs = e.args.map(normExpr);
-      if ((e.fn === "sadd32" || e.fn === "smul32") && normArgs.length === 2) {
+      if ((e.fn === "sadd32" || e.fn === "smul32" || e.fn === "sqmul16") && normArgs.length === 2) {
         const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
         const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
         if (ka > kb) normArgs.reverse();
@@ -680,6 +683,9 @@ export function emitJs(rawIr) {
       const args = e.args.map(emitE);
       if (e.fn === "mem_load") return `(__mem[(${args[0]}) & ${mask}] | 0)`;
       if (e.fn === "qmul16") return `__qmul16(${args[0]}, ${args[1]})`;
+      if (e.fn === "sqmul16") return `__sqmul16(${args[0]}, ${args[1]})`;
+      if (e.fn === "qdiv16") return `__qdiv16(${args[0]}, ${args[1]})`;
+      if (e.fn === "sdiv32") return `__sdiv32(${args[0]}, ${args[1]})`;
       if (e.fn === "sadd32") return `__sadd32(${args[0]}, ${args[1]})`;
       if (e.fn === "ssub32") return `__ssub32(${args[0]}, ${args[1]})`;
       if (e.fn === "smul32") return `__smul32(${args[0]}, ${args[1]})`;
@@ -720,6 +726,9 @@ export function emitJs(rawIr) {
     `const __mul64_hi = (a, b) => { a|=0; b|=0; const ua = a>>>0, ub = b>>>0, p0 = (ua&65535)*(ub&65535), m1 = (ua>>>16)*(ub&65535)+(p0>>>16), m2 = (ua&65535)*(ub>>>16)+(m1&65535); let hi = ((ua>>>16)*(ub>>>16)+(m1>>>16)+(m2>>>16))|0; if (a<0) hi = (hi-ub)|0; if (b<0) hi = (hi-ua)|0; return hi; };`,
     `const __mul64_lo = (a, b) => { const ua = a>>>0, ub = b>>>0, p0 = (ua&65535)*(ub&65535), m1 = (ua>>>16)*(ub&65535)+(p0>>>16), m2 = (ua&65535)*(ub>>>16)+(m1&65535); return (((m2&65535)<<16)|(p0&65535))>>>0; };`,
     `const __qmul16 = (a, b) => ((__mul64_hi(a, b) << 16) | (__mul64_lo(a, b) >>> 16)) | 0;`,
+    `const __sqmul16 = (a, b) => { const hi = __mul64_hi(a, b); return hi > 32767 ? 2147483647 : (hi < -32768 ? -2147483648 : __qmul16(a, b)); };`,
+    `const __sdiv32 = (a, b) => { a|=0; b|=0; if (b===0) return a>0 ? 2147483647 : (a<0 ? -2147483648 : 0); if (a===-2147483648 && b===-1) return 2147483647; return (a/b)|0; };`,
+    `const __qdiv16 = (a, b) => { a|=0; b|=0; if (b===0) return a>0 ? 2147483647 : (a<0 ? -2147483648 : 0); const q = Math.trunc((a * 65536) / b); return q > 2147483647 ? 2147483647 : (q < -2147483648 ? -2147483648 : (q|0)); };`,
     `const __sadd32 = (a, b) => { const s = (a|0) + (b|0); return s > 2147483647 ? 2147483647 : (s < -2147483648 ? -2147483648 : (s|0)); };`,
     `const __ssub32 = (a, b) => { const s = (a|0) - (b|0); return s > 2147483647 ? 2147483647 : (s < -2147483648 ? -2147483648 : (s|0)); };`,
     `const __smul32 = (a, b) => { a|=0; b|=0; const p = a * b; return p > 2147483647 ? 2147483647 : (p < -2147483648 ? -2147483648 : Math.imul(a, b)); };`,
@@ -808,6 +817,22 @@ export function emitPython(rawIr) {
     `    if b == 0 or (a == -2147483648 and b == -1): return 0`,
     `    return _i32(a - _sdiv(a, b) * b)`,
     `def _qmul16(a: int, b: int) -> int: return _i32((_i32(a) * _i32(b)) >> 16)`,
+    `def _sqmul16(a: int, b: int) -> int:`,
+    `    q = (_i32(a) * _i32(b)) >> 16`,
+    `    return 2147483647 if q > 2147483647 else (-2147483648 if q < -2147483648 else q)`,
+    `def _sdiv32(a: int, b: int) -> int:`,
+    `    a, b = _i32(a), _i32(b)`,
+    `    if b == 0: return 2147483647 if a > 0 else (-2147483648 if a < 0 else 0)`,
+    `    if a == -2147483648 and b == -1: return 2147483647`,
+    `    q = abs(a) // abs(b)`,
+    `    return -q if ((a < 0) ^ (b < 0)) else q`,
+    `def _qdiv16(a: int, b: int) -> int:`,
+    `    a, b = _i32(a), _i32(b)`,
+    `    if b == 0: return 2147483647 if a > 0 else (-2147483648 if a < 0 else 0)`,
+    `    n = a << 16`,
+    `    q = abs(n) // abs(b)`,
+    `    if (n < 0) ^ (b < 0): q = -q`,
+    `    return 2147483647 if q > 2147483647 else (-2147483648 if q < -2147483648 else q)`,
     `def _sadd32(a: int, b: int) -> int:`,
     `    s = _i32(a) + _i32(b)`,
     `    return 2147483647 if s > 2147483647 else (-2147483648 if s < -2147483648 else s)`,
@@ -897,6 +922,9 @@ export function emitCSharp(rawIr, className = "HillsKernel") {
     `  private static int _Sdiv(int a, int b) { if (b == 0) return 0; if (a == int.MinValue && b == -1) return int.MinValue; return a / b; }`,
     `  private static int _Srem(int a, int b) { if (b == 0 || (a == int.MinValue && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return unchecked((int)(((long)a * (long)b) >> 16)); }`,
+    `  private static int _sqmul16(int a, int b) { long q = ((long)a * (long)b) >> 16; return q > int.MaxValue ? int.MaxValue : (q < int.MinValue ? int.MinValue : (int)q); }`,
+    `  private static int _sdiv32(int a, int b) { if (b == 0) return a > 0 ? int.MaxValue : (a < 0 ? int.MinValue : 0); if (a == int.MinValue && b == -1) return int.MaxValue; return a / b; }`,
+    `  private static int _qdiv16(int a, int b) { if (b == 0) return a > 0 ? int.MaxValue : (a < 0 ? int.MinValue : 0); long q = ((long)a << 16) / (long)b; return q > int.MaxValue ? int.MaxValue : (q < int.MinValue ? int.MinValue : (int)q); }`,
     `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
     `  private static int _ssub32(int a, int b) { long s = (long)a - (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
     `  private static int _smul32(int a, int b) { long p = (long)a * (long)b; return p > int.MaxValue ? int.MaxValue : (p < int.MinValue ? int.MinValue : (int)p); }`,
@@ -979,6 +1007,9 @@ export function emitC99(rawIr) {
     `static inline int32_t hills_sdiv(int32_t a, int32_t b) { if (b == 0) return 0; if (a == (-2147483647 - 1) && b == -1) return a; return a / b; }`,
     `static inline int32_t hills_srem(int32_t a, int32_t b) { if (b == 0 || (a == (-2147483647 - 1) && b == -1)) return 0; return a % b; }`,
     `static inline int32_t hills_qmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return (int32_t)(p < 0 ? ~((~(uint64_t)p) >> 16) : ((uint64_t)p >> 16)); }`,
+    `static inline int32_t hills_sqmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; int64_t q = p < 0 ? -(int64_t)(((~(uint64_t)p) >> 16) + 1ULL) : (int64_t)((uint64_t)p >> 16); return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
+    `static inline int32_t hills_sdiv32(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); if (a == (-2147483647 - 1) && b == -1) return 2147483647; return a / b; }`,
+    `static inline int32_t hills_qdiv16(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); int64_t q = ((int64_t)a * 65536LL) / (int64_t)b; return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
     `static inline int32_t hills_sadd32(int32_t a, int32_t b) { int64_t s = (int64_t)a + (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `static inline int32_t hills_ssub32(int32_t a, int32_t b) { int64_t s = (int64_t)a - (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `static inline int32_t hills_smul32(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return p > 2147483647LL ? 2147483647 : (p < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)p); }`,
@@ -1067,6 +1098,9 @@ export function emitRust(rawIr) {
     `#[inline] fn hills_sdiv(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_div(b) } }`,
     `#[inline] fn hills_srem(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_rem(b) } }`,
     `#[inline] fn hills_qmul16(a: i32, b: i32) -> i32 { (((a as i64) * (b as i64)) >> 16) as i32 }`,
+    `#[inline] fn hills_sqmul16(a: i32, b: i32) -> i32 { let q = ((a as i64) * (b as i64)) >> 16; if q > (i32::MAX as i64) { i32::MAX } else if q < (i32::MIN as i64) { i32::MIN } else { q as i32 } }`,
+    `#[inline] fn hills_sdiv32(a: i32, b: i32) -> i32 { if b == 0 { if a > 0 { i32::MAX } else if a < 0 { i32::MIN } else { 0 } } else if a == i32::MIN && b == -1 { i32::MAX } else { a / b } }`,
+    `#[inline] fn hills_qdiv16(a: i32, b: i32) -> i32 { if b == 0 { if a > 0 { i32::MAX } else if a < 0 { i32::MIN } else { 0 } } else { let q = ((a as i64) << 16) / (b as i64); if q > (i32::MAX as i64) { i32::MAX } else if q < (i32::MIN as i64) { i32::MIN } else { q as i32 } } }`,
     `#[inline] fn hills_sadd32(a: i32, b: i32) -> i32 { a.saturating_add(b) }`,
     `#[inline] fn hills_ssub32(a: i32, b: i32) -> i32 { a.saturating_sub(b) }`,
     `#[inline] fn hills_smul32(a: i32, b: i32) -> i32 { a.saturating_mul(b) }`,
@@ -1157,6 +1191,42 @@ export function emitWgsl(rawIr) {
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
     `  return i32((u32(hills_mul64_hi(a, b)) << 16u) | (hills_mul64_lo(a, b) >> 16u));`,
     `}`,
+    `fn hills_sqmul16(a: i32, b: i32) -> i32 {`,
+    `  let hi = hills_mul64_hi(a, b);`,
+    `  if (hi > 32767) { return 2147483647; }`,
+    `  if (hi < -32768) { return (-2147483647 - 1); }`,
+    `  return hills_qmul16(a, b);`,
+    `}`,
+    `fn hills_sdiv32(a: i32, b: i32) -> i32 {`,
+    `  let imin = -2147483647 - 1;`,
+    `  if (b == 0) { return select(select(0, imin, a < 0), 2147483647, a > 0); }`,
+    `  if (a == imin && b == -1) { return 2147483647; }`,
+    `  return a / b;`,
+    `}`,
+    `fn hills_qdiv16(a: i32, b: i32) -> i32 {`,
+    `  let imin = -2147483647 - 1;`,
+    `  if (b == 0) { return select(select(0, imin, a < 0), 2147483647, a > 0); }`,
+    `  if (a == 0) { return 0; }`,
+    `  let neg = (a < 0) != (b < 0);`,
+    `  let ua: u32 = select(u32(a), 0u - u32(a), a < 0);`,
+    `  let ub: u32 = select(u32(b), 0u - u32(b), b < 0);`,
+    `  var rem: u32 = 0u; var q_hi: u32 = 0u; var q_lo: u32 = 0u;`,
+    `  for (var step: u32 = 0u; step < 48u; step = step + 1u) {`,
+    `    let bp: u32 = 47u - step;`,
+    `    var bit: u32 = 0u;`,
+    `    if (bp >= 16u) { bit = (ua >> (bp - 16u)) & 1u; }`,
+    `    rem = (rem << 1u) | bit;`,
+    `    if (rem >= ub) {`,
+    `      rem = rem - ub;`,
+    `      if (bp >= 32u) { q_hi = q_hi | (1u << (bp - 32u)); }`,
+    `      else { q_lo = q_lo | (1u << bp); }`,
+    `    }`,
+    `  }`,
+    `  if (q_hi != 0u) { return select(2147483647, imin, neg); }`,
+    `  if (!neg && q_lo >= 2147483647u) { return 2147483647; }`,
+    `  if (neg && q_lo >= 2147483648u) { return imin; }`,
+    `  return select(i32(q_lo), -i32(q_lo), neg);`,
+    `}`,
     `fn hills_tdot8(m: i32, lo: i32, hi: i32) -> i32 {`,
     `  var acc: i32 = 0;`,
     `  for (var k: u32 = 0u; k < 8u; k = k + 1u) {`,
@@ -1245,6 +1315,9 @@ export function emitLuau(rawIr) {
     `local function _mul64(a: number, b: number): (number, number) local ua, ub = bit32.band(a, 0xFFFFFFFF), bit32.band(b, 0xFFFFFFFF) local a0, a1, b0, b1 = bit32.band(ua, 0xFFFF), bit32.rshift(ua, 16), bit32.band(ub, 0xFFFF), bit32.rshift(ub, 16) local p0 = a0 * b0 local m1 = a1 * b0 + math.floor(p0 / 65536) local m2 = a0 * b1 + (m1 % 65536) local lo = (m2 % 65536) * 65536 + (p0 % 65536) local hi = (a1 * b1 + math.floor(m1 / 65536) + math.floor(m2 / 65536) - (if a < 0 then ub else 0) - (if b < 0 then ua else 0)) % 4294967296 return _i32(hi), lo end`,
     `local function _mul_cmp(a: number, b: number, c: number, d: number): number local hl, ll = _mul64(a, b) local hr, lr = _mul64(c, d) return if hl ~= hr then (if hl > hr then 1 else -1) elseif ll ~= lr then (if ll > lr then 1 else -1) else 0 end`,
     `local function _qmul16(a: number, b: number): number local hl, ll = _mul64(a, b) return _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) end`,
+    `local function _sqmul16(a: number, b: number): number local hl, ll = _mul64(a, b) return if hl > 32767 then 2147483647 elseif hl < -32768 then -2147483648 else _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) end`,
+    `local function _sdiv32(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end if a == -2147483648 and b == -1 then return 2147483647 end local q = a / b return if q < 0 then math.ceil(q) else math.floor(q) end`,
+    `local function _qdiv16(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end local raw = (a * 65536) / b local q = if raw < 0 then math.ceil(raw) else math.floor(raw) return if q > 2147483647 then 2147483647 elseif q < -2147483648 then -2147483648 else q end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
     ...(irUsesMemory(ir) ? [`  local _mem = table.create(${ir.mem_words || DEFAULT_MEM_WORDS}, 0)`] : []),
     ...locals.map((l) => `  local ${l} = 0`),
@@ -1303,6 +1376,26 @@ export function emitVerilog2005(rawIr) {
         decls.push(`  wire signed [31:0] __qm${id}_a = ${args[0]}, __qm${id}_b = ${args[1]};`);
         decls.push(`  wire signed [63:0] __qm${id}_f = $signed({{32{__qm${id}_a[31]}}, __qm${id}_a}) * $signed({{32{__qm${id}_b[31]}}, __qm${id}_b});`);
         return newWire(`__qm${id}_f[47:16]`);
+      }
+      if (e.fn === "sqmul16") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __sqm${id}_a = ${args[0]}, __sqm${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [63:0] __sqm${id}_f = $signed({{32{__sqm${id}_a[31]}}, __sqm${id}_a}) * $signed({{32{__sqm${id}_b[31]}}, __sqm${id}_b});`);
+        decls.push(`  wire signed [47:0] __sqm${id}_q = $signed(__sqm${id}_f[63:16]);`);
+        return newWire(`(__sqm${id}_q > 48'sd2147483647) ? 32'sd2147483647 : ((__sqm${id}_q < -48'sd2147483648) ? $signed(32'h80000000) : __sqm${id}_q[31:0])`);
+      }
+      if (e.fn === "sdiv32") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __sd${id}_a = ${args[0]}, __sd${id}_b = ${args[1]};`);
+        return newWire(`(__sd${id}_b == 32'sd0) ? (($signed(__sd${id}_a) > 32'sd0) ? 32'sd2147483647 : (($signed(__sd${id}_a) < 32'sd0) ? $signed(32'h80000000) : 32'sd0)) : (((__sd${id}_a == $signed(32'h80000000)) && (__sd${id}_b == -32'sd1)) ? 32'sd2147483647 : $signed($signed(__sd${id}_a) / $signed(__sd${id}_b)))`);
+      }
+      if (e.fn === "qdiv16") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __qd${id}_a = ${args[0]}, __qd${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [63:0] __qd${id}_n = $signed({{16{__qd${id}_a[31]}}, __qd${id}_a, 16'b0});`);
+        decls.push(`  wire signed [63:0] __qd${id}_d = (__qd${id}_b == 32'sd0) ? 64'sd1 : $signed({{32{__qd${id}_b[31]}}, __qd${id}_b});`);
+        decls.push(`  wire signed [63:0] __qd${id}_q = $signed(__qd${id}_n) / $signed(__qd${id}_d);`);
+        return newWire(`(__qd${id}_b == 32'sd0) ? (($signed(__qd${id}_a) > 32'sd0) ? 32'sd2147483647 : (($signed(__qd${id}_a) < 32'sd0) ? $signed(32'h80000000) : 32'sd0)) : ((__qd${id}_q > 64'sd2147483647) ? 32'sd2147483647 : ((__qd${id}_q < -64'sd2147483648) ? $signed(32'h80000000) : __qd${id}_q[31:0]))`);
       }
       if (e.fn === "sadd32") {
         const id = uid++;
@@ -1523,6 +1616,45 @@ export function emitWasmBinary(ir) {
         code.push(0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7);
         return;
       }
+      if (e.fn === "sqmul16") {
+        const LA = tmp(), LB = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0x42, ...sleb64Big(2147483647n), 0x55);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0x42, ...sleb64Big(-2147483648n), 0x53);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-2147483648), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7);
+        code.push(0x0b, 0x0b);
+        return;
+      }
+      if (e.fn === "sdiv32") {
+        const LA = tmp(), LB = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        code.push(0x20, ...uleb(LB), 0x45, 0x04, 0x7f); // if (b == 0)
+        code.push(0x41, ...sleb32(2147483647), 0x41, ...sleb32(-2147483648), 0x41, 0x00, 0x20, ...uleb(LA), 0x41, 0x00, 0x48, 0x1b, 0x20, ...uleb(LA), 0x41, 0x00, 0x4a, 0x1b);
+        code.push(0x05);
+        code.push(0x20, ...uleb(LA), 0x41, ...sleb32(INT_MIN), 0x46, 0x20, ...uleb(LB), 0x41, ...sleb32(-1), 0x46, 0x71);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05, 0x20, ...uleb(LA), 0x20, ...uleb(LB), 0x6d, 0x0b);
+        code.push(0x0b);
+        return;
+      }
+      if (e.fn === "qdiv16") {
+        const LA = tmp(), LB = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        code.push(0x20, ...uleb(LB), 0x45, 0x04, 0x7f); // if (b == 0)
+        code.push(0x41, ...sleb32(2147483647), 0x41, ...sleb32(-2147483648), 0x41, 0x00, 0x20, ...uleb(LA), 0x41, 0x00, 0x48, 0x1b, 0x20, ...uleb(LA), 0x41, 0x00, 0x4a, 0x1b);
+        code.push(0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x42, ...sleb64Big(16n), 0x86, 0x20, ...uleb(LB), 0xac, 0x7f, 0x42, ...sleb64Big(2147483647n), 0x55);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x42, ...sleb64Big(16n), 0x86, 0x20, ...uleb(LB), 0xac, 0x7f, 0x42, ...sleb64Big(-2147483648n), 0x53);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-2147483648), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x42, ...sleb64Big(16n), 0x86, 0x20, ...uleb(LB), 0xac, 0x7f, 0xa7);
+        code.push(0x0b, 0x0b, 0x0b);
+        return;
+      }
       if (e.fn === "abs") {
         const LX = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(LX));
@@ -1713,6 +1845,9 @@ export function emitJava(rawIr, className = "HillsKernel") {
     `  private static int _sdiv(int a, int b) { if (b == 0) return 0; if (a == Integer.MIN_VALUE && b == -1) return Integer.MIN_VALUE; return a / b; }`,
     `  private static int _srem(int a, int b) { if (b == 0 || (a == Integer.MIN_VALUE && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return (int)(((long)a * (long)b) >> 16); }`,
+    `  private static int _sqmul16(int a, int b) { long q = ((long)a * (long)b) >> 16; return q > Integer.MAX_VALUE ? Integer.MAX_VALUE : (q < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)q); }`,
+    `  private static int _sdiv32(int a, int b) { if (b == 0) return a > 0 ? Integer.MAX_VALUE : (a < 0 ? Integer.MIN_VALUE : 0); if (a == Integer.MIN_VALUE && b == -1) return Integer.MAX_VALUE; return a / b; }`,
+    `  private static int _qdiv16(int a, int b) { if (b == 0) return a > 0 ? Integer.MAX_VALUE : (a < 0 ? Integer.MIN_VALUE : 0); long q = ((long)a << 16) / (long)b; return q > Integer.MAX_VALUE ? Integer.MAX_VALUE : (q < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)q); }`,
     `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > Integer.MAX_VALUE ? Integer.MAX_VALUE : (s < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)s); }`,
     `  private static int _ssub32(int a, int b) { long s = (long)a - (long)b; return s > Integer.MAX_VALUE ? Integer.MAX_VALUE : (s < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)s); }`,
     `  private static int _smul32(int a, int b) { long p = (long)a * (long)b; return p > Integer.MAX_VALUE ? Integer.MAX_VALUE : (p < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)p); }`,
@@ -1796,6 +1931,9 @@ export function emitGo(rawIr, pkgName = "hillskernel") {
     `func _sdiv(a, b int32) int32 { if b == 0 { return 0 }; if a == _imin32 && b == -1 { return _imin32 }; return a / b }`,
     `func _srem(a, b int32) int32 { if b == 0 || (a == _imin32 && b == -1) { return 0 }; return a % b }`,
     `func _qmul16(a, b int32) int32 { return int32((int64(a) * int64(b)) >> 16) }`,
+    `func _sqmul16(a, b int32) int32 { q := (int64(a) * int64(b)) >> 16; if q > 2147483647 { return _imax32 }; if q < -2147483648 { return _imin32 }; return int32(q) }`,
+    `func _sdiv32(a, b int32) int32 { if b == 0 { if a > 0 { return _imax32 }; if a < 0 { return _imin32 }; return 0 }; if a == _imin32 && b == -1 { return _imax32 }; return a / b }`,
+    `func _qdiv16(a, b int32) int32 { if b == 0 { if a > 0 { return _imax32 }; if a < 0 { return _imin32 }; return 0 }; q := (int64(a) << 16) / int64(b); if q > 2147483647 { return _imax32 }; if q < -2147483648 { return _imin32 }; return int32(q) }`,
     `func _sadd32(a, b int32) int32 { s := int64(a) + int64(b); if s > 2147483647 { return _imax32 }; if s < -2147483648 { return _imin32 }; return int32(s) }`,
     `func _ssub32(a, b int32) int32 { s := int64(a) - int64(b); if s > 2147483647 { return _imax32 }; if s < -2147483648 { return _imin32 }; return int32(s) }`,
     `func _smul32(a, b int32) int32 { p := int64(a) * int64(b); if p > 2147483647 { return _imax32 }; if p < -2147483648 { return _imin32 }; return int32(p) }`,

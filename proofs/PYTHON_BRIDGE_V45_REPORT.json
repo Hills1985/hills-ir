@@ -15,8 +15,8 @@
     }
   },
   "cache": {
-    "cold_compile_ms": 108.4,
-    "warm_cached_load_ms": 7.57
+    "cold_compile_ms": 108.8,
+    "warm_cached_load_ms": 8.47
   },
   "json_shell": {
     "args": 1140,
@@ -30,9 +30,9 @@
   "strict_arg_rejections": "4/4",
   "hybrid_skill_demo": {
     "score": 1140,
-    "kernel_sha256": "15da2285f74f691d2251146b5bfcb72c07455c5a4618c6fe1af6c184a9621051",
+    "kernel_sha256": "a7b7fa93d9ebf895b58a6259f42edc7649ed394a445816acad2b71bcaeb080d8",
     "parity_mismatches": 0
   },
   "measured_on": "local CPU (Python target vs Node V8 .wasm target)",
-  "report_sha256": "f1ef1b5e5159374ef102dd9215aaf98d36fd2fef10a0cc4a25ce5e022ea9574d"
+  "report_sha256": "33ad9c50d4a35aacf38200325a5f3d8f8dc0c4a5fb82674066ea5ca07d570789"
 }

@@ -10,7 +10,7 @@
       "hills"
     ],
     "different_func_and_var_names_converged": true,
-    "semantic_sha256": "33be02b21d16eacc6521f0cf8c084dade50ea74ed79408a657f9e0475b88a9a6"
+    "semantic_sha256": "bfc1edc0244b295658417686775615084925c4f332fe5c8ad8e214e8bc55e2d3"
   },
   "z3_bounded_model_checking": {
     "termination_guaranteed": true,
@@ -18,7 +18,7 @@
     "memory_oob_unsat_proven": true,
     "ensures_unsat_proven": true,
     "input_space_bits": 128,
-    "ms": 42.7
+    "ms": 41.1
   },
   "lower_hourglass_9_targets": {
     "targets": [

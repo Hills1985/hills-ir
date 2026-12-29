@@ -1,6 +1,6 @@
 {
   "schema": "HILLS_V55_V1915_3D_GRAPHICS_PHYSICS_STRESS_REPORT",
-  "timestamp": "2026-12-29T22:29:55+08:00",
+  "timestamp": "2026-12-29T22:59:42+08:00",
   "hills_version": "5.5.0",
   "status": "PASS",
   "four_frontend_dialects": [
@@ -9,7 +9,7 @@
     "c99",
     "hills"
   ],
-  "four_frontend_semantic_sha256": "683ec0b9f80a3a5c9a2cc5a6be2edf3a9946f6494fe8a3fe9f8c68d326cff263",
+  "four_frontend_semantic_sha256": "72bcb9c962771ca93961ea88de7fc6d1855b4a1162f73c27bcb6c0af208c49b8",
   "targets_11": [
     "wasm",
     "csharp",
@@ -32,23 +32,23 @@
   "z3_caught_overflow_counterexample": {
     "kind": "overflow",
     "args": {
-      "gx": 744,
-      "gy": 707,
-      "gz": 543
+      "gx": 2048,
+      "gy": 2048,
+      "gz": 72
     },
     "line": 5,
     "op": "*",
-    "exact_value": 2284978752,
-    "wrapped_result": -2009988544
+    "exact_value": 2415919104,
+    "wrapped_result": -1879048192
   },
-  "z3_suggested_fix": "When gx = 744, gy = 707, gz = 543: the '*' on line 5 gives 2284978752, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+  "z3_suggested_fix": "When gx = 2048, gy = 2048, gz = 72: the '*' on line 5 gives 2415919104, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
   "kernels_summary": {
     "K1": {
       "fn_name": "py_threert_voxel_shell",
-      "semantic_sha256": "683ec0b9f80a3a5c9a2cc5a6be2edf3a9946f6494fe8a3fe9f8c68d326cff263",
+      "semantic_sha256": "72bcb9c962771ca93961ea88de7fc6d1855b4a1162f73c27bcb6c0af208c49b8",
       "wasm_bytes": 529,
       "verilog2005_lines": 40,
-      "wgsl_chars": 3447,
+      "wgsl_chars": 4795,
       "rust_forbid_unsafe": true,
       "vectors_tested": 25000,
       "sample_outputs_first5": [
@@ -61,10 +61,10 @@
     },
     "K2": {
       "fn_name": "seamflow_weld_and_ode50",
-      "semantic_sha256": "908e6adde61a202ac422091773720f40efa3cdcf0b5a91f47ad573c5cda75740",
+      "semantic_sha256": "3e6abf5904969cd22362dcffd9f7487a90b5629f664b7f1ccd6556e7c0dd8081",
       "wasm_bytes": 348,
       "verilog2005_lines": 322,
-      "wgsl_chars": 3526,
+      "wgsl_chars": 4874,
       "rust_forbid_unsafe": true,
       "vectors_tested": 25000,
       "sample_outputs_first5": [
@@ -77,10 +77,10 @@
     },
     "K3": {
       "fn_name": "anime_pilot_sdf_and_profile",
-      "semantic_sha256": "39b651e4d8e0475bce674a13d20e7c336d3ae620563d24897cc40202a55fa9a2",
+      "semantic_sha256": "3f87414298c980162a0d4ce61a0026b04816c24b16af8ddb641819749ed5e0d1",
       "wasm_bytes": 523,
       "verilog2005_lines": 44,
-      "wgsl_chars": 3792,
+      "wgsl_chars": 5140,
       "rust_forbid_unsafe": true,
       "vectors_tested": 25000,
       "sample_outputs_first5": [
@@ -93,10 +93,10 @@
     },
     "K4": {
       "fn_name": "humanoit_plantar_and_iou",
-      "semantic_sha256": "238c7e676dc9aebf9a23f4b4dda0058304d65e3241e6ce7848c604988860ec66",
+      "semantic_sha256": "422fbdf8ee71f4d05b1bc71cc90f86ceb7b1aba1f452fa24fec228db957a8e35",
       "wasm_bytes": 285,
       "verilog2005_lines": 34,
-      "wgsl_chars": 3684,
+      "wgsl_chars": 5032,
       "rust_forbid_unsafe": true,
       "vectors_tested": 25000,
       "sample_outputs_first5": [
@@ -118,7 +118,7 @@
   "total_vectors": 100000,
   "total_native_executions": 500000,
   "max_bit_diff": 0,
-  "elapsed_sec": 10.2,
+  "elapsed_sec": 10.05,
   "honest_language_findings": {
     "strengths_verified": [
       "100% alpha-canonical semanticSha256 invariance across Python, TypeScript, ANSI C, and .hills frontends",

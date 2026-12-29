@@ -7,14 +7,14 @@
     "unsat_zero_counterexamples": true,
     "gray_build_add_ops": 41,
     "states_verified": "81 x 2^32 (3.479e11 combinations)",
-    "ms": 12.1
+    "ms": 11.3
   },
   "z3_tdot8_2pow80": {
     "proof": "Z3_TDOT8_ZERO_GATED_2POW80",
     "unsat_zero_counterexamples": true,
     "combinations_verified": "2^80 (1.2089e24 bit states)",
     "max_overflow_free_int32_lanes": 16909320,
-    "ms": 9616.0
+    "ms": 9307.0
   },
   "cross_runtime_6ops": {
     "ops_verified": [
@@ -28,7 +28,7 @@
     "max_bit_diff": 0,
     "shard64_offset_tb_tested": 1.5,
     "lockstep_sha256_16": "f54952ef1f505150",
-    "ms": 78.1
+    "ms": 180.5
   },
   "yosys_rtl_sat_and_ppa": null
 }

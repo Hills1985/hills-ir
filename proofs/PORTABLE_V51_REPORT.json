@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 60225,
-    "sha256": "797ecca8d8a7ed515377c9c523bbf15815f3fc2a140855f8469a4d8d3842771e",
+    "bytes": 62240,
+    "sha256": "e3c2298e96acff393359e186dada50a1440a3c316ef225ef9bdcbfefdf3caff4",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -69,7 +69,7 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 64356352, b = 0: the '*' on line 3 gives 64356352000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = 64314027, b = 0: the '*' on line 3 gives 64314027000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
       "ok": true
     },
     {
@@ -139,7 +139,7 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 1065352935, b = 536914145: the 'qmul16' on line 3 gives 8728074038982, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = -2000000000, b = -2000000000: the 'qmul16' on line 3 gives 61035156250000, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
       "ok": true
     },
     {
@@ -247,5 +247,5 @@
     "estimated_tokens_chars_div_4": 610
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "24ad6787b786e80840c01408c04cd9c57ccbe6b1af081aa45320094e71fdbe26"
+  "report_sha256": "764d0450f9d121cddab7cebefee3112309b04a534e299e02d89a4e17b5294467"
 }

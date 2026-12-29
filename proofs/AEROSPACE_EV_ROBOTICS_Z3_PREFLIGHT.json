@@ -2,8 +2,8 @@
   "spec_version": "HILLS v4.2.0 Local Z3 Pre-Flight Proof",
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "z3_version": "5.5.0",
-  "rocket_semantic_sha256": "71c5045452efec96d7adda078f80f43df0c78e10b7e56c628e173b63b0d5561a",
-  "torque_semantic_sha256": "d33f2049340d97188dc66728c485b362961fde82486e45fa508f390afeb36411",
+  "rocket_semantic_sha256": "dc248fa3f2380e1e51589fa0d8dac1ff0bbc4cd954aea6b1b6c197f866ce64cf",
+  "torque_semantic_sha256": "8bafa9b52a8cd8b8c550ee81dae0de9e034a44c2b4c6020ddf320b7b8559f905",
   "z3_proofs": {
     "rocket_landing_2pow128_bmc": {
       "termination_guaranteed": true,
@@ -11,7 +11,7 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 32.3
+      "ms": 31.9
     },
     "optimus_torque_guard_2pow128_bmc": {
       "termination_guaranteed": true,
@@ -19,14 +19,14 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 17.0
+      "ms": 16.2
     },
     "tmr_any_32bit_seu_fault_masking": {
       "status": "UNSAT",
       "counterexamples": 0,
-      "time_ms": 22.45
+      "time_ms": 15.63
     }
   },
   "generated_colab_notebook": "HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb",
-  "report_sha256_16": "2c1a3b716caea883"
+  "report_sha256_16": "a576ef972bd82654"
 }
