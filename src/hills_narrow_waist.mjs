@@ -138,6 +138,12 @@ export function parseExpr(str, isPython = false) {
           }
         }
         eat(")");
+        if (t.v === "min" && args.length === 2) {
+          return { op: "call", fn: "clamp", args: [args[0], { op: "const", val: -2147483648 }, args[1]] };
+        }
+        if (t.v === "max" && args.length === 2) {
+          return { op: "call", fn: "clamp", args: [args[0], args[1], { op: "const", val: 2147483647 }] };
+        }
         return { op: "call", fn: t.v, args };
       }
       return { op: "var", name: t.v };

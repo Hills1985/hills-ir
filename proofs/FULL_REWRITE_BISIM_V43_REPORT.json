@@ -57,14 +57,14 @@
       "memory_oob_unsat_proven": true,
       "ensures_unsat_proven": true,
       "input_space_bits": 128,
-      "ms": 20.9
+      "ms": 22.1
     },
-    "elapsed_ms": 410.34
+    "elapsed_ms": 399.09
   },
   "z3_crdt_max_zero_downgrade_lattice": {
     "status": "UNSAT",
     "counterexamples": 0,
-    "time_ms": 10.13
+    "time_ms": 10.96
   },
   "five_engine_sadd32_and_33p5km_lockstep": {
     "outputs_mm": [
@@ -113,6 +113,6 @@
     "recursionAllowed": false
   },
   "asset_sha256_freeze_verified": true,
-  "elapsed_s": 0.937,
-  "report_sha256_16": "909eb81ac9a559e5"
+  "elapsed_s": 0.974,
+  "report_sha256_16": "15ba383f15dcfe04"
 }

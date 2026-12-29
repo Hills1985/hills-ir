@@ -4,113 +4,113 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "suites_total": 15,
   "suites_passed": 15,
-  "total_elapsed_s": 76.97,
+  "total_elapsed_s": 81.96,
   "results": [
     {
       "suite": "v1.0_z3_gray_lut_and_yosys",
       "script": "proofs/verify_formal_z3_and_yosys.py",
       "status": "PASS",
-      "elapsed_s": 9.76,
+      "elapsed_s": 9.9,
       "compact_digest": "HILLS_V1_FORMAL|PASS|z3_gray40=UNSAT(41ops)|z3_tdot8=UNSAT(2^80)|ops6_diff=0(sha=f54952ef1f505150)|yosys=SKIP"
     },
     {
       "suite": "v2.0_narrow_waist_9target",
       "script": "proofs/verify_narrow_waist_v2.py",
       "status": "PASS",
-      "elapsed_s": 0.33,
+      "elapsed_s": 0.31,
       "compact_digest": "HILLS_V2_NARROW_WAIST|PASS|frontends3_same_sha=1(25e2246af260)|z3_2pow128=UNSAT(bad_caught=1)|targets=8|wasm=641B|yosys_cells=None|lockstep_diff=0"
     },
     {
       "suite": "v3.0_bmc_loops_and_memory",
       "script": "proofs/verify_narrow_waist_v3.py",
       "status": "PASS",
-      "elapsed_s": 0.69,
+      "elapsed_s": 0.7,
       "compact_digest": "HILLS_V3_COMPLETE|PASS|frontends4_alpha_sha=1(33be02b21d16)|z3_bmc(oob=0,ens=UNSAT,2^128)|targets=9|engines_locked=5(wasm,cs,js,py,yosys)|wasm=718B|yosys_cells=None|diff=0"
     },
     {
       "suite": "v3.1_storage_anti_surge",
       "script": "proofs/verify_anti_surge_v31.py",
       "status": "PASS",
-      "elapsed_s": 0.93,
-      "compact_digest": "HILLS_V31_ANTISURGE|PASS|sha4=1|z3_slew_swap_therm=UNSAT|sw_hw_5engines=[8, 16, 16, 4, 4, 12](diff=0,cells=None)|iops=256->2(128x,118.19ms->4.98ms=23.73x)"
+      "elapsed_s": 0.95,
+      "compact_digest": "HILLS_V31_ANTISURGE|PASS|sha4=1|z3_slew_swap_therm=UNSAT|sw_hw_5engines=[8, 16, 16, 4, 4, 12](diff=0,cells=None)|iops=256->2(128x,118.2ms->4.51ms=26.21x)"
     },
     {
       "suite": "v3.2_lossless_200x_stack",
       "script": "proofs/verify_lossless_200x_v32.py",
       "status": "PASS",
-      "elapsed_s": 15.06,
-      "compact_digest": "HILLS_V32_200X|PASS|Z3=3xUNSAT|lockstep=0bit|fp32_batch_drift=121ulp|MultiTurn:S1=41.72x->S2=121.13x->S3=145.22x->S4=212.81x(+21181%)|ColdTurn1:S3=101.52x|sha=ecb5f4e62c3c2fba"
+      "elapsed_s": 15.17,
+      "compact_digest": "HILLS_V32_200X|PASS|Z3=3xUNSAT|lockstep=0bit|fp32_batch_drift=121ulp|MultiTurn:S1=40.51x->S2=117.95x->S3=112.93x->S4=253.6x(+25260.1%)|ColdTurn1:S3=100.29x|sha=d0d0ebd50b7e9943"
     },
     {
       "suite": "v4.0_omni_mind_10d_4d",
       "script": "proofs/verify_v4_omni_mind.py",
       "status": "PASS",
-      "elapsed_s": 7.07,
-      "compact_digest": "HILLS_V40_OMNI|PASS|Z3=3xUNSAT|10D_TT=18724.6x_mem/4.75x_speed(diff=0)|TrainFreePTQ:Top1=0.0156->0.9531(Cull=0.7924)|Code4D:5eng_diff=0(cells=None)|Mind0BP:acc=0.3333->1|vsNativeSIMD(8lane):S2=13.45x,S4=20.96x|sha=2443cf06b4bc2307"
+      "elapsed_s": 8.01,
+      "compact_digest": "HILLS_V40_OMNI|PASS|Z3=3xUNSAT|10D_TT=18724.6x_mem/5.47x_speed(diff=0)|TrainFreePTQ:Top1=0.0156->0.9531(Cull=0.7924)|Code4D:5eng_diff=0(cells=None)|Mind0BP:acc=0.3333->1|vsNativeSIMD(8lane):S2=14.29x,S4=22.34x|sha=2493ea42be62c6be"
     },
     {
       "suite": "v4.1_commercial_105k_fuzz",
       "script": "proofs/verify_commercial_sdk_fuzz_v41.py",
       "status": "PASS",
-      "elapsed_s": 1.23,
-      "compact_digest": "HILLS_V41_COMMERCIAL_LOCAL|PASS|fuzz=105000(crashes=0)|cli=v5.5.0|demo_html=19511B(wasm=240B+611B)|sha=394c58ce1a268615"
+      "elapsed_s": 1.62,
+      "compact_digest": "HILLS_V41_COMMERCIAL_LOCAL|PASS|fuzz=105000(crashes=0)|cli=v5.5.0|demo_html=19511B(wasm=240B+611B)|sha=1450d1c2c7040fc5"
     },
     {
       "suite": "v4.2_aerospace_ev_robotics",
       "script": "proofs/verify_aerospace_ev_robotics_v42.py",
       "status": "PASS",
-      "elapsed_s": 0.3,
-      "compact_digest": "HILLS_V42_PREFLIGHT|PASS|Z3=3xUNSAT(2^128_rocket+2^128_torque+2^32_SEU_TMR)|nb=HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb(51602B)|sha=9ef2a0986203baa8"
+      "elapsed_s": 0.31,
+      "compact_digest": "HILLS_V42_PREFLIGHT|PASS|Z3=3xUNSAT(2^128_rocket+2^128_torque+2^32_SEU_TMR)|nb=HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb(51602B)|sha=2c1a3b716caea883"
     },
     {
       "suite": "v4.3_full_rewrite_bisim",
       "script": "proofs/verify_full_rewrite_guards_v43.py",
       "status": "PASS",
-      "elapsed_s": 1.1,
-      "compact_digest": "HILLS_V43_FULL_REWRITE|PASS|bisim_2^128=UNSAT_100PCT_EQUIVALENT(flawed_caught=SAT)|crdt_z3=UNSAT|5eng_sadd32_33p5km_diff=0(cells=None)|zero_copy_pos=32800440mm|clean_app=598B_wasm|sha=909eb81ac9a559e5"
+      "elapsed_s": 1.14,
+      "compact_digest": "HILLS_V43_FULL_REWRITE|PASS|bisim_2^128=UNSAT_100PCT_EQUIVALENT(flawed_caught=SAT)|crdt_z3=UNSAT|5eng_sadd32_33p5km_diff=0(cells=None)|zero_copy_pos=32800440mm|clean_app=598B_wasm|sha=15ba383f15dcfe04"
     },
     {
       "suite": "v4.4_exact_100pct_prog_lod",
       "script": "proofs/verify_exact_100pct_v44.py",
       "status": "PASS",
-      "elapsed_s": 3.42,
-      "compact_digest": "HILLS_V44_EXACT_100PCT|PASS|z3=3xUNSAT|naive2bit=4.5%->hills_v44=100.0%|int8_hot=2.842bpw(5.63x_vs_fp16,cold_saved=46.04%)|int16_hot=5.12bpw(3.13x_vs_fp16,cold_saved=96.47%)|multilayer_64tok_diff=0(draft_acc=35.04%)|sha=2530b09529b3c244"
+      "elapsed_s": 3.46,
+      "compact_digest": "HILLS_V44_EXACT_100PCT|PASS|z3=3xUNSAT|naive2bit=4.5%->hills_v44=100.0%|int8_hot=2.842bpw(5.63x_vs_fp16,cold_saved=46.04%)|int16_hot=5.12bpw(3.13x_vs_fp16,cold_saved=96.47%)|multilayer_64tok_diff=0(draft_acc=35.04%)|sha=998b47b2cca4b5ce"
     },
     {
       "suite": "v4.5_python_skill_bridge",
       "script": "proofs/verify_python_bridge_v45.py",
       "status": "PASS",
-      "elapsed_s": 0.76,
-      "compact_digest": "HILLS_V45_BRIDGE|PASS|parity=(3007+3007)cases_diff=0|cold=99ms_warm=7.7ms|json=args/named/batch_ok|reject=4/4|skill_demo=ok|sha=64cd35b6a0aabe04"
+      "elapsed_s": 0.78,
+      "compact_digest": "HILLS_V45_BRIDGE|PASS|parity=(3007+3007)cases_diff=0|cold=108ms_warm=7.6ms|json=args/named/batch_ok|reject=4/4|skill_demo=ok|sha=f1ef1b5e5159374e"
     },
     {
       "suite": "v5.0_dual_solver_14x2_hlp",
       "script": "proofs/verify_v50_complete_formal.py",
       "status": "PASS",
-      "elapsed_s": 4.27,
-      "compact_digest": "HILLS_V50_COMPLETE_FORMAL|PASS|z3=14/14UNSAT|cvc5=14/14UNSAT(unknown=0)|6ops_js_py=5408cases_diff=0|hlp_safetensors=PASS(smt2=3x2UNSAT,tamper_rejected=True)|sha=ddd6b963a65c22c2"
+      "elapsed_s": 5.88,
+      "compact_digest": "HILLS_V50_COMPLETE_FORMAL|PASS|z3=14/14UNSAT|cvc5=14/14UNSAT(unknown=0)|6ops_js_py=5408cases_diff=0|hlp_safetensors=PASS(smt2=3x2UNSAT,tamper_rejected=True)|sha=5f18a395ffa759a9"
     },
     {
       "suite": "v5.1_portable_ai_checker",
       "script": "proofs/verify_portable_v51.py",
       "status": "PASS",
-      "elapsed_s": 25.97,
-      "compact_digest": "HILLS_V51_PORTABLE|PASS|bundle=60225B_stdlib_only=ok|mistakes=14/14_caught+repaired|z3_vs_noz3=14/14|parity_vs_wasm=24089cases_diff=0|hlp_tamper_rejected=True|card~610tok|sha=863f8285e75957ed"
+      "elapsed_s": 27.04,
+      "compact_digest": "HILLS_V51_PORTABLE|PASS|bundle=60225B_stdlib_only=ok|mistakes=14/14_caught+repaired|z3_vs_noz3=14/14|parity_vs_wasm=24089cases_diff=0|hlp_tamper_rejected=True|card~610tok|sha=24ad6787b786e808"
     },
     {
       "suite": "v5.3_java10_and_10bugfixes",
       "script": "proofs/verify_all10_bugfixes_v53.py",
       "status": "PASS",
-      "elapsed_s": 2.53,
+      "elapsed_s": 2.96,
       "compact_digest": "HILLS_V53_ALL11|PASS|dialects=5->1sha|targets=11|bugs_fixed=12/12|vecs=2048_diff=0|java=True|csharp=True|yosys=False|z3=2xUNSAT|sha=0cf3faa059adde52"
     },
     {
       "suite": "v5.5_four_boundary_guards",
       "script": "proofs/verify_v55_four_boundary_guards.py",
       "status": "PASS",
-      "elapsed_s": 3.56,
+      "elapsed_s": 3.74,
       "compact_digest": "HILLS_V55_GUARDS|PASS|golden=caught+proven|hlp_audit=lossless+lossy_sealed|dirty_io_rejected=15py+18js|det_rand32=4096_diff=0|colab10B_cert=ok|sha=1ec64f40158ea484"
     }
   ],
-  "report_sha256": "08575fff067c58e4b9ff1d5ce5636c41fa4af8b7ee1f9a9f01afec1ae429ecbb"
+  "report_sha256": "101bb0b89eae65c710f7964d2965615bd47fa1329eba1685c4ecd17e6760f516"
 }

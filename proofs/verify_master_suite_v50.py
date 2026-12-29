@@ -48,6 +48,7 @@ SUITES = [
     ("v5.1_portable_ai_checker", "proofs/verify_portable_v51.py", False),
     ("v5.3_java10_and_10bugfixes", "proofs/verify_all10_bugfixes_v53.py", True),
     ("v5.5_four_boundary_guards", "proofs/verify_v55_four_boundary_guards.py", False),
+    ("v5.6_v1915_3d_graphics_physics_500k", "proofs/verify_v1915_graphics_physics_on_hills.py", False),
 ]
 
 

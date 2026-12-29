@@ -139,7 +139,7 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 1065352935, b = 536927905: the 'qmul16' on line 3 gives 8728297721483, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = 1065352935, b = 536914145: the 'qmul16' on line 3 gives 8728074038982, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
       "ok": true
     },
     {
@@ -247,5 +247,5 @@
     "estimated_tokens_chars_div_4": 610
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "863f8285e75957ed157121fce9ab1802a0b09e87aaab7272997ffca478bad4ef"
+  "report_sha256": "24ad6787b786e80840c01408c04cd9c57ccbe6b1af081aa45320094e71fdbe26"
 }

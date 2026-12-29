@@ -1,0 +1,134 @@
+{
+  "schema": "HILLS_V55_V1915_3D_GRAPHICS_PHYSICS_STRESS_REPORT",
+  "timestamp": "2026-12-29T22:29:55+08:00",
+  "hills_version": "5.5.0",
+  "status": "PASS",
+  "four_frontend_dialects": [
+    "python",
+    "typescript",
+    "c99",
+    "hills"
+  ],
+  "four_frontend_semantic_sha256": "683ec0b9f80a3a5c9a2cc5a6be2edf3a9946f6494fe8a3fe9f8c68d326cff263",
+  "targets_11": [
+    "wasm",
+    "csharp",
+    "js",
+    "python",
+    "c99",
+    "rust",
+    "wgsl",
+    "luau",
+    "verilog2005",
+    "java",
+    "go"
+  ],
+  "z3_proven_kernels": {
+    "K1": "PROVEN",
+    "K2": "PROVEN",
+    "K3": "PROVEN",
+    "K4": "PROVEN"
+  },
+  "z3_caught_overflow_counterexample": {
+    "kind": "overflow",
+    "args": {
+      "gx": 744,
+      "gy": 707,
+      "gz": 543
+    },
+    "line": 5,
+    "op": "*",
+    "exact_value": 2284978752,
+    "wrapped_result": -2009988544
+  },
+  "z3_suggested_fix": "When gx = 744, gy = 707, gz = 543: the '*' on line 5 gives 2284978752, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), use smul32(a, b) or mul_cmp(a, b, c, d) if saturation/64-bit comparison is wanted, clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+  "kernels_summary": {
+    "K1": {
+      "fn_name": "py_threert_voxel_shell",
+      "semantic_sha256": "683ec0b9f80a3a5c9a2cc5a6be2edf3a9946f6494fe8a3fe9f8c68d326cff263",
+      "wasm_bytes": 529,
+      "verilog2005_lines": 40,
+      "wgsl_chars": 3447,
+      "rust_forbid_unsafe": true,
+      "vectors_tested": 25000,
+      "sample_outputs_first5": [
+        1024,
+        34461184,
+        34461184,
+        34363008,
+        2617856
+      ]
+    },
+    "K2": {
+      "fn_name": "seamflow_weld_and_ode50",
+      "semantic_sha256": "908e6adde61a202ac422091773720f40efa3cdcf0b5a91f47ad573c5cda75740",
+      "wasm_bytes": 348,
+      "verilog2005_lines": 322,
+      "wgsl_chars": 3526,
+      "rust_forbid_unsafe": true,
+      "vectors_tested": 25000,
+      "sample_outputs_first5": [
+        1,
+        65536,
+        65530,
+        1,
+        65536
+      ]
+    },
+    "K3": {
+      "fn_name": "anime_pilot_sdf_and_profile",
+      "semantic_sha256": "39b651e4d8e0475bce674a13d20e7c336d3ae620563d24897cc40202a55fa9a2",
+      "wasm_bytes": 523,
+      "verilog2005_lines": 44,
+      "wgsl_chars": 3792,
+      "rust_forbid_unsafe": true,
+      "vectors_tested": 25000,
+      "sample_outputs_first5": [
+        1900,
+        2400,
+        6600,
+        4800,
+        7000
+      ]
+    },
+    "K4": {
+      "fn_name": "humanoit_plantar_and_iou",
+      "semantic_sha256": "238c7e676dc9aebf9a23f4b4dda0058304d65e3241e6ce7848c604988860ec66",
+      "wasm_bytes": 285,
+      "verilog2005_lines": 34,
+      "wgsl_chars": 3684,
+      "rust_forbid_unsafe": true,
+      "vectors_tested": 25000,
+      "sample_outputs_first5": [
+        2001,
+        2000,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "live_runtimes_5": [
+    "HILLS_Portable_IR",
+    "W3C_WebAssembly_1.0",
+    "Node_V8_ES2022",
+    "CPython_3.10",
+    "Windows_DotNet_CLR_CSharp"
+  ],
+  "total_vectors": 100000,
+  "total_native_executions": 500000,
+  "max_bit_diff": 0,
+  "elapsed_sec": 10.2,
+  "honest_language_findings": {
+    "strengths_verified": [
+      "100% alpha-canonical semanticSha256 invariance across Python, TypeScript, ANSI C, and .hills frontends",
+      "Z3 SMT formally proves 0 signed-32-bit overflow across fixed-point Q16.16 cubic Hermite morphs, SDF division, and 50-step bounded Euler ODE loops",
+      "Z3 counterexample synthesizer caught unguarded 3D voxel multiplication overflow at (gx=744, gy=707, gz=543 -> 2,284,978,752 wrapping to -2,009,988,544)",
+      "0 bit-differences across 500,000 live executions spanning interpreted IR, WebAssembly bytecode, V8 JS, Python 3, and compiled .NET CLR C#"
+    ],
+    "limitations_observed": [
+      "MAX_STATIC_LOOP_TRIP=64 fits SeamFlow's 50-step Euler ODE inner kernel directly, whereas outer mesh loops over 253k triangles must execute in the host or GPU compute dispatch grid",
+      "Transcendentals (e.g., MeshyBench exp(-d/s) or perspective tan(fov/2)) require pre-scaled fixed-point rational/polynomial or LUT lowering since HILLS enforces pure deterministic integer arithmetic"
+    ]
+  }
+}
