@@ -2565,7 +2565,10 @@ export function compileNarrowWaistV63(source, dialect = "auto", symbolTable = nu
   }
   const siliconProfile = analyzeEmpiricalSiliconProfileV63(ir, options.batchSize || 1, options.env || {});
   const perStageTmrVerilog = siliconProfile.rtl_lowering_class === "TRUE_STAGECUT_II1_PIPELINE"
-    ? emitVerilogSpacePerStageScrubTmrV63(ir)
+    ? emitVerilogSpacePerStageScrubTmrV63(ir, { keepCombCones: false })
+    : null;
+  const perStageSetSeuTmrVerilog = siliconProfile.rtl_lowering_class === "TRUE_STAGECUT_II1_PIPELINE"
+    ? emitVerilogSpacePerStageScrubTmrV63(ir, { keepCombCones: true })
     : null;
   const do178cMcdc = options.withMcdc ? synthesizeDo178cMcdcViaZ3(ir) : null;
 
@@ -2577,6 +2580,7 @@ export function compileNarrowWaistV63(source, dialect = "auto", symbolTable = nu
       c99_q32_32_orbital_header: HILLS_Q32_32_MISRA_C99_HEADER,
       misra_c2023_audit: misraAudit,
       verilog_space_perstage_tmr_scrub: perStageTmrVerilog,
+      verilog_space_perstage_set_seu_tmr: perStageSetSeuTmrVerilog,
       do178c_mcdc_traceability: do178cMcdc,
     },
     empirical_silicon_profile: siliconProfile,

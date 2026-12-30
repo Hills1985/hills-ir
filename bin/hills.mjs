@@ -67,7 +67,7 @@ if (cmd === "compile") {
     else if (args[i] === "--out" && args[i + 1]) outFile = args[++i];
   }
   const src = fs.readFileSync(inFile, "utf8");
-  const bundle = compileNarrowWaistV63(src, { dialect: "auto" });
+  const bundle = compileNarrowWaistV63(src, "auto");
   if (!(target in bundle.targets)) {
     console.error(`Unknown target '${target}'. Available: ${Object.keys(bundle.targets).join(", ")}`);
     process.exit(2);

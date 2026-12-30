@@ -618,7 +618,9 @@ export function auditMisraC2023StaticRules(cSource) {
 //    inter-stage 2-of-3 majority voting between every stage so staggered multi-lane cosmic-ray
 //    proton bursts across consecutive clocks are healed BEFORE reaching the next stage!
 // ---------------------------------------------------------------------------
-export function emitVerilogSpacePerStageScrubTmrV63(ir) {
+export function emitVerilogSpacePerStageScrubTmrV63(ir, options = {}) {
+  const keepCombCones = Boolean(options && options.keepCombCones);
+  const modSuffix = keepCombCones ? "space_perstage_set_seu_tmr" : "space_perstage_tmr_scrub";
   const fn = ir.name;
   const params = ir.params;
   const numOut = ir.num_outputs || 1;
@@ -765,39 +767,114 @@ export function emitVerilogSpacePerStageScrubTmrV63(ir) {
   }
 
   // Triplicate combinational cones per lane (`A`, `B`, `C`) fed from inter-stage `_voted` nets!
-  for (const { stmt, stage } of stmtStage) {
-    for (const lane of ["A", "B", "C"]) {
+  const coneSubmodules = [];
+  if (keepCombCones) {
+    // Emit a `(* keep_hierarchy = "true" *)` isolated combinational cone submodule instantiated 3x (u_cone_A/B/C)
+    // so logic synthesis (Yosys/Synplify/Vivado) preserves 3 physically disjoint gate trees for 100% SET + SEU masking!
+    const neededVoted = new Set();
+    for (const { stmt, stage } of stmtStage) {
+      if (stage > 1) for (const p of params) neededVoted.add(votedRegName(p, stage - 1));
+      for (const prev of stmtStage) {
+        if (prev.stage < stage) neededVoted.add(votedRegName(prev.stmt.name, stage - 1));
+      }
+    }
+    if (totalStages > 1) {
+      for (const p of params) neededVoted.add(votedRegName(p, totalStages - 1));
+      for (const { stmt } of stmtStage) neededVoted.add(votedRegName(stmt.name, totalStages - 1));
+    }
+    const votedInputs = Array.from(neededVoted);
+    const coneHelpers = [];
+    const origHelpersLen = helpers.length;
+    const coneAssigns = [];
+    for (const { stmt, stage } of stmtStage) {
       const mapAtStage = new Map();
       for (const p of params) mapAtStage.set(p, stage === 1 ? p : votedRegName(p, stage - 1));
       for (const prev of stmtStage) {
         if (prev.stage < stage) mapAtStage.set(prev.stmt.name, votedRegName(prev.stmt.name, stage - 1));
-        else if (prev.stage === stage && prev.stmt !== stmt) mapAtStage.set(prev.stmt.name, `__w_${lane}_${prev.stmt.name}`);
+        else if (prev.stage === stage && prev.stmt !== stmt) mapAtStage.set(prev.stmt.name, `cone_w_${prev.stmt.name}`);
       }
       const cw = emitComb(stmt.expr, mapAtStage);
-      helpers.push(`  wire signed [31:0] __w_${lane}_${stmt.name} = ${cw};`);
+      coneAssigns.push(`  assign cone_w_${stmt.name} = ${cw};`);
     }
-    for (let st = stage; st <= totalStages - 1; st++) {
-      addTmrReg(`st${st}_${stmt.name}`, (lane) => (st === stage ? `__w_${lane}_${stmt.name}` : votedRegName(stmt.name, st - 1)));
-    }
-  }
-
-  // Final output stage: triplicated output flip-flops + final 2-of-3 majority voter!
-  retExprs.forEach((rex, j) => {
-    for (const lane of ["A", "B", "C"]) {
+    retExprs.forEach((rex, j) => {
       const finalMap = new Map();
       for (const p of params) finalMap.set(p, votedRegName(p, totalStages - 1));
       for (const { stmt } of stmtStage) finalMap.set(stmt.name, votedRegName(stmt.name, totalStages - 1));
       const rw = emitComb(rex, finalMap);
-      helpers.push(`  wire signed [31:0] __ret_${lane}_${j} = ${rw};`);
+      coneAssigns.push(`  assign cone_ret_${j} = ${rw};`);
+    });
+    coneHelpers.push(...helpers.splice(origHelpersLen));
+    const subPorts = [
+      ...params.map((p) => `  input  wire signed [31:0] ${p}`),
+      ...votedInputs.map((v) => `  input  wire signed [31:0] ${v}`),
+      ...stmtStage.map(({ stmt }) => `  output wire signed [31:0] cone_w_${stmt.name}`),
+      ...retExprs.map((_, j) => `  output wire signed [31:0] cone_ret_${j}`),
+    ];
+    coneSubmodules.push(
+      `(* keep_hierarchy = "true" *)`,
+      `module ${fn}_set_cone_lane (`,
+      subPorts.join(",\n"),
+      `);`,
+      ...coneHelpers,
+      ...coneAssigns,
+      `endmodule`,
+      ``
+    );
+    for (const lane of ["A", "B", "C"]) {
+      for (const { stmt } of stmtStage) helpers.push(`  wire signed [31:0] __w_${lane}_${stmt.name};`);
+      retExprs.forEach((_, j) => helpers.push(`  wire signed [31:0] __ret_${lane}_${j};`));
+      const conns = [
+        ...params.map((p) => `.${p}(${p})`),
+        ...votedInputs.map((v) => `.${v}(${v})`),
+        ...stmtStage.map(({ stmt }) => `.cone_w_${stmt.name}(__w_${lane}_${stmt.name})`),
+        ...retExprs.map((_, j) => `.cone_ret_${j}(__ret_${lane}_${j})`),
+      ];
+      helpers.push(`  (* keep_hierarchy = "true" *) ${fn}_set_cone_lane u_cone_${lane} (${conns.join(", ")});`);
     }
-    addTmrReg(`out_tmr_${j}`, (lane) => `__ret_${lane}_${j}`);
-  });
+    for (const { stmt, stage } of stmtStage) {
+      for (let st = stage; st <= totalStages - 1; st++) {
+        addTmrReg(`st${st}_${stmt.name}`, (lane) => (st === stage ? `__w_${lane}_${stmt.name}` : votedRegName(stmt.name, st - 1)));
+      }
+    }
+    retExprs.forEach((_, j) => {
+      addTmrReg(`out_tmr_${j}`, (lane) => `__ret_${lane}_${j}`);
+    });
+  } else {
+    for (const { stmt, stage } of stmtStage) {
+      for (const lane of ["A", "B", "C"]) {
+        const mapAtStage = new Map();
+        for (const p of params) mapAtStage.set(p, stage === 1 ? p : votedRegName(p, stage - 1));
+        for (const prev of stmtStage) {
+          if (prev.stage < stage) mapAtStage.set(prev.stmt.name, votedRegName(prev.stmt.name, stage - 1));
+          else if (prev.stage === stage && prev.stmt !== stmt) mapAtStage.set(prev.stmt.name, `__w_${lane}_${prev.stmt.name}`);
+        }
+        const cw = emitComb(stmt.expr, mapAtStage);
+        helpers.push(`  wire signed [31:0] __w_${lane}_${stmt.name} = ${cw};`);
+      }
+      for (let st = stage; st <= totalStages - 1; st++) {
+        addTmrReg(`st${st}_${stmt.name}`, (lane) => (st === stage ? `__w_${lane}_${stmt.name}` : votedRegName(stmt.name, st - 1)));
+      }
+    }
+
+    // Final output stage: triplicated output flip-flops + final 2-of-3 majority voter!
+    retExprs.forEach((rex, j) => {
+      for (const lane of ["A", "B", "C"]) {
+        const finalMap = new Map();
+        for (const p of params) finalMap.set(p, votedRegName(p, totalStages - 1));
+        for (const { stmt } of stmtStage) finalMap.set(stmt.name, votedRegName(stmt.name, totalStages - 1));
+        const rw = emitComb(rex, finalMap);
+        helpers.push(`  wire signed [31:0] __ret_${lane}_${j} = ${rw};`);
+      }
+      addTmrReg(`out_tmr_${j}`, (lane) => `__ret_${lane}_${j}`);
+    });
+  }
 
   const outPorts = outWireNames.map((on) => `  output wire signed [31:0] ${on},`);
   return [
+    ...coneSubmodules,
     `// HILLS v6.3.0 Spaceflight — Per-Stage Inter-Stage Self-Scrubbing TMR + SEFI Watchdog Avionics Core`,
     `// Survives staggered 3-lane cosmic-ray proton bursts across consecutive pipeline stages (0-cycle healing per stage)`,
-    `module ${fn}_space_perstage_tmr_scrub (`,
+    `module ${fn}_${modSuffix} (`,
     `  input  wire               clk,`,
     `  input  wire               rst_n,`,
     `  input  wire               s_axis_tvalid,`,

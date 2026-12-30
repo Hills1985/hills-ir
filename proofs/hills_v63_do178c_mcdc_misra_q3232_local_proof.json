@@ -1,6 +1,6 @@
 {
   "hills_version": "6.3.0",
-  "z3_q32_32_proof": "Z3_Q32_32_FULL_2POW128_3LEMMA_PROOF_PASS|ms=817.81",
+  "z3_q32_32_proof": "Z3_Q32_32_FULL_2POW128_3LEMMA_PROOF_PASS|ms=162.36",
   "cislunar_384400km_check": {
     "hi": 192200000,
     "lo": 1073741824
@@ -12,21 +12,21 @@
       "reachable_mcdc_verified": 12,
       "defensive_bounds_proven_unsat": 2,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 4056.53
+      "z3_solve_ms": 1293.31
     },
     "ev_bms_traction_cbf_3out": {
       "total_atomic_conditions": 15,
       "reachable_mcdc_verified": 12,
       "defensive_bounds_proven_unsat": 3,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 5870.72
+      "z3_solve_ms": 2476.77
     },
     "iot_kalman_anomaly_2out": {
       "total_atomic_conditions": 5,
       "reachable_mcdc_verified": 4,
       "defensive_bounds_proven_unsat": 1,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 636.75
+      "z3_solve_ms": 333.95
     }
   },
   "do178c_full_traceability": {
@@ -37,7 +37,7 @@
       "reachable_conditions_mcdc_verified": 12,
       "defensive_bounds_proven_unsat": 2,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 4056.53,
+      "z3_solve_ms": 1293.31,
       "traceability_matrix": [
         {
           "condition_id": "C01_CLAMP_LO_h_abs",
@@ -400,7 +400,7 @@
       "reachable_conditions_mcdc_verified": 12,
       "defensive_bounds_proven_unsat": 3,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 5870.72,
+      "z3_solve_ms": 2476.77,
       "traceability_matrix": [
         {
           "condition_id": "C01_CLAMP_LO_req_tq",
@@ -843,7 +843,7 @@
       "reachable_conditions_mcdc_verified": 4,
       "defensive_bounds_proven_unsat": 1,
       "reachable_mcdc_coverage_pct": 100,
-      "z3_solve_ms": 636.75,
+      "z3_solve_ms": 333.95,
       "traceability_matrix": [
         {
           "condition_id": "C01_CLAMP_LO_k_clamped",

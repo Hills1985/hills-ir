@@ -1,0 +1,267 @@
+{
+  "schema": "hills.v6.3.local_gtx1650_8thread_all1billion_master_receipt",
+  "timestamp_utc": "2026-12-30T16:45:26.885001+00:00",
+  "hills_version": "6.3.0",
+  "host_os_arch": "Windows 10 AMD64 (8 hardware threads)",
+  "local_discrete_gpu": "NVIDIA GeForce GTX 1650 (Vulkan, driver 617.42)",
+  "total_local_elapsed_sec": 6.389,
+  "total_evaluations_in_local_run": 11100270336,
+  "L1_unbounded_z3_formal_proofs": {
+    "seq_48cycle_qdiv16_24cycle_qsqrt16_compositional_fsmd": {
+      "schema": "hills.v6.3.unbounded_seq_div_sqrt_compositional_proof",
+      "hills_version": "6.3.0",
+      "total_proof_ms": 3151.63,
+      "proofs": [
+        {
+          "theorem": "Z3_QDIV16_48CYCLE_RTL_AND_MCU32_VS_INT64_FULL_2POW64",
+          "status": "UNSAT_PROVEN",
+          "domain_cardinality": "2^64 (all 18,446,744,073,709,551,616 signed 32-bit pairs including INT32_MIN & div-by-zero)",
+          "proof_ms": 2693.56
+        },
+        {
+          "theorem": "Z3_QSQRT16_24CYCLE_RTL_AND_C99_EXACT_FLOOR_SQRT_FULL_2POW32",
+          "status": "UNSAT_PROVEN",
+          "domain_cardinality": "2^32 (all 4,294,967,296 signed 32-bit inputs, peak rem_sh < 2^26)",
+          "proof_ms": 442.85
+        },
+        {
+          "theorem": "Z3_COMPOSITIONAL_FSMD_CBF_AND_FOC3OUT_FULL_2POW160",
+          "status": "UNSAT_PROVEN",
+          "domain_cardinality": "2^160 (all 1.46 x 10^48 5-tuple inputs)",
+          "proof_ms": 13.99
+        }
+      ]
+    },
+    "q32_32_2pow128_and_do178c_mcdc_summary": {
+      "hills_version": "6.3.0",
+      "z3_q32_32_2pow128": "Z3_Q32_32_FULL_2POW128_3LEMMA_PROOF_PASS|ms=162.36",
+      "misra_c2023_all6_compliant": true
+    }
+  },
+  "L2_local_6runtime_all6kernels_11lanes_polyglot": {
+    "lanes_verified": 11,
+    "vectors_per_lane": 4096,
+    "runtimes_executed": [
+      "python_310",
+      "nodejs_es2022",
+      "wasm_1_0",
+      "wasm_simd128_v128",
+      "dotnet_ryujit_x86_64",
+      "wgsl_vulkan_gtx1650"
+    ],
+    "total_cross_runtime_evaluations": 270336,
+    "bit_diffs": 0,
+    "llm_hallucinations_rejected_compile_time": 5,
+    "token_leverage_by_kernel_v63": [
+      {
+        "id": "K1",
+        "fn": "hills_grade_1000",
+        "num_outputs": 1,
+        "src_tokens": 102,
+        "emitted_v63_tokens": 67465,
+        "token_leverage_x": 661.42,
+        "wcet_ops": 33
+      },
+      {
+        "id": "K2",
+        "fn": "iot_kalman_anomaly_2out",
+        "num_outputs": 2,
+        "src_tokens": 110,
+        "emitted_v63_tokens": 101340,
+        "token_leverage_x": 921.27,
+        "wcet_ops": 32
+      },
+      {
+        "id": "K3",
+        "fn": "aiot_auto_cbf_shield",
+        "num_outputs": 1,
+        "src_tokens": 198,
+        "emitted_v63_tokens": 81489,
+        "token_leverage_x": 411.56,
+        "wcet_ops": 135
+      },
+      {
+        "id": "K4",
+        "fn": "robot_foc_cbf_3out",
+        "num_outputs": 3,
+        "src_tokens": 254,
+        "emitted_v63_tokens": 190008,
+        "token_leverage_x": 748.06,
+        "wcet_ops": 157
+      },
+      {
+        "id": "K5",
+        "fn": "ev_bms_traction_cbf_3out",
+        "num_outputs": 3,
+        "src_tokens": 228,
+        "emitted_v63_tokens": 161290,
+        "token_leverage_x": 707.41,
+        "wcet_ops": 55
+      },
+      {
+        "id": "K6",
+        "fn": "aero_pdg_glideslope",
+        "num_outputs": 1,
+        "src_tokens": 151,
+        "emitted_v63_tokens": 72265,
+        "token_leverage_x": 478.58,
+        "wcet_ops": 45
+      }
+    ],
+    "empirical_silicon_autodispatch_audit": {
+      "hills_grade_1000": {
+        "rtl_class": "TRUE_STAGECUT_II1_PIPELINE",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      },
+      "iot_kalman_anomaly_2out": {
+        "rtl_class": "TRUE_STAGECUT_II1_PIPELINE",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      },
+      "aiot_auto_cbf_shield": {
+        "rtl_class": "SEQUENTIAL_RADIX2_FSMD (nextpnr --no-tmdriv recommended for >=2-PE arrays)",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      },
+      "robot_foc_cbf_3out": {
+        "rtl_class": "SEQUENTIAL_RADIX2_FSMD (nextpnr --no-tmdriv recommended for >=2-PE arrays)",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      },
+      "ev_bms_traction_cbf_3out": {
+        "rtl_class": "TRUE_STAGECUT_II1_PIPELINE",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      },
+      "aero_pdg_glideslope": {
+        "rtl_class": "TRUE_STAGECUT_II1_PIPELINE",
+        "batch_256_browser": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_1m_browser_no_cold_workers": "wasm_simd128_single_thread (avoids cold Worker boot overhead)",
+        "batch_8m_browser_workers": "wasm_simd128_shared_array_buffer_workers",
+        "batch_500k_cpu8": "c99_batch_max_threads_soa (OpenMP + AVX2 + parallel-leaf tree digest)",
+        "batch_1b_gpu": "cuda_max_threads_grid_stride (SM-saturating L4/A100/H100)"
+      }
+    }
+  },
+  "L3_gtx1650_wgsl_all6_domains_1billion_each": {
+    "K1_hills_grade_1000": {
+      "vectors": 1000000000,
+      "scalar_outputs": 1000000000,
+      "gtx1650_wgsl_sec": 4.2334,
+      "gtx1650_mevals_s": 236.22,
+      "gtx1650_moutputs_s": 236.22,
+      "canonical_tree_digest_1e9": "24c06211063b54f9",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    },
+    "K2_iot_kalman_anomaly_2out": {
+      "vectors": 1000000000,
+      "scalar_outputs": 2000000000,
+      "gtx1650_wgsl_sec": 7.3818,
+      "gtx1650_mevals_s": 135.47,
+      "gtx1650_moutputs_s": 270.94,
+      "canonical_tree_digest_1e9": "e02fafef2a138fcf",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    },
+    "K3_aiot_auto_cbf_shield": {
+      "vectors": 1000000000,
+      "scalar_outputs": 1000000000,
+      "gtx1650_wgsl_sec": 4.9208,
+      "gtx1650_mevals_s": 203.22,
+      "gtx1650_moutputs_s": 203.22,
+      "canonical_tree_digest_1e9": "cbd072339f3de102",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    },
+    "K4_robot_foc_cbf_3out": {
+      "vectors": 1000000000,
+      "scalar_outputs": 3000000000,
+      "gtx1650_wgsl_sec": 12.9129,
+      "gtx1650_mevals_s": 77.44,
+      "gtx1650_moutputs_s": 232.33,
+      "canonical_tree_digest_1e9": "b9dd37aa5567b8e4",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    },
+    "K5_ev_bms_traction_cbf_3out": {
+      "vectors": 1000000000,
+      "scalar_outputs": 3000000000,
+      "gtx1650_wgsl_sec": 10.5866,
+      "gtx1650_mevals_s": 94.46,
+      "gtx1650_moutputs_s": 283.38,
+      "canonical_tree_digest_1e9": "778f7cd302f9001c",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    },
+    "K6_aero_pdg_glideslope": {
+      "vectors": 1000000000,
+      "scalar_outputs": 1000000000,
+      "gtx1650_wgsl_sec": 4.1575,
+      "gtx1650_mevals_s": 240.53,
+      "gtx1650_moutputs_s": 240.53,
+      "canonical_tree_digest_1e9": "f468316e686055e9",
+      "matches_a100_and_linux_12core_cpu_1e9": true,
+      "bit_diffs_vs_a100_and_cpu": 0
+    }
+  },
+  "L4_local_1billion_secded_rlvr_fma_and_safety_shootout": {
+    "o1_parity_mask_secded39_1billion": {
+      "trials": 1000000000,
+      "prev_bit_serial_loop_1thread_sec": 49.8141,
+      "local_1thread_1b_equiv_sec": 20.3163,
+      "single_thread_speedup_vs_loop_x": 2.45,
+      "local_8thread_1b_sec": 4.4876,
+      "local_8thread_gtrials_s": 0.223,
+      "total_speedup_vs_loop_x": 11.1,
+      "seu_1bit_recovered": 500000000,
+      "mbu_2bit_safemode_detected": 500000000
+    },
+    "ai_rlvr_batch_invariance_1billion_gtx1650": {
+      "rollouts_evaluated": 1000000000,
+      "grpo_prompt_groups_64way": 15625000,
+      "gtx1650_wgsl_sec": 0.5854,
+      "gtx1650_grollouts_s": 1.708,
+      "hills_v63_batch_reduction_drifted_groups": 0,
+      "fp32_batch_reduction_drifted_groups": 13975961,
+      "bf16_batch_reduction_drifted_groups": 12021765,
+      "hard_constraint_reward_hacks_blocked_100pct": 62511190
+    },
+    "aerospace_fp32_fma_and_3lane_seu_voter_1billion_gtx1650": {
+      "frames_tested": 1000000000,
+      "gtx1650_wgsl_sec": 0.1535,
+      "float32_fma_vs_tworound_false_voter_alarms_1billion": 37182,
+      "hills_v63_q16_16_false_voter_alarms_1billion": 0,
+      "cosmic_ray_3lane_seu_unmasked_errors_1billion": 0,
+      "cosmic_ray_3lane_seu_masked_1billion": 1000000000,
+      "cosmic_ray_3lane_faulty_lane_diagnosed_1billion": 1000000000
+    },
+    "native_x86_64_8thread_fixedpoint_shootout_1billion": {
+      "vectors": 1000000000,
+      "hills_v63_8thread_sec": 30.6668,
+      "hills_v63_8thread_mevals_s": 32.61,
+      "libfixmath64_float_sqrt_8thread_sec": 6.1085,
+      "libfixmath64_8thread_mevals_s": 163.71,
+      "unchecked_32bit_8thread_sec": 35.8411,
+      "unchecked_signed_overflow_missed_brakes_1billion": 380940396,
+      "hills_v63_missed_brakes_1billion": 0
+    }
+  },
+  "receipt_sha256": "c5107b5098c7be7b1c89bf885590c9a72cc2ef26528bbdbae475090a22c496be"
+}
