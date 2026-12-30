@@ -154,6 +154,23 @@ def k10_mobile_thermal_frame_governor(tj_mdeg: int, target_mdeg: int, gpu_util_q
     return clamp(adj_fps, 16, 120)
 """,
     },
+    "K11": {
+        "domain": "Pure v128 Vector-ALU 4xINT8 + 0.5-ULP Round-to-Nearest-Even Q16.16 FIR Gate",
+        "python": """
+@ensures(-65536, 65536)
+def k11_int8_rne_fir_gate(w_pack: int, x_pack: int, gain_q16: int, var_q16: int) -> int:
+    d1 = sdot4_i8(w_pack, x_pack, 0)
+    d2 = sdot4_i8(w_pack ^ 16843009, x_pack, d1)
+    env = qsqrt16(clamp(var_q16, 0, 268435456))
+    scaled = qmul16_rne(clamp(gain_q16, -131072, 131072), clamp(sadd32(d2, env >> 4), -65536, 65536))
+    out = scaled
+    if scaled < 0:
+        out = ssub32(scaled, 8)
+    else:
+        out = sadd32(scaled, 8)
+    return clamp(out, -65536, 65536)
+""",
+    },
 }
 
 TRAP_KERNELS_V60 = {
@@ -205,8 +222,17 @@ def verify_exact_math_identities() -> dict:
         )
         exp_dp = max(hpc.I32_MIN, min(hpc.I32_MAX, acc + d_ref))
         assert got_dp == exp_dp, f"sdot4_i8 mismatch on ({a},{b},{acc}): got={got_dp}, exp={exp_dp}"
+
+        # Audit 0.5-ULP Round-to-Nearest-Even qmul16_rne & odd-symmetry f(-a, b) == -f(a, b)
+        qa = a >> 8  # Q16.16 bounded in [-8388608, 8388607] so product/65536 never saturates
+        qb = b >> 8
+        got_rne = hpc._qmul16_rne(qa, qb)
+        got_neg = hpc._qmul16_rne(-qa, qb)
+        assert got_neg == -got_rne, f"qmul16_rne asymmetry on ({qa},{qb}): {got_rne} vs {got_neg}"
+        exact_real_q = (qa * qb) / 65536.0
+        assert abs(got_rne - exact_real_q) <= 0.5, f"qmul16_rne exceeded 0.5 ULP: {got_rne} vs {exact_real_q}"
         checked += 1
-    return {"identity_vectors_checked": checked, "mismatches": 0}
+    return {"identity_vectors_checked": checked, "mismatches": 0, "qmul16_rne_max_ulp_verified": 0.5}
 
 
 def verify_pure_32bit_mcu_zero_i64(c99_src: str) -> bool:
@@ -373,6 +399,7 @@ for (const [kid, hsrc] of Object.entries(req.kernels_hills)) {
   compiledOut[kid] = {
     fn_name: fn,
     semantic_sha256: c.semanticSha256,
+    simd128_vectorization: c.simd128_vectorization,
     target_keys: Object.keys(c.targets),
     canary_ms: halRes.canary_audit_trail[0]?.canary_ms ?? 0,
     targets: metaTargets,
@@ -380,12 +407,43 @@ for (const [kid, hsrc] of Object.entries(req.kernels_hills)) {
   runtimeOutputs[kid] = { js: jsOut, wasm: wasmOut, wasm_simd128: simdOut };
 }
 
-// 1,000-Trial Hardware Driver-Fault Injection Canary Stress Test on K7
-const cK7 = compileNarrowWaistAll18(req.kernels_hills.K7, "hills");
+// Apples-to-apples pure in-WASM `batch_scalar` vs `batch_simd4` (`v128` vector ALU) benchmark on K11 (1,000,000 vectors)
+const cK11 = compileNarrowWaistAll18(req.kernels_hills.K11, "hills");
+if (cK11.simd128_vectorization.mode !== "full_v128_vector_alu") {
+  throw new Error(`Expected K11 full_v128_vector_alu, got ${JSON.stringify(cK11.simd128_vectorization)}`);
+}
+const NB = 1000000;
+const bInst = new WebAssembly.Instance(new WebAssembly.Module(cK11.targets.wasm_simd128));
+bInst.exports.memory.grow(Math.ceil((7 * NB * 4) / 65536));
+const bMem = new Int32Array(bInst.exports.memory.buffer);
+for (let p = 0; p < 4; p++) {
+  for (let i = 0; i < NB; i++) bMem[p * NB + i] = (Math.imul(i + 1, 2654435761 + p * 97)) | 0;
+}
+bInst.exports.batch_scalar_k11_int8_rne_fir_gate(0, NB * 4, 4 * NB * 4, 4096);
+bInst.exports.batch_simd4_k11_int8_rne_fir_gate(0, NB * 4, 5 * NB * 4, 1024);
+const tb0 = performance.now();
+bInst.exports.batch_scalar_k11_int8_rne_fir_gate(0, NB * 4, 4 * NB * 4, NB);
+const scalarBatchMs = Number((performance.now() - tb0).toFixed(2));
+const tb1 = performance.now();
+bInst.exports.batch_simd4_k11_int8_rne_fir_gate(0, NB * 4, 5 * NB * 4, NB >> 2);
+const simdBatchMs = Number((performance.now() - tb1).toFixed(2));
+let benchDiffs = 0;
+for (let i = 0; i < NB; i++) if (bMem[4 * NB + i] !== bMem[5 * NB + i]) benchDiffs++;
+const inWasmSimdBenchmark = {
+  kernel: "K11_full_v128_vector_alu",
+  vectors: NB,
+  in_wasm_scalar_batch_ms: scalarBatchMs,
+  in_wasm_simd128_batch_ms: simdBatchMs,
+  pure_alu_speedup_x: Number((scalarBatchMs / Math.max(0.01, simdBatchMs)).toFixed(2)),
+  bit_diffs: benchDiffs,
+};
+
+// 1,000-Trial Startup Fault Injection + 500-Trial Mid-Run Transient Fault Injection (DMR stride=1) on K11
+const cK7 = compileNarrowWaistAll18(req.kernels_hills.K11, "hills");
 const testCols = Array.from({ length: 4 }, (_, p) =>
-  Int32Array.from({ length: 32 }, (__, i) => req.vectors.K7[i][p])
+  Int32Array.from({ length: 128 }, (__, i) => req.vectors.K11[i][p])
 );
-const gold32 = Array.from(hillsHalAutoDispatch(cK7, testCols).outputs);
+const gold128 = Array.from(hillsHalAutoDispatch(cK7, testCols).outputs);
 let faultsInjected = 0, faultsCaught = 0, leakedCorruptions = 0;
 for (let trial = 0; trial < 1000; trial++) {
   faultsInjected++;
@@ -393,30 +451,44 @@ for (let trial = 0; trial < 1000; trial++) {
   const mode = trial % 4;
   const res = hillsHalAutoDispatch(cK7, testCols, {
     simulateSimdDriverFault: (outArr) => {
-      if (mode === 0) outArr[lane] ^= (1 << (trial % 31));         // single-bit SEU / SIMD lane bit-flip
-      else if (mode === 1) outArr.fill(0);                         // dead GPU/NPU zeroed DMA buffer
-      else if (mode === 2) outArr[lane] = (outArr[lane] + 1) | 0;  // off-by-one rounding drift
-      else outArr[lane] = ~outArr[lane];                           // inverted register file fault
+      if (mode === 0) outArr[lane] ^= (1 << (trial % 31));
+      else if (mode === 1) outArr.fill(0);
+      else if (mode === 2) outArr[lane] = (outArr[lane] + 1) | 0;
+      else outArr[lane] = ~outArr[lane];
     },
   });
-  if (res.demoted_due_to_driver_fault && res.selected_tier === "wasm_scalar_v1") {
-    faultsCaught++;
+  if (res.demoted_due_to_driver_fault && res.selected_tier === "wasm_scalar_v1") faultsCaught++;
+  for (let i = 0; i < 128; i++) if (res.outputs[i] !== gold128[i]) leakedCorruptions++;
+}
+
+let midRunTrials = 0, midRunCaught = 0, midRunLeaked = 0;
+for (let trial = 0; trial < 500; trial++) {
+  midRunTrials++;
+  const badIdx = 8 + (trial % 120); // strictly past index 0..7 so startup 8-vector test never sees it!
+  const res = hillsHalAutoDispatch(cK7, testCols, {
+    onlineAuditStride: 1, // 100% deterministic DMR mode
+    simulateMidRunTransientFault: (outArr) => { outArr[badIdx] ^= (1 << (trial % 30)); },
+  });
+  if (res.mid_run_fault_detected && res.mid_run_fault_index === badIdx && res.selected_tier === "wasm_scalar_v1") {
+    midRunCaught++;
   }
-  for (let i = 0; i < 32; i++) {
-    if (res.outputs[i] !== gold32[i]) leakedCorruptions++;
-  }
+  for (let i = 0; i < 128; i++) if (res.outputs[i] !== gold128[i]) midRunLeaked++;
 }
 
 fs.writeFileSync(process.argv[2], JSON.stringify({
   waist_version: HILLS_WAIST_VERSION,
   hardware_probe: hwProbe,
+  verification_manifest: cK11.verification_manifest,
+  in_wasm_simd128_benchmark: inWasmSimdBenchmark,
   k7_frontend_shas: k7Shas,
   compiled: compiledOut,
   outputs: runtimeOutputs,
   canary_fault_injection: {
-    trials: faultsInjected,
-    caught_and_demoted: faultsCaught,
-    leaked_corruptions: leakedCorruptions,
+    startup_trials: faultsInjected,
+    startup_caught_and_demoted: faultsCaught,
+    mid_run_dmr_trials: midRunTrials,
+    mid_run_dmr_caught_and_recovered: midRunCaught,
+    leaked_corruptions: leakedCorruptions + midRunLeaked,
   },
 }));
 """
@@ -434,16 +506,24 @@ fs.writeFileSync(process.argv[2], JSON.stringify({
         shas = list(node_data["k7_frontend_shas"].values())
         assert len(set(shas)) == 1, f"4-frontend semanticSha256 mismatch: {node_data['k7_frontend_shas']}"
 
-        # Check Canary 1,000/1,000 fault-injection
+        # Check Startup 1,000/1,000 + Mid-Run DMR 500/500 fault-injection & honest target manifest
         cfi = node_data["canary_fault_injection"]
-        assert cfi["caught_and_demoted"] == 1000 and cfi["leaked_corruptions"] == 0, f"Canary failed: {cfi}"
+        assert (
+            cfi["startup_caught_and_demoted"] == 1000
+            and cfi["mid_run_dmr_caught_and_recovered"] == 500
+            and cfi["leaked_corruptions"] == 0
+        ), f"Fault recovery failed: {cfi}"
+        assert node_data["in_wasm_simd128_benchmark"]["bit_diffs"] == 0
+        tstat = node_data["verification_manifest"]["targets_status"]
+        assert tstat["wasm_simd128"] == "EXECUTED_ON_CURRENT_HOST"
+        assert tstat["metal_msl"] == "SOURCE_EMITTED_AWAITING_TARGET_SDK"
 
         # Gate 4: Yosys 0.72 Tri-Mode RTL synthesis on K7 & K8 + Pure-32-Bit MCU Zero-int64_t check
         yosys_summary = {}
         for kid, kcomp in node_data["compiled"].items():
             assert len(kcomp["target_keys"]) == 19, f"Expected 19 target artifacts, got {len(kcomp['target_keys'])}"
             assert verify_pure_32bit_mcu_zero_i64(kcomp["targets"]["c99"]["text"]), f"int64_t leaked into pure-32bit MCU mode for {kid}"
-        yosys_targets = ("K7", "K8", "K9", "K10") if args.full_yosys else ("K7", "K8")
+        yosys_targets = tuple(KERNELS_V60.keys()) if args.full_yosys else ("K7", "K11")
         for kid in yosys_targets:
             kc = node_data["compiled"][kid]
             yosys_summary[kid] = run_yosys_trimode_audit(
@@ -472,7 +552,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify({
                 (j_dir / f"{cls_name}.java").write_text(jsrc, encoding="utf-8")
             vec_txt = td_p / "vecs.txt"
             with vec_txt.open("w", encoding="utf-8") as vf:
-                for kid in ("K7", "K8", "K9", "K10"):
+                for kid in KERNELS_V60:
                     for r in vectors_by_kernel[kid]:
                         vf.write(f"{kid} {' '.join(map(str, r))}\n")
             runner_java = """
@@ -492,6 +572,7 @@ public class RunBatchV60 {
       else if (p[0].equals("K8")) y = HillsKernel_K8.k8_unity_unreal_swept_ccd_toi(a, b, c, d);
       else if (p[0].equals("K9")) y = HillsKernel_K9.k9_omnistore_mor_net_payout(a, b, c, d);
       else if (p[0].equals("K10")) y = HillsKernel_K10.k10_mobile_thermal_frame_governor(a, b, c, d);
+      else if (p[0].equals("K11")) y = HillsKernel_K11.k11_int8_rne_fir_gate(a, b, c, d);
       sb.append(p[0]).append(' ').append(y).append('\\n');
     }
     try (FileWriter fw = new FileWriter(args[1])) { fw.write(sb.toString()); }
@@ -503,7 +584,7 @@ public class RunBatchV60 {
             subprocess.run([javac_bin, *j_files], cwd=str(j_dir), check=True, capture_output=True)
             j_out_file = td_p / "java_out.txt"
             subprocess.run([java_bin, "-cp", str(j_dir), "RunBatchV60", str(vec_txt), str(j_out_file)], check=True, capture_output=True)
-            for kid in ("K7", "K8", "K9", "K10"):
+            for kid in KERNELS_V60:
                 java_outs[kid] = []
             for ln in j_out_file.read_text(encoding="utf-8").splitlines():
                 if ln:
@@ -521,7 +602,7 @@ public class RunBatchV60 {
             vec_txt = td_p / "vecs.txt"
             if not vec_txt.exists():
                 with vec_txt.open("w", encoding="utf-8") as vf:
-                    for kid in ("K7", "K8", "K9", "K10"):
+                    for kid in KERNELS_V60:
                         for r in vectors_by_kernel[kid]:
                             vf.write(f"{kid} {' '.join(map(str, r))}\n")
             runner_cs = """
@@ -540,6 +621,7 @@ public static class RunBatchCsV60 {
       else if (p[0] == "K8") y = HillsKernel_K8.k8_unity_unreal_swept_ccd_toi(a, b, c, d);
       else if (p[0] == "K9") y = HillsKernel_K9.k9_omnistore_mor_net_payout(a, b, c, d);
       else if (p[0] == "K10") y = HillsKernel_K10.k10_mobile_thermal_frame_governor(a, b, c, d);
+      else if (p[0] == "K11") y = HillsKernel_K11.k11_int8_rne_fir_gate(a, b, c, d);
       sb.Append(p[0]).Append(' ').Append(y).Append('\\n');
     }
     File.WriteAllText(args[1], sb.ToString());
@@ -552,7 +634,7 @@ public static class RunBatchCsV60 {
             subprocess.run([csc_bin, "/nologo", "/optimize+", f"/out:{exe_path}", *cs_files], check=True, capture_output=True)
             cs_out_file = td_p / "cs_out.txt"
             subprocess.run([str(exe_path), str(vec_txt), str(cs_out_file)], check=True, capture_output=True)
-            for kid in ("K7", "K8", "K9", "K10"):
+            for kid in KERNELS_V60:
                 cs_outs[kid] = []
             for ln in cs_out_file.read_text(encoding="utf-8").splitlines():
                 if ln:
@@ -562,7 +644,7 @@ public static class RunBatchCsV60 {
         # Gate 7: HILLS-SAL Universal Software Packager + SQLite Deterministic SQL UDF Execution
         sal_manifests = {}
         conn = sqlite3.connect(":memory:")
-        for kid in ("K7", "K8", "K9", "K10"):
+        for kid in KERNELS_V60:
             bundle_dir = td_p / f"sal_bundle_{kid}"
             man = hpack.pack_universal_bundle(canonical_hills_map[kid], bundle_dir, dialect="hills", stages=4)
             assert len(man["files"]) == 25, f"Expected 25 packaged files in HILLS-SAL bundle, got {len(man['files'])}"
@@ -576,6 +658,10 @@ public static class RunBatchCsV60 {
             spec.loader.exec_module(mod)
             mod.register_sqlite_udf(conn, sql_name=fn_name, null_default=0)
             py_fn = getattr(mod, fn_name)
+            # Test IEEE-754 float64 -> Q16.16 RNE boundary marshaling (NaN->0, Inf-saturation, ties-to-even)
+            f2q = mod.float_to_q16_rne
+            assert f2q(float("nan")) == 0 and f2q(float("inf")) == 2147483647 and f2q(float("-inf")) == -2147483648
+            assert f2q(1.5 / 65536.0) == 2 and f2q(2.5 / 65536.0) == 2 and f2q(-1.5 / 65536.0) == -2
 
             # Test SQL NULL boundary safety in SQLite UDF
             null_res = conn.execute(f"SELECT {fn_name}(NULL, NULL, NULL, NULL)").fetchone()[0]
@@ -611,10 +697,12 @@ public static class RunBatchCsV60 {
     elapsed_s = round(time.perf_counter() - t_start, 2)
 
     report = {
-        "schema": "HILLS_V60_UNIVERSAL_HAL_SAL_18TARGET_REPORT",
+        "schema": "HILLS_V60_CROSS_TARGET_FIXED_POINT_REPORT",
         "hills_version": "6.0.0",
         "author": "Wing Hong Chan (Hong Kong)",
         "hardware_probe": node_data["hardware_probe"],
+        "verification_manifest": node_data["verification_manifest"],
+        "in_wasm_simd128_benchmark": node_data["in_wasm_simd128_benchmark"],
         "exact_math_identities": math_audit,
         "four_frontend_semantic_sha256": node_data["k7_frontend_shas"],
         "z3_proven_kernels": z3_results,
@@ -635,11 +723,12 @@ public static class RunBatchCsV60 {
 
     if args.compact:
         k7_dff = yosys_summary.get("K7", {}).get("pipelined_axi4", {}).get("num_dff_registers", 0)
+        sp = node_data["in_wasm_simd128_benchmark"]["pure_alu_speedup_x"]
         print(
-            f"HILLS_V60_UNIVERSAL_HAL_SAL|PASS|version=6.0.0|targets=19/19|mcu_0_i64=True|"
-            f"z3=4/4(traps=2/2)|yosys_3mode=PASS(k7_axi_dff={k7_dff})|"
-            f"runtimes={len(runtimes_tested)}|execs={tot_execs}|bit_diffs=0|"
-            f"canary_faults=1000/1000|sal_ecosystems=6|sec={elapsed_s}"
+            f"HILLS_V60_SUITE|PASS|version=6.0.0|emitters=19|mcu_0_i64=True|"
+            f"z3=5/5(traps=2/2)|yosys_3mode=PASS(dff={k7_dff})|"
+            f"simd128_alu={sp}x|runtimes={len(runtimes_tested)}|execs={tot_execs}|bit_diffs=0|"
+            f"faults_startup=1000/1000|faults_midrun_dmr=500/500|sec={elapsed_s}"
         )
     else:
         print(json.dumps(report, indent=2))

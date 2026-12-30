@@ -26,6 +26,8 @@ import crypto from "node:crypto";
 import {
   emitC99SimdHal,
   emitWasmSimd128Binary,
+  inspectWasmSimd128Vectorization,
+  classifyTargetVerificationTiers,
   emitCudaHal,
   emitMetalMsl,
   emitSwift,
@@ -39,6 +41,8 @@ import {
 export {
   emitC99SimdHal,
   emitWasmSimd128Binary,
+  inspectWasmSimd128Vectorization,
+  classifyTargetVerificationTiers,
   emitCudaHal,
   emitMetalMsl,
   emitSwift,
@@ -407,7 +411,7 @@ function alphaNormalizeIr(ir) {
     }
     if (e.op === "call") {
       const normArgs = e.args.map(normExpr);
-      if ((e.fn === "sadd32" || e.fn === "smul32" || e.fn === "sqmul16") && normArgs.length === 2) {
+      if ((e.fn === "sadd32" || e.fn === "smul32" || e.fn === "sqmul16" || e.fn === "qmul16_rne") && normArgs.length === 2) {
         const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
         const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
         if (ka > kb) normArgs.reverse();
@@ -713,6 +717,7 @@ export function emitJs(rawIr) {
       if (e.fn === "mem_load") return `(__mem[(${args[0]}) & ${mask}] | 0)`;
       if (e.fn === "qmul16") return `__qmul16(${args[0]}, ${args[1]})`;
       if (e.fn === "sqmul16") return `__sqmul16(${args[0]}, ${args[1]})`;
+      if (e.fn === "qmul16_rne") return `__qmul16_rne(${args[0]}, ${args[1]})`;
       if (e.fn === "qdiv16") return `__qdiv16(${args[0]}, ${args[1]})`;
       if (e.fn === "sdiv32") return `__sdiv32(${args[0]}, ${args[1]})`;
       if (e.fn === "sadd32") return `__sadd32(${args[0]}, ${args[1]})`;
@@ -758,6 +763,7 @@ export function emitJs(rawIr) {
     `const __mul64_lo = (a, b) => { const ua = a>>>0, ub = b>>>0, p0 = (ua&65535)*(ub&65535), m1 = (ua>>>16)*(ub&65535)+(p0>>>16), m2 = (ua&65535)*(ub>>>16)+(m1&65535); return (((m2&65535)<<16)|(p0&65535))>>>0; };`,
     `const __qmul16 = (a, b) => ((__mul64_hi(a, b) << 16) | (__mul64_lo(a, b) >>> 16)) | 0;`,
     `const __sqmul16 = (a, b) => { const hi = __mul64_hi(a, b); return hi > 32767 ? 2147483647 : (hi < -32768 ? -2147483648 : __qmul16(a, b)); };`,
+    `const __qmul16_rne = (a, b) => { const hi = __mul64_hi(a, b), lo = __mul64_lo(a, b); if (hi > 32767) return 2147483647; if (hi < -32768) return -2147483648; const q0 = ((hi << 16) | (lo >>> 16)) | 0; const r = lo & 65535; const inc = (r > 32768 || (r === 32768 && (q0 & 1) !== 0)) ? 1 : 0; return q0 === 2147483647 && inc ? 2147483647 : ((q0 + inc) | 0); };`,
     `const __sdiv32 = (a, b) => { a|=0; b|=0; if (b===0) return a>0 ? 2147483647 : (a<0 ? -2147483648 : 0); if (a===-2147483648 && b===-1) return 2147483647; return (a/b)|0; };`,
     `const __qdiv16 = (a, b) => { a|=0; b|=0; if (b===0) return a>0 ? 2147483647 : (a<0 ? -2147483648 : 0); const q = Math.trunc((a * 65536) / b); return q > 2147483647 ? 2147483647 : (q < -2147483648 ? -2147483648 : (q|0)); };`,
     `const __sadd32 = (a, b) => { const s = (a|0) + (b|0); return s > 2147483647 ? 2147483647 : (s < -2147483648 ? -2147483648 : (s|0)); };`,
@@ -852,6 +858,11 @@ export function emitPython(rawIr) {
     `def _qmul16(a: int, b: int) -> int: return _i32((_i32(a) * _i32(b)) >> 16)`,
     `def _sqmul16(a: int, b: int) -> int:`,
     `    q = (_i32(a) * _i32(b)) >> 16`,
+    `    return 2147483647 if q > 2147483647 else (-2147483648 if q < -2147483648 else q)`,
+    `def _qmul16_rne(a: int, b: int) -> int:`,
+    `    p = _i32(a) * _i32(b)`,
+    `    q0, r = p >> 16, p & 0xFFFF`,
+    `    q = q0 + (1 if (r > 32768 or (r == 32768 and (q0 & 1) != 0)) else 0)`,
     `    return 2147483647 if q > 2147483647 else (-2147483648 if q < -2147483648 else q)`,
     `def _sdiv32(a: int, b: int) -> int:`,
     `    a, b = _i32(a), _i32(b)`,
@@ -979,6 +990,7 @@ export function emitCSharp(rawIr, className = "HillsKernel") {
     `  private static int _Srem(int a, int b) { if (b == 0 || (a == int.MinValue && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return unchecked((int)(((long)a * (long)b) >> 16)); }`,
     `  private static int _sqmul16(int a, int b) { long q = ((long)a * (long)b) >> 16; return q > int.MaxValue ? int.MaxValue : (q < int.MinValue ? int.MinValue : (int)q); }`,
+    `  private static int _qmul16_rne(int a, int b) { long p = (long)a * (long)b; long q0 = p >> 16; long r = p & 0xFFFFL; long q = q0 + ((r > 32768L || (r == 32768L && (q0 & 1L) != 0L)) ? 1L : 0L); return q > int.MaxValue ? int.MaxValue : (q < int.MinValue ? int.MinValue : (int)q); }`,
     `  private static int _sdiv32(int a, int b) { if (b == 0) return a > 0 ? int.MaxValue : (a < 0 ? int.MinValue : 0); if (a == int.MinValue && b == -1) return int.MaxValue; return a / b; }`,
     `  private static int _qdiv16(int a, int b) { if (b == 0) return a > 0 ? int.MaxValue : (a < 0 ? int.MinValue : 0); long q = ((long)a << 16) / (long)b; return q > int.MaxValue ? int.MaxValue : (q < int.MinValue ? int.MinValue : (int)q); }`,
     `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > int.MaxValue ? int.MaxValue : (s < int.MinValue ? int.MinValue : (int)s); }`,
@@ -1078,6 +1090,7 @@ export function emitC99(rawIr) {
     `HILLS_C99_INLINE uint32_t hills_mul64_lo(int32_t a, int32_t b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; uint32_t p0 = (ua & 65535u) * (ub & 65535u); uint32_t m1 = (ua >> 16) * (ub & 65535u) + (p0 >> 16); uint32_t m2 = (ua & 65535u) * (ub >> 16) + (m1 & 65535u); return ((m2 & 65535u) << 16) | (p0 & 65535u); }`,
     `HILLS_C99_INLINE int32_t hills_qmul16(int32_t a, int32_t b) { return (int32_t)(((uint32_t)hills_mul64_hi(a, b) << 16) | (hills_mul64_lo(a, b) >> 16)); }`,
     `HILLS_C99_INLINE int32_t hills_sqmul16(int32_t a, int32_t b) { int32_t hi = hills_mul64_hi(a, b); return hi > 32767 ? 2147483647 : (hi < -32768 ? (-2147483647 - 1) : hills_qmul16(a, b)); }`,
+    `HILLS_C99_INLINE int32_t hills_qmul16_rne(int32_t a, int32_t b) { int32_t hi = hills_mul64_hi(a, b); uint32_t lo = hills_mul64_lo(a, b); if (hi > 32767) return 2147483647; if (hi < -32768) return (-2147483647 - 1); int32_t q0 = (int32_t)(((uint32_t)hi << 16) | (lo >> 16)); uint32_t r = lo & 65535u; int32_t inc = (r > 32768u || (r == 32768u && ((uint32_t)q0 & 1u) != 0u)) ? 1 : 0; return (q0 == 2147483647 && inc) ? 2147483647 : (int32_t)((uint32_t)q0 + (uint32_t)inc); }`,
     `HILLS_C99_INLINE int32_t hills_sadd32(int32_t a, int32_t b) { int32_t s = (int32_t)((uint32_t)a + (uint32_t)b); uint32_t ov = ((~(uint32_t)(a ^ b)) & (uint32_t)(a ^ s)) >> 31; return ov ? (a < 0 ? (-2147483647 - 1) : 2147483647) : s; }`,
     `HILLS_C99_INLINE int32_t hills_ssub32(int32_t a, int32_t b) { int32_t d = (int32_t)((uint32_t)a - (uint32_t)b); uint32_t ov = ((uint32_t)(a ^ b) & (uint32_t)(a ^ d)) >> 31; return ov ? (a < 0 ? (-2147483647 - 1) : 2147483647) : d; }`,
     `HILLS_C99_INLINE int32_t hills_smul32(int32_t a, int32_t b) { int32_t imin = (-2147483647 - 1); if (a == 0 || b == 0) return 0; if (a == imin || b == imin) { int32_t o = (a == imin) ? b : a; if (o == 1) return imin; return o < 0 ? 2147483647 : imin; } uint32_t ua = a < 0 ? (0u - (uint32_t)a) : (uint32_t)a; uint32_t ub = b < 0 ? (0u - (uint32_t)b) : (uint32_t)b; if (ua > 2147483647u / ub) return ((a < 0) != (b < 0)) ? imin : 2147483647; return (int32_t)((uint32_t)a * (uint32_t)b); }`,
@@ -1086,6 +1099,7 @@ export function emitC99(rawIr) {
     `#else`,
     `HILLS_C99_INLINE int32_t hills_qmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return (int32_t)(p < 0 ? ~((~(uint64_t)p) >> 16) : ((uint64_t)p >> 16)); }`,
     `HILLS_C99_INLINE int32_t hills_sqmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; int64_t q = p < 0 ? -(int64_t)(((~(uint64_t)p) >> 16) + 1ULL) : (int64_t)((uint64_t)p >> 16); return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
+    `HILLS_C99_INLINE int32_t hills_qmul16_rne(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; int64_t q0 = p < 0 ? -(int64_t)(((~(uint64_t)p) >> 16) + 1ULL) : (int64_t)((uint64_t)p >> 16); uint64_t r = (uint64_t)p & 65535ULL; int64_t q = q0 + ((r > 32768ULL || (r == 32768ULL && ((uint64_t)q0 & 1ULL) != 0ULL)) ? 1LL : 0LL); return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
     `HILLS_C99_INLINE int32_t hills_qdiv16(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); int64_t q = ((int64_t)a * 65536LL) / (int64_t)b; return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
     `HILLS_C99_INLINE int32_t hills_sadd32(int32_t a, int32_t b) { int64_t s = (int64_t)a + (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `HILLS_C99_INLINE int32_t hills_ssub32(int32_t a, int32_t b) { int64_t s = (int64_t)a - (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
@@ -1206,6 +1220,7 @@ export function emitRust(rawIr) {
     `#[inline] fn hills_srem(a: i32, b: i32) -> i32 { if b == 0 { 0 } else { a.wrapping_rem(b) } }`,
     `#[inline] fn hills_qmul16(a: i32, b: i32) -> i32 { (((a as i64) * (b as i64)) >> 16) as i32 }`,
     `#[inline] fn hills_sqmul16(a: i32, b: i32) -> i32 { let q = ((a as i64) * (b as i64)) >> 16; if q > (i32::MAX as i64) { i32::MAX } else if q < (i32::MIN as i64) { i32::MIN } else { q as i32 } }`,
+    `#[inline] fn hills_qmul16_rne(a: i32, b: i32) -> i32 { let p = (a as i64) * (b as i64); let q0 = p >> 16; let r = p & 65535; let q = q0 + if r > 32768 || (r == 32768 && (q0 & 1) != 0) { 1 } else { 0 }; if q > (i32::MAX as i64) { i32::MAX } else if q < (i32::MIN as i64) { i32::MIN } else { q as i32 } }`,
     `#[inline] fn hills_sdiv32(a: i32, b: i32) -> i32 { if b == 0 { if a > 0 { i32::MAX } else if a < 0 { i32::MIN } else { 0 } } else if a == i32::MIN && b == -1 { i32::MAX } else { a / b } }`,
     `#[inline] fn hills_qdiv16(a: i32, b: i32) -> i32 { if b == 0 { if a > 0 { i32::MAX } else if a < 0 { i32::MIN } else { 0 } } else { let q = ((a as i64) << 16) / (b as i64); if q > (i32::MAX as i64) { i32::MAX } else if q < (i32::MIN as i64) { i32::MIN } else { q as i32 } } }`,
     `#[inline] fn hills_sadd32(a: i32, b: i32) -> i32 { a.saturating_add(b) }`,
@@ -1349,6 +1364,16 @@ export function emitWgsl(rawIr) {
     `  if (hi < -32768) { return (-2147483647 - 1); }`,
     `  return hills_qmul16(a, b);`,
     `}`,
+    `fn hills_qmul16_rne(a: i32, b: i32) -> i32 {`,
+    `  let hi = hills_mul64_hi(a, b); let lo = hills_mul64_lo(a, b);`,
+    `  if (hi > 32767) { return 2147483647; }`,
+    `  if (hi < -32768) { return (-2147483647 - 1); }`,
+    `  let q0 = i32((u32(hi) << 16u) | (lo >> 16u));`,
+    `  let r = lo & 65535u;`,
+    `  let inc = select(0, 1, r > 32768u || (r == 32768u && (u32(q0) & 1u) != 0u));`,
+    `  if (q0 == 2147483647 && inc == 1) { return 2147483647; }`,
+    `  return q0 + inc;`,
+    `}`,
     `fn hills_sdiv32(a: i32, b: i32) -> i32 {`,
     `  let imin = -2147483647 - 1;`,
     `  if (b == 0) { return select(select(0, imin, a < 0), 2147483647, a > 0); }`,
@@ -1468,6 +1493,7 @@ export function emitLuau(rawIr) {
     `local function _mul_cmp(a: number, b: number, c: number, d: number): number local hl, ll = _mul64(a, b) local hr, lr = _mul64(c, d) return if hl ~= hr then (if hl > hr then 1 else -1) elseif ll ~= lr then (if ll > lr then 1 else -1) else 0 end`,
     `local function _qmul16(a: number, b: number): number local hl, ll = _mul64(a, b) return _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) end`,
     `local function _sqmul16(a: number, b: number): number local hl, ll = _mul64(a, b) return if hl > 32767 then 2147483647 elseif hl < -32768 then -2147483648 else _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) end`,
+    `local function _qmul16_rne(a: number, b: number): number local hl, ll = _mul64(a, b) if hl > 32767 then return 2147483647 elseif hl < -32768 then return -2147483648 end local q0 = _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) local r = bit32.band(ll, 0xFFFF) local inc = if (r > 32768 or (r == 32768 and bit32.band(q0, 1) ~= 0)) then 1 else 0 return if (q0 == 2147483647 and inc == 1) then 2147483647 else _i32(q0 + inc) end`,
     `local function _sdiv32(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end if a == -2147483648 and b == -1 then return 2147483647 end local q = a / b return if q < 0 then math.ceil(q) else math.floor(q) end`,
     `local function _qdiv16(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end local raw = (a * 65536) / b local q = if raw < 0 then math.ceil(raw) else math.floor(raw) return if q > 2147483647 then 2147483647 elseif q < -2147483648 then -2147483648 else q end`,
     `local function _tdot8(m: number, lo: number, hi: number): number local acc = 0 local um = bit32.band(m, 0xFFFFFFFF) for k = 0, 7 do local w = if k < 4 then bit32.band(lo, 0xFFFFFFFF) else bit32.band(hi, 0xFFFFFFFF) local raw = bit32.band(bit32.rshift(w, (k % 4) * 8), 0xFF) local x = if raw >= 128 then raw - 256 else raw local p, n = bit32.band(bit32.rshift(um, k), 1), bit32.band(bit32.rshift(um, k + 8), 1) if bit32.bxor(p, n) == 1 then acc = _i32(acc + (if n == 1 then -x else x)) end end return acc end`,
@@ -1538,6 +1564,16 @@ export function emitVerilog2005(rawIr) {
         decls.push(`  wire signed [63:0] __sqm${id}_f = $signed({{32{__sqm${id}_a[31]}}, __sqm${id}_a}) * $signed({{32{__sqm${id}_b[31]}}, __sqm${id}_b});`);
         decls.push(`  wire signed [47:0] __sqm${id}_q = $signed(__sqm${id}_f[63:16]);`);
         return newWire(`(__sqm${id}_q > 48'sd2147483647) ? 32'sd2147483647 : ((__sqm${id}_q < -48'sd2147483648) ? $signed(32'h80000000) : __sqm${id}_q[31:0])`);
+      }
+      if (e.fn === "qmul16_rne") {
+        const id = uid++;
+        decls.push(`  wire signed [31:0] __qr${id}_a = ${args[0]}, __qr${id}_b = ${args[1]};`);
+        decls.push(`  wire signed [63:0] __qr${id}_f = $signed({{32{__qr${id}_a[31]}}, __qr${id}_a}) * $signed({{32{__qr${id}_b[31]}}, __qr${id}_b});`);
+        decls.push(`  wire signed [47:0] __qr${id}_q0 = $signed(__qr${id}_f[63:16]);`);
+        decls.push(`  wire [15:0] __qr${id}_r = __qr${id}_f[15:0];`);
+        decls.push(`  wire __qr${id}_inc = (__qr${id}_r > 16'd32768) || ((__qr${id}_r == 16'd32768) && __qr${id}_q0[0]);`);
+        decls.push(`  wire signed [48:0] __qr${id}_q = $signed({__qr${id}_q0[47], __qr${id}_q0}) + (__qr${id}_inc ? 49'sd1 : 49'sd0);`);
+        return newWire(`(__qr${id}_q > 49'sd2147483647) ? 32'sd2147483647 : ((__qr${id}_q < -49'sd2147483648) ? $signed(32'h80000000) : __qr${id}_q[31:0])`);
       }
       if (e.fn === "sdiv32") {
         const id = uid++;
@@ -1815,6 +1851,26 @@ export function emitWasmBinary(ir) {
         code.push(0x0b, 0x0b);
         return;
       }
+      if (e.fn === "qmul16_rne") {
+        const LA = tmp(), LB = tmp(), LR = tmp(), LINC = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        // LR = (LA * LB) & 65535 (low 16 bits of 32-bit product == low 16 bits of 64-bit product!)
+        code.push(0x20, ...uleb(LA), 0x20, ...uleb(LB), 0x6c, 0x41, ...sleb32(65535), 0x71, 0x21, ...uleb(LR));
+        // q0_lsb = (((LA:i64 * LB:i64) >> 16) as i32) & 1
+        // LINC = (LR > 32768) | ((LR == 32768) & q0_lsb)
+        code.push(0x20, ...uleb(LR), 0x41, ...sleb32(32768), 0x4a);
+        code.push(0x20, ...uleb(LR), 0x41, ...sleb32(32768), 0x46);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0xa7, 0x41, 0x01, 0x71, 0x71, 0x72, 0x21, ...uleb(LINC));
+        // q64 = ((LA:i64 * LB:i64) >> 16) + extend_i32_u(LINC)
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0x20, ...uleb(LINC), 0xad, 0x7c, 0x42, ...sleb64Big(2147483647n), 0x55);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0x20, ...uleb(LINC), 0xad, 0x7c, 0x42, ...sleb64Big(-2147483648n), 0x53);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-2147483648), 0x05);
+        code.push(0x20, ...uleb(LA), 0xac, 0x20, ...uleb(LB), 0xac, 0x7e, 0x42, ...sleb64Big(16n), 0x87, 0x20, ...uleb(LINC), 0xad, 0x7c, 0xa7);
+        code.push(0x0b, 0x0b);
+        return;
+      }
       if (e.fn === "sdiv32") {
         const LA = tmp(), LB = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(LA));
@@ -2079,6 +2135,7 @@ export function emitJava(rawIr, className = "HillsKernel") {
     `  private static int _srem(int a, int b) { if (b == 0 || (a == Integer.MIN_VALUE && b == -1)) return 0; return a % b; }`,
     `  private static int _qmul16(int a, int b) { return (int)(((long)a * (long)b) >> 16); }`,
     `  private static int _sqmul16(int a, int b) { long q = ((long)a * (long)b) >> 16; return q > Integer.MAX_VALUE ? Integer.MAX_VALUE : (q < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)q); }`,
+    `  private static int _qmul16_rne(int a, int b) { long p = (long)a * (long)b; long q0 = p >> 16; long r = p & 0xFFFFL; long q = q0 + ((r > 32768L || (r == 32768L && (q0 & 1L) != 0L)) ? 1L : 0L); return q > Integer.MAX_VALUE ? Integer.MAX_VALUE : (q < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)q); }`,
     `  private static int _sdiv32(int a, int b) { if (b == 0) return a > 0 ? Integer.MAX_VALUE : (a < 0 ? Integer.MIN_VALUE : 0); if (a == Integer.MIN_VALUE && b == -1) return Integer.MAX_VALUE; return a / b; }`,
     `  private static int _qdiv16(int a, int b) { if (b == 0) return a > 0 ? Integer.MAX_VALUE : (a < 0 ? Integer.MIN_VALUE : 0); long q = ((long)a << 16) / (long)b; return q > Integer.MAX_VALUE ? Integer.MAX_VALUE : (q < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)q); }`,
     `  private static int _sadd32(int a, int b) { long s = (long)a + (long)b; return s > Integer.MAX_VALUE ? Integer.MAX_VALUE : (s < Integer.MIN_VALUE ? Integer.MIN_VALUE : (int)s); }`,
@@ -2167,6 +2224,7 @@ export function emitGo(rawIr, pkgName = "hillskernel") {
     `func _srem(a, b int32) int32 { if b == 0 || (a == _imin32 && b == -1) { return 0 }; return a % b }`,
     `func _qmul16(a, b int32) int32 { return int32((int64(a) * int64(b)) >> 16) }`,
     `func _sqmul16(a, b int32) int32 { q := (int64(a) * int64(b)) >> 16; if q > 2147483647 { return _imax32 }; if q < -2147483648 { return _imin32 }; return int32(q) }`,
+    `func _qmul16_rne(a, b int32) int32 { p := int64(a) * int64(b); q0 := p >> 16; r := p & 0xFFFF; inc := int64(0); if r > 32768 || (r == 32768 && (q0 & 1) != 0) { inc = 1 }; q := q0 + inc; if q > 2147483647 { return _imax32 }; if q < -2147483648 { return _imin32 }; return int32(q) }`,
     `func _sdiv32(a, b int32) int32 { if b == 0 { if a > 0 { return _imax32 }; if a < 0 { return _imin32 }; return 0 }; if a == _imin32 && b == -1 { return _imax32 }; return a / b }`,
     `func _qdiv16(a, b int32) int32 { if b == 0 { if a > 0 { return _imax32 }; if a < 0 { return _imin32 }; return 0 }; q := (int64(a) << 16) / int64(b); if q > 2147483647 { return _imax32 }; if q < -2147483648 { return _imin32 }; return int32(q) }`,
     `func _sadd32(a, b int32) int32 { s := int64(a) + int64(b); if s > 2147483647 { return _imax32 }; if s < -2147483648 { return _imin32 }; return int32(s) }`,
@@ -2202,6 +2260,8 @@ export function compileNarrowWaistAll18(source, dialect = "auto", symbolTable = 
   const pipeStages = options.pipelineStages || 4;
   return {
     ...b11,
+    simd128_vectorization: inspectWasmSimd128Vectorization(ir),
+    verification_manifest: classifyTargetVerificationTiers(),
     targets: {
       ...b11.targets,
       c99_simd_hal: emitC99SimdHal(ir, b11.targets.c99),

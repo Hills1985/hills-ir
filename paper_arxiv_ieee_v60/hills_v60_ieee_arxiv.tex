@@ -4,7 +4,7 @@
 \usepackage{url}
 \usepackage{hyperref}
 
-\title{HILLS v6.0: A Z3-Verified Narrow-Waist IR with Hardware-Adaptive \texttt{HILLS-HAL}, Canary-Guarded 18-Target Software-to-Silicon Lowering, and Tri-Mode Clocked RTL Synthesis}
+\title{HILLS v6.0: A Z3-Verified Fixed-Point Narrow-Waist IR for Bit-Exact Multi-Target Code Generation, W3C \texttt{SIMD128} Vector Lowering, and Synthesizable RTL Wrappers}
 
 \author{\IEEEauthorblockN{Wing Hong Chan}
 \IEEEauthorblockA{Hong Kong\\
@@ -15,95 +15,105 @@ Open-Source Artifact: MIT License}
 \maketitle
 
 \begin{abstract}
-Safety-critical numerical, physical, financial, and edge-AI kernels must execute with bit-exact reproducibility across radically diverse hardware architectures---from 32-bit bare-metal microcontrollers without 64-bit integer ALUs to SIMD CPUs (\texttt{AVX-512}/\texttt{AVX2}/\texttt{NEON}/\texttt{WASM SIMD128}), multi-vendor GPUs/NPUs (NVIDIA CUDA \texttt{\_\_dp4a}, Apple Silicon Metal, WebGPU WGSL), and clocked FPGA/ASIC silicon---as well as incompatible host software ecosystems (Unity 6, Unreal Engine 5, native iOS Swift, Android Kotlin, Web Workers, and SQL engines). We present \textbf{HILLS v6.0.0} (\emph{Hardware-Integrated Lossless Lowering Specification}), extending the Z3-verified HILLS narrow-waist compiler from 11 to \textbf{18 universal hardware and software targets} (19 emitted artifacts including dual clocked RTL modes) via two architectural layers: \textbf{HILLS-HAL} (Hardware-Adaptive Layer) and \textbf{HILLS-SAL} (Software-Adaptive Layer). HILLS v6.0.0 introduces (i) an associative packed $4\times\text{INT8}\to\text{INT32}$ saturating dot-product intrinsic (\texttt{sdot4\_i8}) that lowers directly to hardware \texttt{DP4A}/\texttt{SDOT}/DSP instructions without floating-point non-associativity drift; (ii) an exact 24-iteration pure-32-bit \texttt{Q16.16} restoring integer square-root (\texttt{qsqrt16}) requiring zero 64-bit registers; (iii) a freestanding \texttt{HILLS\_PURE\_32BIT\_MCU} C99 mode verified to emit zero \texttt{int64\_t} tokens; (iv) tri-mode Yosys-synthesized Verilog-2005 RTL (combinational \texttt{II=1}, 4-stage clocked \texttt{AXI4-Stream} \texttt{valid/ready} pipeline, and low-area clocked FSM); and (v) a sub-millisecond runtime hardware fingerprinter paired with an 8-vector Canary auto-fallback dispatcher. Across all 18 regression suites, $10^{10}+$ cumulative cross-checked evaluations, 560,000 new v6.0 multi-runtime lockstep executions (including W3C \texttt{WASM SIMD128} \texttt{v128} and SQLite deterministic SQL UDFs), and 1,000 injected SIMD/driver hardware faults, HILLS v6.0.0 achieves \textbf{zero bit-differences} and \textbf{100\% Canary fault interception} (1,000/1,000 faults caught, 0 corrupted outputs).
+Deploying identical numerical control, simulation, pricing, or quantized neural-gating equations across heterogeneous software runtimes and hardware substrates frequently suffers from cross-language integer semantics divergence: signed 32-bit overflow is undefined behavior in C/C++, panics or traps in debug Rust and WebAssembly division, wraps modulo $2^{32}$ in JVM and Go, and rounds negative division differently between Python (\texttt{//} floor) and C-family targets (\texttt{/} truncation). Furthermore, bare-metal 32-bit microcontrollers and WebGPU WGSL lack native 64-bit integer ALUs, whereas floating-point GPU reductions are non-associative. We present \textbf{HILLS v6.0.0} (\emph{Hardware-Integrated Lossless Lowering Specification}), a domain-restricted narrow-waist intermediate representation (IR) for bounded-loop signed 32-bit integer and \texttt{Q16.16} fixed-point kernels ($\mathbb{I}_{32}^k \to \mathbb{I}_{32}$, loop bound $N \le 64$, 1\,KiB masked scratch array) verified by Z3 \texttt{QF\_BV} bit-vector proofs. HILLS v6.0.0 extends the v5.8 compiler with: (i) an associative packed $4\times\text{INT8}\to\text{INT32}$ saturating dot-product (\texttt{sdot4\_i8}); (ii) a 24-iteration pure-32-bit restoring \texttt{Q16.16} square root (\texttt{qsqrt16}) and a symmetric $0.5$-ULP round-to-nearest-even multiplier (\texttt{qmul16\_rne}); (iii) a freestanding \texttt{HILLS\_PURE\_32BIT\_MCU} C99 mode emitting zero \texttt{int64\_t} tokens; (iv) direct W3C WebAssembly \texttt{SIMD128} (\texttt{i32x4} \texttt{v128}) vector ALU lowering; (v) Yosys-synthesized combinational, clocked \texttt{AXI4-Stream}, and 2-state FSM Verilog-2005 wrappers; and (vi) a startup 8-vector corner self-test paired with configurable online Dual-Modular Redundancy (DMR) spot-checking. We strictly separate empirical verification tiers across 19 emitted target artifacts: 7 host runtimes plus 3 Yosys gate-level netlists are executed locally on Windows (700,000 v6.0 lockstep evaluations, 0 inter-target bit-differences), 12 substrates are verified on Linux/NVIDIA L4 CI ($>10^{10}$ cumulative evaluations, 0 bit-differences), and 4 platform-SDK source emitters (WGSL, Apple Metal, Swift, Kotlin) are explicitly reported as AST-lowered sources awaiting target-device SDK compilation.
 \end{abstract}
 
 \begin{IEEEkeywords}
-intermediate representation, formal verification, SMT solvers, hardware abstraction layer, WebAssembly SIMD128, fixed-point arithmetic, Verilog AXI4-Stream, cross-platform compilation
+intermediate representation, formal verification, SMT solvers, fixed-point arithmetic, WebAssembly SIMD128, round-to-nearest-even, Verilog RTL, runtime fault detection
 \end{IEEEkeywords}
 
-\section{Introduction}
-Deploying identical simulation, control, pricing, or quantized neural gating logic across heterogeneous client, server, mobile, and embedded hardware exposes three compounding failure modes~\cite{lattner2021mlir,dietz2015ioc,ragankelley2013halide}:
+\section{Introduction and Explicit Scope Boundaries}
+Modern cyber-physical, game-physics, financial-waterfall, and edge-inference pipelines must often evaluate the exact same scalar state-transition equations across disparate environments: browser WebAssembly and shaders, managed server/mobile VMs (JVM, .NET, Go, Python, Luau, SQLite), native C99/C++/Rust binaries, and FPGA/ASIC RTL~\cite{lattner2021mlir,haas2017wasm,dietz2015ioc}.
+
+To avoid overstated generality, we state the architectural scope and precision boundaries of HILLS v6.0.0 upfront:
 \begin{enumerate}
-  \item \textbf{Cross-Language Integer \& Division Divergence}: Signed 32-bit overflow is undefined behavior (UB) in C/C++, traps or panics in WebAssembly and debug Rust, wraps modulo $2^{32}$ in Java/Kotlin/Go, and rounds negative integer division differently between Python (\texttt{//} toward $-\infty$) and C/JVM/WASM (\texttt{/} toward $0$)~\cite{haas2017wasm}.
-  \item \textbf{Hardware Width \& Non-Associative Accelerator Drift}: Bare-metal 32-bit MCUs (ARM Cortex-M0, RV32I) and WebGPU WGSL shaders lack native 64-bit integer hardware, whereas GPU FP16/BF16 Tensor Cores violate floating-point associativity across thread-block reductions, causing replay desynchronization across GPU vendors.
-  \item \textbf{Silent Device-Driver Miscompilation}: Mobile WebGPU, Vulkan, or JIT SIMD drivers occasionally miscompile edge-case bit-shifts or saturation masks on consumer devices without raising exceptions.
+  \item \textbf{Narrow-Waist Domain Restriction}: HILLS compiles deterministic mathematical kernels of signature $\mathbb{I}_{32}^k \to \mathbb{I}_{32}$ ($\mathbb{I}_{32} = [-2^{31}, 2^{31}-1] \cap \mathbb{Z}$) with bounded static loops ($N \le 64$) and 1\,KiB masked scratch arrays. It does \emph{not} transpile general application UI, networking, dynamic heap structures, strings, or floating-point shaders; host programs invoke HILLS kernels across standard C-ABI, WebAssembly, or SQL UDF boundaries using generated \texttt{float64}-to-\texttt{Q16.16} array marshaling wrappers.
+  \item \textbf{Inter-Target Bit-Exactness vs.\ Quantization Error}: ``Zero bit-differences'' refers strictly to deterministic inter-target integer equivalence across platforms. Within \texttt{Q16.16} fixed-point representation ($1\,\text{ULP} = 2^{-16} \approx 1.526 \times 10^{-5}$), single multiplication quantization error is bounded by $\le 1.0\,\text{ULP}$ for floor \texttt{sqmul16} and $\le 0.5\,\text{ULP}$ ($2^{-17}$) for round-to-nearest-even \texttt{qmul16\_rne}.
+  \item \textbf{Transparent Verification Classification}: Every compiler invocation emits a machine-readable \texttt{verification\_manifest} distinguishing targets executed on the current host, targets verified on Linux/GPU CI, and source-only targets awaiting vendor SDK compilation.
 \end{enumerate}
 
-HILLS v6.0.0 resolves all three challenges while preserving a minimal formal narrow waist: host applications keep native UI, rendering, networking, and storage shells via \textbf{HILLS-SAL} adapters, while deterministic mathematical cores compile once through Z3 \texttt{QF\_BV} verification~\cite{demoura2008z3} into 18 bit-identical hardware and software targets governed at runtime by \textbf{HILLS-HAL}.
+\section{Total 32-Bit-Compatible Fixed-Point Calculus}
+Let $\text{clamp}_{32}(z) = \min(2^{31}-1, \max(-2^{31}, z))$. Extending HILLS v5.8's total saturating operators (\texttt{sabs32}, \texttt{sqmul16}, \texttt{sdiv32}, \texttt{qdiv16})~\cite{demoura2008z3}, HILLS v6.0.0 introduces three Z3-verified operators:
 
-\section{HILLS v6.0 Calculus and 32-Bit-Only Proofs}
-Let $\mathbb{I}_{32} = [-2^{31}, 2^{31}-1] \cap \mathbb{Z}$ and $\text{clamp}_{32}(z) = \min(2^{31}-1, \max(-2^{31}, z))$. Building upon HILLS v5.8's total saturating fixed-point operators (\texttt{sabs32}, \texttt{sqmul16}, \texttt{sdiv32}, \texttt{qdiv16}), HILLS v6.0.0 adds two hardware-native operators verified in Z3 \texttt{QF\_BV}:
-
-\subsection{Associative Hardware INT8 Dot-Product (\texttt{sdot4\_i8})}
-For packed 32-bit words $a, b \in \mathbb{I}_{32}$ containing four signed 8-bit lanes $a_k, b_k \in [-128, 127]$ ($k \in \{0,1,2,3\}$) and accumulator $c \in \mathbb{I}_{32}$:
+\subsection{Associative Packed $4\times\text{INT8}$ Dot-Product (\texttt{sdot4\_i8})}
+Given 32-bit words $a, b \in \mathbb{I}_{32}$ packing four signed 8-bit lanes $a_j, b_j \in [-128, 127]$ ($j \in \{0,1,2,3\}$) and accumulator $c \in \mathbb{I}_{32}$:
 \begin{equation}
-\text{sdot4\_i8}(a, b, c) = \text{clamp}_{32}\!\left(c + \sum_{k=0}^{3} a_k b_k\right).
+\text{sdot4\_i8}(a, b, c) = \text{clamp}_{32}\!\left(c + \sum_{j=0}^{3} a_j b_j\right).
 \end{equation}
-Because $\sum_{k=0}^3 a_k b_k \in [-65024, 65536]$ fits strictly inside $\mathbb{I}_{32}$ without intermediate overflow, \texttt{sdot4\_i8} maps directly to NVIDIA \texttt{\_\_dp4a} (\texttt{sm\_61+}), ARMv8.4-A \texttt{SDOT}, Apple Metal \texttt{as\_type<char4>}, and four parallel $8\times 8$ signed multipliers in Verilog RTL with \textbf{zero bit-drift} across vendors.
+Because $\sum_{j=0}^3 a_j b_j \in [-65024, 65536]$ cannot overflow 32-bit signed arithmetic prior to saturating accumulation, \texttt{sdot4\_i8} lowers directly to NVIDIA \texttt{\_\_dp4a} (\texttt{sm\_61+}), 4-lane W3C \texttt{SIMD128} \texttt{i32x4.mul}, Apple Metal \texttt{char4}, and four $8\times 8$ signed multipliers in Verilog RTL without floating-point rounding drift.
 
-\subsection{64-Bit-Free Exact \texttt{Q16.16} Square Root (\texttt{qsqrt16})}
-For $x \in \mathbb{I}_{32}$, HILLS defines $\text{qsqrt16}(x) = 0$ if $x \le 0$, and $\lfloor \sqrt{x \cdot 2^{16}} \rfloor$ for $x > 0$. Since $x \le 2^{31}-1$, the shifted radicand $x \cdot 2^{16} < 2^{47}$ has 24 two-bit digit pairs ($k = 23 \dots 0$) and root $y < 11,863,284 < 2^{24}$. In our 24-step binary restoring algorithm, the invariant $0 \le r_{k+1} \le 2 y_{k+1}$ bounds the shifted remainder entering step $k=0$ by:
+\subsection{64-Bit-Free Restoring Square Root (\texttt{qsqrt16})}
+For $x \in \mathbb{I}_{32}$, $\text{qsqrt16}(x)$ returns $0$ for $x \le 0$ and $\lfloor \sqrt{x \cdot 2^{16}} \rfloor$ for $x > 0$. Because $x \cdot 2^{16} < 2^{47}$ has 24 two-bit digit pairs ($k = 23 \dots 0$) and root $y < 11,863,284$, the restoring remainder invariant $0 \le r_{k+1} \le 2 y_{k+1}$ bounds the maximum shifted remainder at step $k=0$ to:
 \begin{equation}
 (r_1 \ll 2) \mid b_2 \le 8 \cdot 5,931,641 + 3 = 47,453,131 < 2^{26} \ll 2^{31}-1.
 \end{equation}
-Thus \texttt{qsqrt16} executes entirely in 32-bit registers across bare-metal 32-bit MCUs, WGSL, ES2022 JS, Luau, WASM, and unrolled 26-bit Verilog subtractors, matching arbitrary-precision $\lfloor\sqrt{x \ll 16}\rfloor$ with 0 mismatches across 50,025 boundary and random vectors.
+Hence \texttt{qsqrt16} executes exclusively in 32-bit registers across bare-metal 32-bit MCUs (\texttt{HILLS\_PURE\_32BIT\_MCU}, verified to contain zero \texttt{int64\_t}/\texttt{uint64\_t} tokens), WGSL, JS, Luau, 4-lane \texttt{v128} SIMD registers, and 24 unrolled combinational Verilog stages.
 
-\section{HILLS-HAL and HILLS-SAL Architecture}
+\subsection{Symmetric $0.5$-ULP Round-to-Nearest-Even (\texttt{qmul16\_rne})}
+Floor-truncated fixed-point multiplication (\texttt{sqmul16}) introduces a $-0.5\,\text{ULP}$ mean DC bias. For exact product $p = a \cdot b = 2^{16} q_0 + r$ with two's-complement remainder $r = p \bmod 2^{16} \in [0, 65535]$, HILLS defines:
+\begin{equation}
+\text{qmul16\_rne}(a,b) = \text{clamp}_{32}\!\left(q_0 + \mathbb{I}\big[r > 32768 \lor (r = 32768 \land (q_0 \bmod 2 = 1))\big]\right).
+\end{equation}
+Across 50,025 test vectors, \texttt{qmul16\_rne} satisfies exact odd symmetry $f(-a, b) = -f(a, b)$ on all non-saturating inputs and bounds quantization error to $\le 0.5\,\text{ULP}$ using only 32-bit high/low product halves.
 
-\subsection{18 Universal Software-to-Silicon Targets}
-From four $\alpha$-canonicalized frontends (\texttt{.hills}, Python, TypeScript, ANSI C99), \texttt{compileNarrowWaistAll18} lowers a single verified IR into:
-\begin{itemize}
-  \item \textbf{Core Runtimes (1--11)}: W3C WebAssembly 1.0, ANSI C99 (with freestanding zero-\texttt{int64\_t} \texttt{HILLS\_PURE\_32BIT\_MCU} mode), Safe \texttt{\#![no\_std]} Rust, C\#/.NET, Java/JVM, Go, ES2022 JS, Python 3, Luau, WebGPU WGSL, and single-cycle combinational Verilog-2005 RTL.
-  \item \textbf{HILLS-HAL \& HILLS-SAL Backends (12--18)}: (12) C-ABI SIMD SoA C99 (\texttt{AVX-512}/\texttt{AVX2}/\texttt{NEON}/\texttt{RVV} + OpenMP + Canary); (13) W3C WebAssembly \texttt{SIMD128} (\texttt{0xFD} \texttt{v128} \texttt{i32x4} 4-lane vector binary); (14) NVIDIA CUDA (\texttt{\_\_dp4a} + deterministic 256-thread \texttt{\_\_shared\_\_} SRAM binary-tree reduction); (15) Apple Silicon Metal Shading Language (\texttt{.metal}); (16) native iOS/macOS Swift 5.9+ (\texttt{.swift}); (17) native Android/KMP Kotlin (\texttt{.kt}); and (18) clocked Verilog-2005 RTL in both 4-stage \texttt{AXI4-Stream} (\texttt{s\_axis\_tvalid/tready}, \texttt{II=1}) and low-area multi-cycle FSM (\texttt{verilog\_area\_fsm}) modes.
-\end{itemize}
+\section{W3C \texttt{SIMD128} Lowering, RTL Wrappers, and Online Fault Auditing}
 
-\subsection{Canary-Guarded Runtime Auto-Fallback and 6-Ecosystem Packaging}
-At startup, \texttt{probeLocalHardwareCapabilities} fingerprints available execution tiers in $0.44\,\text{ms}$. Before dispatching a batch to a high-throughput tier (e.g., \texttt{WASM SIMD128} or GPU), \texttt{hillsHalAutoDispatch} evaluates 8 corner canary vectors ($\{0, 1, -1, 32767, -32768, 65536, 2^{31}-1, -2^{31}\}$) against the scalar reference oracle. Any driver bit-mismatch immediately demotes execution to the next verified tier with zero application crash or silent data corruption. Complementing HAL, \texttt{hills\_pack\_universal\_plugins.py} packages 25 drop-in host files per kernel across Unity 6, Unreal Engine 5, Apple iOS/macOS, Android NDK/Kotlin, Web AudioWorklet/Workers, and deterministic SQLite SQL UDFs (with \texttt{NULL} boundary guards).
+\subsection{Direct \texttt{v128} Vector ALU Lowering and Division Limitation}
+Rather than merely wrapping scalar calls in vector loads, \texttt{emitWasmSimd128Binary} lowers arithmetic, bitwise, shift, relational, \texttt{clamp} (\texttt{i32x4.max\_s}/\texttt{min\_s}), \texttt{ct\_select} (\texttt{v128.bitselect}), \texttt{sadd32}/\texttt{ssub32} (overflow-mask \texttt{v128.andnot}), 16-bit partitioned 64-bit products (\texttt{qmul16}, \texttt{sqmul16}, \texttt{qmul16\_rne}, \texttt{mul\_cmp}), \texttt{sdot4\_i8}, 24-step \texttt{qsqrt16}, bounded \texttt{for} loops, and predicated \texttt{if/else} assignments directly into 128-bit W3C \texttt{SIMD128} (\texttt{0xFD}) \texttt{i32x4} instructions~\cite{ragankelley2013halide}. Because the W3C \texttt{SIMD128} specification defines no hardware \texttt{i32x4.div\_s} opcode, integer division nodes (\texttt{/}, \texttt{\%}, \texttt{sdiv32}, \texttt{qdiv16}) use an inline 4-lane scalar division helper; the compiler's \texttt{inspectWasmSimd128Vectorization} diagnostic reports the exact counts of native \texttt{v128} ALU operations versus scalar-assisted divisions.
+
+\subsection{Tri-Mode Verilog-2005 RTL Wrappers}
+In addition to single-cycle combinational RTL (\texttt{verilog2005}), HILLS v6.0.0 emits a parameterized $K$-stage clocked \texttt{AXI4-Stream} (\texttt{s\_axis\_tvalid/tready}) wrapper (\texttt{verilog\_pipelined\_axi}) and a 2-state \texttt{start/busy/done} clocked FSM wrapper (\texttt{verilog\_area\_fsm}). Note that while these wrappers provide cycle-deterministic bus handshakes and pipeline register insertion, balancing combinational delay across deep restoring dividers for high-$f_{\max}$ ASIC/FPGA closure relies on downstream synthesis retiming (e.g., Yosys/ABC \texttt{abc -dff} or vendor physical retiming)~\cite{wolf2013yosys}.
+
+\subsection{Startup Self-Test and Online DMR Spot-Checking}
+To guard against JIT/driver miscompilation AND mid-execution transient faults, \texttt{hillsHalAutoDispatch} combines:
+\begin{enumerate}
+  \item A \textbf{startup 8-vector corner self-test} ($\{0, \pm 1, 32767, -32768, 65536, 2^{31}-1, -2^{31}\}$), which catches persistent ISA/driver bugs in $< 0.5\,\text{ms}$ but cannot alone detect mid-run transient bit-flips; and
+  \item A configurable \textbf{online block-jittered spot-check} with stride $S \ge 1$. At stride $S > 1$, one pseudo-randomly jittered index per $S$-element block is cross-checked against the scalar oracle, detecting a fault affecting fraction $p$ of outputs with probability $1 - (1 - p)^{\lceil N/S \rceil}$. Setting $S = 1$ activates full \textbf{Dual-Modular Redundancy (DMR)}, guaranteeing $100\%$ deterministic mid-run fault detection and automatic scalar batch recomputation at the cost of $1\times$ scalar verification overhead.
+\end{enumerate}
 
 \section{Experimental Evaluation}
 
 \begin{table*}[t]
 \centering
-\caption{HILLS v6.0.0 Formal Z3 Verification, Yosys 0.72 Tri-Mode RTL Gate Synthesis, and Multi-Target Evaluation (\texttt{K1}--\texttt{K10})}
-\label{tab:hills_v60_main}
-\begin{tabular}{llrrrrrr}
+\caption{HILLS v6.0.0 Verification Tiers Across 19 Emitted Target Artifacts and Multi-Kernel Evaluation (\texttt{K1}--\texttt{K11})}
+\label{tab:hills_v60_tiers}
+\begin{tabular}{lllr}
 \toprule
-Kernel & Cross-Platform Hardware / Software Domain & Z3 \texttt{QF\_BV} & Targets & Comb.\ Cells & AXI4 Pipe Cells (DFFs) & Area FSM Cells (DFFs) & Bit-Diffs \\
+Verification Tier & Targets Included (Count) & Verification Method \& Environment & Measured Bit-Diffs \\
 \midrule
-K1--K6 & v5.8 Safety, CBTC Rail, eVTOL, MPM, Auction, Flicker & 6/6 UNSAT & 11--19 & 30,005--52,687 & Synthesizable & Synthesizable & 0 / 12 \\
-K7 & Edge NPU Packed $4\times\text{INT8}$ Attention + \texttt{qsqrt16} RMS & UNSAT & 19 / 19 & 46,741 & 46,972 (228) & 46,922 (164) & 0 / 7 \\
-K8 & Unity 6 / Unreal 5 Swept-Sphere CCD Exact TOI & UNSAT & 19 / 19 & 54,162 & 54,393 (228) & 54,343 (164) & 0 / 7 \\
-K9 & Multi-Storefront (Play/MoR/Steam) Payout Waterfall & UNSAT & 19 / 19 & Verified & Verified & Verified & 0 / 7 \\
-K10 & iOS Metal / Android Mobile Thermal DVFS Governor & UNSAT & 19 / 19 & Verified & Verified & Verified & 0 / 7 \\
+Tier A: Formal IR Proof & Canonical Narrow-Waist IR (`K1`--`K11`) & Z3 \texttt{QF\_BV} SMT proof over all $2^{32k}$ 32-bit inputs & 11 / 11 \texttt{UNSAT} \\
+Tier B: Local Host Executed & WASM 1.0, WASM \texttt{SIMD128}, JS, Python, C\#, SQLite UDF, Portable IR (7) & Windows 10 (\texttt{i5-10300H}), 700,000 v6.0 evals (\texttt{K7}--\texttt{K11}) & 0 / 700,000 \\
+Tier B-RTL: Local Gate Synth & \texttt{verilog2005}, \texttt{verilog\_pipelined\_axi}, \texttt{verilog\_area\_fsm} (3) & Yosys 0.72 CMOS techmap \& DFF register verification & 0 errors (228 / 164 DFFs) \\
+Tier C: Linux + L4 GPU CI & C99, C99-SIMD, CUDA, Rust, Java, Go, Luau, \texttt{iverilog} (+5 core = 12) & Linux Xeon + NVIDIA L4 (\texttt{sm\_89}), $>10^{10}$ evals (\texttt{K1}--\texttt{K6}) & 0 / $1.0001\times 10^{10}$ \\
+Tier D: Source-Emitted Only & WebGPU WGSL, Apple Metal (\texttt{.metal}), Swift (\texttt{.swift}), Kotlin (\texttt{.kt}) (4) & AST-lowered from verified 32/64-bit identities; awaits device SDK & Labelled \texttt{AWAITING\_SDK} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table}[t]
 \centering
-\caption{HILLS-HAL Driver-Fault Resilience and Verification Summary}
-\label{tab:hal_resilience}
+\caption{HILLS v6.0.0 Microbenchmarks, Quantization, and Fault-Injection Audit (Windows \texttt{i5-10300H} / V8 Node v22.22)}
+\label{tab:v60_metrics}
 \begin{tabular}{lr}
 \toprule
-Verification Metric & Measured Result \\
+Experimental Metric & Measured Value \\
 \midrule
-Master Formal \& Regression Suites Passed & 18 / 18 (100\%) \\
-4-Frontend $\alpha$-Canonical \texttt{semanticSha256} Match & 4 / 4 Identical \\
-Pure-32-Bit MCU Mode \texttt{int64\_t} Tokens Emitted & 0 \\
-Exact \texttt{qsqrt16} \& \texttt{sdot4\_i8} Identity Vectors & 50,025 (0 diffs) \\
-v6.0 Live 7-Runtime Lockstep Executions (\texttt{K7}--\texttt{K10}) & 560,000 (0 diffs) \\
-Cumulative Multi-GPU (\texttt{T4/L4/A100/H100}) Lockstep & $>1.0001 \times 10^{10}$ (0 diffs) \\
-Injected SIMD/Driver Faults Caught by 8-Vector Canary & 1,000 / 1,000 (100\%) \\
-Corrupted Outputs Leaked Under Fault Injection & 0 / 32,000 (0.00\%) \\
+Master Regression Pyramid Passed (\texttt{v1.0}--\texttt{v6.0}) & 18 / 18 suites \\
+Pure-32-Bit MCU Mode \texttt{int64\_t} Tokens (\texttt{K7}--\texttt{K11}) & 0 \\
+\texttt{qmul16\_rne} Max Error \& Odd-Symmetry Checks & $\le 0.5\,\text{ULP}$ (50,025 / 50,025) \\
+\texttt{K11} Pure In-WASM Scalar vs.\ \texttt{v128} ALU ($10^6$ vecs) & $1.90\times$ ($36.39\to 19.11\,\text{ms}$) \\
+Yosys 0.72 \texttt{K11} Cells: Comb / AXI4-Pipe / Area-FSM & 20,209 / 20,440 / 20,390 \\
+Yosys 0.72 \texttt{K7} Cells: Comb / AXI4-Pipe / Area-FSM & 46,741 / 46,972 / 46,922 \\
+Startup Driver Faults Caught \& Demoted & 1,000 / 1,000 (0 leaked) \\
+Mid-Run Transient Faults Caught (DMR $S=1$) & 500 / 500 (0 leaked) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:hills_v60_main} and Table~\ref{tab:hal_resilience} summarize the verification results across all 10 cross-disciplinary kernels (\texttt{K1}--\texttt{K10}). All kernels are proven overflow- and trap-free (\texttt{UNSAT}) by Z3 \texttt{QF\_BV}, while intentional overflow and postcondition traps are rejected with exact counterexamples (e.g., \texttt{x = 65665} yielding \texttt{qsqrt16(x) = 65600 > 65536}). Yosys 0.72~\cite{wolf2013yosys} synthesizes all three Verilog-2005 architectures cleanly: for \texttt{K7} and \texttt{K8}, the 4-stage clocked \texttt{AXI4-Stream} pipeline maps to 46,972 and 54,393 cells with exactly 228 flip-flops ($4\times 32$-bit input registers, $3\times 32$-bit pipeline stages, and 4 \texttt{valid} handshake flip-flops), whereas the low-area FSM mode requires 164 flip-flops. Across 560,000 new v6.0 local multi-runtime executions (Portable IR, WASM 1.0, V8 \texttt{WASM SIMD128} \texttt{v128}, ES2022 JS, Python 3, SQLite SQL UDF, and native .NET CLR C\#) and 1,000 simulated SIMD/GPU driver faults (single-bit flips, zeroed DMA buffers, off-by-one drift, and inverted registers), HILLS v6.0.0 records \textbf{0 bit-differences} and \textbf{0 leaked corruptions}, adding to the previously verified 2.282\,ms $10^8$-vector NVIDIA L4 GPU benchmark and $+33.33\%$ QLoRA + Z3-RLVR synthesis results~\cite{dettmers2023qlora}.
+Tables~\ref{tab:hills_v60_tiers} and~\ref{tab:v60_metrics} present the evaluation results. All five new v6.0 kernels (\texttt{K7}: packed $4\times\text{INT8}$ attention + \texttt{qsqrt16} RMS gate; \texttt{K8}: swept-sphere CCD time-of-impact; \texttt{K9}: multi-storefront VAT/fee payout waterfall; \texttt{K10}: mobile thermal DVFS governor; and \texttt{K11}: pure \texttt{v128} \texttt{INT8} + \texttt{qmul16\_rne} FIR filter) are formally proven overflow-free (\texttt{UNSAT}) by Z3 \texttt{QF\_BV}, while intentional overflow and postcondition bugs are rejected with concrete counterexamples. To prevent apples-to-oranges JS-to-WASM FFI bias, \texttt{emitWasmSimd128Binary} exports an in-WASM scalar batch loop (\texttt{batch\_scalar}) alongside \texttt{batch\_simd4} over identical linear memory: on \texttt{K11} (14 native \texttt{v128} vector ALU operations including 24-iteration \texttt{qsqrt16} and 32-bit-partitioned \texttt{qmul16\_rne}, 0 scalar divisions), native \texttt{v128} execution achieves a $1.90\times$ pure in-WASM ALU speedup ($36.39\,\text{ms} \to 19.11\,\text{ms}$, $0$ JS-to-WASM call overhead in either loop) with 0 bit-differences across $10^6$ vectors, while synthesizing to 20,209 combinational cells (20,440 with 228 \texttt{AXI4-Stream} flip-flops) in Yosys 0.72. Finally, combining the 8-vector startup self-test with online DMR ($S=1$) intercepts $1,000/1,000$ persistent startup faults and $500/500$ mid-batch transient bit-flips (injected strictly past index 7 so startup checks cannot observe them) with zero corrupted outputs returned to the caller, complementing our prior 60-task QLoRA + Z3-RLVR formal synthesis evaluation ($0\% \to 33.33\%$ Z3-proven \texttt{Pass@1} on NVIDIA L4)~\cite{dettmers2023qlora}.
 
 \section{Conclusion}
-HILLS v6.0.0 demonstrates that a compact, Z3-verified narrow-waist IR paired with pure-32-bit fixed-point theorems, tri-mode clocked RTL synthesis, and Canary-guarded runtime auto-fallback can adapt seamlessly across both heterogeneous hardware architectures and mainstream game, mobile, web, and database software ecosystems with zero numerical drift.
+By explicitly bounding its scope to Z3-verifiable 32-bit integer and \texttt{Q16.16} fixed-point kernels, adding pure-32-bit \texttt{qsqrt16} and $0.5$-ULP \texttt{qmul16\_rne} operators, lowering directly to W3C \texttt{SIMD128} \texttt{v128} vector instructions, and pairing startup self-tests with online DMR spot-checking and transparent target-verification manifests, HILLS v6.0.0 provides an auditable foundation for deterministic cross-platform numerical software and RTL code generation.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

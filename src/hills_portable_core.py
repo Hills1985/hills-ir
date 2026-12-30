@@ -34,7 +34,7 @@ try:  # dev mode: separate module; bundled mode: injected by tools/build_portabl
 except ImportError:  # pragma: no cover
     _ops = None
 
-_ALLOWED_CALLS = {"min", "max", "abs", "sabs32", "clamp", "qmul16", "sqmul16", "qdiv16", "sdiv32", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select", "sdot4_i8", "qsqrt16"}
+_ALLOWED_CALLS = {"min", "max", "abs", "sabs32", "clamp", "qmul16", "sqmul16", "qmul16_rne", "qdiv16", "sdiv32", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select", "sdot4_i8", "qsqrt16"}
 _RESERVED = {
     "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
     "extern", "float", "for", "goto", "if", "inline", "int", "long", "register", "restrict", "return",
@@ -123,6 +123,13 @@ def _qmul16(a: int, b: int) -> int:
 
 def _sqmul16(a: int, b: int) -> int:
     q = (a * b) >> 16
+    return I32_MAX if q > I32_MAX else (I32_MIN if q < I32_MIN else q)
+
+
+def _qmul16_rne(a: int, b: int) -> int:
+    p = a * b
+    q0, r = p >> 16, p & 0xFFFF
+    q = q0 + (1 if (r > 32768 or (r == 32768 and (q0 & 1) != 0)) else 0)
     return I32_MAX if q > I32_MAX else (I32_MIN if q < I32_MIN else q)
 
 
@@ -554,7 +561,7 @@ class _Lower:
                 self.err("E_UNSUPPORTED_CALL", n, f"'{f}' is not available", f"Allowed: {', '.join(sorted(_ALLOWED_CALLS))}.")
                 return ("c", 0)
             arity = {"min": 2, "max": 2, "abs": 1, "sabs32": 1, "clamp": 3, "qmul16": 2,
-                     "sqmul16": 2, "qdiv16": 2, "sdiv32": 2,
+                     "sqmul16": 2, "qmul16_rne": 2, "qdiv16": 2, "sdiv32": 2,
                      "sadd32": 2, "ssub32": 2, "smul32": 2, "mul_cmp": 4, "ct_select": 3,
                      "sdot4_i8": 3, "qsqrt16": 1}[f]
             if len(n.args) != arity:
@@ -701,6 +708,8 @@ def _eval(e: Any, env: dict, track: bool) -> int:
         return _w(raw)
     if f == "sqmul16":
         return _sqmul16(*args)
+    if f == "qmul16_rne":
+        return _qmul16_rne(*args)
     if f == "sdiv32":
         return _sdiv32(*args)
     if f == "qdiv16":
@@ -885,6 +894,15 @@ def _z3_check(ir: dict, timeout_ms: int = 10_000) -> tuple[str, dict | None]:
             return z3.Extract(31, 0, q64)
         if f == "sqmul16":
             q64 = (z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])) >> 16
+            hi64, lo64 = z3.BitVecVal(I32_MAX, 64), z3.BitVecVal(I32_MIN, 64)
+            return z3.If(q64 > hi64, MAXV, z3.If(q64 < lo64, MINV, z3.Extract(31, 0, q64)))
+        if f == "qmul16_rne":
+            p64 = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
+            q0 = p64 >> 16
+            r64 = p64 & z3.BitVecVal(0xFFFF, 64)
+            half64 = z3.BitVecVal(32768, 64)
+            inc64 = z3.If(z3.Or(z3.UGT(r64, half64), z3.And(r64 == half64, (q0 & z3.BitVecVal(1, 64)) != 0)), z3.BitVecVal(1, 64), z3.BitVecVal(0, 64))
+            q64 = q0 + inc64
             hi64, lo64 = z3.BitVecVal(I32_MAX, 64), z3.BitVecVal(I32_MIN, 64)
             return z3.If(q64 > hi64, MAXV, z3.If(q64 < lo64, MINV, z3.Extract(31, 0, q64)))
         if f == "sdiv32":

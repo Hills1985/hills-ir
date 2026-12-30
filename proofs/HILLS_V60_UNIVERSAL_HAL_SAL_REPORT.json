@@ -1,5 +1,5 @@
 {
-  "schema": "HILLS_V60_UNIVERSAL_HAL_SAL_18TARGET_REPORT",
+  "schema": "HILLS_V60_CROSS_TARGET_FIXED_POINT_REPORT",
   "hills_version": "6.0.0",
   "author": "Wing Hong Chan (Hong Kong)",
   "hardware_probe": {
@@ -14,11 +14,50 @@
       "webgpu_wgsl": false,
       "js_typed_soa": true
     },
-    "probe_ms": 0.4515
+    "probe_ms": 0.2768
+  },
+  "verification_manifest": {
+    "quantization_and_scope_bounds": {
+      "domain": "Signed 32-bit integer & Q16.16 fixed-point pure mathematical kernels (i32^k -> i32, loop trip <= 64, 1 KiB masked scratch array)",
+      "ulp_q16": 1.52587890625e-05,
+      "sqmul16_floor_max_error_ulp": 1,
+      "qmul16_rne_nearest_even_max_error_ulp": 0.5,
+      "inter_target_integer_bit_drift_on_executed_runtimes": 0
+    },
+    "targets_status": {
+      "wasm": "EXECUTED_ON_CURRENT_HOST",
+      "wasm_simd128": "EXECUTED_ON_CURRENT_HOST",
+      "js": "EXECUTED_ON_CURRENT_HOST",
+      "python": "EXECUTED_ON_CURRENT_HOST",
+      "csharp": "EXECUTED_ON_CURRENT_HOST",
+      "java": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "c99": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "c99_simd_hal": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "cuda_hal": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "rust": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "go": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "luau": "VERIFIED_ON_LINUX_L4_CI_PENDING_LOCAL_TOOLCHAIN",
+      "verilog2005": "YOSYS_GATE_SYNTHESIZED_ON_CURRENT_HOST",
+      "verilog_pipelined_axi": "YOSYS_GATE_SYNTHESIZED_ON_CURRENT_HOST",
+      "verilog_area_fsm": "YOSYS_GATE_SYNTHESIZED_ON_CURRENT_HOST",
+      "wgsl": "SOURCE_EMITTED_AWAITING_TARGET_SDK",
+      "metal_msl": "SOURCE_EMITTED_AWAITING_TARGET_SDK",
+      "swift": "SOURCE_EMITTED_AWAITING_TARGET_SDK",
+      "kotlin": "SOURCE_EMITTED_AWAITING_TARGET_SDK"
+    }
+  },
+  "in_wasm_simd128_benchmark": {
+    "kernel": "K11_full_v128_vector_alu",
+    "vectors": 1000000,
+    "in_wasm_scalar_batch_ms": 36.39,
+    "in_wasm_simd128_batch_ms": 19.11,
+    "pure_alu_speedup_x": 1.9,
+    "bit_diffs": 0
   },
   "exact_math_identities": {
     "identity_vectors_checked": 50025,
-    "mismatches": 0
+    "mismatches": 0,
+    "qmul16_rne_max_ulp_verified": 0.5
   },
   "four_frontend_semantic_sha256": {
     "hills": "3f34bac1a58388465deb688426324a009582ad9b0624bfacf3812a2330cb853f",
@@ -46,27 +85,32 @@
       "status": "PROVEN",
       "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
       "kernel": "k10_mobile_thermal_frame_governor"
+    },
+    "K11": {
+      "status": "PROVEN",
+      "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
+      "kernel": "k11_int8_rne_fir_gate"
     }
   },
   "z3_traps_caught": {
     "T1_unchecked_int8_acc_overflow": {
       "kind": "overflow",
       "args": {
-        "a": -206601281,
-        "b": 201244671,
-        "acc": 2147483645
+        "a": -65863681,
+        "b": -1393581697,
+        "acc": -2147483648
       },
       "line": 6,
       "op": "+",
-      "exact_value": 2147491854,
-      "wrapped_result": -2147475442
+      "exact_value": -2147483650,
+      "wrapped_result": 2147483646
     },
     "T2_qsqrt16_postcondition_breach": {
       "kind": "ensures",
       "args": {
-        "x": 65665
+        "x": 16779776
       },
-      "result": 65600,
+      "result": 1048655,
       "ensures": [
         0,
         65536
@@ -97,25 +141,25 @@
         "num_wires": 14437
       }
     },
-    "K8": {
+    "K11": {
       "yosys_available": true,
       "comb_ii1": {
-        "top_module": "k8_unity_unreal_swept_ccd_toi",
-        "num_cells": 54162,
+        "top_module": "k11_int8_rne_fir_gate",
+        "num_cells": 20209,
         "num_dff_registers": 0,
-        "num_wires": 14785
+        "num_wires": 4671
       },
       "pipelined_axi4": {
-        "top_module": "k8_unity_unreal_swept_ccd_toi_pipelined_axi",
-        "num_cells": 54393,
+        "top_module": "k11_int8_rne_fir_gate_pipelined_axi",
+        "num_cells": 20440,
         "num_dff_registers": 228,
-        "num_wires": 14807
+        "num_wires": 4693
       },
       "area_fsm": {
-        "top_module": "k8_unity_unreal_swept_ccd_toi_area_fsm",
-        "num_cells": 54343,
+        "top_module": "k11_int8_rne_fir_gate_area_fsm",
+        "num_cells": 20390,
         "num_dff_registers": 164,
-        "num_wires": 14815
+        "num_wires": 4701
       }
     }
   },
@@ -128,32 +172,38 @@
     "sqlite_udf",
     "dotnet_csharp"
   ],
-  "vectors_tested": 80000,
-  "total_runtime_executions": 560000,
+  "vectors_tested": 100000,
+  "total_runtime_executions": 700000,
   "total_bit_diffs": 0,
   "canary_fault_injection_1000": {
-    "trials": 1000,
-    "caught_and_demoted": 1000,
+    "startup_trials": 1000,
+    "startup_caught_and_demoted": 1000,
+    "mid_run_dmr_trials": 500,
+    "mid_run_dmr_caught_and_recovered": 500,
     "leaked_corruptions": 0
   },
   "sal_universal_plugin_bundles": {
     "K7": {
       "files_count": 25,
-      "bundle_sha256": "195b6a19db929fdae31306949c541ffb47c277d19617fdbe175f7b104996ef26"
+      "bundle_sha256": "14f5e78b14bd71a901c7b8266c6ca7f12c1a341126c8e675e075a0e45b8f25f2"
     },
     "K8": {
       "files_count": 25,
-      "bundle_sha256": "d09e4859674a9f6b17f46ff741a424eb9b9117a44557c7988447ab6b46a76342"
+      "bundle_sha256": "1e695916fbbb0b4ce4944c61a94580cf2497581cb90bf3abd7d830ca4066a680"
     },
     "K9": {
       "files_count": 25,
-      "bundle_sha256": "e07e5e350da28eb39f86aeca0f547efea6ad80bb89c7a250f1af0bbbc338ebbc"
+      "bundle_sha256": "889a68667ec0917e58d2544b2a80d272be44b20adbf35bcbd6fac581cac40961"
     },
     "K10": {
       "files_count": 25,
-      "bundle_sha256": "4c48baa6447dd44c87d1fffc36bba8169612c95a2bae5b99d24ffa6b0be12613"
+      "bundle_sha256": "de5c6051ef1116fea981ff26af55e81caf2dc80b64cf27520ac45dbf0518d00b"
+    },
+    "K11": {
+      "files_count": 25,
+      "bundle_sha256": "c5dd05677257c1ed1c1693b247607e0e5f55706086d09299166e41ef467245c6"
     }
   },
-  "elapsed_s": 107.19,
-  "report_sha256": "7311532d78ef40aa271f2bb0d27e09ad2dce5ac9089e1601ce57e2b99c6d3176"
+  "elapsed_s": 67.27,
+  "report_sha256": "e30a6e530aaf4986c6a2f0d23b0f49391a70547caefa80af8a2ce5e8ebbdc37c"
 }

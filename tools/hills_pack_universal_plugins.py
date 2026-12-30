@@ -1,16 +1,18 @@
 """
-hills_pack_universal_plugins.py — HILLS v6.0.0 Universal Software-Adaptive (`HILLS-SAL`) Plugin Packager.
+hills_pack_universal_plugins.py — HILLS v6.0.0 Cross-Language Host FFI & Batch SoA Wrapper Packager.
 
-Compiles a single verified `.hills` / Python / TypeScript / C99 / Java kernel through the HILLS v6.0.0
-18-target narrow waist and packages ready-to-integrate host adapters for 6 major software ecosystems:
-  1. `unity6/`              : C-ABI SIMD native plugin (`.c`) + Unity 6 `C#` P/Invoke bridge with automatic
-                              pure-managed `HillsKernel` fallback (WebGL / sandbox) & 8-Vector Canary check
-  2. `unreal5/`             : Unreal Engine 5 `HillsKernel.Build.cs` + `HillsUnrealCore.h/.cpp` SoA module
-  3. `apple_ios_macos/`     : Zero-dependency Swift 5.9+ (`.swift`) + Apple Silicon Metal GPU kernel (`.metal`)
-  4. `android_kmp/`         : Zero-dependency Kotlin (`.kt`) + Android NDK CMake `ARM64_NEON_SDOT` C-ABI module
-  5. `web_simd128_worklet/` : W3C `.wasm`, `.simd.wasm` (`v128` 4-lane), WebGPU `.wgsl`, and zero-GC
-                              ES2022 + `AudioWorklet` auto-dispatcher with `< 0.02 ms` 8-Vector Canary
-  6. `sqlite_python_udf/`   : Deterministic Python + `sqlite3` SQL UDF wrapper with `NULL`/NaN boundary guard
+Compiles a verified `.hills` / Python / TypeScript / C99 / Java `int32`/`Q16.16` fixed-point kernel
+through the HILLS v6.0.0 narrow waist and generates host FFI / UDF / Worker boilerplate plus
+deterministic IEEE-754 float64 <-> Q16.16 boundary array marshaling for 6 host software environments:
+  1. `unity6/`              : C-ABI native library source (`.c`) + Unity `C#` P/Invoke & managed fallback
+  2. `unreal5/`             : Unreal Engine 5 `HillsKernel.Build.cs` + `HillsUnrealCore.h/.cpp` C-ABI module
+  3. `apple_ios_macos/`     : Swift 5.9+ (`.swift`) + Metal compute shader (`.metal`) source files
+  4. `android_kmp/`         : Kotlin (`.kt`) + Android NDK CMake C-ABI wrapper
+  5. `web_simd128_worklet/` : W3C `.wasm`, `.simd.wasm` (`v128` vector ALU), WebGPU `.wgsl`, and ES2022 adapter
+  6. `sqlite_python_udf/`   : Python + `sqlite3` deterministic SQL UDF with `NULL` & `float64 -> Q16.16` guards
+
+Scope Note: Generates numeric kernel FFI wrappers and array marshaling only; host UI, rendering,
+networking, and non-numeric data structures remain in the host application.
 
 Author: Wing Hong Chan (Hong Kong)
 License: MIT
@@ -49,6 +51,8 @@ process.stdout.write(JSON.stringify({
   ensures: c.ir.ensures,
   semantic_sha256: c.semanticSha256,
   canonical_hills: c.canonicalHills,
+  simd128_vectorization: c.simd128_vectorization,
+  verification_manifest: c.verification_manifest,
   hardware_probe: probeLocalHardwareCapabilities(),
   targets: outTargets,
 }));
@@ -208,6 +212,23 @@ def pack_universal_bundle(source_text: str, out_dir: Path, dialect: str = "auto"
         f"def hills_sql_udf_{fn}({', '.join(params)}, *, null_default: int = 0) -> int:",
         f"    return {fn}({', '.join(f'_clean_sql_i32({p}, null_default)' for p in params)})",
         "",
+        "def float_to_q16_rne(x: float) -> int:",
+        "    import math",
+        "    if math.isnan(x): return 0",
+        "    scaled = x * 65536.0",
+        "    if scaled >= 2147483647.0: return 2147483647",
+        "    if scaled <= -2147483648.0: return -2147483648",
+        "    fl = math.floor(scaled)",
+        "    frac = scaled - fl",
+        "    rne = fl + (1 if (frac > 0.5 or (frac == 0.5 and (fl & 1) != 0)) else 0)",
+        "    return max(-2147483648, min(2147483647, int(rne)))",
+        "",
+        "def q16_to_float(q: int) -> float:",
+        "    return float(q) / 65536.0",
+        "",
+        f"def eval_float_q16_batch_{fn}(rows_float) -> list[float]:",
+        f"    return [q16_to_float({fn}(*(float_to_q16_rne(v) for v in row))) for row in rows_float]",
+        "",
         f"def register_sqlite_udf(conn: sqlite3.Connection, sql_name: str = {fn!r}, null_default: int = 0) -> None:",
         f"    conn.create_function(sql_name, {len(params)}, lambda {', '.join(params)}: hills_sql_udf_{fn}({', '.join(params)}, null_default=null_default), deterministic=True)",
     ]) + "\n"
@@ -219,12 +240,14 @@ def pack_universal_bundle(source_text: str, out_dir: Path, dialect: str = "auto"
         if p.is_file() and p.name != "manifest.json"
     )
     manifest = {
-        "schema": "HILLS_SAL_V60_UNIVERSAL_PLUGIN_MANIFEST",
+        "schema": "HILLS_SAL_V60_HOST_FFI_WRAPPER_MANIFEST",
         "hills_version": comp["waist_version"],
         "kernel_name": fn,
         "params": params,
         "ensures": comp["ensures"],
         "semantic_sha256": comp["semantic_sha256"],
+        "simd128_vectorization": comp["simd128_vectorization"],
+        "verification_manifest": comp["verification_manifest"],
         "ecosystems": [
             "unity6",
             "unreal5",
