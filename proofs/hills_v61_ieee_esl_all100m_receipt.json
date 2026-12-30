@@ -1,0 +1,334 @@
+{
+  "schema": "hills.v6.1.ieee_esl_all_100m_19of20_ecp5_seu_receipt",
+  "timestamp_utc": "2026-12-30T11:33:56.460112+00:00",
+  "hills_version": "6.1.0",
+  "gpu_hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "total_hardware_evaluations_in_run": 1800000000,
+  "ai_codegen_metrics": {
+    "token_compression_by_kernel": [
+      {
+        "id": "K_AI_RLVR",
+        "fn": "hills_grade_1000",
+        "src_lines": 8,
+        "src_tokens": 102,
+        "emitted_20target_tokens": 33644,
+        "token_expansion_ratio": 329.84,
+        "budget": {
+          "termination_proven": true,
+          "unbounded_loops": 0,
+          "max_loop_depth": 0,
+          "max_loop_trip": 1,
+          "wcet_ops": 33,
+          "mul_div_ops": 2,
+          "mem_access_ops": 0,
+          "stack_i32_words": 9,
+          "scratch_mem_words": 0,
+          "heap_allocs": 0
+        }
+      },
+      {
+        "id": "K_AIOT_CBF",
+        "fn": "aiot_auto_cbf_shield",
+        "src_lines": 12,
+        "src_tokens": 198,
+        "emitted_20target_tokens": 48542,
+        "token_expansion_ratio": 245.16,
+        "budget": {
+          "termination_proven": true,
+          "unbounded_loops": 0,
+          "max_loop_depth": 0,
+          "max_loop_trip": 1,
+          "wcet_ops": 135,
+          "mul_div_ops": 6,
+          "mem_access_ops": 0,
+          "stack_i32_words": 14,
+          "scratch_mem_words": 0,
+          "heap_allocs": 0
+        }
+      },
+      {
+        "id": "K_AERO_SEU",
+        "fn": "aero_pdg_glideslope",
+        "src_lines": 10,
+        "src_tokens": 151,
+        "emitted_20target_tokens": 35411,
+        "token_expansion_ratio": 234.51,
+        "budget": {
+          "termination_proven": true,
+          "unbounded_loops": 0,
+          "max_loop_depth": 0,
+          "max_loop_trip": 1,
+          "wcet_ops": 45,
+          "mul_div_ops": 2,
+          "mem_access_ops": 0,
+          "stack_i32_words": 11,
+          "scratch_mem_words": 0,
+          "heap_allocs": 0
+        }
+      }
+    ],
+    "injected_llm_hallucinations_caught": 5
+  },
+  "live_19_of_20_targets": {
+    "distinct_targets_executed": 19,
+    "modes_executed": 21,
+    "lean4_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "wgsl_vulkan_adapter": {
+      "vendor": "llvmpipe",
+      "architecture": "",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "description": "Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)",
+      "stackgroup_min_size": "4",
+      "stackgroup_max_size": "128",
+      "vendor_id": "65541",
+      "device_id": "0",
+      "adapter_type": "CPU",
+      "backend_type": "Vulkan"
+    },
+    "parity": {
+      "c99": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "c99_pure32_mcu": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "c99_simd_hal": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "rust": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "cuda_l4": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "wgsl_vulkan_l4": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "python": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "js": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "wasm": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "wasm_simd128": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "go": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "java": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "kotlin": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "swift": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "csharp": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "luau": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "sqlite_udf": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "verilog2005": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "verilog_pipelined_axi": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "verilog_area_fsm": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      },
+      "lean4_formal_kernel": {
+        "vectors": 4096,
+        "bit_diffs": 0
+      }
+    },
+    "lean4": {
+      "hills_grade_1000": {
+        "sec": 0.73,
+        "sorry": 0,
+        "axiom": 0,
+        "leanchecker": true
+      },
+      "aiot_auto_cbf_shield": {
+        "sec": 0.717,
+        "sorry": 0,
+        "axiom": 0,
+        "leanchecker": true
+      },
+      "aero_pdg_glideslope": {
+        "sec": 0.717,
+        "sorry": 0,
+        "axiom": 0,
+        "leanchecker": true
+      }
+    }
+  },
+  "unexecuted_targets_honest_disclosure": [
+    "metal_msl (requires macOS Apple Silicon SDK)"
+  ],
+  "ecp5_fpga_and_symbiyosys": {
+    "hills_grade_1000": {
+      "symbiyosys_sec": 0.819,
+      "symbiyosys_symbolic_bits": 128,
+      "symbiyosys_status": "PASS",
+      "ecp5_pnr": {
+        "axi4_pipe": {
+          "synth_flow": "synth_ecp5_abc9_lut4",
+          "fmax_mhz": 28.44,
+          "lut4": 368,
+          "ff": 228,
+          "dsp_mult18x18d": 6
+        },
+        "area_fsm": {
+          "synth_flow": "synth_ecp5_abc9_lut4",
+          "fmax_mhz": 26.94,
+          "lut4": 376,
+          "ff": 164,
+          "dsp_mult18x18d": 6
+        }
+      }
+    },
+    "aiot_auto_cbf_shield": {
+      "symbiyosys_sec": 2.722,
+      "symbiyosys_symbolic_bits": 160,
+      "symbiyosys_status": "PASS",
+      "ecp5_pnr": {
+        "axi4_pipe": {
+          "status": "NEXTPNR_RC_124",
+          "err": " = 159766; time = 0.52s\nInfo: HeAP Placer Time: 24.08s\nInfo:   of which solving equations: 12.36s\nInfo:   of which spreading cells: 1.48s\nInfo:   of which strict legalisation: 1.43s\n\nInfo: Running simulated annealing placer for refinement.\nInfo:   at iteration #1: temp = 0.000000, timing cost = 66517, wirelen = 152926\nInfo:   at iteration #5: temp = 0.000000, timing cost = 51494, wirelen = 108258\n",
+          "fmax_mhz": 0.0,
+          "lut4": -1,
+          "ff": -1,
+          "dsp_mult18x18d": 0
+        },
+        "area_fsm": {
+          "status": "NEXTPNR_RC_124",
+          "err": " equations: 7.79s\nInfo:   of which spreading cells: 0.80s\nInfo:   of which strict legalisation: 0.72s\n\nInfo: Running simulated annealing placer for refinement.\nInfo:   at iteration #1: temp = 0.000000, timing cost = 60942, wirelen = 146112\nInfo:   at iteration #5: temp = 0.000000, timing cost = 48673, wirelen = 106809\nInfo:   at iteration #10: temp = 0.000000, timing cost = 46625, wirelen = 99949\n",
+          "fmax_mhz": 0.0,
+          "lut4": -1,
+          "ff": -1,
+          "dsp_mult18x18d": 0
+        }
+      }
+    },
+    "aero_pdg_glideslope": {
+      "symbiyosys_sec": 0.89,
+      "symbiyosys_symbolic_bits": 128,
+      "symbiyosys_status": "PASS",
+      "ecp5_pnr": {
+        "axi4_pipe": {
+          "synth_flow": "synth_ecp5_abc9_lut4",
+          "fmax_mhz": 30.05,
+          "lut4": 977,
+          "ff": 228,
+          "dsp_mult18x18d": 6
+        },
+        "area_fsm": {
+          "synth_flow": "synth_ecp5_abc9_lut4",
+          "fmax_mhz": 30.43,
+          "lut4": 989,
+          "ff": 164,
+          "dsp_mult18x18d": 6
+        }
+      }
+    }
+  },
+  "all_100m_benchmarks": {
+    "cross_substrate_100m_x_3kernels": {
+      "hills_grade_1000": {
+        "vectors_per_substrate": 100000000,
+        "total_evaluations": 400000000,
+        "fnv1a_64_all4_identical": "9c3cba3f9ab8b3e0",
+        "bit_diffs": 0,
+        "c99_sec": 1.7251,
+        "c99_mevals_s": 57.97,
+        "rust_sec": 2.3427,
+        "rust_mevals_s": 42.69,
+        "cuda_kernel_sec": 0.00162,
+        "cuda_gevals_s": 61.576,
+        "verilator_omp_rtl_sec": 2.3299,
+        "verilator_omp_mevals_s": 42.92
+      },
+      "aiot_auto_cbf_shield": {
+        "vectors_per_substrate": 100000000,
+        "total_evaluations": 400000000,
+        "fnv1a_64_all4_identical": "8f176b01734b5102",
+        "bit_diffs": 0,
+        "c99_sec": 15.4989,
+        "c99_mevals_s": 6.45,
+        "rust_sec": 8.8322,
+        "rust_mevals_s": 11.32,
+        "cuda_kernel_sec": 0.00557,
+        "cuda_gevals_s": 17.944,
+        "verilator_omp_rtl_sec": 3.3587,
+        "verilator_omp_mevals_s": 29.77
+      },
+      "aero_pdg_glideslope": {
+        "vectors_per_substrate": 100000000,
+        "total_evaluations": 400000000,
+        "fnv1a_64_all4_identical": "275ed8d435a83484",
+        "bit_diffs": 0,
+        "c99_sec": 2.1057,
+        "c99_mevals_s": 47.49,
+        "rust_sec": 2.6898,
+        "rust_mevals_s": 37.18,
+        "cuda_kernel_sec": 0.00172,
+        "cuda_gevals_s": 58.207,
+        "verilator_omp_rtl_sec": 2.0451,
+        "verilator_omp_mevals_s": 48.9
+      }
+    },
+    "safety_tax_100m": {
+      "vectors": 100000000,
+      "hills_c99_sec": 15.668,
+      "hills_mevals_s": 6.38,
+      "unchecked_c99_sec": 2.2277,
+      "unchecked_mevals_s": 44.89,
+      "hills_vs_unchecked_time_ratio": 7.033,
+      "unchecked_signed_overflow_missed_emergency_brakes_in_100m": 38081714,
+      "hills_missed_emergency_brakes_in_100m": 0
+    },
+    "aero_seu_100m": {
+      "frames_tested": 100000000,
+      "float32_cpu_vs_gpu_false_voter_alarms": 3760,
+      "float32_false_alarm_rate_pct": 0.004,
+      "hills_cpu_vs_gpu_false_voter_alarms": 0,
+      "hills_false_alarm_rate_pct": 0.0,
+      "cosmic_ray_seu_bitflip_injections": 100000000,
+      "seu_masked_0bit_errors": 100000000,
+      "seu_exact_faulty_lane_diagnosed": 100000000,
+      "seu_containment_rate_pct": 100.0,
+      "elapsed_sec": 1.6349
+    }
+  },
+  "receipt_sha256": "108569b47c0ab02a407c470e25ca0ffa8ff29f597841f4300743176fa4a35991"
+}
