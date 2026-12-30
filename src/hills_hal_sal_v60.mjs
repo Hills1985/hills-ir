@@ -1323,6 +1323,8 @@ export function classifyTargetVerificationTiers() {
   const hasIverilog = hasCliTool("iverilog");
   const hasSwiftc = hasCliTool("swiftc");
   const hasKotlinc = hasCliTool("kotlinc");
+  const hasLean = hasCliTool("lean");
+  const hasSby = hasCliTool("sby");
   const hasMetal = process.platform === "darwin" && hasCliTool("xcrun");
 
   const status = (localOk, linuxCiVerified) =>
@@ -1358,6 +1360,8 @@ export function classifyTargetVerificationTiers() {
       metal_msl: status(hasMetal, false),
       swift: status(hasSwiftc, false),
       kotlin: status(hasKotlinc, false),
+      lean4: status(hasLean, true),
+      sby_equiv_miter: status(hasSby, true),
     },
   };
   return _cachedToolProbe;

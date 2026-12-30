@@ -37,6 +37,13 @@ import {
   probeLocalHardwareCapabilities,
   hillsHalAutoDispatch,
 } from "./hills_hal_sal_v60.mjs";
+import {
+  analyzeStaticBudget,
+  computeFramedCacheKeyV61,
+  emitLean4,
+  emitSymbiYosysEquivMiter,
+  K_GRADE_1000_SOURCE,
+} from "./hills_v61_formal_budget.mjs";
 
 export {
   emitC99SimdHal,
@@ -51,9 +58,14 @@ export {
   emitVerilogAreaFsm,
   probeLocalHardwareCapabilities,
   hillsHalAutoDispatch,
+  analyzeStaticBudget,
+  computeFramedCacheKeyV61,
+  emitLean4,
+  emitSymbiYosysEquivMiter,
+  K_GRADE_1000_SOURCE,
 };
 
-export const HILLS_WAIST_VERSION = "6.0.0";
+export const HILLS_WAIST_VERSION = "6.1.0";
 export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
 export const MAX_STATIC_LOOP_TRIP = 64;
 
@@ -2258,8 +2270,13 @@ export function compileNarrowWaistAll18(source, dialect = "auto", symbolTable = 
   const b11 = compileNarrowWaistAll11(source, dialect, symbolTable);
   const { ir } = b11;
   const pipeStages = options.pipelineStages || 4;
+  const staticBudget = analyzeStaticBudget(ir, options.budget || null);
+  const verilogPipe = emitVerilogPipelinedAxi(ir, b11.targets.verilog2005, pipeStages);
+  const verilogFsm = emitVerilogAreaFsm(ir, b11.targets.verilog2005);
   return {
     ...b11,
+    static_budget: staticBudget,
+    cache_key_v61: computeFramedCacheKeyV61(b11.semanticSha256, "all18", { pipelineStages: pipeStages }),
     simd128_vectorization: inspectWasmSimd128Vectorization(ir),
     verification_manifest: classifyTargetVerificationTiers(),
     targets: {
@@ -2270,8 +2287,32 @@ export function compileNarrowWaistAll18(source, dialect = "auto", symbolTable = 
       metal_msl: emitMetalMsl(ir),
       swift: emitSwift(ir),
       kotlin: emitKotlin(ir),
-      verilog_pipelined_axi: emitVerilogPipelinedAxi(ir, b11.targets.verilog2005, pipeStages),
-      verilog_area_fsm: emitVerilogAreaFsm(ir, b11.targets.verilog2005),
+      verilog_pipelined_axi: verilogPipe,
+      verilog_area_fsm: verilogFsm,
+    },
+  };
+}
+
+export function compileNarrowWaistAll19(source, dialect = "auto", symbolTable = null, options = {}) {
+  const b18 = compileNarrowWaistAll18(source, dialect, symbolTable, options);
+  const { ir } = b18;
+  const pipeStages = options.pipelineStages || 4;
+  const jsBody = b18.targets.js.replace(/export\s+function\s+/, "function ") + `\nreturn ${ir.name};`;
+  const refFn = new Function(jsBody)();
+  const goldZero = refFn(...ir.params.map(() => 0)) | 0;
+  return {
+    ...b18,
+    cache_key_v61: computeFramedCacheKeyV61(b18.semanticSha256, "all19", { pipelineStages: pipeStages }),
+    sby_equiv_miter: emitSymbiYosysEquivMiter(
+      ir,
+      b18.targets.verilog2005,
+      b18.targets.verilog_pipelined_axi,
+      b18.targets.verilog_area_fsm,
+      pipeStages
+    ),
+    targets: {
+      ...b18.targets,
+      lean4: emitLean4(ir, goldZero),
     },
   };
 }

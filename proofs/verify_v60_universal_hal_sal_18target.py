@@ -500,7 +500,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify({
         )
         assert proc_node.returncode == 0, f"Node v6.0 driver failed:\n{proc_node.stdout}\n{proc_node.stderr}"
         node_data = json.loads(res_path.read_text(encoding="utf-8"))
-        assert node_data["waist_version"] == "6.0.0"
+        assert node_data["waist_version"] in ("6.0.0", "6.1.0")
 
         # Check 4-frontend alpha-canonical invariance on K7
         shas = list(node_data["k7_frontend_shas"].values())
