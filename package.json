@@ -1,0 +1,62 @@
+{
+  "name": "hills-ir",
+  "version": "6.3.0",
+  "description": "HILLS v6.3.0: Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics DO-178C MC/DC, MISRA C:2023, and Radiation-Tolerant FPGA Pipelines.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "hills": "./bin/hills.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./core": "./src/hills_core.mjs",
+    "./narrow-waist": "./src/hills_narrow_waist.mjs",
+    "./multicore-hdl": "./src/hills_v62_multicore_hdl.mjs",
+    "./avionics-space": "./src/hills_v63_avionics_space.mjs",
+    "./storage": "./src/hills_storage_antisurge.mjs",
+    "./accel": "./src/hills_lossless_accel.mjs",
+    "./omni-mind": "./src/hills_v4_omni_mind.mjs",
+    "./exact-100pct": "./src/hills_v44_exact_100pct.mjs",
+    "./ai-ops": "./src/hills_ai_ops_v46.mjs"
+  },
+  "files": [
+    "src/*.mjs",
+    "src/*.py",
+    "src/*.c",
+    "src/*.rs",
+    "src/*.cu",
+    "dist/",
+    "docs/",
+    "tools/",
+    "types/",
+    "bin/",
+    "demo/",
+    "LICENSE",
+    "README.md",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node tests/verify_v63_avionics_do178c_misra_q3232_space.mjs"
+  },
+  "keywords": [
+    "compiler",
+    "intermediate-representation",
+    "webassembly",
+    "verilog",
+    "avionics-mcdc",
+    "misra-c",
+    "fixed-point",
+    "deterministic",
+    "formal-verification",
+    "z3"
+  ],
+  "author": "Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
