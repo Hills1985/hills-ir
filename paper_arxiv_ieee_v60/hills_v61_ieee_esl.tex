@@ -20,10 +20,17 @@
 \title{HILLS v6.3: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines}
 
 \author{Wing~Hong~Chan%
-\thanks{Manuscript received December 30, 2026. Corresponding author: W.~H.~Chan, Hong Kong (ORCID: 0009-0005-6666-8470). Open-source compiler, Z3/Lean~4/SymbiYosys proofs, and $2.75\times 10^{10}$-evaluation v6.3 reproducibility artifacts are released under the MIT License.}}
+\ifdefined\ARXIVPREPRINT
+\thanks{Preprint, December 2026. Corresponding author: W.~H.~Chan, Hong Kong (ORCID: 0009-0005-6666-8470). Open-source compiler, Z3/Lean~4/SymbiYosys proofs, and $2.75\times 10^{10}$-evaluation v6.3 reproducibility artifacts are released under the MIT License.}}
+
+\markboth{PREPRINT --- DECEMBER 2026}%
+{CHAN: HILLS V6.3: VERIFIED FIXED-POINT NARROW-WAIST IR FOR SAFETY SHIELDS AND AVIONICS}
+\else
+\thanks{Manuscript received December 31, 2026. Corresponding author: W.~H.~Chan, Hong Kong (ORCID: 0009-0005-6666-8470). Open-source compiler, Z3/Lean~4/SymbiYosys proofs, and $2.75\times 10^{10}$-evaluation v6.3 reproducibility artifacts are released under the MIT License.}}
 
 \markboth{IEEE EMBEDDED SYSTEMS LETTERS}%
 {CHAN: HILLS V6.3: VERIFIED FIXED-POINT NARROW-WAIST IR FOR SAFETY SHIELDS AND AVIONICS}
+\fi
 
 \begin{document}
 \maketitle
@@ -184,7 +191,7 @@ In Table~\ref{tab:multicore_100m}, single-core HILLS CBF ($7.63\,\text{MEvals/s}
 HILLS v6.3 unifies unbounded Z3/Lean~4/Yosys-SAT/MC/DC verification, MISRA~C:2023/bare-metal 32-bit MCU emission, thread-invariant CPU/A100/L4/GTX~1650 lockstep, and radix-2/per-stage-scrubbing FPGA synthesis ($2.75\times 10^{10}$ evaluations, 0 bit-differences). Future work targets physical STM32/ECP5 board power measurement and gate-level SDF SET timing analysis.
 
 \section*{Acknowledgment}
-\emph{Disclosure of Generative AI Assistance (IEEE PSPB Operations Manual \S8.2.1.B.9)}: Large language model tooling (Google Gemini) assisted in harness automation and copy-editing. All algorithms, formal proofs, $2.75\times 10^{10}$ hardware benchmarks, and claims were verified and approved by the author.
+\emph{Disclosure of Generative AI Assistance (IEEE PSPB \S8.2.1.B.9)}: Google Gemini assisted in code/proof scripting, benchmark automation, and Sections~I--IV drafting/editing under the author's direction; all proofs, $2.75\times 10^{10}$ benchmarks, and claims were verified and approved by the author.
 
 \IEEEtriggeratref{6}
 \bibliographystyle{IEEEtran}
