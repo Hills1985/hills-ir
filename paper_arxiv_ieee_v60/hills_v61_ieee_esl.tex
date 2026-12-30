@@ -75,7 +75,7 @@ Distributed RLVR training evaluates reward rubrics (\texttt{hills\_grade\_1000})
 \begin{equation}
 \begin{aligned}
 s_+ &= \max\!\big(0,\, \text{sdot4\_i8}(\mathbf{d}, \mathbf{w}, 0)\big), \\[-1pt]
-G &= \mathbb{I}[h = 0] \cdot \text{clamp}_{32}\!\big(1000 - \text{qmul16\_rne}(s_+, \alpha),\, 0,\, 1000\big).
+G &= \mathbb{I}[h = 0] \cdot \min\!\big(1000,\, \max(0,\, 1000 - \text{qmul16\_rne}(s_+, \alpha))\big).
 \end{aligned}
 \label{eq:rlvr}
 \end{equation}

@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
   HILLS_WAIST_VERSION,
@@ -22,7 +23,7 @@ import {
   computeFramedCacheKeyV61,
 } from "../src/hills_narrow_waist.mjs";
 
-const ROOT = path.resolve("E:/Zcode/hills-ir");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const K_AIOT_CBF_SOURCE = `
 kernel aiot_auto_cbf_shield(feat_i8x4: i32, w_i8x4: i32, speed_q16: i32, dist_q16: i32, iq_q16: i32) -> i32 {
