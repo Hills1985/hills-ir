@@ -22,9 +22,32 @@ Intermediate representation, translation validation, fixed-point arithmetic, for
 \end{IEEEkeywords}
 
 \section{Introduction and Architectural Scope}
+\begin{figure}[t]
+\centering
+\scriptsize
+\setlength{\fboxsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}c@{}}
+\fbox{\begin{tabular}{@{}c@{}}\textbf{Input}: LLM / Human \texttt{.hills} Kernel ($\mathbb{I}_{32}^k \to \mathbb{I}_{32}$, $N \le 64$, 102--198 tokens)\end{tabular}} \\[-1pt]
+$\downarrow$ \\[-1pt]
+\fbox{\begin{tabular}{@{}c@{}}\textbf{HILLS v6.1.0 Narrow-Waist Formal Gate}\\
+Static \texttt{@budget} WCET/Stack Check $\cdot$ Z3 \texttt{QF\_BV} Overflow/Div-Zero \texttt{UNSAT}\\
+Core Lean~4.37.1 (\texttt{BitVec 32}, \texttt{0 sorry}) $\cdot$ SymbiYosys $2^{128..160}$ RTL Miter\end{tabular}} \\[-1pt]
+$\swarrow \qquad\qquad \downarrow \qquad\qquad \searrow$ \\[-1pt]
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\fbox{\begin{tabular}{@{}c@{}}\textbf{MCU / Systems}\\ANSI C99, Pure-32b\\Safe Rust, Go, C++\end{tabular}} &
+\fbox{\begin{tabular}{@{}c@{}}\textbf{GPU / Web / VM}\\CUDA, WGSL, WASM\\SIMD128, JVM, Swift\end{tabular}} &
+\fbox{\begin{tabular}{@{}c@{}}\textbf{Silicon RTL (3-Mode)}\\Comb.\ \texttt{verilog2005}\\\texttt{AXI4-Stream}, \texttt{Area-FSM}\end{tabular}}
+\end{tabular}
+\end{tabular}%
+}
+\caption{HILLS v6.1.0 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \texttt{metal\_msl} source-emitted).}
+\label{fig:arch}
+\vspace{-10pt}
+\end{figure}
 Modern cyber-physical systems and AI-assisted software pipelines increasingly evaluate identical mathematical guardrails across heterogeneous compute substrates: cloud GPUs during reinforcement learning with verifiable rewards (RLVR), bare-metal 32-bit microcontrollers (MCUs) in automotive actuators, WebAssembly/WebGPU sandboxes in browser twins, and radiation-exposed CPU+GPU+FPGA triple-modular redundancy (TMR) flight computers~\cite{lattner2021mlir,haas2017wasm,holzmann2006power10}. Across these substrates, standard imperative languages exhibit severe semantic divergence: signed 32-bit integer overflow is undefined behavior in ANSI C~\cite{dietz2015ioc}, negative integer division rounds toward $-\infty$ in Python (\texttt{//}) versus toward zero in C/Rust/WASM (\texttt{/}), 32-bit MCUs and WebGPU WGSL lack native 64-bit integer ALUs, and IEEE-754 \texttt{float32} expressions diverge by $1$--$4$ units in the last place (ULPs) when GPU compilers contract $a\cdot b + c$ into a single-rounding \texttt{FMA}.
 
-Unlike mechanized general-purpose C compilers such as CompCert~\cite{leroy2009compcert} or LLVM bounded translation validators such as Alive2~\cite{lopes2021alive2}, \textbf{HILLS v6.1.0} adopts an intentionally narrow-waist design paired with \emph{automated per-kernel translation validation and sequential-combinational RTL equivalence checking}. To maintain strict engineering clarity, we state three scope boundaries upfront:
+Unlike mechanized general-purpose C compilers such as CompCert~\cite{leroy2009compcert} or LLVM bounded translation validators such as Alive2~\cite{lopes2021alive2}, \textbf{HILLS v6.1.0} (Fig.~\ref{fig:arch}) adopts an intentionally narrow-waist design paired with \emph{automated per-kernel translation validation and sequential-combinational RTL equivalence checking}. To maintain strict engineering clarity, we state three scope boundaries upfront:
 \begin{enumerate}
   \item \textbf{Bounded Scalar Kernel Domain}: HILLS compiles pure deterministic functions $f: \mathbb{I}_{32}^k \to \mathbb{I}_{32}$ over signed 32-bit integers $\mathbb{I}_{32} = [-2^{31}, 2^{31}-1] \cap \mathbb{Z}$ and \texttt{Q16.16} fixed-point numbers ($1\,\text{ULP} = 2^{-16} \approx 1.526\times 10^{-5}$), with statically bounded loops ($N \le 64$), zero heap allocation, and a 1\,KiB index-masked scratch arena. Host applications handle I/O, networking, and dynamic memory across generated C-ABI, WebAssembly, or SQL user-defined function (UDF) wrappers.
   \item \textbf{Inter-Target Bit-Exactness vs.\ Fixed-Point Quantization}: ``Zero bit-differences'' denotes exact bitwise output agreement across all lowered targets on identical $\mathbb{I}_{32}^k$ inputs. Relative to real-valued arithmetic $\mathbb{R}$, single-operation \texttt{Q16.16} quantization error is bounded by $\le 1.0\,\text{ULP}$ for floor multiplication (\texttt{sqmul16}) and $\le 0.5\,\text{ULP}$ ($2^{-17}$) for round-to-nearest-even (\texttt{qmul16\_rne}).
@@ -74,8 +97,8 @@ We evaluate HILLS v6.1.0 across three representative kernels spanning AI reward 
 Distributed RLVR training evaluates reward rubrics (\texttt{hills\_grade\_1000}) across Python trainers, browser sandboxes, and GPU workers, where float drift or soft-score compensation of hard safety violations enables reward hacking. Given hard-violation count $h \in \mathbb{I}_{32}$, packed $4\times\text{INT8}$ deduction vector $\mathbf{d}$ and weight vector $\mathbf{w}$, and \texttt{Q16.16} scale $\alpha$:
 \begin{equation}
 \begin{aligned}
-s_+ &= \max\!\big(0,\, \text{sdot4\_i8}(\mathbf{d}, \mathbf{w}, 0)\big), \\[-1pt]
-G &= \mathbb{I}[h = 0] \cdot \min\!\big(1000,\, \max(0,\, 1000 - \text{qmul16\_rne}(s_+, \alpha))\big).
+q_d &= \text{qmul16\_rne}\!\big(\max(0,\, \text{sdot4\_i8}(\mathbf{d}, \mathbf{w}, 0)),\, \alpha\big), \\[-1pt]
+G &= \mathbb{I}[h = 0] \cdot \min\!\big(1000,\, \max(0,\, 1000 - q_d)\big).
 \end{aligned}
 \label{eq:rlvr}
 \end{equation}
