@@ -9,7 +9,7 @@
     "c99",
     "java"
   ],
-  "converged_semantic_sha256": "ac2d7a1aa2943c54d4698aa69f7b1ffa549ec7a15bf6361c665ce3beb144dd17",
+  "converged_semantic_sha256": "b4ee6853b8fd080b8c9efc9df6edaeb65a5128994deaae341e11482f74275b1c",
   "eleven_targets": [
     "wasm",
     "csharp",
@@ -30,7 +30,7 @@
     "python_cpython": true,
     "java_openjdk": true,
     "csharp_dotnet_clr": true,
-    "verilog2005_yosys_synth": false
+    "verilog2005_yosys_synth": true
   },
   "z3_proofs": {
     "wgsl_luau_qmul16_16bit_limb_2pow64": "UNSAT",
@@ -51,5 +51,5 @@
     "12_cpp_extern_c_linkage_and_go_target11_shift_mask_and_unused_var_guard"
   ],
   "max_bit_diff": 0,
-  "report_sha256": "719c8c390346c59c772f3fbcb1afff814cdd56afcf883e8295d2273444fe7b75"
+  "report_sha256": "328f27ab0f692b994083df436e5f66b4520d60fe8325aba716bc8164cc7b7314"
 }

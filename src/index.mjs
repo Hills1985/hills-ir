@@ -4,7 +4,7 @@
  * License: MIT
  */
 
-export const HILLS_VERSION = "5.8.0";
+export const HILLS_VERSION = "6.0.0";
 
 export * from "./hills_core.mjs";
 export * from "./hills_narrow_waist.mjs";

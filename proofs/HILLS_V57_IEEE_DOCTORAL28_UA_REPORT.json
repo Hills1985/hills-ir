@@ -1,6 +1,6 @@
 {
   "schema": "HILLS_V57_IEEE_DOCTORAL28_AND_UA_FORMAL_REPORT",
-  "timestamp": "2026-12-30T02:37:43+08:00",
+  "timestamp": "2026-12-30T10:25:50+08:00",
   "hills_version": "5.8.0",
   "status": "PASS",
   "new_v57_intrinsics_verified": [
@@ -15,7 +15,7 @@
     "c99",
     "hills"
   ],
-  "four_frontend_semantic_sha256": "900a262684169663fba3f83d8987c0c84367de0d4e729d3663e6b8f76b598f23",
+  "four_frontend_semantic_sha256": "5b376e9d321ccc1de9f30d1b5b28808712c384067507c9a66935ada230604485",
   "targets_11": [
     "c99",
     "csharp",
@@ -93,24 +93,24 @@
       "counterexample": {
         "kind": "overflow",
         "args": {
-          "v_q16": 47901977
+          "v_q16": 47734678
         },
         "line": 5,
         "op": "qmul16",
-        "exact_value": 35012808235,
-        "wrapped_result": 653069867
+        "exact_value": 34768668880,
+        "wrapped_result": 408930512
       },
-      "fix": "When v_q16 = 47901977: the 'qmul16' on line 5 gives 35012808235, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing)."
+      "fix": "When v_q16 = 47734678: the 'qmul16' on line 5 gives 34768668880, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing)."
     }
   },
   "kernels_metrics": {
     "K1": {
       "fn_name": "py_ua_6stage_cac_guard",
       "domain": "6-Stage Video-to-Purchase UA CAC & Circuit-Breaker",
-      "semantic_sha256": "900a262684169663fba3f83d8987c0c84367de0d4e729d3663e6b8f76b598f23",
+      "semantic_sha256": "5b376e9d321ccc1de9f30d1b5b28808712c384067507c9a66935ada230604485",
       "wasm_bytes": 703,
       "verilog2005_lines": 40,
-      "wgsl_chars": 5017,
+      "wgsl_chars": 5876,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -118,10 +118,10 @@
     "K2": {
       "fn_name": "cbtc_safe_braking_curve_q16",
       "domain": "Railway CBTC/ETCS Kalker Moving-Block Braking Curve",
-      "semantic_sha256": "a509ca99c9c8d2edeb96de0ab6948fc7c780a415806fd40a4162adc9d315602a",
+      "semantic_sha256": "0dbdcfe4fb2780b0a813033f0bf25b6db831fdfe8381d1bac42eecc167bf4a3e",
       "wasm_bytes": 472,
       "verilog2005_lines": 28,
-      "wgsl_chars": 4663,
+      "wgsl_chars": 5522,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -129,10 +129,10 @@
     "K3": {
       "fn_name": "evtol_cbf_safe_actuator_q16",
       "domain": "eVTOL 6-DoF Control Barrier Function Safe Actuator",
-      "semantic_sha256": "d3813b853a56fadc63bb7f92b2c5abe55c38c78be9eea342ab9511e3b55c3065",
+      "semantic_sha256": "624ba32a4118ac907e18252b25f65ed1cd25686928fa14c0ad0c8de94e085f4d",
       "wasm_bytes": 464,
       "verilog2005_lines": 32,
-      "wgsl_chars": 4827,
+      "wgsl_chars": 5686,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -140,10 +140,10 @@
     "K4": {
       "fn_name": "mpm_drucker_prager_return_q16",
       "domain": "MPM Drucker-Prager Fracture Return-Mapping",
-      "semantic_sha256": "d4af80e18f947f7ce39cdea7d3cde8f58eb2a7adc706a7617f8c8f87af1ec14e",
+      "semantic_sha256": "89cf6719a5ca88534bd4386681f21bac6fa245b74c3d6919c4332f8b3428d504",
       "wasm_bytes": 558,
       "verilog2005_lines": 35,
-      "wgsl_chars": 4830,
+      "wgsl_chars": 5689,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -151,10 +151,10 @@
     "K5": {
       "fn_name": "myerson_virtual_surplus_q16",
       "domain": "Myerson Optimal Reserve & Hazard Virtual Surplus",
-      "semantic_sha256": "9c8dc78e8c33e201c8a0aaf969c49ceeeaf6257f97c3d383c24bc147f6d8b4f4",
+      "semantic_sha256": "c44b2409296b4464f769eb320eb18f54530970dee629eea9b921ff09a5b48c13",
       "wasm_bytes": 396,
       "verilog2005_lines": 26,
-      "wgsl_chars": 4635,
+      "wgsl_chars": 5494,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -162,10 +162,10 @@
     "K6": {
       "fn_name": "ieee1789_photosafety_gate",
       "domain": "IEEE 1789 Photosensitive Luminance Flicker Safety Gate",
-      "semantic_sha256": "6ad0a07590e68c05e9576331308a29cd7683df732b1240238fe61fadaa78f903",
+      "semantic_sha256": "dc05d7fd97da2631e7adba11ee54d8ba2e085cdd96c48afc276a61d1fc32c021",
       "wasm_bytes": 517,
       "verilog2005_lines": 34,
-      "wgsl_chars": 4906,
+      "wgsl_chars": 5765,
       "vectors_tested": 20000,
       "executions_5_runtimes": 100000,
       "bit_diffs": 0
@@ -181,5 +181,5 @@
   "total_vectors": 120000,
   "total_native_executions": 600000,
   "max_bit_diff": 0,
-  "elapsed_sec": 5.78
+  "elapsed_sec": 6.11
 }

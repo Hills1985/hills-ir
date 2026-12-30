@@ -11,7 +11,7 @@
  *            with 162-Byte L1 boundary-minimized tiling, zero-state short-circuiting, and 64-bit sharded offsets.
  */
 
-export const HILLS_VERSION = "5.8.0";
+export const HILLS_VERSION = "6.0.0";
 export const UNROLLED_WEIGHT_LIMIT = 4096;
 
 // ---------------------------------------------------------------------------

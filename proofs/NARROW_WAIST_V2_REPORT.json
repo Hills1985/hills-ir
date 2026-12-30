@@ -21,7 +21,7 @@
         "min": -32768,
         "max": 32767
       },
-      "ms": 40.1
+      "ms": 36.9
     },
     "buggy_kernel_caught": true,
     "buggy_counterexample_witness": {
@@ -41,7 +41,7 @@
     ],
     "wasm_binary_bytes": 641,
     "rust_forbid_unsafe": true,
-    "yosys_synthesized_cmos_cells": null,
+    "yosys_synthesized_cmos_cells": 3786,
     "wasm_outputs": [
       -32768,
       32767,
@@ -63,7 +63,13 @@
       0,
       32767
     ],
-    "yosys_silicon_eval_outputs": null,
+    "yosys_silicon_eval_outputs": [
+      -32768,
+      32767,
+      -32768,
+      0,
+      32767
+    ],
     "max_bit_diff": 0
   }
 }

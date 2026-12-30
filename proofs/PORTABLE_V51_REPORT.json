@@ -4,8 +4,8 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "bundle": {
     "file": "dist/hills_portable.py",
-    "bytes": 62240,
-    "sha256": "f2c0300e9894a5d909db1cfe9387fdb9c78300d67de0a521802c046750cb108c",
+    "bytes": 64152,
+    "sha256": "cd078e4ebb94a8a95617c21ef56c6f795cc22becd0577eeb11080ca19c598558",
     "stdlib_only_selftest": {
       "selftest": "TESTED",
       "method": "boundary+random: 22401 inputs checked, no proof (install z3-solver for a proof)"
@@ -139,7 +139,7 @@
       "repaired_status_z3": "PROVEN",
       "repaired_status_no_z3": "TESTED",
       "bundle_stdlib_only_rc": 0,
-      "fix_message": "When a = 1065352935, b = 536914145: the 'qmul16' on line 3 gives 8728074038982, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
+      "fix_message": "When a = 1065352935, b = 536927905: the 'qmul16' on line 3 gives 8728297721483, which does not fit in 32-bit int (it would silently wrap to a wrong value). Fix: limit inputs with @requires(...), clamp intermediate values, or add @allow_wrap only if wrapping is intended (e.g. hashing).",
       "ok": true
     },
     {
@@ -247,5 +247,5 @@
     "estimated_tokens_chars_div_4": 610
   },
   "notes": "AI first-attempt accuracy is NOT measured here; these are simulated typical mistakes.",
-  "report_sha256": "e2e1b29972134442fc36be3b4849107ba68979949ea76260003bac857f53b79c"
+  "report_sha256": "e70e9def82369493f7896257f71b4f619739197636ef51a68293621d590e512c"
 }

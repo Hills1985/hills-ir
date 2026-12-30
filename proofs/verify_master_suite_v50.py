@@ -50,6 +50,7 @@ SUITES = [
     ("v5.5_four_boundary_guards", "proofs/verify_v55_four_boundary_guards.py", False),
     ("v5.6_v1915_3d_graphics_physics_500k", "proofs/verify_v1915_graphics_physics_on_hills.py", False),
     ("v5.7_doctoral28_ua_ieee_600k", "proofs/verify_v57_doctoral28_and_ua_ieee.py", False),
+    ("v6.0_universal_hal_sal_18target", "proofs/verify_v60_universal_hal_sal_18target.py", True),
 ]
 
 
@@ -87,7 +88,7 @@ def main() -> None:
     total_s = round(time.perf_counter() - t_all, 2)
     report = {
         "schema": "HILLS_V50_MASTER_REGRESSION_SUITE_REPORT",
-        "version": "5.8.0",
+        "version": "6.0.0",
         "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
         "suites_total": len(results),
         "suites_passed": len(results),

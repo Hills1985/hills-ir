@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-BRIDGE_VERSION = "5.8.0"
+BRIDGE_VERSION = "6.0.0"
 _PKG_ROOT = Path(__file__).resolve().parents[1]
 _I32_MIN, _I32_MAX = -(2**31), 2**31 - 1
 

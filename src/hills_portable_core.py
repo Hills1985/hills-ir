@@ -23,7 +23,7 @@ import random
 import sys
 from typing import Any
 
-PORTABLE_VERSION = "5.8.0"
+PORTABLE_VERSION = "6.0.0"
 I32_MIN, I32_MAX = -(2**31), 2**31 - 1
 MAX_LOOP_TRIP = 64
 EXHAUSTIVE_LIMIT = 200_000
@@ -34,7 +34,7 @@ try:  # dev mode: separate module; bundled mode: injected by tools/build_portabl
 except ImportError:  # pragma: no cover
     _ops = None
 
-_ALLOWED_CALLS = {"min", "max", "abs", "sabs32", "clamp", "qmul16", "sqmul16", "qdiv16", "sdiv32", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select"}
+_ALLOWED_CALLS = {"min", "max", "abs", "sabs32", "clamp", "qmul16", "sqmul16", "qdiv16", "sdiv32", "sadd32", "ssub32", "smul32", "mul_cmp", "ct_select", "sdot4_i8", "qsqrt16"}
 _RESERVED = {
     "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
     "extern", "float", "for", "goto", "if", "inline", "int", "long", "register", "restrict", "return",
@@ -143,6 +143,34 @@ def _qdiv16(a: int, b: int) -> int:
     if (n < 0) ^ (b < 0):
         q = -q
     return I32_MAX if q > I32_MAX else (I32_MIN if q < I32_MIN else q)
+
+
+def _sdot4_i8(a: int, b: int, acc: int) -> int:
+    ua, ub = _w(a) & 0xFFFFFFFF, _w(b) & 0xFFFFFFFF
+    d = 0
+    for k in range(4):
+        ra, rb = (ua >> (k * 8)) & 0xFF, (ub >> (k * 8)) & 0xFF
+        la = ra - 256 if (ra & 0x80) else ra
+        lb = rb - 256 if (rb & 0x80) else rb
+        d += la * lb
+    return _sadd32(_w(acc), d)
+
+
+def _qsqrt16(x: int) -> int:
+    x = _w(x)
+    if x <= 0:
+        return 0
+    ux, rem, root = x & 0xFFFFFFFF, 0, 0
+    for k in range(23, -1, -1):
+        b2 = ((ux >> ((k - 8) * 2)) & 3) if k >= 8 else 0
+        rem = (rem << 2) | b2
+        cand = (root << 2) | 1
+        if rem >= cand:
+            rem -= cand
+            root = (root << 1) | 1
+        else:
+            root <<= 1
+    return _w(root)
 
 
 def sanitize_host_i32(val: Any, name: str = "arg", *, null_as: int | None = None) -> int:
@@ -527,7 +555,8 @@ class _Lower:
                 return ("c", 0)
             arity = {"min": 2, "max": 2, "abs": 1, "sabs32": 1, "clamp": 3, "qmul16": 2,
                      "sqmul16": 2, "qdiv16": 2, "sdiv32": 2,
-                     "sadd32": 2, "ssub32": 2, "smul32": 2, "mul_cmp": 4, "ct_select": 3}[f]
+                     "sadd32": 2, "ssub32": 2, "smul32": 2, "mul_cmp": 4, "ct_select": 3,
+                     "sdot4_i8": 3, "qsqrt16": 1}[f]
             if len(n.args) != arity:
                 self.err("E_UNSUPPORTED_CALL", n, f"{f} takes exactly {arity} arguments", f"Call {f} with {arity} arguments (nest for more).")
                 return ("c", 0)
@@ -684,6 +713,10 @@ def _eval(e: Any, env: dict, track: bool) -> int:
         return _smul32(*args)
     if f == "mul_cmp":
         return _mul_cmp(*args)
+    if f == "sdot4_i8":
+        return _sdot4_i8(*args)
+    if f == "qsqrt16":
+        return _qsqrt16(args[0])
     raise ValueError(f"unknown call {f}")
 
 
@@ -880,6 +913,27 @@ def _z3_check(ir: dict, timeout_ms: int = 10_000) -> tuple[str, dict | None]:
             l64 = z3.SignExt(32, args[0]) * z3.SignExt(32, args[1])
             r64 = z3.SignExt(32, args[2]) * z3.SignExt(32, args[3])
             return z3.If(l64 > r64, BV(1), z3.If(l64 < r64, BV(-1), BV(0)))
+        if f == "sdot4_i8":
+            za, zb, zacc = args
+            d = BV(0)
+            for k in range(4):
+                la = z3.SignExt(24, z3.Extract(k * 8 + 7, k * 8, za))
+                lb = z3.SignExt(24, z3.Extract(k * 8 + 7, k * 8, zb))
+                d = d + (la * lb)
+            s33 = z3.SignExt(1, zacc) + z3.SignExt(1, d)
+            return z3.If(s33 > z3.SignExt(1, MAXV), MAXV, z3.If(s33 < z3.SignExt(1, MINV), MINV, z3.Extract(31, 0, s33)))
+        if f == "qsqrt16":
+            zx = args[0]
+            rem = BV(0)
+            root = BV(0)
+            for k in range(23, -1, -1):
+                b2 = (z3.LShR(zx, (k - 8) * 2) & BV(3)) if k >= 8 else BV(0)
+                rem_sh = (rem << 2) | b2
+                cand = (root << 2) | BV(1)
+                ge = z3.UGE(rem_sh, cand)
+                rem = z3.If(ge, rem_sh - cand, rem_sh)
+                root = z3.If(ge, (root << 1) | BV(1), root << 1)
+            return z3.If(zx <= 0, BV(0), root)
         raise ValueError(f)
 
     def ex(stmts, env, pc):

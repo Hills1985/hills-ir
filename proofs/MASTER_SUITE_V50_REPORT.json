@@ -1,130 +1,137 @@
 {
   "schema": "HILLS_V50_MASTER_REGRESSION_SUITE_REPORT",
-  "version": "5.8.0",
+  "version": "6.0.0",
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
-  "suites_total": 17,
-  "suites_passed": 17,
-  "total_elapsed_s": 93.71,
+  "suites_total": 18,
+  "suites_passed": 18,
+  "total_elapsed_s": 209.86,
   "results": [
     {
       "suite": "v1.0_z3_gray_lut_and_yosys",
       "script": "proofs/verify_formal_z3_and_yosys.py",
       "status": "PASS",
-      "elapsed_s": 9.81,
-      "compact_digest": "HILLS_V1_FORMAL|PASS|z3_gray40=UNSAT(41ops)|z3_tdot8=UNSAT(2^80)|ops6_diff=0(sha=f54952ef1f505150)|yosys=SKIP"
+      "elapsed_s": 12.72,
+      "compact_digest": "HILLS_V1_FORMAL|PASS|z3_gray40=UNSAT(41ops)|z3_tdot8=UNSAT(2^80)|ops6_diff=0(sha=f54952ef1f505150)|yosys_sat=1(cells=704_vs_4351=6.18x)"
     },
     {
       "suite": "v2.0_narrow_waist_9target",
       "script": "proofs/verify_narrow_waist_v2.py",
       "status": "PASS",
-      "elapsed_s": 0.32,
-      "compact_digest": "HILLS_V2_NARROW_WAIST|PASS|frontends3_same_sha=1(25e2246af260)|z3_2pow128=UNSAT(bad_caught=1)|targets=8|wasm=641B|yosys_cells=None|lockstep_diff=0"
+      "elapsed_s": 1.03,
+      "compact_digest": "HILLS_V2_NARROW_WAIST|PASS|frontends3_same_sha=1(25e2246af260)|z3_2pow128=UNSAT(bad_caught=1)|targets=8|wasm=641B|yosys_cells=3786|lockstep_diff=0"
     },
     {
       "suite": "v3.0_bmc_loops_and_memory",
       "script": "proofs/verify_narrow_waist_v3.py",
       "status": "PASS",
-      "elapsed_s": 0.75,
-      "compact_digest": "HILLS_V3_COMPLETE|PASS|frontends4_alpha_sha=1(45b961013a62)|z3_bmc(oob=0,ens=UNSAT,2^128)|targets=9|engines_locked=5(wasm,cs,js,py,yosys)|wasm=718B|yosys_cells=None|diff=0"
+      "elapsed_s": 1.53,
+      "compact_digest": "HILLS_V3_COMPLETE|PASS|frontends4_alpha_sha=1(8f5a334aed17)|z3_bmc(oob=0,ens=UNSAT,2^128)|targets=9|engines_locked=5(wasm,cs,js,py,yosys)|wasm=718B|yosys_cells=2626|diff=0"
     },
     {
       "suite": "v3.1_storage_anti_surge",
       "script": "proofs/verify_anti_surge_v31.py",
       "status": "PASS",
-      "elapsed_s": 0.99,
-      "compact_digest": "HILLS_V31_ANTISURGE|PASS|sha4=1|z3_slew_swap_therm=UNSAT|sw_hw_5engines=[8, 16, 16, 4, 4, 12](diff=0,cells=None)|iops=256->2(128x,157.51ms->5.16ms=30.53x)"
+      "elapsed_s": 1.63,
+      "compact_digest": "HILLS_V31_ANTISURGE|PASS|sha4=1|z3_slew_swap_therm=UNSAT|sw_hw_5engines=[8, 16, 16, 4, 4, 12](diff=0,cells=1955)|iops=256->2(128x,119.67ms->4.87ms=24.57x)"
     },
     {
       "suite": "v3.2_lossless_200x_stack",
       "script": "proofs/verify_lossless_200x_v32.py",
       "status": "PASS",
-      "elapsed_s": 14.98,
-      "compact_digest": "HILLS_V32_200X|PASS|Z3=3xUNSAT|lockstep=0bit|fp32_batch_drift=121ulp|MultiTurn:S1=40.37x->S2=116.68x->S3=143.78x->S4=256.15x(+25514.9%)|ColdTurn1:S3=100.21x|sha=94c7781d16b97bd1"
+      "elapsed_s": 14.25,
+      "compact_digest": "HILLS_V32_200X|PASS|Z3=3xUNSAT|lockstep=0bit|fp32_batch_drift=121ulp|MultiTurn:S1=40.05x->S2=118.91x->S3=146.38x->S4=254.02x(+25302.2%)|ColdTurn1:S3=101.33x|sha=40203079c85672d8"
     },
     {
       "suite": "v4.0_omni_mind_10d_4d",
       "script": "proofs/verify_v4_omni_mind.py",
       "status": "PASS",
-      "elapsed_s": 7.5,
-      "compact_digest": "HILLS_V40_OMNI|PASS|Z3=3xUNSAT|10D_TT=18724.6x_mem/5x_speed(diff=0)|TrainFreePTQ:Top1=0.0156->0.9531(Cull=0.7924)|Code4D:5eng_diff=0(cells=None)|Mind0BP:acc=0.3333->1|vsNativeSIMD(8lane):S2=12.94x,S4=20.66x|sha=a06fae919bef349b"
+      "elapsed_s": 8.49,
+      "compact_digest": "HILLS_V40_OMNI|PASS|Z3=3xUNSAT|10D_TT=18724.6x_mem/6.17x_speed(diff=0)|TrainFreePTQ:Top1=0.0156->0.9531(Cull=0.7924)|Code4D:5eng_diff=0(cells=1613)|Mind0BP:acc=0.3333->1|vsNativeSIMD(8lane):S2=13.06x,S4=20.4x|sha=c10f9c0a0c017a23"
     },
     {
       "suite": "v4.1_commercial_105k_fuzz",
       "script": "proofs/verify_commercial_sdk_fuzz_v41.py",
       "status": "PASS",
-      "elapsed_s": 1.48,
-      "compact_digest": "HILLS_V41_COMMERCIAL_LOCAL|PASS|fuzz=105000(crashes=0)|cli=v5.8.0|demo_html=20698B(wasm=240B+611B)|sha=df10ffef7136d87c"
+      "elapsed_s": 2.96,
+      "compact_digest": "HILLS_V41_COMMERCIAL_LOCAL|PASS|fuzz=105000(crashes=0)|cli=v6.0.0|demo_html=25193B(wasm=240B+611B)|sha=173a21d15fcb460b"
     },
     {
       "suite": "v4.2_aerospace_ev_robotics",
       "script": "proofs/verify_aerospace_ev_robotics_v42.py",
       "status": "PASS",
       "elapsed_s": 0.31,
-      "compact_digest": "HILLS_V42_PREFLIGHT|PASS|Z3=3xUNSAT(2^128_rocket+2^128_torque+2^32_SEU_TMR)|nb=HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb(55254B)|sha=3e2cc2208d275f4b"
+      "compact_digest": "HILLS_V42_PREFLIGHT|PASS|Z3=3xUNSAT(2^128_rocket+2^128_torque+2^32_SEU_TMR)|nb=HILLS_Aerospace_EV_Robotics_v4_2_Colab.ipynb(65460B)|sha=8a31ea350efe1584"
     },
     {
       "suite": "v4.3_full_rewrite_bisim",
       "script": "proofs/verify_full_rewrite_guards_v43.py",
       "status": "PASS",
-      "elapsed_s": 1.11,
-      "compact_digest": "HILLS_V43_FULL_REWRITE|PASS|bisim_2^128=UNSAT_100PCT_EQUIVALENT(flawed_caught=SAT)|crdt_z3=UNSAT|5eng_sadd32_33p5km_diff=0(cells=None)|zero_copy_pos=32800440mm|clean_app=598B_wasm|sha=d0dca7bd8343f03d"
+      "elapsed_s": 1.75,
+      "compact_digest": "HILLS_V43_FULL_REWRITE|PASS|bisim_2^128=UNSAT_100PCT_EQUIVALENT(flawed_caught=SAT)|crdt_z3=UNSAT|5eng_sadd32_33p5km_diff=0(cells=1850)|zero_copy_pos=32800440mm|clean_app=598B_wasm|sha=2dbf6233b887b4f3"
     },
     {
       "suite": "v4.4_exact_100pct_prog_lod",
       "script": "proofs/verify_exact_100pct_v44.py",
       "status": "PASS",
-      "elapsed_s": 3.42,
-      "compact_digest": "HILLS_V44_EXACT_100PCT|PASS|z3=3xUNSAT|naive2bit=4.5%->hills_v44=100.0%|int8_hot=2.842bpw(5.63x_vs_fp16,cold_saved=46.04%)|int16_hot=5.12bpw(3.13x_vs_fp16,cold_saved=96.47%)|multilayer_64tok_diff=0(draft_acc=35.04%)|sha=c09714b7464b0e95"
+      "elapsed_s": 3.48,
+      "compact_digest": "HILLS_V44_EXACT_100PCT|PASS|z3=3xUNSAT|naive2bit=4.5%->hills_v44=100.0%|int8_hot=2.842bpw(5.63x_vs_fp16,cold_saved=46.04%)|int16_hot=5.12bpw(3.13x_vs_fp16,cold_saved=96.47%)|multilayer_64tok_diff=0(draft_acc=35.04%)|sha=e9b7f3dc07e29863"
     },
     {
       "suite": "v4.5_python_skill_bridge",
       "script": "proofs/verify_python_bridge_v45.py",
       "status": "PASS",
-      "elapsed_s": 0.75,
-      "compact_digest": "HILLS_V45_BRIDGE|PASS|parity=(3007+3007)cases_diff=0|cold=94ms_warm=7.5ms|json=args/named/batch_ok|reject=4/4|skill_demo=ok|sha=e040ded989a940a1"
+      "elapsed_s": 0.76,
+      "compact_digest": "HILLS_V45_BRIDGE|PASS|parity=(3007+3007)cases_diff=0|cold=100ms_warm=7.5ms|json=args/named/batch_ok|reject=4/4|skill_demo=ok|sha=d9d4e80b5899404a"
     },
     {
       "suite": "v5.0_dual_solver_14x2_hlp",
       "script": "proofs/verify_v50_complete_formal.py",
       "status": "PASS",
-      "elapsed_s": 4.48,
-      "compact_digest": "HILLS_V50_COMPLETE_FORMAL|PASS|z3=14/14UNSAT|cvc5=14/14UNSAT(unknown=0)|6ops_js_py=5408cases_diff=0|hlp_safetensors=PASS(smt2=3x2UNSAT,tamper_rejected=True)|sha=3f93ded01522b90f"
+      "elapsed_s": 5.22,
+      "compact_digest": "HILLS_V50_COMPLETE_FORMAL|PASS|z3=14/14UNSAT|cvc5=14/14UNSAT(unknown=0)|6ops_js_py=5408cases_diff=0|hlp_safetensors=PASS(smt2=3x2UNSAT,tamper_rejected=True)|sha=a958ffdcd065abcc"
     },
     {
       "suite": "v5.1_portable_ai_checker",
       "script": "proofs/verify_portable_v51.py",
       "status": "PASS",
-      "elapsed_s": 25.4,
-      "compact_digest": "HILLS_V51_PORTABLE|PASS|bundle=62240B_stdlib_only=ok|mistakes=14/14_caught+repaired|z3_vs_noz3=14/14|parity_vs_wasm=24089cases_diff=0|hlp_tamper_rejected=True|card~610tok|sha=e2e1b29972134442"
+      "elapsed_s": 25.92,
+      "compact_digest": "HILLS_V51_PORTABLE|PASS|bundle=64152B_stdlib_only=ok|mistakes=14/14_caught+repaired|z3_vs_noz3=14/14|parity_vs_wasm=24089cases_diff=0|hlp_tamper_rejected=True|card~610tok|sha=e70e9def82369493"
     },
     {
       "suite": "v5.3_java10_and_10bugfixes",
       "script": "proofs/verify_all10_bugfixes_v53.py",
       "status": "PASS",
-      "elapsed_s": 2.69,
-      "compact_digest": "HILLS_V53_ALL11|PASS|dialects=5->1sha|targets=11|bugs_fixed=12/12|vecs=2048_diff=0|java=True|csharp=True|yosys=False|z3=2xUNSAT|sha=719c8c390346c59c"
+      "elapsed_s": 3.0,
+      "compact_digest": "HILLS_V53_ALL11|PASS|dialects=5->1sha|targets=11|bugs_fixed=12/12|vecs=2048_diff=0|java=True|csharp=True|yosys=True|z3=2xUNSAT|sha=328f27ab0f692b99"
     },
     {
       "suite": "v5.5_four_boundary_guards",
       "script": "proofs/verify_v55_four_boundary_guards.py",
       "status": "PASS",
-      "elapsed_s": 3.55,
+      "elapsed_s": 3.49,
       "compact_digest": "HILLS_V55_GUARDS|PASS|golden=caught+proven|hlp_audit=lossless+lossy_sealed|dirty_io_rejected=15py+18js|det_rand32=4096_diff=0|colab10B_cert=ok|sha=1ec64f40158ea484"
     },
     {
       "suite": "v5.6_v1915_3d_graphics_physics_500k",
       "script": "proofs/verify_v1915_graphics_physics_on_hills.py",
       "status": "PASS",
-      "elapsed_s": 10.17,
-      "compact_digest": "HILLS_V1915_LANGUAGE_STRESS|PASS|frontends_4_sha_match=True(bd0245785230)|targets_emitted=11/11|z3_proven=4/4|z3_bug_trap=CAUGHT(overflow@{'gx': 2048, 'gy': 2048, 'gz': 72})|live_runtimes=5(IR+WASM+JS+Py+C#CLR)|vectors=100000|executions=500000|bit_diffs=0|sft_pairs=45|sec=9.99"
+      "elapsed_s": 9.67,
+      "compact_digest": "HILLS_V1915_LANGUAGE_STRESS|PASS|frontends_4_sha_match=True(85b59f79836a)|targets_emitted=11/11|z3_proven=4/4|z3_bug_trap=CAUGHT(overflow@{'gx': 744, 'gy': 707, 'gz': 543})|live_runtimes=5(IR+WASM+JS+Py+C#CLR)|vectors=100000|executions=500000|bit_diffs=0|sft_pairs=45|sec=9.5"
     },
     {
       "suite": "v5.7_doctoral28_ua_ieee_600k",
       "script": "proofs/verify_v57_doctoral28_and_ua_ieee.py",
       "status": "PASS",
-      "elapsed_s": 5.99,
-      "compact_digest": "HILLS_V57_IEEE_SUITE|PASS|version=5.8.0|frontends_4_sha=True(900a26268416)|targets=11/11|z3_proven=6/6|z3_traps_caught=3/3|runtimes=5|vectors=120000|executions=600000|bit_diffs=0|sft_rlvr_pairs=63|sec=5.78"
+      "elapsed_s": 6.31,
+      "compact_digest": "HILLS_V57_IEEE_SUITE|PASS|version=5.8.0|frontends_4_sha=True(5b376e9d321c)|targets=11/11|z3_proven=6/6|z3_traps_caught=3/3|runtimes=5|vectors=120000|executions=600000|bit_diffs=0|sft_rlvr_pairs=63|sec=6.11"
+    },
+    {
+      "suite": "v6.0_universal_hal_sal_18target",
+      "script": "proofs/verify_v60_universal_hal_sal_18target.py",
+      "status": "PASS",
+      "elapsed_s": 107.35,
+      "compact_digest": "HILLS_V60_UNIVERSAL_HAL_SAL|PASS|version=6.0.0|targets=19/19|mcu_0_i64=True|z3=4/4(traps=2/2)|yosys_3mode=PASS(k7_axi_dff=228)|runtimes=7|execs=560000|bit_diffs=0|canary_faults=1000/1000|sal_ecosystems=6|sec=107.19"
     }
   ],
-  "report_sha256": "a8532fdda4ae15db074c7c122d131d2960a252e9cfbf8507878dfe6c9dade5f2"
+  "report_sha256": "9da1b9724a6e44d5a27dc932177a285853eff91fd5099c5594f6998099db5600"
 }

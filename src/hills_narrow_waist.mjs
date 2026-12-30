@@ -23,8 +23,33 @@
  *      - `.v`    (Synthesizable Single-Cycle `II=1` Loop-Unrolled Verilog-2005 RTL)
  */
 import crypto from "node:crypto";
+import {
+  emitC99SimdHal,
+  emitWasmSimd128Binary,
+  emitCudaHal,
+  emitMetalMsl,
+  emitSwift,
+  emitKotlin,
+  emitVerilogPipelinedAxi,
+  emitVerilogAreaFsm,
+  probeLocalHardwareCapabilities,
+  hillsHalAutoDispatch,
+} from "./hills_hal_sal_v60.mjs";
 
-export const HILLS_WAIST_VERSION = "5.8.0";
+export {
+  emitC99SimdHal,
+  emitWasmSimd128Binary,
+  emitCudaHal,
+  emitMetalMsl,
+  emitSwift,
+  emitKotlin,
+  emitVerilogPipelinedAxi,
+  emitVerilogAreaFsm,
+  probeLocalHardwareCapabilities,
+  hillsHalAutoDispatch,
+};
+
+export const HILLS_WAIST_VERSION = "6.0.0";
 export const DEFAULT_MEM_WORDS = 256; // 1 KiB per-kernel scratch arena (mask = 255)
 export const MAX_STATIC_LOOP_TRIP = 64;
 
@@ -386,6 +411,10 @@ function alphaNormalizeIr(ir) {
         const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
         const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
         if (ka > kb) normArgs.reverse();
+      } else if (e.fn === "sdot4_i8" && normArgs.length === 3) {
+        const ka = (normArgs[0].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[0]);
+        const kb = (normArgs[1].op === "const" ? "1:" : "0:") + JSON.stringify(normArgs[1]);
+        if (ka > kb) [normArgs[0], normArgs[1]] = [normArgs[1], normArgs[0]];
       }
       return { op: "call", fn: e.fn, args: normArgs };
     }
@@ -693,6 +722,8 @@ export function emitJs(rawIr) {
       if (e.fn === "clamp") return `__clamp(${args[0]}, ${args[1]}, ${args[2]})`;
       if (e.fn === "ct_select") return `(${args[0]} !== 0 ? ${args[1]} : ${args[2]})`;
       if (e.fn === "tdot8") return `__tdot8(${args[0]}, ${args[1]}, ${args[2]})`;
+      if (e.fn === "sdot4_i8") return `__sdot4_i8(${args[0]}, ${args[1]}, ${args[2]})`;
+      if (e.fn === "qsqrt16") return `__qsqrt16(${args[0]})`;
       if (e.fn === "abs") return `__abs32(${args[0]})`;
       throw new Error(`HILLS_JS_ERR: unknown call ${e.fn}`);
     }
@@ -735,6 +766,8 @@ export function emitJs(rawIr) {
     `const __mul_cmp = (a, b, c, d) => { const hl = __mul64_hi(a, b), hr = __mul64_hi(c, d); if (hl !== hr) return hl > hr ? 1 : -1; const ll = __mul64_lo(a, b), lr = __mul64_lo(c, d); return ll !== lr ? (ll > lr ? 1 : -1) : 0; };`,
     `const __clamp = (x, lo, hi) => { x|=0; lo|=0; hi|=0; return x < lo ? lo : (x > hi ? hi : x); };`,
     `const __abs32 = (x) => { x|=0; return x === -2147483648 ? 2147483647 : (x < 0 ? (-x)|0 : x); };`,
+    `const __sdot4_i8 = (a, b, acc) => { a|=0; b|=0; let d = 0; for (let k = 0; k < 4; k++) { const sh = k * 8; const la = ((a >> sh) << 24) >> 24, lb = ((b >> sh) << 24) >> 24; d = (d + Math.imul(la, lb)) | 0; } return __sadd32(acc, d); };`,
+    `const __qsqrt16 = (x) => { x|=0; if (x <= 0) return 0; const ux = x >>> 0; let rem = 0, root = 0; for (let k = 23; k >= 0; k--) { const b2 = k >= 8 ? ((ux >>> ((k - 8) * 2)) & 3) : 0; rem = ((rem << 2) | b2) >>> 0; const cand = ((root << 2) | 1) >>> 0; if (rem >= cand) { rem = (rem - cand) >>> 0; root = ((root << 1) | 1) >>> 0; } else { root = (root << 1) >>> 0; } } return root | 0; };`,
     `const __tdot8 = (m, lo, hi) => {`,
     `  let acc = 0;`,
     `  for (let k = 0; k < 8; k++) {`,
@@ -852,6 +885,29 @@ export function emitPython(rawIr) {
     `def _abs(x: int) -> int:`,
     `    x = _i32(x)`,
     `    return 2147483647 if x == -2147483648 else (-x if x < 0 else x)`,
+    `def _sdot4_i8(a: int, b: int, acc: int) -> int:`,
+    `    ua, ub = _i32(a) & 0xFFFFFFFF, _i32(b) & 0xFFFFFFFF`,
+    `    d = 0`,
+    `    for k in range(4):`,
+    `        ra, rb = (ua >> (k * 8)) & 0xFF, (ub >> (k * 8)) & 0xFF`,
+    `        la = ra - 256 if (ra & 0x80) else ra`,
+    `        lb = rb - 256 if (rb & 0x80) else rb`,
+    `        d += la * lb`,
+    `    return _sadd32(acc, d)`,
+    `def _qsqrt16(x: int) -> int:`,
+    `    x = _i32(x)`,
+    `    if x <= 0: return 0`,
+    `    ux, rem, root = x & 0xFFFFFFFF, 0, 0`,
+    `    for k in range(23, -1, -1):`,
+    `        b2 = ((ux >> ((k - 8) * 2)) & 3) if k >= 8 else 0`,
+    `        rem = (rem << 2) | b2`,
+    `        cand = (root << 2) | 1`,
+    `        if rem >= cand:`,
+    `            rem -= cand`,
+    `            root = (root << 1) | 1`,
+    `        else:`,
+    `            root <<= 1`,
+    `    return _i32(root)`,
     `def _tdot8(m: int, lo: int, hi: int) -> int:`,
     `    acc = 0`,
     `    for k in range(8):`,
@@ -932,6 +988,8 @@ export function emitCSharp(rawIr, className = "HillsKernel") {
     `  private static int _clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `  private static int _ct_select(int c, int t, int f) { return c != 0 ? t : f; }`,
     `  private static int _abs(int x) { return x == int.MinValue ? int.MaxValue : (x < 0 ? -x : x); }`,
+    `  private static int _sdot4_i8(int a, int b, int acc) { int d = 0; uint ua = (uint)a, ub = (uint)b; for (int k = 0; k < 4; k++) { int la = (sbyte)((ua >> (k * 8)) & 0xFFu), lb = (sbyte)((ub >> (k * 8)) & 0xFFu); d += la * lb; } return _sadd32(acc, d); }`,
+    `  private static int _qsqrt16(int x) { if (x <= 0) return 0; uint ux = (uint)x, rem = 0u, root = 0u; for (int k = 23; k >= 0; k--) { uint b2 = k >= 8 ? ((ux >> ((k - 8) * 2)) & 3u) : 0u; rem = (rem << 2) | b2; uint cand = (root << 2) | 1u; if (rem >= cand) { rem -= cand; root = (root << 1) | 1u; } else { root <<= 1; } } return (int)root; }`,
     `  private static int _tdot8(int m, int lo, int hi) {`,
     `    int acc = 0;`,
     `    for (int k = 0; k < 8; k++) {`,
@@ -1001,7 +1059,7 @@ export function emitC99(rawIr) {
     return out;
   };
   return [
-    `/* Generated by HILLS v5.8.0 Narrow-Waist Compiler (Portable UB-Free Multi-Include-Safe ANSI C99 Target) */`,
+    `/* Generated by HILLS v6.0.0 Narrow-Waist Compiler (Portable UB-Free Multi-Include-Safe ANSI C99 Target) */`,
     `#include <stdint.h>`,
     `#ifndef HILLS_C99_RUNTIME_HELPERS_DEFINED`,
     `#define HILLS_C99_RUNTIME_HELPERS_DEFINED`,
@@ -1013,17 +1071,58 @@ export function emitC99(rawIr) {
     `HILLS_C99_INLINE int32_t hills_sar(int32_t a, int32_t s) { uint32_t sh = (uint32_t)s & 31u; return a < 0 ? (int32_t)(~((~(uint32_t)a) >> sh)) : (int32_t)((uint32_t)a >> sh); }`,
     `HILLS_C99_INLINE int32_t hills_sdiv(int32_t a, int32_t b) { if (b == 0) return 0; if (a == (-2147483647 - 1) && b == -1) return a; return a / b; }`,
     `HILLS_C99_INLINE int32_t hills_srem(int32_t a, int32_t b) { if (b == 0 || (a == (-2147483647 - 1) && b == -1)) return 0; return a % b; }`,
+    `HILLS_C99_INLINE int32_t hills_sdiv32(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); if (a == (-2147483647 - 1) && b == -1) return 2147483647; return a / b; }`,
+    `#if defined(HILLS_PURE_32BIT_MCU)`,
+    `/* Freestanding Pure-32-Bit Bare-Metal MCU Mode: ZERO int64_t / uint64_t / libgcc 64-bit helpers */`,
+    `HILLS_C99_INLINE int32_t hills_mul64_hi(int32_t a, int32_t b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; uint32_t p0 = (ua & 65535u) * (ub & 65535u); uint32_t m1 = (ua >> 16) * (ub & 65535u) + (p0 >> 16); uint32_t m2 = (ua & 65535u) * (ub >> 16) + (m1 & 65535u); uint32_t hi = (ua >> 16) * (ub >> 16) + (m1 >> 16) + (m2 >> 16); if (a < 0) hi -= ub; if (b < 0) hi -= ua; return (int32_t)hi; }`,
+    `HILLS_C99_INLINE uint32_t hills_mul64_lo(int32_t a, int32_t b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; uint32_t p0 = (ua & 65535u) * (ub & 65535u); uint32_t m1 = (ua >> 16) * (ub & 65535u) + (p0 >> 16); uint32_t m2 = (ua & 65535u) * (ub >> 16) + (m1 & 65535u); return ((m2 & 65535u) << 16) | (p0 & 65535u); }`,
+    `HILLS_C99_INLINE int32_t hills_qmul16(int32_t a, int32_t b) { return (int32_t)(((uint32_t)hills_mul64_hi(a, b) << 16) | (hills_mul64_lo(a, b) >> 16)); }`,
+    `HILLS_C99_INLINE int32_t hills_sqmul16(int32_t a, int32_t b) { int32_t hi = hills_mul64_hi(a, b); return hi > 32767 ? 2147483647 : (hi < -32768 ? (-2147483647 - 1) : hills_qmul16(a, b)); }`,
+    `HILLS_C99_INLINE int32_t hills_sadd32(int32_t a, int32_t b) { int32_t s = (int32_t)((uint32_t)a + (uint32_t)b); uint32_t ov = ((~(uint32_t)(a ^ b)) & (uint32_t)(a ^ s)) >> 31; return ov ? (a < 0 ? (-2147483647 - 1) : 2147483647) : s; }`,
+    `HILLS_C99_INLINE int32_t hills_ssub32(int32_t a, int32_t b) { int32_t d = (int32_t)((uint32_t)a - (uint32_t)b); uint32_t ov = ((uint32_t)(a ^ b) & (uint32_t)(a ^ d)) >> 31; return ov ? (a < 0 ? (-2147483647 - 1) : 2147483647) : d; }`,
+    `HILLS_C99_INLINE int32_t hills_smul32(int32_t a, int32_t b) { int32_t imin = (-2147483647 - 1); if (a == 0 || b == 0) return 0; if (a == imin || b == imin) { int32_t o = (a == imin) ? b : a; if (o == 1) return imin; return o < 0 ? 2147483647 : imin; } uint32_t ua = a < 0 ? (0u - (uint32_t)a) : (uint32_t)a; uint32_t ub = b < 0 ? (0u - (uint32_t)b) : (uint32_t)b; if (ua > 2147483647u / ub) return ((a < 0) != (b < 0)) ? imin : 2147483647; return (int32_t)((uint32_t)a * (uint32_t)b); }`,
+    `HILLS_C99_INLINE int32_t hills_mul_cmp(int32_t a, int32_t b, int32_t c, int32_t d) { int32_t hl = hills_mul64_hi(a, b), hr = hills_mul64_hi(c, d); if (hl != hr) return hl > hr ? 1 : -1; uint32_t ll = hills_mul64_lo(a, b), lr = hills_mul64_lo(c, d); return ll != lr ? (ll > lr ? 1 : -1) : 0; }`,
+    `HILLS_C99_INLINE int32_t hills_qdiv16(int32_t a, int32_t b) { int32_t imin = (-2147483647 - 1); if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? imin : 0); if (a == 0) return 0; int neg = (a < 0) != (b < 0); uint32_t ua = a < 0 ? (0u - (uint32_t)a) : (uint32_t)a; uint32_t ub = b < 0 ? (0u - (uint32_t)b) : (uint32_t)b; uint32_t rem = 0u, q_hi = 0u, q_lo = 0u, step = 0u; for (step = 0u; step < 48u; ++step) { uint32_t bp = 47u - step; uint32_t bit = bp >= 16u ? ((ua >> (bp - 16u)) & 1u) : 0u; rem = (rem << 1u) | bit; if (rem >= ub) { rem -= ub; if (bp >= 32u) q_hi |= (1u << (bp - 32u)); else q_lo |= (1u << bp); } } if (q_hi != 0u) return neg ? imin : 2147483647; if (!neg && q_lo >= 2147483647u) return 2147483647; if (neg && q_lo >= 2147483648u) return imin; return neg ? -(int32_t)q_lo : (int32_t)q_lo; }`,
+    `#else`,
     `HILLS_C99_INLINE int32_t hills_qmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return (int32_t)(p < 0 ? ~((~(uint64_t)p) >> 16) : ((uint64_t)p >> 16)); }`,
     `HILLS_C99_INLINE int32_t hills_sqmul16(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; int64_t q = p < 0 ? -(int64_t)(((~(uint64_t)p) >> 16) + 1ULL) : (int64_t)((uint64_t)p >> 16); return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
-    `HILLS_C99_INLINE int32_t hills_sdiv32(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); if (a == (-2147483647 - 1) && b == -1) return 2147483647; return a / b; }`,
     `HILLS_C99_INLINE int32_t hills_qdiv16(int32_t a, int32_t b) { if (b == 0) return a > 0 ? 2147483647 : (a < 0 ? (-2147483647 - 1) : 0); int64_t q = ((int64_t)a * 65536LL) / (int64_t)b; return q > 2147483647LL ? 2147483647 : (q < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)q); }`,
     `HILLS_C99_INLINE int32_t hills_sadd32(int32_t a, int32_t b) { int64_t s = (int64_t)a + (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `HILLS_C99_INLINE int32_t hills_ssub32(int32_t a, int32_t b) { int64_t s = (int64_t)a - (int64_t)b; return s > 2147483647LL ? 2147483647 : (s < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)s); }`,
     `HILLS_C99_INLINE int32_t hills_smul32(int32_t a, int32_t b) { int64_t p = (int64_t)a * (int64_t)b; return p > 2147483647LL ? 2147483647 : (p < (-2147483647LL - 1LL) ? (-2147483647 - 1) : (int32_t)p); }`,
     `HILLS_C99_INLINE int32_t hills_mul_cmp(int32_t a, int32_t b, int32_t c, int32_t d) { int64_t l = (int64_t)a * (int64_t)b, r = (int64_t)c * (int64_t)d; return l > r ? 1 : (l < r ? -1 : 0); }`,
+    `#endif`,
     `HILLS_C99_INLINE int32_t hills_clamp(int32_t x, int32_t lo, int32_t hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `HILLS_C99_INLINE int32_t hills_ct_select(int32_t c, int32_t t, int32_t f) { return c != 0 ? t : f; }`,
     `HILLS_C99_INLINE int32_t hills_abs(int32_t x) { return x == (-2147483647 - 1) ? 2147483647 : (x < 0 ? -x : x); }`,
+    `HILLS_C99_INLINE int32_t hills_sdot4_i8(int32_t a, int32_t b, int32_t acc) {`,
+    `#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 610)`,
+    `  int32_t d = __dp4a(a, b, 0);`,
+    `#else`,
+    `  uint32_t ua = (uint32_t)a, ub = (uint32_t)b;`,
+    `  int32_t d = 0;`,
+    `  int k = 0;`,
+    `  for (k = 0; k < 4; ++k) {`,
+    `    int8_t la = (int8_t)((ua >> (k * 8)) & 0xFFu);`,
+    `    int8_t lb = (int8_t)((ub >> (k * 8)) & 0xFFu);`,
+    `    d += (int32_t)la * (int32_t)lb;`,
+    `  }`,
+    `#endif`,
+    `  return hills_sadd32(acc, d);`,
+    `}`,
+    `HILLS_C99_INLINE int32_t hills_qsqrt16(int32_t x) {`,
+    `  if (x <= 0) return 0;`,
+    `  uint32_t ux = (uint32_t)x, rem = 0u, root = 0u;`,
+    `  int k = 0;`,
+    `  for (k = 23; k >= 0; --k) {`,
+    `    uint32_t b2 = (k >= 8) ? ((ux >> ((uint32_t)(k - 8) * 2u)) & 3u) : 0u;`,
+    `    rem = (rem << 2u) | b2;`,
+    `    uint32_t cand = (root << 2u) | 1u;`,
+    `    if (rem >= cand) { rem -= cand; root = (root << 1u) | 1u; }`,
+    `    else { root <<= 1u; }`,
+    `  }`,
+    `  return (int32_t)root;`,
+    `}`,
     `HILLS_C99_INLINE int32_t hills_tdot8(int32_t m, int32_t lo, int32_t hi) {`,
     `  int32_t acc = 0;`,
     `  for (int k = 0; k < 8; k++) {`,
@@ -1116,6 +1215,28 @@ export function emitRust(rawIr) {
     `#[inline] fn hills_clamp(x: i32, lo: i32, hi: i32) -> i32 { if x < lo { lo } else if x > hi { hi } else { x } }`,
     `#[inline] fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { if c != 0 { t } else { f } }`,
     `#[inline] fn hills_abs(x: i32) -> i32 { if x == i32::MIN { i32::MAX } else { x.abs() } }`,
+    `#[inline] fn hills_sdot4_i8(a: i32, b: i32, acc: i32) -> i32 {`,
+    `    let ua = a as u32; let ub = b as u32; let mut d: i32 = 0; let mut k: u32 = 0;`,
+    `    while k < 4 {`,
+    `        let la = (((ua >> (k * 8)) & 0xFF) as u8) as i8 as i32;`,
+    `        let lb = (((ub >> (k * 8)) & 0xFF) as u8) as i8 as i32;`,
+    `        d += la * lb; k += 1;`,
+    `    }`,
+    `    hills_sadd32(acc, d)`,
+    `}`,
+    `#[inline] fn hills_qsqrt16(x: i32) -> i32 {`,
+    `    if x <= 0 { return 0; }`,
+    `    let ux = x as u32; let mut rem: u32 = 0; let mut root: u32 = 0; let mut step: u32 = 0;`,
+    `    while step < 24 {`,
+    `        let k = 23 - step;`,
+    `        let b2 = if k >= 8 { (ux >> ((k - 8) * 2)) & 3 } else { 0 };`,
+    `        rem = (rem << 2) | b2;`,
+    `        let cand = (root << 2) | 1;`,
+    `        if rem >= cand { rem -= cand; root = (root << 1) | 1; } else { root <<= 1; }`,
+    `        step += 1;`,
+    `    }`,
+    `    root as i32`,
+    `}`,
     `#[inline] fn hills_tdot8(m: i32, lo: i32, hi: i32) -> i32 {`,
     `    let mut acc: i32 = 0;`,
     `    let mut k: u32 = 0;`,
@@ -1196,6 +1317,29 @@ export function emitWgsl(rawIr) {
     `fn hills_mul_cmp(a: i32, b: i32, c: i32, d: i32) -> i32 { let hl = hills_mul64_hi(a, b); let hr = hills_mul64_hi(c, d); if (hl != hr) { return select(-1, 1, hl > hr); } let ll = hills_mul64_lo(a, b); let lr = hills_mul64_lo(c, d); if (ll != lr) { return select(-1, 1, ll > lr); } return 0; }`,
     `fn hills_ct_select(c: i32, t: i32, f: i32) -> i32 { return select(f, t, c != 0); }`,
     `fn hills_abs(x: i32) -> i32 { return select(select(x, -x, x < 0), 2147483647, x == (-2147483647 - 1)); }`,
+    `fn hills_sdot4_i8(a: i32, b: i32, acc: i32) -> i32 {`,
+    `  let ua = u32(a); let ub = u32(b); var d: i32 = 0;`,
+    `  for (var k: u32 = 0u; k < 4u; k = k + 1u) {`,
+    `    let ra = i32((ua >> (k * 8u)) & 255u); let rb = i32((ub >> (k * 8u)) & 255u);`,
+    `    let la = select(ra, ra - 256, ra >= 128); let lb = select(rb, rb - 256, rb >= 128);`,
+    `    d = d + la * lb;`,
+    `  }`,
+    `  return hills_sadd32(acc, d);`,
+    `}`,
+    `fn hills_qsqrt16(x: i32) -> i32 {`,
+    `  if (x <= 0) { return 0; }`,
+    `  let ux = u32(x); var rem: u32 = 0u; var root: u32 = 0u;`,
+    `  for (var step: u32 = 0u; step < 24u; step = step + 1u) {`,
+    `    let k: u32 = 23u - step;`,
+    `    var b2: u32 = 0u;`,
+    `    if (k >= 8u) { b2 = (ux >> ((k - 8u) * 2u)) & 3u; }`,
+    `    rem = (rem << 2u) | b2;`,
+    `    let cand: u32 = (root << 2u) | 1u;`,
+    `    if (rem >= cand) { rem = rem - cand; root = (root << 1u) | 1u; }`,
+    `    else { root = root << 1u; }`,
+    `  }`,
+    `  return i32(root);`,
+    `}`,
     `fn hills_qmul16(a: i32, b: i32) -> i32 {`,
     `  return i32((u32(hills_mul64_hi(a, b)) << 16u) | (hills_mul64_lo(a, b) >> 16u));`,
     `}`,
@@ -1326,6 +1470,9 @@ export function emitLuau(rawIr) {
     `local function _sqmul16(a: number, b: number): number local hl, ll = _mul64(a, b) return if hl > 32767 then 2147483647 elseif hl < -32768 then -2147483648 else _i32(bit32.bor(bit32.lshift(bit32.band(hl, 0xFFFF), 16), bit32.rshift(ll, 16))) end`,
     `local function _sdiv32(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end if a == -2147483648 and b == -1 then return 2147483647 end local q = a / b return if q < 0 then math.ceil(q) else math.floor(q) end`,
     `local function _qdiv16(a: number, b: number): number if b == 0 then return if a > 0 then 2147483647 elseif a < 0 then -2147483648 else 0 end local raw = (a * 65536) / b local q = if raw < 0 then math.ceil(raw) else math.floor(raw) return if q > 2147483647 then 2147483647 elseif q < -2147483648 then -2147483648 else q end`,
+    `local function _tdot8(m: number, lo: number, hi: number): number local acc = 0 local um = bit32.band(m, 0xFFFFFFFF) for k = 0, 7 do local w = if k < 4 then bit32.band(lo, 0xFFFFFFFF) else bit32.band(hi, 0xFFFFFFFF) local raw = bit32.band(bit32.rshift(w, (k % 4) * 8), 0xFF) local x = if raw >= 128 then raw - 256 else raw local p, n = bit32.band(bit32.rshift(um, k), 1), bit32.band(bit32.rshift(um, k + 8), 1) if bit32.bxor(p, n) == 1 then acc = _i32(acc + (if n == 1 then -x else x)) end end return acc end`,
+    `local function _sdot4_i8(a: number, b: number, acc: number): number local ua, ub = bit32.band(a, 0xFFFFFFFF), bit32.band(b, 0xFFFFFFFF) local d = 0 for k = 0, 3 do local ra, rb = bit32.band(bit32.rshift(ua, k * 8), 0xFF), bit32.band(bit32.rshift(ub, k * 8), 0xFF) local la = if ra >= 128 then ra - 256 else ra local lb = if rb >= 128 then rb - 256 else rb d += la * lb end return _sadd32(acc, d) end`,
+    `local function _qsqrt16(x: number): number if x <= 0 then return 0 end local ux = bit32.band(x, 0xFFFFFFFF) local rem, root = 0, 0 for k = 23, 0, -1 do local b2 = if k >= 8 then bit32.band(bit32.rshift(ux, (k - 8) * 2), 3) else 0 rem = bit32.bor(bit32.lshift(rem, 2), b2) local cand = bit32.bor(bit32.lshift(root, 2), 1) if rem >= cand then rem -= cand root = bit32.bor(bit32.lshift(root, 1), 1) else root = bit32.lshift(root, 1) end end return _i32(root) end`,
     `local function ${ir.name}(${ir.params.map((p) => `${p}: number`).join(", ")}): number`,
     ...(irUsesMemory(ir) ? [`  local _mem = table.create(${ir.mem_words || DEFAULT_MEM_WORDS}, 0)`] : []),
     ...locals.map((l) => `  local ${l} = 0`),
@@ -1437,6 +1584,38 @@ export function emitVerilog2005(rawIr) {
       }
       if (e.fn === "ct_select") return newWire(`((${args[0]} != 32'sd0) ? ${args[1]} : ${args[2]})`);
       if (e.fn === "abs") return newWire(`((${args[0]} == $signed(32'h80000000)) ? 32'sd2147483647 : (($signed(${args[0]}) < 32'sd0) ? $signed(-${args[0]}) : ${args[0]}))`);
+      if (e.fn === "sdot4_i8") {
+        const id = uid++;
+        const w = `__sd4_${id}`;
+        decls.push(`  wire [31:0] ${w}_a = ${args[0]}, ${w}_b = ${args[1]};`);
+        decls.push(`  wire signed [31:0] ${w}_acc = ${args[2]};`);
+        for (let k = 0; k < 4; k++) {
+          const hi = k * 8 + 7, lo = k * 8;
+          decls.push(`  wire signed [15:0] ${w}_p${k} = $signed(${w}_a[${hi}:${lo}]) * $signed(${w}_b[${hi}:${lo}]);`);
+        }
+        decls.push(`  wire signed [17:0] ${w}_d = $signed({{2{${w}_p0[15]}}, ${w}_p0}) + $signed({{2{${w}_p1[15]}}, ${w}_p1}) + $signed({{2{${w}_p2[15]}}, ${w}_p2}) + $signed({{2{${w}_p3[15]}}, ${w}_p3});`);
+        decls.push(`  wire signed [32:0] ${w}_s = $signed({${w}_acc[31], ${w}_acc}) + $signed({{15{${w}_d[17]}}, ${w}_d});`);
+        return newWire(`(${w}_s > 33'sd2147483647) ? 32'sd2147483647 : ((${w}_s < -33'sd2147483648) ? $signed(32'h80000000) : ${w}_s[31:0])`);
+      }
+      if (e.fn === "qsqrt16") {
+        const id = uid++;
+        const w = `__qsq_${id}`;
+        decls.push(`  wire signed [31:0] ${w}_x = ${args[0]};`);
+        decls.push(`  wire [31:0] ${w}_ux = ${w}_x;`);
+        let prevRem = "32'd0", prevRoot = "32'd0";
+        for (let k = 23; k >= 0; k--) {
+          const b2 = k >= 8 ? `((${w}_ux >> ${(k - 8) * 2}) & 32'd3)` : `32'd0`;
+          const rSh = `${w}_rsh_${k}`, cand = `${w}_cnd_${k}`, ge = `${w}_ge_${k}`, nRem = `${w}_rem_${k}`, nRoot = `${w}_rt_${k}`;
+          decls.push(`  wire [31:0] ${rSh} = (${prevRem} << 2) | ${b2};`);
+          decls.push(`  wire [31:0] ${cand} = (${prevRoot} << 2) | 32'd1;`);
+          decls.push(`  wire ${ge} = (${rSh} >= ${cand});`);
+          decls.push(`  wire [31:0] ${nRem} = ${ge} ? (${rSh} - ${cand}) : ${rSh};`);
+          decls.push(`  wire [31:0] ${nRoot} = ${ge} ? ((${prevRoot} << 1) | 32'd1) : (${prevRoot} << 1);`);
+          prevRem = nRem;
+          prevRoot = nRoot;
+        }
+        return newWire(`($signed(${w}_x) <= 32'sd0) ? 32'sd0 : $signed(${prevRoot})`);
+      }
       if (e.fn === "tdot8") {
         const id = uid++;
         const w = `__td${id}`;
@@ -1714,6 +1893,52 @@ export function emitWasmBinary(ir) {
         code.push(0x41, 0x00, 0x47, 0x1b);
         return;
       }
+      if (e.fn === "sdot4_i8") {
+        const LA = tmp(), LB = tmp(), LACC = tmp(), LD = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LA));
+        emitE(e.args[1]); code.push(0x21, ...uleb(LB));
+        emitE(e.args[2]); code.push(0x21, ...uleb(LACC));
+        code.push(0x41, 0x00, 0x21, ...uleb(LD));
+        for (let k = 0; k < 4; k++) {
+          const sh = k * 8;
+          code.push(0x20, ...uleb(LA));
+          if (sh > 0) code.push(0x41, ...sleb32(sh), 0x76);
+          code.push(0x41, ...sleb32(24), 0x74, 0x41, ...sleb32(24), 0x75);
+          code.push(0x20, ...uleb(LB));
+          if (sh > 0) code.push(0x41, ...sleb32(sh), 0x76);
+          code.push(0x41, ...sleb32(24), 0x74, 0x41, ...sleb32(24), 0x75);
+          code.push(0x6c, 0x20, ...uleb(LD), 0x6a, 0x21, ...uleb(LD));
+        }
+        code.push(0x20, ...uleb(LACC), 0xac, 0x20, ...uleb(LD), 0xac, 0x7c, 0x42, ...sleb64Big(2147483647n), 0x55);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(2147483647), 0x05);
+        code.push(0x20, ...uleb(LACC), 0xac, 0x20, ...uleb(LD), 0xac, 0x7c, 0x42, ...sleb64Big(-2147483648n), 0x53);
+        code.push(0x04, 0x7f, 0x41, ...sleb32(-2147483648), 0x05);
+        code.push(0x20, ...uleb(LACC), 0x20, ...uleb(LD), 0x6a);
+        code.push(0x0b, 0x0b);
+        return;
+      }
+      if (e.fn === "qsqrt16") {
+        const LX = tmp(), LREM = tmp(), LROOT = tmp(), LK = tmp(), LB2 = tmp(), LCAND = tmp();
+        emitE(e.args[0]); code.push(0x21, ...uleb(LX));
+        code.push(0x20, ...uleb(LX), 0x41, 0x00, 0x4c, 0x04, 0x7f, 0x41, 0x00, 0x05);
+        code.push(0x41, 0x00, 0x21, ...uleb(LREM), 0x41, 0x00, 0x21, ...uleb(LROOT), 0x41, ...sleb32(23), 0x21, ...uleb(LK));
+        code.push(0x02, 0x40, 0x03, 0x40);
+        code.push(0x20, ...uleb(LK), 0x41, 0x00, 0x48, 0x0d, 0x01);
+        code.push(0x20, ...uleb(LK), 0x41, ...sleb32(8), 0x4e, 0x04, 0x7f);
+        code.push(0x20, ...uleb(LX), 0x20, ...uleb(LK), 0x41, ...sleb32(8), 0x6b, 0x41, 0x01, 0x74, 0x76, 0x41, ...sleb32(3), 0x71);
+        code.push(0x05, 0x41, 0x00, 0x0b, 0x21, ...uleb(LB2));
+        code.push(0x20, ...uleb(LREM), 0x41, 0x02, 0x74, 0x20, ...uleb(LB2), 0x72, 0x21, ...uleb(LREM));
+        code.push(0x20, ...uleb(LROOT), 0x41, 0x02, 0x74, 0x41, 0x01, 0x72, 0x21, ...uleb(LCAND));
+        code.push(0x20, ...uleb(LREM), 0x20, ...uleb(LCAND), 0x4f, 0x04, 0x40);
+        code.push(0x20, ...uleb(LREM), 0x20, ...uleb(LCAND), 0x6b, 0x21, ...uleb(LREM));
+        code.push(0x20, ...uleb(LROOT), 0x41, 0x01, 0x74, 0x41, 0x01, 0x72, 0x21, ...uleb(LROOT));
+        code.push(0x05);
+        code.push(0x20, ...uleb(LROOT), 0x41, 0x01, 0x74, 0x21, ...uleb(LROOT));
+        code.push(0x0b);
+        code.push(0x20, ...uleb(LK), 0x41, 0x01, 0x6b, 0x21, ...uleb(LK), 0x0c, 0x00, 0x0b, 0x0b);
+        code.push(0x20, ...uleb(LROOT), 0x0b);
+        return;
+      }
       if (e.fn === "tdot8") {
         const L_M = tmp(), L_LO = tmp(), L_HI = tmp(), L_ACC = tmp(), L_X = tmp(), L_B = tmp(), L_C = tmp();
         emitE(e.args[0]); code.push(0x21, ...uleb(L_M));
@@ -1863,6 +2088,8 @@ export function emitJava(rawIr, className = "HillsKernel") {
     `  private static int _clamp(int x, int lo, int hi) { return x < lo ? lo : (x > hi ? hi : x); }`,
     `  private static int _ct_select(int c, int t, int f) { return c != 0 ? t : f; }`,
     `  private static int _abs(int x) { return x == Integer.MIN_VALUE ? Integer.MAX_VALUE : (x < 0 ? -x : x); }`,
+    `  private static int _sdot4_i8(int a, int b, int acc) { int d = 0; for (int k = 0; k < 4; k++) { int la = (byte)((a >>> (k * 8)) & 0xFF), lb = (byte)((b >>> (k * 8)) & 0xFF); d += la * lb; } return _sadd32(acc, d); }`,
+    `  private static int _qsqrt16(int x) { if (x <= 0) return 0; long ux = Integer.toUnsignedLong(x), rem = 0L, root = 0L; for (int k = 23; k >= 0; k--) { long b2 = k >= 8 ? ((ux >>> ((k - 8) * 2)) & 3L) : 0L; rem = (rem << 2) | b2; long cand = (root << 2) | 1L; if (rem >= cand) { rem -= cand; root = (root << 1) | 1L; } else { root <<= 1; } } return (int)root; }`,
     `  private static int _tdot8(int m, int lo, int hi) {`,
     `    int acc = 0;`,
     `    for (int k = 0; k < 8; k++) {`,
@@ -1949,6 +2176,8 @@ export function emitGo(rawIr, pkgName = "hillskernel") {
     `func _clamp(x, lo, hi int32) int32 { if x < lo { return lo }; if x > hi { return hi }; return x }`,
     `func _ct_select(c, t, f int32) int32 { if c != 0 { return t }; return f }`,
     `func _abs(x int32) int32 { if x == _imin32 { return _imax32 }; if x < 0 { return -x }; return x }`,
+    `func _sdot4_i8(a, b, acc int32) int32 { ua, ub := uint32(a), uint32(b); var d int32 = 0; for k := uint32(0); k < 4; k++ { la := int32(int8((ua >> (k * 8)) & 0xFF)); lb := int32(int8((ub >> (k * 8)) & 0xFF)); d += la * lb }; return _sadd32(acc, d) }`,
+    `func _qsqrt16(x int32) int32 { if x <= 0 { return 0 }; ux := uint32(x); var rem, root uint32 = 0, 0; for k := int32(23); k >= 0; k-- { var b2 uint32 = 0; if k >= 8 { b2 = (ux >> uint32((k-8)*2)) & 3 }; rem = (rem << 2) | b2; cand := (root << 2) | 1; if rem >= cand { rem -= cand; root = (root << 1) | 1 } else { root <<= 1 } }; return int32(root) }`,
     `func _tdot8(m, lo, hi int32) int32 {`,
     `\tvar acc int32 = 0`,
     `\tfor k := uint32(0); k < 8; k++ {`,
@@ -1965,6 +2194,26 @@ export function emitGo(rawIr, pkgName = "hillskernel") {
     ...emitB(ir.body, "\t"),
     `}`,
   ].join("\n") + "\n";
+}
+
+export function compileNarrowWaistAll18(source, dialect = "auto", symbolTable = null, options = {}) {
+  const b11 = compileNarrowWaistAll11(source, dialect, symbolTable);
+  const { ir } = b11;
+  const pipeStages = options.pipelineStages || 4;
+  return {
+    ...b11,
+    targets: {
+      ...b11.targets,
+      c99_simd_hal: emitC99SimdHal(ir, b11.targets.c99),
+      wasm_simd128: emitWasmSimd128Binary(ir, emitWasmBinary),
+      cuda_hal: emitCudaHal(ir, b11.targets.c99),
+      metal_msl: emitMetalMsl(ir),
+      swift: emitSwift(ir),
+      kotlin: emitKotlin(ir),
+      verilog_pipelined_axi: emitVerilogPipelinedAxi(ir, b11.targets.verilog2005, pipeStages),
+      verilog_area_fsm: emitVerilogAreaFsm(ir, b11.targets.verilog2005),
+    },
+  };
 }
 
 export function compileNarrowWaistAll11(source, dialect = "auto", symbolTable = null) {

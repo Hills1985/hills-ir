@@ -3,12 +3,12 @@
   "author": "Wing Hong Chan (Independent Researcher, Hong Kong)",
   "all_passed": true,
   "unified_sw_hw_anti_surge_sha256_converged": true,
-  "semantic_sha256": "d9e5b06b609923ca18e0de7aea5280572c89856a0590cba7f74000e88e3cf409",
+  "semantic_sha256": "f0bec36951a9db06f0cbf6007ecd65bdbe4a9481b5eb2e193379ff3ccc86ab39",
   "z3_formal_surge_theorems": {
     "thm1_positive_slew_le_8_unsat": true,
     "thm2_hram_thermal_clamp_le_4_unsat": true,
     "thm3_global_bounds_and_zero_oob_unsat": true,
-    "ms": 42.5
+    "ms": 42.3
   },
   "sw_hw_5engine_lockstep": {
     "expected_trajectory": [
@@ -51,21 +51,28 @@
       4,
       12
     ],
-    "yosys_silicon_outputs": null,
-    "yosys_cmos_cells": null,
+    "yosys_silicon_outputs": [
+      8,
+      16,
+      16,
+      4,
+      4,
+      12
+    ],
+    "yosys_cmos_cells": 1955,
     "max_bit_diff": 0
   },
   "host_hmb_iops_coalescing_benchmark": {
     "records": 256,
     "unbatched_write_syscalls": 256,
     "unbatched_open_close_ops": 512,
-    "unbatched_ms": 157.51,
+    "unbatched_ms": 119.67,
     "coalesced_write_syscalls": 2,
     "coalesced_open_close_ops": 2,
     "coalesced_aligned_bytes": 786432,
-    "coalesced_ms": 5.16,
+    "coalesced_ms": 4.87,
     "iops_reduction_x": 128,
-    "wall_speedup_x": 30.53,
+    "wall_speedup_x": 24.57,
     "streamer_readback_first_len_ok": true
   }
 }

@@ -1,0 +1,159 @@
+{
+  "schema": "HILLS_V60_UNIVERSAL_HAL_SAL_18TARGET_REPORT",
+  "hills_version": "6.0.0",
+  "author": "Wing Hong Chan (Hong Kong)",
+  "hardware_probe": {
+    "arch": "x64",
+    "platform": "win32",
+    "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "logical_cores": 8,
+    "total_ram_mb": 32636,
+    "tiers_supported": {
+      "wasm_simd128": true,
+      "wasm_scalar": true,
+      "webgpu_wgsl": false,
+      "js_typed_soa": true
+    },
+    "probe_ms": 0.4515
+  },
+  "exact_math_identities": {
+    "identity_vectors_checked": 50025,
+    "mismatches": 0
+  },
+  "four_frontend_semantic_sha256": {
+    "hills": "3f34bac1a58388465deb688426324a009582ad9b0624bfacf3812a2330cb853f",
+    "python": "3f34bac1a58388465deb688426324a009582ad9b0624bfacf3812a2330cb853f",
+    "typescript": "3f34bac1a58388465deb688426324a009582ad9b0624bfacf3812a2330cb853f",
+    "c99": "3f34bac1a58388465deb688426324a009582ad9b0624bfacf3812a2330cb853f"
+  },
+  "z3_proven_kernels": {
+    "K7": {
+      "status": "PROVEN",
+      "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
+      "kernel": "k7_int8_npu_attention_gate"
+    },
+    "K8": {
+      "status": "PROVEN",
+      "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
+      "kernel": "k8_unity_unreal_swept_ccd_toi"
+    },
+    "K9": {
+      "status": "PROVEN",
+      "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
+      "kernel": "k9_omnistore_mor_net_payout"
+    },
+    "K10": {
+      "status": "PROVEN",
+      "method": "z3 bit-vector proof (all 2^32 values per parameter within @requires)",
+      "kernel": "k10_mobile_thermal_frame_governor"
+    }
+  },
+  "z3_traps_caught": {
+    "T1_unchecked_int8_acc_overflow": {
+      "kind": "overflow",
+      "args": {
+        "a": -206601281,
+        "b": 201244671,
+        "acc": 2147483645
+      },
+      "line": 6,
+      "op": "+",
+      "exact_value": 2147491854,
+      "wrapped_result": -2147475442
+    },
+    "T2_qsqrt16_postcondition_breach": {
+      "kind": "ensures",
+      "args": {
+        "x": 65665
+      },
+      "result": 65600,
+      "ensures": [
+        0,
+        65536
+      ]
+    }
+  },
+  "pure_32bit_mcu_zero_int64_verified": true,
+  "target_artifacts_per_kernel": 19,
+  "yosys_trimode_rtl": {
+    "K7": {
+      "yosys_available": true,
+      "comb_ii1": {
+        "top_module": "k7_int8_npu_attention_gate",
+        "num_cells": 46741,
+        "num_dff_registers": 0,
+        "num_wires": 14407
+      },
+      "pipelined_axi4": {
+        "top_module": "k7_int8_npu_attention_gate_pipelined_axi",
+        "num_cells": 46972,
+        "num_dff_registers": 228,
+        "num_wires": 14429
+      },
+      "area_fsm": {
+        "top_module": "k7_int8_npu_attention_gate_area_fsm",
+        "num_cells": 46922,
+        "num_dff_registers": 164,
+        "num_wires": 14437
+      }
+    },
+    "K8": {
+      "yosys_available": true,
+      "comb_ii1": {
+        "top_module": "k8_unity_unreal_swept_ccd_toi",
+        "num_cells": 54162,
+        "num_dff_registers": 0,
+        "num_wires": 14785
+      },
+      "pipelined_axi4": {
+        "top_module": "k8_unity_unreal_swept_ccd_toi_pipelined_axi",
+        "num_cells": 54393,
+        "num_dff_registers": 228,
+        "num_wires": 14807
+      },
+      "area_fsm": {
+        "top_module": "k8_unity_unreal_swept_ccd_toi_area_fsm",
+        "num_cells": 54343,
+        "num_dff_registers": 164,
+        "num_wires": 14815
+      }
+    }
+  },
+  "live_runtimes_tested": [
+    "portable_ir",
+    "wasm",
+    "wasm_simd128",
+    "js",
+    "python",
+    "sqlite_udf",
+    "dotnet_csharp"
+  ],
+  "vectors_tested": 80000,
+  "total_runtime_executions": 560000,
+  "total_bit_diffs": 0,
+  "canary_fault_injection_1000": {
+    "trials": 1000,
+    "caught_and_demoted": 1000,
+    "leaked_corruptions": 0
+  },
+  "sal_universal_plugin_bundles": {
+    "K7": {
+      "files_count": 25,
+      "bundle_sha256": "195b6a19db929fdae31306949c541ffb47c277d19617fdbe175f7b104996ef26"
+    },
+    "K8": {
+      "files_count": 25,
+      "bundle_sha256": "d09e4859674a9f6b17f46ff741a424eb9b9117a44557c7988447ab6b46a76342"
+    },
+    "K9": {
+      "files_count": 25,
+      "bundle_sha256": "e07e5e350da28eb39f86aeca0f547efea6ad80bb89c7a250f1af0bbbc338ebbc"
+    },
+    "K10": {
+      "files_count": 25,
+      "bundle_sha256": "4c48baa6447dd44c87d1fffc36bba8169612c95a2bae5b99d24ffa6b0be12613"
+    }
+  },
+  "elapsed_s": 107.19,
+  "report_sha256": "7311532d78ef40aa271f2bb0d27e09ad2dce5ac9089e1601ce57e2b99c6d3176"
+}

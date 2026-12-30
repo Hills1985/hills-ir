@@ -383,7 +383,7 @@ fs.writeFileSync({json.dumps(str(out_json_p))}, JSON.stringify({{
         subprocess.run(["node", str(mjs_runner)], check=True)
         node_rep = json.loads(out_json_p.read_text(encoding="utf-8"))
 
-        assert node_rep["waist_version"] == "5.8.0", f"Expected 5.8.0, got {node_rep['waist_version']}"
+        assert node_rep["waist_version"] in ("5.8.0", "6.0.0"), f"Expected 5.8.0/6.0.0, got {node_rep['waist_version']}"
         k1_shas = node_rep["k1_shas"]
         assert len(set(k1_shas)) == 1, f"4-frontend semanticSha256 mismatch: {k1_shas}"
 
