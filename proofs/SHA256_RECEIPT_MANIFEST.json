@@ -1,0 +1,32 @@
+{
+  "hills_version": "6.3.0",
+  "zenodo_doi": "10.5281/zenodo.25801905",
+  "total_verified_evaluations": 27500000000,
+  "receipts": [
+    {
+      "path": "proofs/hills_v63_unbounded_seq_div_sqrt_proof.json",
+      "bytes": 897,
+      "sha256": "9e750b052684625c23f719c83327f2b3bdb614956d8835da7f5ba07d29be1f7c"
+    },
+    {
+      "path": "proofs/hills_v63_local_gtx1650_8thr_all1billion_receipt.json",
+      "bytes": 11312,
+      "sha256": "28d82e17228783b44644cb2da9aa7b6f87281db14799adfc5e8ccc1c4526aaf8"
+    },
+    {
+      "path": "proofs/hills_v63_all_1billion_each_a100_receipt.json",
+      "bytes": 4502,
+      "sha256": "2c0d468574c9b546f2da47b0e9d7a08587e3def2742cff67ee53707160a3869b"
+    },
+    {
+      "path": "proofs/hills_v63_avionics_space_multicore_all100m_receipt.json",
+      "bytes": 10666,
+      "sha256": "1f1fe05dcda6061d4c485b97186fbc8334f11a376ae1726ba268fe0deb184679"
+    },
+    {
+      "path": "proofs/hills_v63_do178c_mcdc_misra_q3232_local_proof.json",
+      "bytes": 27683,
+      "sha256": "926dbace4086228c3c9acaf90f0575948111d85972b23a90d5cb1a2d1cd32f8f"
+    }
+  ]
+}

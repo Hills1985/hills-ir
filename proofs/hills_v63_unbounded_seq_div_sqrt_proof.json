@@ -1,0 +1,25 @@
+{
+  "schema": "hills.v6.3.unbounded_seq_div_sqrt_compositional_proof",
+  "hills_version": "6.3.0",
+  "total_proof_ms": 3151.63,
+  "proofs": [
+    {
+      "theorem": "Z3_QDIV16_48CYCLE_RTL_AND_MCU32_VS_INT64_FULL_2POW64",
+      "status": "UNSAT_PROVEN",
+      "domain_cardinality": "2^64 (all 18,446,744,073,709,551,616 signed 32-bit pairs including INT32_MIN & div-by-zero)",
+      "proof_ms": 2693.56
+    },
+    {
+      "theorem": "Z3_QSQRT16_24CYCLE_RTL_AND_C99_EXACT_FLOOR_SQRT_FULL_2POW32",
+      "status": "UNSAT_PROVEN",
+      "domain_cardinality": "2^32 (all 4,294,967,296 signed 32-bit inputs, peak rem_sh < 2^26)",
+      "proof_ms": 442.85
+    },
+    {
+      "theorem": "Z3_COMPOSITIONAL_FSMD_CBF_AND_FOC3OUT_FULL_2POW160",
+      "status": "UNSAT_PROVEN",
+      "domain_cardinality": "2^160 (all 1.46 x 10^48 5-tuple inputs)",
+      "proof_ms": 13.99
+    }
+  ]
+}
