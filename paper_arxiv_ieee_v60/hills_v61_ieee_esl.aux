@@ -1,55 +1,43 @@
 \relax 
-\providecommand\hyper@newdestlabel[2]{}
-\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
-\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
-\global\let\oldcontentsline\contentsline
-\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
-\global\let\oldnewlabel\newlabel
-\gdef\newlabel#1#2{\newlabelxx{#1}#2}
-\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
-\AtEndDocument{\ifx\hyper@anchor\@undefined
-\let\contentsline\oldcontentsline
-\let\newlabel\oldnewlabel
-\fi}
-\fi}
-\global\let\hyper@last\relax 
-\gdef\HyperFirstAtBeginDocument#1{#1}
-\providecommand*\HyPL@Entry[1]{}
-\citation{lattner2021mlir}
-\citation{haas2017wasm}
-\citation{holzmann2006power10}
+\citation{lattner2021mlir,haas2017wasm,holzmann2006power10}
 \citation{dietz2015ioc}
 \citation{leroy2009compcert}
 \citation{lopes2021alive2}
-\HyPL@Entry{0<</S/D>>}
-\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction and Architectural Scope}{1}{section.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces HILLS v6.1.0 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \texttt  {metal\_msl} source-emitted).}}{1}{figure.1}\protected@file@percent }
-\newlabel{fig:arch}{{1}{1}{HILLS v6.1.0 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \texttt {metal\_msl} source-emitted)}{figure.1}{}}
 \citation{demoura2008z3}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces HILLS v6.1 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \texttt  {metal\_msl} source-emitted).}}{1}{}\protected@file@percent }
+\newlabel{fig:arch}{{1}{1}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction and Architectural Scope}{1}{}\protected@file@percent }
 \citation{ragankelley2013halide}
 \citation{moura2021lean4}
 \citation{wolf2013yosys}
 \citation{niemetz2023bitwuzla}
 \citation{ames2017cbf}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Total 32-Bit Fixed-Point Calculus and Verification}{2}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Core 64-Bit-Free Fixed-Point Operators}{2}{subsection.2.1}\protected@file@percent }
-\newlabel{eq:sdot4}{{1}{2}{Core 64-Bit-Free Fixed-Point Operators}{equation.2.1}{}}
-\newlabel{eq:qsqrt16}{{2}{2}{Core 64-Bit-Free Fixed-Point Operators}{equation.2.2}{}}
-\newlabel{eq:qmul_rne}{{3}{2}{Core 64-Bit-Free Fixed-Point Operators}{equation.2.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Static \texttt  {@budget} Gates, Lean\nobreakspace  {}4, and SymbiYosys RTL Miters}{2}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Cross-Domain Safety Kernel Formulations}{2}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}AI RLVR Anti-Reward-Hacking Rubric}{2}{subsection.3.1}\protected@file@percent }
-\newlabel{eq:rlvr}{{4}{2}{AI RLVR Anti-Reward-Hacking Rubric}{equation.3.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}AIoT and Automotive CBF Safety Shield}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Total 32-Bit Fixed-Point Calculus and Verification}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Core 64-Bit-Free Fixed-Point Operators}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}1}Packed $4\times \text  {INT8}$ Saturating Dot-Product (\texttt  {sdot4\_i8})}{2}{}\protected@file@percent }
+\newlabel{eq:sdot4}{{1}{2}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}2}Pure-32-Bit Restoring Square Root (\texttt  {qsqrt16})}{2}{}\protected@file@percent }
+\newlabel{eq:qsqrt16}{{2}{2}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}3}Symmetric $0.5$-ULP Round-to-Nearest-Even (\texttt  {qmul16\_rne})}{2}{}\protected@file@percent }
+\newlabel{eq:qmul_rne}{{3}{2}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Static \texttt  {@budget} Gates, Lean\nobreakspace  {}4, and SymbiYosys RTL Miters}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Cross-Domain Safety Kernel Formulations}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}AI RLVR Anti-Reward-Hacking Rubric}{2}{}\protected@file@percent }
+\newlabel{eq:rlvr}{{4}{2}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}AIoT and Automotive CBF Safety Shield}{2}{}\protected@file@percent }
+\newlabel{eq:cbf}{{5}{2}}
 \citation{blackmore2010pdg}
 \citation{marsaglia2003xorshift}
-\newlabel{eq:cbf}{{5}{3}{AIoT and Automotive CBF Safety Shield}{equation.3.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Aerospace Glideslope and SEU Bitwise TMR Voting}{3}{subsection.3.3}\protected@file@percent }
-\newlabel{eq:pdg}{{6}{3}{Aerospace Glideslope and SEU Bitwise TMR Voting}{equation.3.6}{}}
-\newlabel{eq:tmr}{{7}{3}{Aerospace Glideslope and SEU Bitwise TMR Voting}{equation.3.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Evaluation ($1.8\times 10^9$ Evaluations)}{3}{section.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Formal Equivalence, Token Leverage, and Commercial Lattice ECP5 (\texttt  {LFE5U-85F-6BG381C}) Post-P\&R Results}}{3}{table.1}\protected@file@percent }
-\newlabel{tab:formal_fpga}{{I}{3}{Formal Equivalence, Token Leverage, and Commercial Lattice ECP5 (\texttt {LFE5U-85F-6BG381C}) Post-P\&R Results}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Formal Equivalence, Token Leverage, and Lattice ECP5 (LFE5U-85F-6BG381C) Post-Place-and-Route (P\&R) Results}}{3}{}\protected@file@percent }
+\newlabel{tab:formal_fpga}{{I}{3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Aerospace Glideslope and SEU Bitwise TMR Voting}{3}{}\protected@file@percent }
+\newlabel{eq:pdg}{{6}{3}}
+\newlabel{eq:tmr}{{7}{3}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Evaluation ($1.8\times 10^9$ Evaluations)}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}1}19/20 Live Multi-Target Parity and Hallucination Gate}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}2}Formal RTL Equivalence and Lattice ECP5 P\&R}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}3}Cross-Substrate Parity, C99 Safety Tax, and SEU Voting}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion and Future Work}{3}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{lattner2021mlir}{1}
@@ -66,10 +54,9 @@
 \bibcite{ames2017cbf}{12}
 \bibcite{blackmore2010pdg}{13}
 \bibcite{marsaglia2003xorshift}{14}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Unified $10^8$-Vector ($100{,}000{,}000$) Cross-Substrate Lockstep Parity ($1.2\times 10^9$ Total Evaluations, 0 Bit-Differences)}}{4}{table.2}\protected@file@percent }
-\newlabel{tab:100m_cross}{{II}{4}{Unified $10^8$-Vector ($100{,}000{,}000$) Cross-Substrate Lockstep Parity ($1.2\times 10^9$ Total Evaluations, 0 Bit-Differences)}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces $10^8$-Vector External Baselines: C99 Safety Tax \& Overflow Failures vs.\ Aerospace Heterogeneous TMR \& SEU Injection}}{4}{table.3}\protected@file@percent }
-\newlabel{tab:baselines_100m}{{III}{4}{$10^8$-Vector External Baselines: C99 Safety Tax \& Overflow Failures vs.\ Aerospace Heterogeneous TMR \& SEU Injection}{table.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion and Future Work}{4}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{4}{section*.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Unified $10^8$-Vector ($100{,}000{,}000$) Cross-Substrate Lockstep Parity ($1.2\times 10^9$ Total Evaluations, 0 Bit-Differences)}}{4}{}\protected@file@percent }
+\newlabel{tab:100m_cross}{{II}{4}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces $10^8$-Vector External Baselines: C99 Safety Tax and Overflow Failures vs.\ Aerospace Heterogeneous TMR and SEU Injection}}{4}{}\protected@file@percent }
+\newlabel{tab:baselines_100m}{{III}{4}}
+\@writefile{toc}{\contentsline {section}{References}{4}{}\protected@file@percent }
 \gdef \@abspage@last{4}
