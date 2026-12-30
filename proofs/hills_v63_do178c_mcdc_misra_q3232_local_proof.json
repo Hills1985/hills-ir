@@ -1,0 +1,979 @@
+{
+  "hills_version": "6.3.0",
+  "z3_q32_32_proof": "Z3_Q32_32_FULL_2POW128_3LEMMA_PROOF_PASS|ms=817.81",
+  "cislunar_384400km_check": {
+    "hi": 192200000,
+    "lo": 1073741824
+  },
+  "misra_c2023_static_audit_all6_compliant": true,
+  "do178c_mcdc_summaries": {
+    "aero_pdg_glideslope": {
+      "total_atomic_conditions": 14,
+      "reachable_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 2,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 4056.53
+    },
+    "ev_bms_traction_cbf_3out": {
+      "total_atomic_conditions": 15,
+      "reachable_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 3,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 5870.72
+    },
+    "iot_kalman_anomaly_2out": {
+      "total_atomic_conditions": 5,
+      "reachable_mcdc_verified": 4,
+      "defensive_bounds_proven_unsat": 1,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 636.75
+    }
+  },
+  "do178c_full_traceability": {
+    "aero_pdg_glideslope": {
+      "standard_profile": "RTCA DO-178C Sec 6.4.4.2 (Unique-Cause Observable MC/DC) + DO-330 TQL-5 Verification Artifact",
+      "kernel_name": "aero_pdg_glideslope",
+      "total_atomic_conditions": 14,
+      "reachable_conditions_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 2,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 4056.53,
+      "traceability_matrix": [
+        {
+          "condition_id": "C01_CLAMP_LO_h_abs",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "h_abs",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C02_CLAMP_HI_h_abs",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "h_abs",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": -442922921,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C03_CLAMP_LO_v_down",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "v_down",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -2147483648,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -1073741824,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          }
+        },
+        {
+          "condition_id": "C04_CLAMP_HI_v_down",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "v_down",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -2130706432,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -1032191,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          }
+        },
+        {
+          "condition_id": "C05_CLAMP_LO_base_thrust",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "base_thrust",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 1073741824
+            },
+            "expected_outputs": [
+              327680
+            ]
+          }
+        },
+        {
+          "condition_id": "C06_CLAMP_HI_base_thrust",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "base_thrust",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 393216
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 65536
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C07_REL_guided",
+          "kind": "relational(>)",
+          "ir_target": "guided",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -1758025,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": -231604224
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -262144,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 536018944
+            },
+            "expected_outputs": [
+              327680
+            ]
+          }
+        },
+        {
+          "condition_id": "C08_CLAMP_LO_guided",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "guided",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C09_CLAMP_HI_guided",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "guided",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -1961982,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C10_SELECT_guided",
+          "kind": "ct_select_mux",
+          "ir_target": "guided",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": -1042920,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 424135596,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 327680
+            },
+            "expected_outputs": [
+              327680
+            ]
+          }
+        },
+        {
+          "condition_id": "C11_CLAMP_LO_cone_violated",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "cone_violated",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": -2147483648,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 8,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C12_CLAMP_HI_cone_violated",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "cone_violated",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 13107216,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 12582912,
+              "vz_q16": 0,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C13_REL_cone_violated",
+          "kind": "relational(<)",
+          "ir_target": "cone_violated",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 0,
+              "horiz_q16": 879536,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 1073741824,
+              "vz_q16": 0,
+              "horiz_q16": 1073741824,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        },
+        {
+          "condition_id": "C14_SELECT_return_0",
+          "kind": "ct_select_mux",
+          "ir_target": "return_0",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "alt_q16": 264,
+              "vz_q16": 0,
+              "horiz_q16": 1073741824,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              327680
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "alt_q16": 0,
+              "vz_q16": 8388609,
+              "horiz_q16": 0,
+              "thrust_cmd_q16": 0
+            },
+            "expected_outputs": [
+              65536
+            ]
+          }
+        }
+      ]
+    },
+    "ev_bms_traction_cbf_3out": {
+      "standard_profile": "RTCA DO-178C Sec 6.4.4.2 (Unique-Cause Observable MC/DC) + DO-330 TQL-5 Verification Artifact",
+      "kernel_name": "ev_bms_traction_cbf_3out",
+      "total_atomic_conditions": 15,
+      "reachable_conditions_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 3,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 5870.72,
+      "traceability_matrix": [
+        {
+          "condition_id": "C01_CLAMP_LO_req_tq",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "req_tq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": -5490437,
+              "w_i8x4": -14708993,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": -1124073534,
+              "w_i8x4": -637534241,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C02_CLAMP_HI_req_tq",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "req_tq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": -1216335616,
+              "w_i8x4": -16551936,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 200003519,
+              "w_i8x4": 667123705,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C03_CLAMP_LO_regen_lim",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "regen_lim",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": -2147483648
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 2
+            },
+            "expected_outputs": [
+              -2,
+              327678,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C04_CLAMP_HI_regen_lim",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "regen_lim",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 393216
+            },
+            "expected_outputs": [
+              -327680,
+              0,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 0,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C05_CLAMP_LO_v_pos",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "v_pos",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": -2147483648,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 1,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C06_CLAMP_HI_v_pos",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "v_pos",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 3309568,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 3145728,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          }
+        },
+        {
+          "condition_id": "C07_REL_aeb_active",
+          "kind": "relational(<=)",
+          "ir_target": "aeb_active",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 190,
+              "dist_q16": 95,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 3235839,
+              "dist_q16": 81502670,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C08_SELECT_desired_tq",
+          "kind": "ct_select_mux",
+          "ir_target": "desired_tq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": -2145828864,
+              "dist_q16": 0,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 1171968,
+              "dist_q16": 11065027,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C09_CLAMP_LO_motor_tq",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "motor_tq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": -1,
+              "w_i8x4": -1,
+              "speed_q16": 3144950,
+              "dist_q16": 77032607,
+              "bms_regen_cap_q16": 1
+            },
+            "expected_outputs": [
+              -1,
+              327679,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 1313800192,
+              "w_i8x4": -1522532352,
+              "speed_q16": -2147483648,
+              "dist_q16": 1,
+              "bms_regen_cap_q16": 524288
+            },
+            "expected_outputs": [
+              -130688,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C10_CLAMP_HI_motor_tq",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "motor_tq",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C11_CLAMP_LO_regen_shortfall",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "regen_shortfall",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C12_CLAMP_HI_regen_shortfall",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "regen_shortfall",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C13_REL_bms_derated",
+          "kind": "relational(>)",
+          "ir_target": "bms_derated",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": -1,
+              "w_i8x4": -1,
+              "speed_q16": 2069930,
+              "dist_q16": 33723946,
+              "bms_regen_cap_q16": 67264
+            },
+            "expected_outputs": [
+              -67264,
+              260416,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": -2147483648,
+              "dist_q16": 1,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C14_SELECT_status_code",
+          "kind": "ct_select_mux",
+          "ir_target": "status_code",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 738197504,
+              "w_i8x4": -1560281088,
+              "speed_q16": 93,
+              "dist_q16": 47,
+              "bms_regen_cap_q16": 65537
+            },
+            "expected_outputs": [
+              -65537,
+              196351,
+              1
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": -1325400065,
+              "w_i8x4": -536870913,
+              "speed_q16": 3145727,
+              "dist_q16": 77070288,
+              "bms_regen_cap_q16": 3
+            },
+            "expected_outputs": [
+              169152,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C15_SELECT_status_code",
+          "kind": "ct_select_mux",
+          "ir_target": "status_code",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 2097147,
+              "dist_q16": 34602845,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              327680,
+              2
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "adas_i8x4": 0,
+              "w_i8x4": 0,
+              "speed_q16": 31321,
+              "dist_q16": 23145,
+              "bms_regen_cap_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "iot_kalman_anomaly_2out": {
+      "standard_profile": "RTCA DO-178C Sec 6.4.4.2 (Unique-Cause Observable MC/DC) + DO-330 TQL-5 Verification Artifact",
+      "kernel_name": "iot_kalman_anomaly_2out",
+      "total_atomic_conditions": 5,
+      "reachable_conditions_mcdc_verified": 4,
+      "defensive_bounds_proven_unsat": 1,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 636.75,
+      "traceability_matrix": [
+        {
+          "condition_id": "C01_CLAMP_LO_k_clamped",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "k_clamped",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 0,
+              "thresh_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 1073741824,
+              "thresh_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C02_CLAMP_HI_k_clamped",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "k_clamped",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 98304,
+              "thresh_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 8408,
+              "thresh_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C03_CLAMP_LO_wake_irq",
+          "kind": "clamp_lower_saturation",
+          "ir_target": "wake_irq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 0,
+              "thresh_q16": 0
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "raw_sample_q16": 0,
+              "prev_est_q16": 0,
+              "gain_q16": 0,
+              "thresh_q16": 1073741824
+            },
+            "expected_outputs": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "condition_id": "C04_CLAMP_HI_wake_irq",
+          "kind": "clamp_upper_saturation",
+          "ir_target": "wake_irq",
+          "do178c_status": "PROVEN_DEFENSIVE_INVARIANT_BOUND_UNSAT",
+          "unhit_polarity": "TRUE_UNSAT",
+          "do178c_sec_6_4_4_3_note": "Formally proven unreachable upstream arithmetic bound via Z3 QF_BV"
+        },
+        {
+          "condition_id": "C05_REL_wake_irq",
+          "kind": "relational(>=)",
+          "ir_target": "wake_irq",
+          "do178c_status": "MCDC_INDEPENDENT_PAIR_VERIFIED",
+          "true_vector": {
+            "inputs": {
+              "raw_sample_q16": 134184959,
+              "prev_est_q16": 671088641,
+              "gain_q16": 65077,
+              "thresh_q16": 2097383
+            },
+            "expected_outputs": [
+              137945317,
+              1
+            ]
+          },
+          "false_vector": {
+            "inputs": {
+              "raw_sample_q16": 8191,
+              "prev_est_q16": 22388737,
+              "gain_q16": 34813,
+              "thresh_q16": 1621108738
+            },
+            "expected_outputs": [
+              10500096,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

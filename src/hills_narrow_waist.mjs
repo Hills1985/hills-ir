@@ -1,6 +1,6 @@
 /**
  * HILLS v3.0 — Hourglass Narrow-Waist Complete Kernel Compiler
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Major v3.0 Upgrades over v2.0:
@@ -44,6 +44,27 @@ import {
   emitSymbiYosysEquivMiter,
   K_GRADE_1000_SOURCE,
 } from "./hills_v61_formal_budget.mjs";
+import {
+  HILLS_V62_VERSION,
+  projectSingleOutputIr,
+  emitC99MultiCoreSoaV62,
+  emitRustMultiThreadV62,
+  runMultiWorkerWasmSimd128V62,
+  emitVerilogTrueStageCutAndSpatialV62,
+  emitCudaMaxThreadsGridStrideV62,
+  emitVerilogSpaceRadHardTmrV62,
+} from "./hills_v62_multicore_hdl.mjs";
+import {
+  HILLS_V63_VERSION,
+  HILLS_Q32_32_MISRA_C99_HEADER,
+  q32_32MulRneBigIntRef,
+  emitMisraC2023AvionicsC99,
+  auditMisraC2023StaticRules,
+  emitVerilogSpacePerStageScrubTmrV63,
+  synthesizeDo178cMcdcViaZ3,
+  EMPIRICAL_SILICON_CALIBRATION_V63,
+  analyzeEmpiricalSiliconProfileV63,
+} from "./hills_v63_avionics_space.mjs";
 
 export {
   emitC99SimdHal,
@@ -63,6 +84,23 @@ export {
   emitLean4,
   emitSymbiYosysEquivMiter,
   K_GRADE_1000_SOURCE,
+  HILLS_V62_VERSION,
+  projectSingleOutputIr,
+  emitC99MultiCoreSoaV62,
+  emitRustMultiThreadV62,
+  runMultiWorkerWasmSimd128V62,
+  emitVerilogTrueStageCutAndSpatialV62,
+  emitCudaMaxThreadsGridStrideV62,
+  emitVerilogSpaceRadHardTmrV62,
+  HILLS_V63_VERSION,
+  HILLS_Q32_32_MISRA_C99_HEADER,
+  q32_32MulRneBigIntRef,
+  emitMisraC2023AvionicsC99,
+  auditMisraC2023StaticRules,
+  emitVerilogSpacePerStageScrubTmrV63,
+  synthesizeDo178cMcdcViaZ3,
+  EMPIRICAL_SILICON_CALIBRATION_V63,
+  analyzeEmpiricalSiliconProfileV63,
 };
 
 export const HILLS_WAIST_VERSION = "6.1.0";
@@ -97,9 +135,9 @@ export function parseExpr(str, isPython = false) {
   const PREC = isPython ? PREC_PY : PREC_C;
   const s = str.trim();
   const toks = [];
-  const rx = /\s*(?:(\/\/[^\n]*|#[^\n]*)|(&&|\|\||->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|~|!|\(|\)|,|:|;|=|\{|\})|([A-Za-z_][A-Za-z0-9_]*)|(\d+))/gy;
+  const rx = /\s*(?:(\/\/[^\n]*|#[^\n]*)|(&&|\|\||==>|->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|~|!|\(|\)|,|:|;|=|\{|\})|(0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*|\d(?:_?\d)*)|([A-Za-z_][A-Za-z0-9_]*))/gy;
   // Note: in Python mode `//` is integer floor/trunc division, NOT a line comment (`stripLineComments` already removed `#` comments!)
-  const rxPy = /\s*(?:(#[^\n]*)|(\/\/|&&|\|\||->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|~|!|\(|\)|,|:|;|=|\{|\})|([A-Za-z_][A-Za-z0-9_]*)|(\d+))/gy;
+  const rxPy = /\s*(?:(#[^\n]*)|(\/\/|&&|\|\||==>|->>|->|<<|>>>|>>|<=|>=|==|!=|<|>|\+|\-|\*|\/|%|\&|\||\^|~|!|\(|\)|,|:|;|=|\{|\})|(0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*|\d(?:_?\d)*)|([A-Za-z_][A-Za-z0-9_]*))/gy;
   const activeRx = isPython ? rxPy : rx;
   while (activeRx.lastIndex < s.length) {
     const m = activeRx.exec(s);
@@ -109,16 +147,26 @@ export function parseExpr(str, isPython = false) {
       const opv = (isPython && m[2] === "//") ? "/" : m[2];
       toks.push({ k: "op", v: opv });
     } else if (m[3]) {
-      if (isPython && m[3] === "and") toks.push({ k: "op", v: "&&" });
-      else if (isPython && m[3] === "or") toks.push({ k: "op", v: "||" });
-      else if (isPython && m[3] === "not") toks.push({ k: "op", v: "!" });
-      else toks.push({ k: "id", v: m[3] });
-    } else if (m[4]) {
-      const big = BigInt(m[4]);
-      if (big > 2147483648n) {
-        throw new Error(`HILLS_CONST_OVERFLOW_ERR: integer literal ${m[4]} overflows signed 32-bit range`);
+      const cleanNum = m[3].replace(/_/g, "");
+      const isRadix = /^0[xXbBoO]/.test(cleanNum);
+      const big = BigInt(cleanNum);
+      if (isRadix) {
+        if (big > 0xFFFFFFFFn) {
+          throw new Error(`HILLS_CONST_OVERFLOW_ERR: radix literal ${m[3]} exceeds 32-bit width`);
+        }
+        const signed32 = Number(BigInt.asIntN(32, big)) | 0;
+        toks.push({ k: "num", isRadix: true, rawBig: big, v: signed32 });
+      } else {
+        if (big > 2147483648n) {
+          throw new Error(`HILLS_CONST_OVERFLOW_ERR: integer literal ${m[3]} overflows signed 32-bit range`);
+        }
+        toks.push({ k: "num", isRadix: false, rawBig: big, v: Number(big) | 0 });
       }
-      toks.push({ k: "num", rawBig: big, v: Number(big) | 0 });
+    } else if (m[4]) {
+      if (isPython && m[4] === "and") toks.push({ k: "op", v: "&&" });
+      else if (isPython && m[4] === "or") toks.push({ k: "op", v: "||" });
+      else if (isPython && m[4] === "not") toks.push({ k: "op", v: "!" });
+      else toks.push({ k: "id", v: m[4] });
     }
   }
   let pos = 0;
@@ -134,7 +182,7 @@ export function parseExpr(str, isPython = false) {
     if (!t) throw new Error("HILLS_PARSE_ERR: unexpected EOF");
     if (t.k === "op" && t.v === "-") {
       pos++;
-      if (peek() && peek().k === "num") {
+      if (peek() && peek().k === "num" && !peek().isRadix) {
         const nt = toks[pos++];
         if (nt.rawBig === 2147483648n) return { op: "const", val: -2147483648 };
         return { op: "const", val: (-Number(nt.rawBig)) | 0 };
@@ -161,7 +209,7 @@ export function parseExpr(str, isPython = false) {
     }
     if (t.k === "num") {
       pos++;
-      if (t.rawBig > 2147483647n) {
+      if (!t.isRadix && t.rawBig > 2147483647n) {
         throw new Error("HILLS_CONST_OVERFLOW_ERR: positive literal 2147483648 exceeds INT32_MAX (2147483647)");
       }
       return { op: "const", val: t.v | 0 };
@@ -228,11 +276,33 @@ function stripLineComments(text, isPython) {
     });
 }
 
+function splitTopLevelTuple(innerStr) {
+  const parts = [];
+  let depth = 0, cur = "";
+  for (let i = 0; i < innerStr.length; i++) {
+    const ch = innerStr[i];
+    if (ch === "(") { depth++; cur += ch; }
+    else if (ch === ")") { depth--; cur += ch; }
+    else if (ch === "," && depth === 0) { parts.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
 function parseSingleSimpleStmt(line, declaredSet, isPython = false) {
   const s = line.trim().replace(/;$/, "").trim();
   if (!s) return null;
-  if (s.startsWith("return ")) {
-    return { type: "return", expr: parseExpr(s.slice(7), isPython) };
+  if (s.startsWith("return ") || s.startsWith("return(")) {
+    const rhs = s.startsWith("return ") ? s.slice(7).trim() : s.slice(6).trim();
+    if (rhs.startsWith("(") && rhs.endsWith(")")) {
+      const items = splitTopLevelTuple(rhs.slice(1, -1));
+      if (items.length >= 2) {
+        if (items.length > 8) throw new Error(`HILLS_TUPLE_MAX8_ERR: tuple return length ${items.length} > 8`);
+        return { type: "return_tuple", exprs: items.map((x) => parseExpr(x, isPython)) };
+      }
+    }
+    return { type: "return", expr: parseExpr(rhs, isPython) };
   }
   const ms = s.match(/^mem_store\s*\((.+)\)$/);
   if (ms) {
@@ -468,6 +538,8 @@ function alphaNormalizeIr(ir) {
         });
       } else if (s.type === "return") {
         out.push({ type: "return", expr: normExpr(s.expr) });
+      } else if (s.type === "return_tuple") {
+        out.push({ type: "return_tuple", exprs: s.exprs.map(normExpr) });
       }
     }
     return out;
@@ -512,15 +584,29 @@ export function parseSurfaceToCanonicalIr(source, dialect = "auto", symbolTable 
   }
 
   let ensures = null;
-  const ensMatch = raw.match(/@ensures\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/);
-  if (ensMatch) ensures = { min: Number(ensMatch[1]) | 0, max: Number(ensMatch[2]) | 0 };
+  const ensPreds = [];
+  for (const em of raw.matchAll(/@ensures\(([^\n]+)\)\s*$/gm)) {
+    const inner = em[1].trim();
+    const mm = inner.match(/^(-?(?:0[xXbBoO][0-9a-fA-F_]+|\d[\d_]*))\s*,\s*(-?(?:0[xXbBoO][0-9a-fA-F_]+|\d[\d_]*))$/);
+    if (mm) {
+      ensures = { min: parseExpr(mm[1]).val | 0, max: parseExpr(mm[2]).val | 0 };
+    } else {
+      // Support universal relational/implication postconditions `@ensures(P ==> Q)`
+      const normPred = inner.replace(/==>/g, "!="); // parsed securely via split below
+      const impParts = inner.split("==>");
+      const predAst = impParts.length === 2
+        ? { op: "bin", fn: "|", a: { op: "bin", fn: "==", a: parseExpr(impParts[0]), b: { op: "const", val: 0 } }, b: { op: "bin", fn: "!=", a: parseExpr(impParts[1]), b: { op: "const", val: 0 } } }
+        : parseExpr(inner);
+      ensPreds.push({ raw: inner, ast: predAst });
+    }
+  }
 
-  let fnName = "", params = [], body = [];
+  let fnName = "", params = [], body = [], declNumOutputs = 1;
   if (detected === "python") {
     const lines = stripLineComments(raw, true);
     const hdrIdx = lines.findIndex((l) => /^\s*def\s+/.test(l));
     if (hdrIdx < 0) throw new Error("HILLS_FRONTEND_ERR: missing Python def");
-    const hdr = lines[hdrIdx].trim().match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*[A-Za-z0-9_]+\s*)?:$/);
+    const hdr = lines[hdrIdx].trim().match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*[A-Za-z0-9_,\[\]\(\)\s]+\s*)?:$/);
     if (!hdr) throw new Error("HILLS_FRONTEND_ERR: invalid Python def header");
     fnName = hdr[1];
     params = hdr[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
@@ -529,46 +615,56 @@ export function parseSurfaceToCanonicalIr(source, dialect = "auto", symbolTable 
     const clean = stripLineComments(raw, false).filter((l) => !l.trim().startsWith("@")).join("\n").trim();
     let m = null;
     if (detected === "hills") {
-      m = clean.match(/kernel\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*->\s*i32\s*\{([\s\S]*)\}$/);
-      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
+      m = clean.match(/kernel\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*->\s*(i32|\(\s*i32(?:\s*,\s*i32)+\s*\))\s*\{([\s\S]*)\}$/);
+      if (m) {
+        params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
+        if (m[3].startsWith("(")) {
+          declNumOutputs = m[3].slice(1, -1).split(",").length;
+          if (declNumOutputs < 2 || declNumOutputs > 8) throw new Error(`HILLS_TUPLE_MAX8_ERR: ${declNumOutputs}`);
+        }
+        fnName = m[1];
+        body = parseBraceBody(m[4], params);
+      }
     } else if (detected === "typescript") {
       m = clean.match(/(?:export\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?::\s*[A-Za-z0-9_]+\s*)?\{([\s\S]*)\}$/);
-      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim());
+      if (m) { params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(":")[0].trim()); fnName = m[1]; body = parseBraceBody(m[3], params); }
     } else if (detected === "java") {
-      // Accepts either a standalone `public static int fn(int a, ...)` method or a `class Foo { public static int fn(...) { ... } }` wrapper
       const unwrapped = clean.replace(/^(?:public\s+)?(?:final\s+)?class\s+[A-Za-z_][A-Za-z0-9_]*\s*\{([\s\S]*)\}$/, "$1").trim();
       m = unwrapped.match(/(?:public\s+|private\s+|protected\s+)?(?:static\s+)?int\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*\{([\s\S]*)\}$/);
-      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(/\s+/).pop().trim());
+      if (m) { params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(/\s+/).pop().trim()); fnName = m[1]; body = parseBraceBody(m[3], params); }
     } else if (detected === "c99") {
       m = clean.match(/(?:int32_t|int)\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*\{([\s\S]*)\}$/);
-      if (m) params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(/\s+/).pop().trim());
+      if (m) { params = m[2].split(",").map((p) => p.trim()).filter(Boolean).map((p) => p.split(/\s+/).pop().trim()); fnName = m[1]; body = parseBraceBody(m[3], params); }
     }
     if (!m) throw new Error(`HILLS_FRONTEND_ERR: invalid ${detected} header`);
-    fnName = m[1];
-    body = parseBraceBody(m[3], params);
   }
 
-  // Backward-compatible `stmts` + `ret` projection for straight-line tools + full v3 `body`
   const lastStmt = body[body.length - 1];
-  if (!lastStmt || lastStmt.type !== "return") {
+  if (!lastStmt || (lastStmt.type !== "return" && lastStmt.type !== "return_tuple")) {
     throw new Error("HILLS_FRONTEND_ERR: kernel must end with a top-level return statement");
+  }
+  const actualOutputs = lastStmt.type === "return_tuple" ? lastStmt.exprs.length : 1;
+  if (detected === "hills" && actualOutputs !== declNumOutputs) {
+    throw new Error(`HILLS_TUPLE_ARITY_ERR: header declared ${declNumOutputs} output(s) but return has ${actualOutputs}`);
   }
   const ir = {
     hills_ir_version: HILLS_WAIST_VERSION,
     name: fnName,
     mem_words: DEFAULT_MEM_WORDS,
     params,
+    num_outputs: actualOutputs,
+    return_tuple: lastStmt.type === "return_tuple" ? lastStmt.exprs : null,
     ensures,
+    ensures_predicates: ensPreds,
     body,
-    // v2 compatibility fields when straight-line
     stmts: body.slice(0, -1).every((s) => s.type === "let") ? body.slice(0, -1) : [],
-    ret: lastStmt.expr,
+    ret: lastStmt.type === "return" ? lastStmt.expr : lastStmt.exprs[0],
   };
 
   const alphaIr = alphaNormalizeIr(ir);
   const semanticJson = JSON.stringify(alphaIr);
   const semanticSha256 = crypto.createHash("sha256").update(semanticJson).digest("hex");
-  const canonicalJson = JSON.stringify({ name: ir.name, params: ir.params, ensures: ir.ensures, body: ir.body });
+  const canonicalJson = JSON.stringify({ name: ir.name, params: ir.params, num_outputs: ir.num_outputs, ensures: ir.ensures, ensures_predicates: ir.ensures_predicates, body: ir.body });
   const sha256 = crypto.createHash("sha256").update(canonicalJson).digest("hex");
   return { dialect: detected, ir, alphaIr, canonicalJson, sha256, semanticSha256 };
 }
@@ -600,12 +696,14 @@ export function formatCanonicalHillsText(ir) {
         }
         out.push(`${pad}}`);
       } else if (s.type === "return") out.push(`${pad}return ${fmtE(s.expr)};`);
+      else if (s.type === "return_tuple") out.push(`${pad}return (${s.exprs.map(fmtE).join(", ")});`);
     }
     return out;
   };
   const lines = [];
   if (ir.ensures) lines.push(`@ensures(${ir.ensures.min}, ${ir.ensures.max})`);
-  lines.push(`kernel ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> i32 {`);
+  const retTy = (ir.num_outputs && ir.num_outputs > 1) ? `(${Array(ir.num_outputs).fill("i32").join(", ")})` : "i32";
+  lines.push(`kernel ${ir.name}(${ir.params.map((p) => `${p}: i32`).join(", ")}) -> ${retTy} {`);
   lines.push(...fmtBlock(ir.body, "  "));
   lines.push(`}`);
   return lines.join("\n") + "\n";
@@ -2364,4 +2462,123 @@ export function compileNarrowWaistAll8(source, dialect = "auto") {
   const b9 = compileNarrowWaistAll9(source, dialect);
   const { csharp, ...targets8 } = b9.targets;
   return { ...b9, targets: targets8 };
+}
+
+/**
+ * HILLS v6.2.0 Unified Multi-Output, Multi-Radix, All-Core / Multi-PE Hardware-Saturating Compiler!
+ * - Supports both single-output (`-> i32`) and multi-output (`-> (i32, i32, ...)`, m <= 8) kernels!
+ * - Emits single-pass shared-DAG Multi-Core OpenMP+SIMD C99, Dual/Multi-Core Freestanding MCU C99,
+ *   100% Safe Multi-Threaded Rust (`std::thread::scope`), True Stage-Cut / Sequential Radix-2 Verilog-2005 RTL,
+ *   and `P`-Core Spatial Parallel FPGA Array (`spatial_array_verilog`), plus all 20 projected per-lane targets!
+ */
+export function compileNarrowWaistV62(source, dialect = "auto", symbolTable = null, options = {}) {
+  const parsed = parseSurfaceToCanonicalIr(source, dialect, symbolTable);
+  const { ir } = parsed;
+  const numOut = ir.num_outputs || 1;
+  const numPEs = options.spatialPEs || 4;
+  const c99MulticoreSoa = emitC99MultiCoreSoaV62(ir);
+  const c99Pure32MulticoreMcu = "#define HILLS_PURE_32BIT_MCU 1\n" + c99MulticoreSoa;
+  const rustMultithread = emitRustMultiThreadV62(ir);
+  const cudaMaxThreads = emitCudaMaxThreadsGridStrideV62(ir);
+  const rtlV62 = emitVerilogTrueStageCutAndSpatialV62(ir, numPEs);
+  const rtlSpaceTmr = emitVerilogSpaceRadHardTmrV62(ir, rtlV62.pe_verilog);
+
+  if (numOut === 1) {
+    const b19 = compileNarrowWaistAll19(source, dialect, symbolTable, options);
+    return {
+      ...b19,
+      hills_v62_version: HILLS_V62_VERSION,
+      multicore_targets: {
+        c99_omp_simd_soa: c99MulticoreSoa,
+        c99_pure32_multicore_mcu: c99Pure32MulticoreMcu,
+        rust_multithread_safe: rustMultithread,
+        cuda_max_threads_grid_stride: cudaMaxThreads,
+        verilog_stagecut_pe: rtlV62.pe_verilog,
+        verilog_spatial_array: rtlV62.spatial_array_verilog,
+        verilog_space_tmr_scrub: rtlSpaceTmr,
+        rtl_architecture_mode: rtlV62.mode,
+        rtl_pipeline_stages: rtlV62.pipeline_stages,
+        rtl_spatial_pes: rtlV62.num_pes,
+      },
+    };
+  }
+
+  // Multi-output kernel: compute static budget on shared DAG (1 shared execution vs `numOut` separate kernels!)
+  const projectedLanes = Array.from({ length: numOut }, (_, j) => {
+    const subIr = projectSingleOutputIr(ir, j);
+    const subText = formatCanonicalHillsText(subIr);
+    return compileNarrowWaistAll19(subText, "hills", symbolTable, options);
+  });
+  // Shared-DAG WCET cost vs naive split multi-kernel cost
+  const sharedAsSingle = {
+    ...ir,
+    body: [
+      ...ir.body.slice(0, -1),
+      ...ir.return_tuple.map((ex, j) => ({ type: "let", name: `__tuple_out_${j}`, expr: ex })),
+      { type: "return", expr: { op: "var", name: "__tuple_out_0" } },
+    ],
+  };
+  const sharedBudget = analyzeStaticBudget(sharedAsSingle, options.budget || null);
+  const naiveSplitWcetOps = projectedLanes.reduce((acc, l) => acc + l.static_budget.wcet_ops, 0);
+
+  return {
+    ...parsed,
+    hills_v62_version: HILLS_V62_VERSION,
+    static_budget: {
+      ...sharedBudget,
+      num_outputs: numOut,
+      naive_split_kernels_wcet_ops: naiveSplitWcetOps,
+      shared_dag_ops_savings_ratio: Number((naiveSplitWcetOps / Math.max(1, sharedBudget.wcet_ops)).toFixed(2)),
+    },
+    projected_lanes: projectedLanes,
+    multicore_targets: {
+      c99_omp_simd_soa: c99MulticoreSoa,
+      c99_pure32_multicore_mcu: c99Pure32MulticoreMcu,
+      rust_multithread_safe: rustMultithread,
+      cuda_max_threads_grid_stride: cudaMaxThreads,
+      verilog_stagecut_pe: rtlV62.pe_verilog,
+      verilog_spatial_array: rtlV62.spatial_array_verilog,
+      verilog_space_tmr_scrub: rtlSpaceTmr,
+      rtl_architecture_mode: rtlV62.mode,
+      rtl_pipeline_stages: rtlV62.pipeline_stages,
+      rtl_spatial_pes: rtlV62.num_pes,
+    },
+  };
+}
+
+/**
+ * HILLS v6.3.0 Unified Avionics, Deep-Space, Max-Threads & Empirical Silicon-Calibrated Compiler!
+ * Extends `compileNarrowWaistV62` with:
+ *   - Strict `MISRA C:2023` / `NASA JPL Power-of-10` freestanding avionics C99 + static rule audit;
+ *   - Pure-32-bit dual-limb `Q32.32` cis-lunar/deep-space orbital fixed-point runtime header;
+ *   - Per-Stage Inter-Stage Self-Scrubbing Spaceflight TMR + SEFI Watchdog Verilog-2005 RTL (for II=1 DAGs);
+ *   - Empirical Silicon Cost-Model & Auto-Dispatcher calibrated from ARM M0+, RV32IMC, ECP5, AVX2, L4 & A100 logs;
+ *   - Optional automated Z3 `RTCA DO-178C (DAL-A)` Unique-Cause Observable `MC/DC` vector synthesis (`options.withMcdc`).
+ */
+export function compileNarrowWaistV63(source, dialect = "auto", symbolTable = null, options = {}) {
+  const base = compileNarrowWaistV62(source, dialect, symbolTable, options);
+  const { ir } = base;
+  const misraC = emitMisraC2023AvionicsC99(ir);
+  const misraAudit = auditMisraC2023StaticRules(misraC);
+  if (!misraAudit.compliant) {
+    throw new Error(`HILLS_V63_MISRA_FAIL (${ir.name}): ${JSON.stringify(misraAudit.violations)}`);
+  }
+  const siliconProfile = analyzeEmpiricalSiliconProfileV63(ir, options.batchSize || 1, options.env || {});
+  const perStageTmrVerilog = siliconProfile.rtl_lowering_class === "TRUE_STAGECUT_II1_PIPELINE"
+    ? emitVerilogSpacePerStageScrubTmrV63(ir)
+    : null;
+  const do178cMcdc = options.withMcdc ? synthesizeDo178cMcdcViaZ3(ir) : null;
+
+  return {
+    ...base,
+    hills_v63_version: HILLS_V63_VERSION,
+    avionics_space_targets: {
+      c99_misra2023_avionics: misraC,
+      c99_q32_32_orbital_header: HILLS_Q32_32_MISRA_C99_HEADER,
+      misra_c2023_audit: misraAudit,
+      verilog_space_perstage_tmr_scrub: perStageTmrVerilog,
+      do178c_mcdc_traceability: do178cMcdc,
+    },
+    empirical_silicon_profile: siliconProfile,
+  };
 }

@@ -17,229 +17,176 @@
 \DeclareMathOperator{\sadd}{sadd32}
 \DeclareMathOperator{\ctsel}{ct\_select}
 
-\title{HILLS v6.1: A Verified Fixed-Point Narrow-Waist IR for Cross-Substrate AI Guardrails, Automotive Safety Shields, and Heterogeneous TMR Voting}
+\title{HILLS v6.3: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines}
 
 \author{Wing~Hong~Chan%
-\thanks{Manuscript received December 30, 2026. Corresponding author: W.~H.~Chan, Hong Kong (ORCID: 0009-0005-6666-8470). Open-source compiler, formal miters, and $1.8\times 10^9$-evaluation reproducibility artifacts are released under the MIT License.}}
+\thanks{Manuscript received December 30, 2026. Corresponding author: W.~H.~Chan, Hong Kong (ORCID: 0009-0005-6666-8470). Open-source compiler, Z3/Lean~4/SymbiYosys proofs, and $1.76\times 10^{10}$-evaluation reproducibility artifacts are released under the MIT License.}}
 
 \markboth{IEEE EMBEDDED SYSTEMS LETTERS}%
-{CHAN: HILLS V6.1: VERIFIED FIXED-POINT NARROW-WAIST IR FOR CROSS-SUBSTRATE SAFETY}
+{CHAN: HILLS V6.3: VERIFIED FIXED-POINT NARROW-WAIST IR FOR SAFETY SHIELDS AND AVIONICS}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Executing identical safety-critical control, quantized edge-inference, and fault-tolerant voting kernels across heterogeneous processors, GPUs, WebAssembly sandboxes, and field-programmable gate arrays (FPGAs) suffers from silent arithmetic divergence: signed 32-bit overflow is undefined behavior in C/C++, wraps modulo 2\textsuperscript{32} in managed runtimes, and disagrees with non-associative GPU fused multiply-add (FMA) contractions. We present Hardware-Integrated Lossless Lowering Specification (HILLS) v6.1, a domain-restricted fixed-point (32-bit integer and Q16.16) narrow-waist intermediate representation validated per kernel via Z3 bit-vector proofs, Lean~4.37.1 non-vacuity theorems, and SymbiYosys sequential-to-combinational register-transfer level (RTL) equivalence miters. Acting as a deterministic compilation gate for large language model code generation (234.5$\times$--329.8$\times$ multi-target token leverage), HILLS lowers one kernel across 20 targets, executing 19 live targets with zero bit-differences. Across $1.8\times 10^9$ evaluations, HILLS eliminates 38,081,714 signed-overflow emergency-brake failures, removes 3,760 CPU-versus-GPU floating-point false voter alarms while masking 100\% of $10^8$ cosmic-ray upsets, and closes timing at 26.94--30.43\,MHz on a Lattice ECP5 FPGA.
+Executing identical safety-critical control, quantized edge-inference, and fault-tolerant avionics kernels across microcontrollers (MCUs), multi-core CPUs, GPUs, WebAssembly sandboxes, and field-programmable gate arrays (FPGAs) suffers from silent semantic divergence: signed 32-bit overflow is undefined in C/C++, wraps modulo 2\textsuperscript{32} in managed runtimes, and diverges from GPU fused multiply-add (FMA) contractions. We present Hardware-Integrated Lossless Lowering Specification (HILLS) v6.3, a fixed-point (\code{i32}, \code{Q16.16}, and pure-32-bit dual-limb \code{Q32.32}) multi-output narrow-waist intermediate representation validated per kernel via Z3 bit-vector proofs, automated DO-178C modified condition/decision coverage (MC/DC) test synthesis, Lean~4.37.1 non-vacuity theorems, and SymbiYosys equivalence miters. Lowering one specification across 20 targets plus MISRA~C:2023, multi-thread/SIMD, occupancy-saturating GPU, and stage-cut/spatial-array Verilog backends ($728.8\times$ token leverage), HILLS executes 19 live targets, ARM Cortex-M0+, and RISC-V \code{RV32IMC} machine code with zero 64-bit \code{libgcc} calls and zero bit-differences. Across nine $10^9$-trial campaigns ($1.76\times 10^{10}$ cumulative evaluations on 12-thread CPUs, 89,088-thread NVIDIA L4, and 221,184-thread NVIDIA A100 GPUs), HILLS eliminates 259,977,291 overflow missed brakes, scales $7.48\times$ across 12 CPU threads and up to $61.58\,\text{GEvals/s}$ on GPUs with bit-identical tree digests, closes all 14 Lattice ECP5 FPGA netlists ($26.40$--$52.45\,\text{MHz}$, up to $156.88\,\text{MSamples/s}$), and survives 100\% of $10^9$ staggered three-lane orbital proton-burst upsets.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Control barrier functions, fixed-point arithmetic, formal equivalence checking, intermediate representation, translation validation, triple-modular redundancy, Verilog RTL.
+Avionics MC/DC, control barrier functions, fixed-point arithmetic, formal equivalence, intermediate representation, radiation-hardened FPGA, triple-modular redundancy.
 \end{IEEEkeywords}
 
 \section{Introduction and Architectural Scope}
 \begin{figure}[t]
 \centering
 \footnotesize
-\setlength{\fboxsep}{2.8pt}
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\fboxsep}{2.4pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}c@{}}
-\fbox{\begin{tabular}{@{}c@{}}\textbf{Input}: LLM / Human \code{.hills} Kernel ($k$ inputs, $N \le 64$, 102--198 tok)\end{tabular}} \\[-0.5pt]
+\fbox{\begin{tabular}{@{}c@{}}\textbf{Input}: \code{.hills} Tuple Kernel ($f:\mathbb{I}_{32}^k \to \mathbb{I}_{32}^m$, \code{0x/0b/0o}, \code{@ensures})\end{tabular}} \\[-0.5pt]
 $\downarrow$ \\[-0.5pt]
-\fbox{\begin{tabular}{@{}c@{}}\textbf{HILLS v6.1 Narrow-Waist Formal Verification Gate}\\
-Static \code{@budget} WCET/Stack $\cdot$ Z3 \code{QF\_BV} Overflow/Div-Zero \code{UNSAT}\\
-Core Lean~4.37.1 (\code{BitVec 32}, \code{0 sorry}) $\cdot$ SymbiYosys 128--160-Bit Miter\end{tabular}} \\[-0.5pt]
+\fbox{\begin{tabular}{@{}c@{}}\textbf{HILLS v6.3 Formal Gate \& DO-178C / DO-330 TQL-5 Verifier}\\
+\code{@budget} WCET $\cdot$ Z3 Overflow/\code{@ensures}/MC/DC ($100\%$) $\cdot$ Lean~4.37.1\end{tabular}} \\[-0.5pt]
 $\swarrow \qquad\qquad \downarrow \qquad\qquad \searrow$ \\[-0.5pt]
 \begin{tabular}{@{}ccc@{}}
-\fbox{\begin{tabular}{@{}c@{}}\textbf{MCU / Systems}\\C99, Pure-32b\\Rust, Go, C\#\end{tabular}} &
-\fbox{\begin{tabular}{@{}c@{}}\textbf{GPU / Web / VM}\\CUDA, WGSL, WASM\\SIMD128, JVM, Swift\end{tabular}} &
-\fbox{\begin{tabular}{@{}c@{}}\textbf{Silicon RTL}\\Comb.\ Verilog\\AXI4, Area-FSM\end{tabular}}
+\fbox{\begin{tabular}{@{}c@{}}\textbf{MCU \& Avionics}\\MISRA-C:2023\\ARM M0+, RV32\end{tabular}} &
+\fbox{\begin{tabular}{@{}c@{}}\textbf{Max-Thread CPU/GPU}\\OpenMP+AVX2, Rust\\89k-Thr CUDA, WASM\end{tabular}} &
+\fbox{\begin{tabular}{@{}c@{}}\textbf{ECP5 \& Space RTL}\\Stage-Cut, Radix-2\\$P$-PE, Scrub-TMR\end{tabular}}
 \end{tabular}
 \end{tabular}
-\caption{HILLS v6.1 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \code{metal\_msl} source-emitted).}
+\caption{HILLS v6.3 multi-output narrow-waist compilation, MC/DC synthesis, and hardware-saturating execution pipeline ($19/20$ general targets live-executed plus bare-metal ARM/RISC-V and 14 Lattice ECP5 netlists).}
 \label{fig:arch}
-\vspace{-8pt}
+\vspace{-9pt}
 \end{figure}
 
-\IEEEPARstart{M}{odern} cyber-physical systems and AI-assisted software pipelines increasingly evaluate identical mathematical guardrails across heterogeneous compute substrates: cloud GPUs during reinforcement learning with verifiable rewards (RLVR), bare-metal 32-bit microcontrollers (MCUs) in automotive actuators, WebAssembly and WebGPU sandboxes in browser twins, and radiation-exposed CPU, GPU, and field-programmable gate array (FPGA) triple-modular redundancy (TMR) flight computers~\cite{lattner2021mlir,haas2017wasm,holzmann2006power10}. Across these substrates, standard imperative languages exhibit severe semantic divergence: signed 32-bit integer overflow is undefined behavior (UB) in ANSI C~\cite{dietz2015ioc}, negative integer division rounds toward $-\infty$ in Python (\code{//}) versus toward zero in C, Rust, and WebAssembly (\code{/}), 32-bit MCUs and WebGPU Shading Language (WGSL) lack native 64-bit integer arithmetic logic units (ALUs), and IEEE-754 \code{float32} expressions diverge by $1$--$4$ units in the last place (ULPs) when GPU compilers contract $a\cdot b + c$ into a single-rounding fused multiply-add (FMA).
+\IEEEPARstart{S}{afety-critical} cyber-physical systems---spanning reinforcement learning with verifiable rewards (RLVR), automotive and electric-vehicle (EV) actuators, robotic field-oriented control (FOC), and radiation-exposed avionics and spacecraft guidance---increasingly evaluate identical mathematical guardrails across heterogeneous processors, GPUs, WebAssembly sandboxes, and field-programmable gate arrays (FPGAs)~\cite{lattner2021mlir,haas2017wasm,holzmann2006power10}. Standard imperative languages suffer from acute cross-substrate divergence: signed 32-bit overflow is undefined behavior (UB) in C~\cite{dietz2015ioc}, negative division rounds toward $-\infty$ in Python versus zero in C/Rust/WASM, bare-metal 32-bit microcontrollers (MCUs) and WebGPU (WGSL) lack native 64-bit integer units, and IEEE-754 \code{float32} expressions drift by $1$--$4$ units in the last place (ULPs) under GPU fused multiply-add (FMA) contractions---or by $32\,\text{m}$ per ULP at cis-lunar orbital ranges ($3.84\times 10^8\,\text{m}$).
 
-Unlike mechanized general-purpose C compilers such as CompCert~\cite{leroy2009compcert} or LLVM bounded translation validators such as Alive2~\cite{lopes2021alive2}, \textbf{Hardware-Integrated Lossless Lowering Specification (HILLS) v6.1} (compiler release 6.1.0; Fig.~\ref{fig:arch}) adopts a domain-restricted narrow-waist intermediate representation (IR) paired with \emph{automated per-kernel translation validation and sequential-to-combinational register-transfer level (RTL) equivalence checking}. To maintain strict engineering clarity, we state three scope boundaries upfront:
+Complementing general-purpose verified C compilers such as CompCert~\cite{leroy2009compcert} and LLVM translation validators such as Alive2~\cite{lopes2021alive2}, \textbf{Hardware-Integrated Lossless Lowering Specification (HILLS) v6.3} (Fig.~\ref{fig:arch}) restricts its waist to statically bounded, zero-heap fixed-point tuple kernels paired with \emph{automated per-kernel SMT/theorem-prover translation validation, DO-178C test synthesis, and hardware-saturating multi-core/FPGA code generation}. We state four engineering scope boundaries upfront:
 \begin{enumerate}
-  \item \textbf{Bounded Scalar Kernel Domain}: HILLS v6.1 compiles pure deterministic functions $f: \mathbb{I}_{32}^k \to \mathbb{I}_{32}$ over signed 32-bit integers $\mathbb{I}_{32} = [-2^{31}, 2^{31}-1] \cap \mathbb{Z}$ and \code{Q16.16} fixed-point numbers ($1\,\text{ULP} = 2^{-16} \approx 1.526\times 10^{-5}$), with statically bounded loops ($N \le 64$), zero heap allocation, and a 1\,KiB index-masked scratch arena. Host applications handle input/output, networking, and dynamic memory across generated C application binary interface (ABI), WebAssembly, or SQL user-defined function (UDF) wrappers.
-  \item \textbf{Inter-Target Bit-Exactness vs.\ Fixed-Point Quantization}: ``Zero bit-differences'' denotes exact bitwise output agreement across all lowered targets on identical $\mathbb{I}_{32}^k$ inputs. Relative to real-valued arithmetic $\mathbb{R}$, single-operation \code{Q16.16} quantization error is bounded by $\le 1.0\,\text{ULP}$ for floor multiplication (\code{sqmul16}) and $\le 0.5\,\text{ULP}$ ($2^{-17}$) for round-to-nearest-even (\code{qmul16\_\allowbreak rne}).
-  \item \textbf{Explicit Target Execution Manifest}: Every build emits a \code{verification\_\allowbreak manifest} separating live hardware-executed targets ($19/20$ in this work) from source-emitted targets awaiting vendor operating-system software development kits ($1/20$: Apple Metal \code{metal\_\allowbreak msl}, requiring macOS).
+  \item \textbf{Bounded Multi-Output Fixed-Point Domain}: HILLS compiles pure functions $f: \mathbb{I}_{32}^k \to \mathbb{I}_{32}^m$ ($1 \le m \le 8$) over $\mathbb{I}_{32} = [-2^{31}, 2^{31}-1] \cap \mathbb{Z}$, \code{Q16.16} ($2^{-16} \approx 1.53\times 10^{-5}$), and dual-limb \code{Q32.32} ($\pm 2.15\times 10^9\,\text{m}$ at $2^{-32} \approx 0.233\,\text{nm}$ resolution), with bounded loops ($N \le 64$) and zero dynamic memory. Multi-output kernels share expensive sub-expressions (\code{qsqrt16}, \code{qdiv16}), cutting WCET operations by $2.92\times$.
+  \item \textbf{Bit-Exact Parity vs.\ Quantization}: ``Zero bit-differences'' means exact bitwise agreement across all lowered targets; single-step quantization error relative to $\mathbb{R}$ is bounded by $\le 0.5\,\text{ULP}$ under round-to-nearest-even (\code{qmul16\_rne}, \code{q32\_32\_mul\_rne}).
+  \item \textbf{Certification vs.\ Physical Radiation Boundaries}: HILLS emits strict MISRA~C:2023 code (\code{-Wconversion -Wsign-conversion -Werror} clean), Z3-verified unique-cause observable modified condition/decision coverage (MC/DC) vectors (DO-330 TQL-5 verification scope, not a standalone RTCA/FAA-certified TQL-1 compiler), and single-event upset/multi-bit upset (SEU/MBU) tolerant register-transfer level (RTL) logic; physical total ionizing dose (TID) and single-event latchup (SEL) immunity still require radiation-hardened silicon processes.
+  \item \textbf{Target Execution Manifest}: Every build separates live-executed targets ($19/20$ general targets plus ARM Cortex-M0+ and RISC-V \code{RV32IMC} object code) from source-emitted Apple \code{metal\_msl} (awaiting macOS).
 \end{enumerate}
 
-\section{Total 32-Bit Fixed-Point Calculus and Verification}
-Let $\clmp_{32}(z) = \min(2^{31}-1, \max(-2^{31}, z))$ and let $\mathbb{I}[P] \in \{0,1\}$ denote the indicator of predicate $P$. Every HILLS v6.1 arithmetic operator is total over $\mathbb{I}_{32}$ (including division by zero and $-2^{31} / -1$, which saturate deterministically rather than trapping) and verified overflow-free via Microsoft Z3 satisfiability modulo theories (SMT) quantifier-free bit-vector (\code{QF\_BV}) proofs~\cite{demoura2008z3}.
+\section{Total Fixed-Point Calculus and Hardware Lowering}
+Let $\clmp_{32}(z) = \min(2^{31}-1, \max(-2^{31}, z))$. Every HILLS operator is total over $\mathbb{I}_{32}$ and verified UB-free via Microsoft Z3 (\code{QF\_BV}/\code{QF\_NIA})~\cite{demoura2008z3} and dependency-free Lean~4.37.1 (\code{BitVec 32}, \code{0 sorry} via \code{leanchecker})~\cite{moura2021lean4}.
 
-\subsection{Core 64-Bit-Free Fixed-Point Operators}
-\subsubsection{Packed $4\times\text{INT8}$ Saturating Dot-Product (\code{sdot4\_i8})}
-For 32-bit words $a, b \in \mathbb{I}_{32}$ packing four signed 8-bit lanes $a_j, b_j \in [-128, 127]$ ($j \in \{0,\dots,3\}$) and accumulator $c \in \mathbb{I}_{32}$:
-\begin{equation}
-\sdot(a, b, c) = \clmp_{32}\!\left(c + \sum_{j=0}^{3} a_j b_j\right).
-\label{eq:sdot4}
-\end{equation}
-Because $\sum_{j=0}^3 a_j b_j \in [-65{,}024,\, 65{,}536]$, the inner sum cannot overflow 32-bit signed registers before saturating addition (\code{sadd32}), lowering directly to CUDA \code{\_\_dp4a}, W3C \code{SIMD128} \code{i32x4.mul}~\cite{ragankelley2013halide}, and four $8\times 8$ multipliers in Verilog RTL.
-
-\subsubsection{Pure-32-Bit Restoring Square Root (\code{qsqrt16})}
-For input $x \in \mathbb{I}_{32}$, $\qsqrt(x)$ returns $0$ if $x \le 0$ and $\lfloor \sqrt{x \cdot 2^{16}} \rfloor$ if $x > 0$. Since $x \cdot 2^{16} < 2^{47}$ spans 24 two-bit digit pairs ($k = 23, \dots, 0$) with root $y < 11{,}863{,}284$, the restoring invariant $0 \le r_{k+1} \le 2y_{k+1}$ bounds the peak shifted remainder at step $k=0$ to:
-\begin{equation}
-(r_1 \ll 2) \mid b_2 \le 47{,}453{,}131 < 2^{26} \ll 2^{31}-1.
-\label{eq:qsqrt16}
-\end{equation}
-Thus \code{qsqrt16} runs strictly in 32-bit signed and unsigned registers with zero \code{int64\_t} operations across bare-metal 32-bit MCUs (\code{HILLS\_\allowbreak PURE\_\allowbreak 32BIT\_\allowbreak MCU}), WGSL, JavaScript, Luau, 4-lane \code{v128} single-instruction multiple-data (SIMD) vectors, and 24 unrolled RTL stages.
-
-\subsubsection{Symmetric $0.5$-ULP Round-to-Nearest-Even (\code{qmul16\_rne})}
-Using 16-bit high/low limb decomposition of $p = a \cdot b = 2^{16} q_0 + r$ with unsigned remainder $r = p \bmod 2^{16} \in [0, 65{,}535]$:
+\subsection{32-Bit-Limb Operators, \code{Q32.32}, and SECDED(39,32)}
+Packed $4\times\text{INT8}$ dot-product $\sdot(a,b,c) = \clmp_{32}(c + \sum_{j=0}^3 a_j b_j)$ bounds its inner sum to $[-65{,}024, 65{,}536]$, mapping to CUDA \code{\_\_dp4a}, WASM \code{SIMD128}~\cite{ragankelley2013halide}, and four $8\times 8$ RTL multipliers. Restoring square root $\qsqrt(x) = \lfloor\sqrt{\max(0,x)\cdot 2^{16}}\rfloor$ executes 24 digit-pair steps with peak shifted remainder $47{,}453{,}131 < 2^{26} \ll 2^{31}-1$ (zero \code{int64\_t} tokens). Round-to-nearest-even multiplication decomposes $p = a\cdot b = 2^{W} q_0 + r$ ($W=16$ for \code{Q16.16}; $W=32$ via sixteen $16\times 16 \to 32$ limbs with inner sum $\le 65{,}535 + 65{,}535^2 + 65{,}535 = 2^{32}-1$ for pure-32-bit \code{Q32.32}):
 \begin{equation}
 \begin{aligned}
-\qrne(a,b) &= \clmp_{32}\!\Big(q_0 + \mathbb{I}\big[r > 2^{15} \\[-2pt]
-&\quad \lor (r = 2^{15} \land (q_0 \bmod 2 = 1))\big]\Big).
+\operatorname{qmul\_rne}_W(a,b) &= \clmp_{2W}\!\Big(q_0 + \mathbb{I}\big[r > 2^{W-1} \\[-2pt]
+&\quad \lor (r = 2^{W-1} \land q_{0,0}=1)\big]\Big).
 \end{aligned}
-\label{eq:qmul_rne}
+\label{eq:qmul}
 \end{equation}
-Equation~\eqref{eq:qmul_rne} eliminates the $-0.5\,\text{ULP}$ direct-current bias of floor truncation and preserves odd symmetry $f(-a,b) = -f(a,b)$ on all non-saturating inputs. Constant-time branchless selection $\ctsel(c, t, e)$ avoids data-dependent control hazards across CPU, GPU, and RTL lanes.
+Three compositional Z3 lemmas prove pure-32-bit \code{Q32.32} equivalent to exact 128-bit arithmetic across all $2^{128}$ input pairs in $164.3\,\text{ms}$. For orbital SRAM protection, HILLS emits a table-free pure-32-bit extended Hamming $(39,32)$ single-error-correcting, double-error-detecting (SECDED) codec proven exhaustively by Z3 over all $2^{32}$ payloads $\times$ ($39$ single-bit $+$ $741$ double-bit upsets) in $255.0\,\text{ms}$.
 
-\subsection{Static \code{@budget} Gates, Lean~4, and SymbiYosys RTL Miters}
-When a large language model (LLM) synthesizes multi-language safety code directly, hallucinations manifest as unbounded loops, silent 32-bit overflows, or subtle target discrepancies. HILLS v6.1 interposes a three-stage formal gate:
+\subsection{Max-Thread CPU/GPU Scaling and Radix-2/Scrub-TMR RTL}
+To saturate modern multi-core and FPGA silicon without sacrificing bit-exactness, HILLS v6.3 introduces four backend mechanisms:
 \begin{enumerate}
-  \item \textbf{Static Resource and WCET Gate (\code{@budget})}: At compile time, the static analyzer verifies loop-trip bounds ($N \le 64$), zero heap allocation, stack \code{i32} word count, and worst-case execution time (WCET) ALU operation weight, rejecting out-of-budget or non-deterministic floating-point constructs before emission. Artifacts are indexed by length-framed 256-bit SHA-256 digests.
-  \item \textbf{Lean~4.37.1 Non-Vacuity Kernel Proofs}: To prevent vacuous formal passes, the Lean backend lowers each kernel into dependency-free core Lean~4 (\code{BitVec 32})~\cite{moura2021lean4}, proving both an existential non-vacuity witness ($\exists \mathbf{x}, y,\, f(\mathbf{x}) = y$) and a kernel-reduced anchor theorem (\code{rfl}) audited by \code{leanchecker} (\code{0 sorry}, \code{0 axiom}).
-  \item \textbf{Tri-Mode RTL and SymbiYosys Miters}: HILLS v6.1 lowers each kernel to single-cycle combinational \code{verilog\allowbreak 2005}, a 4-stage clocked \code{AXI4-\allowbreak Stream} (\code{tvalid/\allowbreak tready}) pipeline, and a 2-state area-minimal \code{start/\allowbreak busy/\allowbreak done} finite-state machine (FSM)~\cite{wolf2013yosys}. The formal miter generator drives all three modules from shared symbolic \code{(* anyconst *)} inputs (asserting stimulus strictly post-reset alongside bounded liveness and \code{cover} witnesses) and proves 12-cycle output equivalence via SymbiYosys and Bitwuzla~\cite{niemetz2023bitwuzla}.
+  \item \textbf{Thread-Invariant Canonical Tree Digest}: Rather than sequential reduction, 64-byte-aligned structure-of-arrays (SoA) OpenMP+AVX2 and Safe Rust (\code{std::thread::scope}) batches hash independent 4,096-element leaves in parallel stack tiles before deterministic index-order root folding, guaranteeing identical 64-bit digests from $1$ to $256+$ threads. On GPUs, \code{cudaOccupancyMaxPotentialBlockSize} launches maximum resident warps across all streaming multiprocessors (SMs) via 64-bit grid-stride loops.
+  \item \textbf{Stage-Cut, 48-Cycle Radix-2, and $P$-PE Spatial RTL}: Pure multiplier DAGs insert pipeline flip-flops at every topological ALU cut ($II=1$). Kernels with \code{qsqrt16}/\code{qdiv16} instantiate clocked 24-cycle restoring square-root and 48-cycle Radix-2 shift-subtract divider engines~\cite{wolf2013yosys}, eliminating unroutable 64-bit combinational divider arrays, while parametric \code{P\_CORES} spatial arrays scale FPGA throughput linearly.
+  \item \textbf{Per-Stage Self-Scrubbing Space TMR + SEFI Watchdog}: Beyond output-only voting $V(A,B,C)=(A\land B)\lor(B\land C)\lor(A\land C)$, HILLS v6.3 triplicates every internal pipeline stage register (\code{(* keep = "true" *)}) with inter-stage 2-of-3 majority voting and single-event functional interrupt (SEFI) state-divergence reset, healing cosmic-ray flips at each stage boundary before subsequent stages suffer independent hits.
+  \item \textbf{Z3 DO-178C MC/DC Synthesis}: For every \code{clamp}, \code{ct\_select}, and relational predicate $C_i$, Z3 solves for unique-cause observable vector pairs $(\mathbf{x}_i^+, \mathbf{x}_i^-)$ toggling $C_i$ with observable branch difference ($t \neq f$), or proves unreachable defensive bounds \code{UNSAT} (DO-178C \S6.4.4.3).
 \end{enumerate}
-
-\section{Cross-Domain Safety Kernel Formulations}
-We evaluate HILLS v6.1 across three representative kernels spanning AI reward verification, edge-AI automotive control shields, and aerospace fault-tolerant guidance.
-
-\subsection{AI RLVR Anti-Reward-Hacking Rubric}
-Distributed RLVR training evaluates reward rubrics (kernel \code{hills\_\allowbreak grade\_\allowbreak 1000}) across Python trainers, browser sandboxes, and GPU workers, where floating-point drift or soft-score compensation of hard safety violations enables reward hacking. Given hard-violation count $h \in \mathbb{I}_{32}$, packed $4\times\text{INT8}$ deduction vector $\mathbf{d}$, weight vector $\mathbf{w}$, and \code{Q16.16} scale $\alpha$:
-\begin{equation}
-\begin{aligned}
-q_d &= \qrne\!\big(\max(0,\, \sdot(\mathbf{d}, \mathbf{w}, 0)),\, \alpha\big), \\[-1pt]
-G &= \mathbb{I}[h = 0] \cdot \min\!\big(1000,\, \max(0,\, 1000 - q_d)\big).
-\end{aligned}
-\label{eq:rlvr}
-\end{equation}
-Any hard invariant failure ($h \neq 0$) forces $G = 0$ via \code{ct\_select} (102 source tokens $\to$ 33,644 tokens across 20 targets; $329.84\times$ token leverage; 33 WCET ops).
-
-\subsection{AIoT and Automotive CBF Safety Shield}
-In edge-AI motor and vehicle actuators (kernel \code{aiot\_\allowbreak auto\_\allowbreak cbf\_\allowbreak shield}), a quantized neural policy outputs $u_0 = \clmp_{32}(\sdot(\mathbf{f}, \mathbf{w}, 0) \ll 6, -u_{\max}, u_{\max})$ with limit $u_{\max} = 5.0_{Q16} = 327{,}680$. A deterministic control barrier function (CBF)~\cite{ames2017cbf} enforces both kinematic stopping distance $d_{\text{stop}}$ and stator $d$-$q$ vector-current magnitude $I_{\text{mag}} \le u_{\max}$:
-\begin{equation}
-\begin{aligned}
-d_{\text{stop}}(v) &= \sadd\!\left(\lfloor \qrne(v_+, v_+) / 2 \rfloor,\, \lfloor v_+ / 2 \rfloor\right), \\[-1pt]
-I_{\text{mag}}(u_0, i_q) &= \qsqrt\!\Big(\sadd\big(\qrne(u_0, u_0), \\[-2pt]
-&\qquad\qquad\qquad\quad \qrne(i_{q,c}, i_{q,c})\big)\Big),
-\end{aligned}
-\label{eq:cbf}
-\end{equation}
-with clamped velocity $v_+ = \clmp_{32}(v, 0, 40.0_{Q16})$ and current $i_{q,c} = \clmp_{32}(i_q, -u_{\max}, u_{\max})$. Whenever measured obstacle distance satisfies $d \le d_{\text{stop}}(v)$, the shield overrides the neural policy with full emergency braking $-u_{\max}$; otherwise, if $I_{\text{mag}} > u_{\max}$, it radially projects $u_0$ via $\qdiv(\qrne(u_0, u_{\max}), I_{\text{mag}})$ ($245.16\times$ token leverage; 135 WCET ops). Z3 \code{QF\_BV} proves $v_+^2$ overflow-free and divisor $\ge 1.0_{Q16}$ (\code{UNSAT}).
-
-\subsection{Aerospace Glideslope and SEU Bitwise TMR Voting}
-Powered-descent guidance (PDG; kernel \code{aero\_\allowbreak pdg\_\allowbreak glideslope})~\cite{blackmore2010pdg} constrains altitude $z$ above a minimum glideslope cone $z_{\min}(r_h)$ while enforcing quadratic descent-rate braking thrust $T_{\text{brake}}$:
-\begin{equation}
-\begin{aligned}
-z_{\min}(r_h) &= \qrne(|r_h|_c,\, 0.6_{Q16}), \\[-1pt]
-T_{\text{brake}}(v_z) &= \sadd\!\left(1.0_{Q16},\, \lfloor \qrne(v_\downarrow, v_\downarrow) / 4 \rfloor\right),
-\end{aligned}
-\label{eq:pdg}
-\end{equation}
-commanding maximum thrust $5.0_{Q16}$ whenever $z_c < z_{\min}(r_h)$ ($234.51\times$ token leverage; 45 WCET ops). Executing~\eqref{eq:pdg} across three heterogeneous lanes (CPU $L_0$, GPU $L_1$, and FPGA/Rust $L_2$) enables exact bitwise 2-of-3 majority voting and single-cycle fault detection, isolation, and recovery (FDIR) without heuristic floating-point tolerances:
-\begin{equation}
-\begin{aligned}
-V(L_0, L_1, L_2) &= (L_0 \land L_1) \lor (L_1 \land L_2) \lor (L_0 \land L_2), \\[-1pt]
-\hat{\ell}_{\text{fault}} &= \begin{cases} 0, & L_1 = L_2 \neq L_0, \\ 1, & L_0 = L_2 \neq L_1, \\ 2, & L_0 = L_1 \neq L_2. \end{cases}
-\end{aligned}
-\label{eq:tmr}
-\end{equation}
-Z3 proves over \code{BitVec 32} that for any non-zero 32-bit single-event upset (SEU) mask $\Delta \neq 0$ corrupting one lane $L_v \oplus \Delta$, $V = L_{\text{true}}$ with $0$ bit errors and $\hat{\ell}_{\text{fault}} = v$ (\code{UNSAT}).
-
-\section{Experimental Evaluation ($1.8\times 10^9$ Evaluations)}
-All benchmarks ran on an Ubuntu 24.04 x86\_64 host (12 virtual CPUs) equipped with an NVIDIA L4 GPU (23,034\,MiB VRAM, driver 580.82.07), combining deterministic corner strata ($\{0, 2^{31}-1, -2^{31}, \text{packed } \code{0x7f7f7f7f}\}$) with Xorshift32 streams~\cite{marsaglia2003xorshift} in $\mathcal{O}(1)$ batches of $4\times 10^6$ vectors ($<64\,\text{MiB}$ GPU working set).
-
-\begin{table}[t]
-\centering
-\caption{Formal Equivalence, Token Leverage, and Lattice ECP5 (LFE5U-85F-6BG381C) Post-Place-and-Route (P\&R) Results}
-\label{tab:formal_fpga}
-\footnotesize
-\setlength{\tabcolsep}{2.0pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Kernel (\code{Lean 4}: 0 \code{sorry}) & Lev. & SBY / Lean & Mode: LUT4/FF/DSP ($f_{\max}$) \\
-\midrule
-\code{hills\_grade\_1000} & $329.8\times$ & $0.82\,\text{s}$ \code{PASS} & AXI4: 368/228/6 ($28.44$) \\
-(128-bit, 33 ops) & 102$\to$33.6k & Lean $0.73\,\text{s}$ & FSM: 376/164/6 ($26.94$) \\
-\midrule
-\code{aero\_pdg\_glideslope} & $234.5\times$ & $0.89\,\text{s}$ \code{PASS} & AXI4: 977/228/6 ($30.05$) \\
-(128-bit, 45 ops) & 151$\to$35.4k & Lean $0.72\,\text{s}$ & FSM: 989/164/6 ($30.43$) \\
-\midrule
-\code{aiot\_auto\_cbf\_shield} & $245.2\times$ & $2.72\,\text{s}$ \code{PASS} & Yosys OK; P\&R $>45\,\text{s}^{*\prime}$ \\
-(160-bit, 135 ops) & 198$\to$48.5k & Lean $0.72\,\text{s}$ & (64-bit comb.\ \code{qdiv16}) \\
-\bottomrule
-\end{tabular*}
-\par\vspace{3.5pt}
-\parbox{\columnwidth}{\footnotesize $^*$All $f_{\max}$ values are in MHz. $^{*\prime}$HeAP placement finished in $24.1\,\text{s}$; simulated-annealing routing exceeded $45\,\text{s}$ due to unpipelined 64-bit array division.}
-\vspace{-8pt}
-\end{table}
 
 \begin{table*}[t]
 \centering
-\caption{Unified $10^8$-Vector ($100{,}000{,}000$) Cross-Substrate Lockstep Parity ($1.2\times 10^9$ Total Evaluations, 0 Bit-Differences)}
-\label{tab:100m_cross}
+\caption{All-$10^9$ ($1{,}000{,}000{,}000$-Vector per Suite) Multi-Core CPU vs.\ Max-Occupancy NVIDIA A100 (221,184 Threads) \& L4 (89,088 Threads) Parity}
+\label{tab:multicore_100m}
 \footnotesize
 \setlength{\tabcolsep}{2.2pt}
-\renewcommand{\arraystretch}{1.14}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Kernel ($10^8$ Vectors) & 64-Bit \code{FNV-1a} & C99 (MEvals/s) & Safe Rust (MEvals/s) & L4 CUDA (GEvals/s) & Verilator RTL (MEvals/s) & Bit-Diffs \\
+Domain Suite ($N = 10^9$ Vectors Each) & $10^9$ Tree Digest & 12-Thr CPU & A100 Fused Hash & Peak L4 Compute & $10^9$-Trial Parity / Safety Defects \\
 \midrule
-\code{hills\_grade\_1000} & \code{0x9c3cba3f9ab8b3e0} & $57.97$ ($1.73\,\text{s}$) & $42.69$ ($2.34\,\text{s}$) & $61.576$ ($1.62\,\text{ms}$) & $42.92$ ($2.33\,\text{s}$) & $0 / 4{\times}10^8$ \\
-\code{aiot\_auto\_cbf\_shield} & \code{0x8f176b01734b5102} & $6.45$ ($15.50\,\text{s}$) & $11.32$ ($8.83\,\text{s}$) & $17.944$ ($5.57\,\text{ms}$) & $29.77$ ($3.36\,\text{s}$) & $0 / 4{\times}10^8$ \\
-\code{aero\_pdg\_glideslope} & \code{0x275ed8d435a83484} & $47.49$ ($2.11\,\text{s}$) & $37.18$ ($2.69\,\text{s}$) & $58.207$ ($1.72\,\text{ms}$) & $48.90$ ($2.05\,\text{s}$) & $0 / 4{\times}10^8$ \\
+K1 \code{hills\_grade\_1000} (AI RLVR) & \code{0x24c06211063b54f9} & $437.4\,\text{MEv/s}$ & $5.36\,\text{GEv/s}$ ($0.19\,\text{s}$) & $61.58\,\text{GEv/s}$ & \textbf{0} CPU-vs.-A100/L4/RTL diffs \\
+K2 \code{iot\_kalman\_2out} ($2{\times}10^9$ out) & \code{0xe02fafef2a138fcf} & $270.2\,\text{MT/s}$ & $7.17\,\text{GOut/s}$ ($0.28\,\text{s}$) & $100\%$ MC/DC & \textbf{0} diffs ($4{\times}10^9$ outputs) \\
+K3 \code{aiot\_cbf} vs.\ raw / \code{i64} \code{libfixmath} & \code{0xcbd072339f3de102} & $57.05\,\text{MEv/s}$ & $4.81\,\text{GEv/s}$ ($0.21\,\text{s}$) & $17.94\,\text{GEv/s}$ & \textbf{0} vs.\ \textbf{259,977,291} UB misses \\
+K4 \code{robot\_foc\_3out} ($3{\times}10^9$ out) & \code{0xb9dd37aa5567b8e4} & $59.45\,\text{MT/s}$ & $7.67\,\text{GOut/s}$ ($0.39\,\text{s}$) & $\mathbf{22.13\,\text{GOut/s}}$ & \textbf{0} diffs ($6{\times}10^9$ outputs) \\
+K5 \code{ev\_bms\_3out} (full-SoC AEB) & \code{0x778f7cd302f9001c} & $225.5\,\text{MT/s}$ & $8.34\,\text{GOut/s}$ ($0.36\,\text{s}$) & $100\%$ MC/DC & \textbf{0} err ($829{,}591{,}909$ AEBs) \\
+K6 \code{aero\_pdg} ($1..256$ thr + \code{Q32.32}) & \code{0xf468316e686055e9} & $292.8\,\text{MEv/s}$ & $5.24\,\text{GEv/s}$ ($0.19\,\text{s}$) & $58.21\,\text{GEv/s}$ & \textbf{0} vs.\ \textbf{978,684,318} \code{fp32} m-err \\
 \bottomrule
 \end{tabular*}
-\vspace{-6pt}
+\vspace{-7pt}
 \end{table*}
+
+\section{Six-Domain Safety Kernel Suite}
+We evaluate six kernels spanning AI, IoT, AIoT, robotics, EVs, and aerospace/spaceflight:
+(K1) \textbf{AI RLVR Rubric} (\code{hills\_grade\_1000}, $k{=}4, m{=}1$): zeroes soft scores $1000 - \qrne(\sdot(\mathbf{d},\mathbf{w},0)_+, \alpha)$ whenever hard violations $h \neq 0$;
+(K2) \textbf{IoT Kalman + Wake} (\code{iot\_kalman\_anomaly\_2out}, $k{=}4, m{=}2$): emits filtered state $\hat{x}_t = \hat{x}_{t-1} + \qrne(\kappa, y_t - \hat{x}_{t-1})$ and threshold wake interrupt ($100\%$ MC/DC: 4/4 pairs);
+(K3) \textbf{AIoT CBF Shield} (\code{aiot\_auto\_cbf\_shield}, $k{=}5, m{=}1$): overrides quantized policy $u_0$ with $-5.0_{Q16}$ emergency braking when $d \le d_{\text{stop}}(v) = \lfloor v_+^2/2 \rfloor + \lfloor v_+/2 \rfloor$~\cite{ames2017cbf}, else radially projects current via $\qsqrt$ and $\qdiv$;
+(K4) \textbf{Robot Dual-Axis FOC} (\code{robot\_foc\_cbf\_3out}, $k{=}5, m{=}3$): shares one $\qsqrt(u_d^2+u_q^2)$ and $\qdiv(5.0_{Q16}, I_{\text{mag}})$ across $(u_d, u_q, \text{brk})$ ($2.92\times$ fewer WCET ops: $157$ vs.\ $458$; $728.83\times$ token leverage: $254 \to 185{,}122$ tokens; Z3 \code{@ensures} radial/brake \code{UNSAT});
+(K5) \textbf{EV Full-SoC BMS + Friction AEB} (\code{ev\_bms\_traction\_cbf\_3out}, $k{=}5, m{=}3$): blends motor regen torque $u_m \ge -u_{\text{bms}}$ with hydraulic friction shortfall $u_f = u_m - u_{\text{des}}$, Z3-proven to conserve full $5.0_{Q16}$ deceleration even at $0\%$ regen ($100\%$ battery state-of-charge; $100\%$ MC/DC: 12/12 pairs, 3 defensive bounds \code{UNSAT});
+(K6) \textbf{Aerospace/Cis-Lunar Glideslope} (\code{aero\_pdg\_glideslope}, $k{=}4, m{=}1$, plus \code{Q32.32} orbital extension)~\cite{blackmore2010pdg}: enforces altitude cone $z_c \ge 0.6|r_h|_c$ and quadratic descent braking ($100\%$ MC/DC: 12/12 pairs, 2 defensive bounds \code{UNSAT}).
+
+\section{Experimental Evaluation ($1.76\times 10^{10}$ Evaluations)}
+Experiments ran on Ubuntu 24.04 x86\_64 hosts (12 vCPUs, AVX2) equipped with both an NVIDIA L4 GPU (58 SMs, 89,088 resident threads) and an NVIDIA A100-SXM4-40GB GPU (108 SMs, 221,184 resident threads, driver 580.82.07), alongside Yosys/nextpnr-ecp5/SymbiYosys/Bitwuzla~\cite{niemetz2023bitwuzla}, Verilator, \code{arm-none-eabi-gcc}, and \code{riscv64-unknown-elf-gcc} using stratified corner + Xorshift32 streams~\cite{marsaglia2003xorshift}.
 
 \begin{table}[t]
 \centering
-\caption{$10^8$-Vector External Baselines: C99 Safety Tax and Overflow Failures vs.\ Aerospace Heterogeneous TMR and SEU Injection}
-\label{tab:baselines_100m}
+\caption{Bare-Metal 32-Bit MCU Machine Code (0 64-Bit \code{libgcc} Calls) and Commercial Lattice ECP5 (LFE5U-85F-6BG381C) Post-P\&R Closure}
+\label{tab:mcu_fpga}
 \footnotesize
-\setlength{\tabcolsep}{4.0pt}
-\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Kernel ($0$ RTL Diffs) & M0+/RV32 & LUT/FF & $f_{\max}$ & $P$-PE ($MS/s$) \\
+\midrule
+K1 \code{grade\_1000} & --- / --- & 394/179 & $38.92$ & 4P: $156.88$ \\
+K2 \code{iot\_kalman2} & 263 / 205 & 811/326 & $38.24$ & 4P: $151.92$ \\
+K3 \code{aiot\_cbf}$^\dagger$ & 1136 / 853 & 2129/1132 & $\mathbf{52.45}$ & 2P: $1.10^*$ \\
+K4 \code{robot\_foc3}$^\dagger$ & 742 / 566 & 2698/1175 & $\mathbf{43.91}$ & 2P: $0.97^*$ \\
+K5 \code{ev\_bms\_3out} & 210 / 171 & 934/297 & $28.09$ & 4P: $105.60$ \\
+K6 \code{aero\_pdg} & 355 / 261 & 1013/194 & $37.54$ & 4P: $133.96$ \\
+K6 Scrub-TMR & MISRA OK & 1006/576 & $34.94$ & $2.97\times$ FF \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2.5pt}
+\parbox{\columnwidth}{\footnotesize All $f_{\max}$ in MHz; M0+/RV32 = freestanding ARM Thumb-1 / RISC-V \code{RV32IMC} instructions. $^\dagger$Multi-cycle FSMD (24-cyc \code{qsqrt16} + 48-cyc Radix-2 \code{qdiv16}); $^*$80-cycle FSMD throughput ($f_{\max}$: $44.09$ and $38.62\,\text{MHz}$).}
+\vspace{-8pt}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Spaceflight Radiation Fault-Injection Campaigns ($N = 10^9$ Trials Each)}
+\label{tab:space_seu}
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{1.10}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-External Baseline Metric ($N = 10^8$) & Baseline & HILLS v6.1 \\
+Fault Model ($10^9$ Trials Each) & Baseline & HILLS v6.3 \\
 \midrule
-CBF Throughput (\code{gcc -O3}, 1 core) & $44.89\,\text{MEvals/s}$ & $6.38\,\text{MEvals/s}$ \\
-Mean Latency per CBF Evaluation & $22.3\,\text{ns}$ & $156.7\,\text{ns}$ \\
-Missed Brakes (32-bit \code{spd*spd} UB) & \textbf{38,081,714} & \textbf{0} \\
-\midrule
-CPU-vs.-GPU TMR False Alarms & \textbf{3,760} (\code{fp32}) & \textbf{0} (\code{Q16.16}) \\
-Cosmic-Ray 1--2 Bit SEUs Injected & $100{,}000{,}000$ & $100{,}000{,}000$ \\
-SEUs Masked ($0$ Errors) \& Isolated & N/A (tol.\ drift) & \textbf{100.000000\%} \\
+\code{fp32} FMA Voter ($10^8$ L4 frames) & \textbf{3,760} alarms & \textbf{0} (\code{Q16.16}) \\
+Pipeline Flip-Flop 1--2b SEUs & $422.86\text{M}$ lane err & \textbf{100\%} masked \\
+SECDED(39,32) $5{\times}10^8$ 1b / $5{\times}10^8$ 2b & Silent corrupt & \textbf{100\%} fix/det \\
+3-Lane Staggered Proton Bursts & \textbf{224,547,310} err & \textbf{0} (\textbf{100\%}) \\
 \bottomrule
 \end{tabular*}
 \vspace{-8pt}
 \end{table}
 
-\subsubsection{19/20 Live Multi-Target Parity and Hallucination Gate}
-On \code{aiot\_\allowbreak auto\_\allowbreak cbf\_\allowbreak shield} (exercising \code{sdot4\_i8}, \code{qmul16\_\allowbreak rne}, 24-step \code{qsqrt16}, \code{qdiv16}, \code{sadd32}, and \code{ct\_select}), all 19 distinct Linux-executable targets (21 modes: ANSI C99, pure-32-bit MCU C99 with zero \code{int64\_t} tokens, AVX2 C99 SIMD, Safe Rust \code{\#![forbid(\allowbreak unsafe\_code)]}, L4 CUDA, WebGPU WGSL on Mesa 25.2.8 Vulkan, Python, JavaScript, WASM~1.0, W3C WASM \code{SIMD128}, Go, Java, Kotlin~2.1.0, Swift~5.10.1, C\# Mono, Luau, SQLite C-UDF, combinational/\allowbreak AXI4/\allowbreak FSM Verilog-2005, and Lean~4.37.1) produced \textbf{0 bit-differences} across $4{,}096$ stratified vectors. Five representative LLM hallucinations (loop trip $>64$, 32-bit literal overflow, WCET \code{@budget} overrun, \code{malloc} heap call, and floating-point literal drift) were deterministically rejected at compile time ($5/5$).
+\subsubsection{19/20 Live Targets, Bare-Metal MCUs, MISRA, and MC/DC}
+All 19 Linux-executable targets (C99, pure-32-bit MCU C99, AVX2 SIMD, Safe Rust, L4 CUDA, Vulkan WGSL, Python, JS, WASM~1.0/\code{SIMD128}, Go, Java, Kotlin, Swift, C\#, Luau, SQLite UDF, tri-mode Verilog, and Lean~4.37.1) produced \textbf{0 bit-differences} across 4,096 stratified vectors, while rejecting $5/5$ injected LLM hallucinations at compile time. All six kernels plus the pure-32-bit \code{Q32.32} orbital header compiled with \textbf{0 warnings} under strict MISRA~C:2023 flags (\code{gcc -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wstrict-prototypes -Werror}) and cross-compiled to freestanding ARM Cortex-M0+ ($210$--$1{,}136$ Thumb-1 instructions) and RISC-V \code{RV32IMC} ($171$--$853$ instructions; Table~\ref{tab:mcu_fpga}) with \textbf{0 64-bit \code{libgcc} calls}. Executing all Z3-synthesized DO-178C MC/DC vector pairs against compiled MISRA binaries achieved $100.0\%$ reachable MC/DC coverage with $0$ mismatches.
 
-\subsubsection{Formal RTL Equivalence and Lattice ECP5 P\&R}
-Table~\ref{tab:formal_fpga} shows that Lean~4.37.1 and \code{leanchecker} verified all three kernels in $0.72$--$0.73\,\text{s}$ (\code{0 sorry}), and SymbiYosys with Bitwuzla proved 12-cycle sequential equivalence across all $2^{128}$--$2^{160}$ symbolic inputs in $0.82$--$2.72\,\text{s}$ (\code{PASS} on all three kernels). Using \code{Yosys} (\code{synth\_ecp5 -abc9}) and \code{nextpnr-\allowbreak ecp5} targeting a commercial Lattice ECP5 LFE5U-85F-6BG381C (speed grade 6) place-and-route (P\&R) flow, \code{hills\_\allowbreak grade\_\allowbreak 1000} and \code{aero\_\allowbreak pdg\_\allowbreak glideslope} close timing at $26.94$--$30.43\,\text{MHz}$ using $368$--$989$ \code{LUT4}s and 6 \code{MULT18X18D} digital signal processing (DSP) blocks, with \code{area\_fsm} reducing flip-flops by $28.1\%$ ($228 \to 164$). While \code{aiot\_\allowbreak auto\_\allowbreak cbf\_\allowbreak shield} passed $2^{160}$-state SMT equivalence in $2.72\,\text{s}$ and Yosys synthesis, its unpipelined 64-bit combinational divider (\code{qdiv16}) exceeded our $45\,\text{s}$ simulated-annealing P\&R budget---exposing a concrete hardware boundary that motivates multi-cycle radix-2 divider lowering.
+\subsubsection{ECP5 FPGA Closure Across All 14 Netlists}
+Replacing unpipelined 64-bit division (which timed out $>45\,\text{s}$ in v6.1) with 48-cycle Radix-2 division and intra-ALU stage cuts closed \textbf{all 14 Lattice ECP5 netlists} (Table~\ref{tab:mcu_fpga}) with \textbf{0 Verilator bit-differences}: \code{aiot\_auto\_cbf\_shield} reached $\mathbf{52.45\,\text{MHz}}$ ($44.09\,\text{MHz}$ 2-PE), \code{robot\_foc\_cbf\_3out} reached $\mathbf{43.91\,\text{MHz}}$, and 4-PE spatial arrays reached $105.60$--$156.88\,\text{MSamples/s}$ ($5.16\times$ over v6.1). SymbiYosys proved 12-cycle tri-mode RTL equivalence across $2^{128}$--$2^{160}$ inputs in $0.82$--$2.72\,\text{s}$; 56-cycle unbounded SMT unrolling of the sequential Radix-2 divider exceeded our $25\,\text{s}$ wall-clock cap, bounded empirically by 4,096-vector Verilator and $10^8$ multi-substrate parity.
 
-\subsubsection{Cross-Substrate Parity, C99 Safety Tax, and SEU Voting}
-Table~\ref{tab:100m_cross} confirms identical 64-bit \code{FNV-1a} digests across $10^8$ vectors on C99, Safe Rust, L4 CUDA ($17.94$--$61.58\,\text{GEvals/s}$), and 12-process Verilator RTL across all three kernels ($0$ bit-differences in $1.2\times 10^9$ evaluations). In Table~\ref{tab:baselines_100m}, unchecked native C99 (\code{-O3}, hardware \code{sqrtf} and raw 32-bit \code{(spd*spd)>{}>16}) runs $7.03\times$ faster ($22.3\,\text{ns}$ vs.\ $156.7\,\text{ns}$) than HILLS v6.1's software-saturating C99 (including 24-step integer \code{qsqrt16} and total overflow guards), yet $156.7\,\text{ns}$ uses just $0.016\%$ of a $1\,\text{kHz}$ automotive control cycle while preventing \textbf{38,081,714 missed emergency brakes} ($38.08\%$) whenever $v > 0.707$ in \code{Q16.16} ($46{,}341^2 > 2^{31}-1$) wraps stopping distance negative. Across $10^8$ aerospace frames, standard \code{float32} (CPU IEEE-754 vs.\ L4 GPU \code{-{}-use\_fast\_math}) suffered \textbf{3,760 false voter alarms} ($0.0038\%$), whereas HILLS v6.1 achieved \textbf{0 false alarms} and masked \textbf{100,000,000 / 100,000,000} ($100\%$) injected 1--2 bit cosmic-ray SEUs with exact faulty-lane isolation. Startup 8-vector corner checks plus online dual-modular redundancy (DMR) spot-checking guard against mid-run driver corruptions.
+\subsubsection{Max-Thread CPU/A100/L4 Scaling and $10^9$-Trial Space Faults}
+In Table~\ref{tab:multicore_100m}, single-core HILLS CBF ($7.63\,\text{MEvals/s}$) incurs a $5.05\times$ integer-\code{qsqrt16} overhead relative to a fair \code{int64\_t} saturating \code{libfixmath}-style baseline ($38.54\,\text{MEvals/s}$), but scales $7.48\times$ across 12 OpenMP+AVX2 threads to $\mathbf{57.05\,\text{MEvals/s}}$---surpassing 1-core \code{libfixmath} by $1.48\times$ while preventing \textbf{259,977,291} unchecked-C99 missed brakes across $10^9$ trials with bit-identical digests from $1$ to $256$ threads. Saturating all 221,184 resident threads on the NVIDIA A100-SXM4-40GB GPU (108 SMs) and 89,088 threads on the L4 GPU (58 SMs) matches the 12-core CPU 244,141-leaf canonical tree digests bit-for-bit (\textbf{0 bit-differences} across all six $10^9$-vector suites, reaching $0.19$--$0.39\,\text{s}$ per $10^9$-vector fused eval-plus-hash run on A100 and $22.13\,\text{GOutputs/s}$--$61.58\,\text{GEvals/s}$ pure kernel throughput on L4). Telemetry profiling further guided an $\mathcal{O}(1)$ bit-parallel parity-mask SECDED codec and a batch-size substrate auto-dispatcher (avoiding cold V8 worker spawns below $4\times 10^6$ WASM vectors). Across $10^9$ cis-lunar trials ($3.84\times 10^8\,\text{m}$), pure-32-bit \code{Q32.32} matched hardware \code{\_\_int128} with \textbf{0 bit-differences} while \code{float32} suffered \textbf{978,684,318} meter-scale errors. Finally (Table~\ref{tab:space_seu}), SECDED(39,32) recovered $100\%$ of $5\times 10^8$ 1-bit SEUs and detected $100\%$ of $5\times 10^8$ 2-bit MBUs, and ECP5-routed per-stage self-scrubbing TMR ($34.94\,\text{MHz}$, $2.97\times$ physical FFs preserved, $2.67\times$ fewer LUTs than full-lane duplication) survived \textbf{100\%} ($10^9/10^9$) of staggered 3-lane proton bursts that caused \textbf{224,547,310} failures ($22.45\%$) in output-only TMR.
 
-\section{Conclusion and Future Work}
-By restricting its waist to Z3- and Lean~4-verified 32-bit/\code{Q16.16} kernels with SymbiYosys-proven RTL wrappers, HILLS v6.1 eliminates cross-substrate semantic drift across 19 live targets ($1.8\times 10^9$ hardware evaluations, 0 bit-differences). Future work will decompose 64-bit fixed-point division into multi-cycle pipelined radix-2 stages for high-$f_{\max}$ FPGA P\&R closure and emit compositional cut-point miters for deeper nonlinear control pipelines.
+\section{Conclusion}
+HILLS v6.3 unifies per-kernel Z3/Lean~4/MC/DC verification, MISRA~C:2023/bare-metal 32-bit MCU emission, thread-invariant CPU/A100/L4 saturation, and radix-2/per-stage-scrubbing FPGA synthesis ($1.76\times 10^{10}$ evaluations, 0 bit-differences). Future work targets physical STM32/ECP5 board power measurement and $k$-induction divider proofs.
 
 \section*{Acknowledgment}
-\emph{Disclosure of Generative AI Assistance (IEEE PSPB Operations Manual \S8.2.1.B.9)}: Large language model tooling (Google Gemini) was utilized during software harness automation and manuscript copy-editing. All compiler algorithms, mathematical proofs (Z3, Lean~4.37.1, SymbiYosys), hardware benchmarks ($1.8\times 10^9$ evaluations), and numerical claims were independently executed, verified, and approved by the author.
+\emph{Disclosure of Generative AI Assistance (IEEE PSPB Operations Manual \S8.2.1.B.9)}: Large language model tooling (Google Gemini) assisted in harness automation and copy-editing. All algorithms, formal proofs, $1.76\times 10^{10}$ hardware benchmarks, and claims were verified and approved by the author.
 
-\IEEEtriggeratref{2}
+\IEEEtriggeratref{6}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

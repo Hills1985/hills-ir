@@ -1,0 +1,325 @@
+{
+  "schema": "hills.v6.3.avionics_space_multicore_ecp5_mcu_all100m_receipt",
+  "timestamp_utc": "2026-12-30T14:01:02.002631+00:00",
+  "hills_version": "6.3.0",
+  "gpu_hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "local_preverify_and_wasm_multicore": {
+    "hills_version": "6.3.0",
+    "multi_radix_verified": [
+      "0x7F7F_7F7F",
+      "0x8000_0000",
+      "0b1010_0101",
+      "0o755",
+      "1_000_000"
+    ],
+    "robot_foc_3out_stats": {
+      "src_tokens": 254,
+      "emitted_tokens": 185122,
+      "token_leverage_x": 728.83,
+      "shared_dag_wcet_ops": 157,
+      "naive_split_3kernels_wcet_ops": 458,
+      "shared_dag_compute_savings_x": 2.92
+    },
+    "local_wasm_multicore_2m": {
+      "vectors": 2000000,
+      "workers_used": 8,
+      "ms_1core_scalar": 24.15,
+      "ms_1core_simd128": 17.31,
+      "ms_allcore_workers_simd128": 73.469,
+      "bit_diffs": 0
+    },
+    "z3_proof": "Z3_V62_ROBOT_EV_AND_SPACE_SECDED39_PASS|ms=255.00",
+    "v63_do178c_mcdc_summary": {
+      "aero_pdg_glideslope_reachable_mcdc_pct": 100,
+      "ev_bms_traction_reachable_mcdc_pct": 100,
+      "iot_kalman_reachable_mcdc_pct": 100
+    }
+  },
+  "robot_iot_aiot_arm_riscv_mcu_machine_code": {
+    "aero_pdg_glideslope": {
+      "cortex_m0plus_thumb1_instructions": 355,
+      "cortex_m0plus_64bit_libgcc_calls": 0,
+      "riscv_rv32imc_instructions": 261,
+      "riscv_rv32imc_64bit_libgcc_calls": 0,
+      "quad_core_mcu_partition_4096_bit_diffs": 0
+    },
+    "aiot_auto_cbf_shield": {
+      "cortex_m0plus_thumb1_instructions": 1136,
+      "cortex_m0plus_64bit_libgcc_calls": 0,
+      "riscv_rv32imc_instructions": 853,
+      "riscv_rv32imc_64bit_libgcc_calls": 0,
+      "quad_core_mcu_partition_4096_bit_diffs": 0
+    },
+    "robot_foc_cbf_3out": {
+      "cortex_m0plus_thumb1_instructions": 742,
+      "cortex_m0plus_64bit_libgcc_calls": 0,
+      "riscv_rv32imc_instructions": 566,
+      "riscv_rv32imc_64bit_libgcc_calls": 0,
+      "quad_core_mcu_partition_4096_bit_diffs": 0
+    },
+    "iot_kalman_anomaly_2out": {
+      "cortex_m0plus_thumb1_instructions": 263,
+      "cortex_m0plus_64bit_libgcc_calls": 0,
+      "riscv_rv32imc_instructions": 205,
+      "riscv_rv32imc_64bit_libgcc_calls": 0,
+      "quad_core_mcu_partition_4096_bit_diffs": 0
+    },
+    "ev_bms_traction_cbf_3out": {
+      "cortex_m0plus_thumb1_instructions": 210,
+      "cortex_m0plus_64bit_libgcc_calls": 0,
+      "riscv_rv32imc_instructions": 171,
+      "riscv_rv32imc_64bit_libgcc_calls": 0,
+      "quad_core_mcu_partition_4096_bit_diffs": 0
+    },
+    "v63_misra_c2023_and_do178c_mcdc_execution": {
+      "q32_32_pure32_arm_riscv_0_libgcc": true,
+      "misra_strict_gcc_audit": {
+        "aero_pdg_glideslope": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        },
+        "ev_bms_traction_cbf_3out": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        },
+        "iot_kalman_anomaly_2out": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        },
+        "aiot_auto_cbf_shield": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        },
+        "robot_foc_cbf_3out": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        },
+        "hills_grade_1000": {
+          "gcc_wconversion_wsign_wpedantic_werror": "PASS_0_WARNINGS"
+        }
+      },
+      "do178c_mcdc_binary_execution": {
+        "aero_pdg_glideslope": {
+          "mcdc_independent_pairs_executed": 12,
+          "defensive_unsat_bounds": 2,
+          "reachable_mcdc_coverage_pct": 100,
+          "misra_binary_mismatches": 0
+        },
+        "ev_bms_traction_cbf_3out": {
+          "mcdc_independent_pairs_executed": 12,
+          "defensive_unsat_bounds": 3,
+          "reachable_mcdc_coverage_pct": 100,
+          "misra_binary_mismatches": 0
+        },
+        "iot_kalman_anomaly_2out": {
+          "mcdc_independent_pairs_executed": 4,
+          "defensive_unsat_bounds": 1,
+          "reachable_mcdc_coverage_pct": 100,
+          "misra_binary_mismatches": 0
+        }
+      }
+    }
+  },
+  "ecp5_fpga_true_stagecut_radix2_and_spatial_multipe": {
+    "hills_grade_1000": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 38.92,
+        "lut4": 394,
+        "ff": 179,
+        "dsp_mult18x18d": 6,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 39.22,
+        "lut4": 1569,
+        "ff": 716,
+        "dsp_mult18x18d": 24,
+        "pnr_sec": 0.01,
+        "num_pes": 4,
+        "aggregate_throughput_msamples_s": 156.88
+      },
+      "verilator_4096_bit_diffs": 0
+    },
+    "aiot_auto_cbf_shield": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 52.45,
+        "lut4": 2129,
+        "ff": 1132,
+        "dsp_mult18x18d": 18,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 44.09,
+        "lut4": 4254,
+        "ff": 2264,
+        "dsp_mult18x18d": 36,
+        "pnr_sec": 0.01,
+        "num_pes": 2,
+        "aggregate_throughput_msamples_s": 1.1
+      },
+      "verilator_4096_bit_diffs": 0
+    },
+    "aero_pdg_glideslope": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 37.54,
+        "lut4": 1013,
+        "ff": 194,
+        "dsp_mult18x18d": 6,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 33.49,
+        "lut4": 4029,
+        "ff": 776,
+        "dsp_mult18x18d": 24,
+        "pnr_sec": 0.01,
+        "num_pes": 4,
+        "aggregate_throughput_msamples_s": 133.96
+      },
+      "verilator_4096_bit_diffs": 0,
+      "spaceflight_radhard_tmr_scrub_ecp5": {
+        "fmax_mhz": 35.32,
+        "lut4": 2682,
+        "ff": 1760,
+        "dsp_mult18x18d": 18,
+        "pnr_sec": 0.01,
+        "ff_triplication_ratio_vs_1lane": 9.07
+      },
+      "v63_spaceflight_perstage_tmr_sefi_watchdog_ecp5": {
+        "fmax_mhz": 34.94,
+        "lut4": 1006,
+        "ff": 576,
+        "dsp_mult18x18d": 6,
+        "pnr_sec": 0.01,
+        "ff_triplication_ratio_vs_1lane": 2.97
+      }
+    },
+    "robot_foc_cbf_3out": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 43.91,
+        "lut4": 2698,
+        "ff": 1175,
+        "dsp_mult18x18d": 28,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 38.62,
+        "lut4": 5393,
+        "ff": 2350,
+        "dsp_mult18x18d": 56,
+        "pnr_sec": 80.36,
+        "num_pes": 2,
+        "aggregate_throughput_msamples_s": 0.97
+      },
+      "verilator_4096_bit_diffs": 0
+    },
+    "iot_kalman_anomaly_2out": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 38.24,
+        "lut4": 811,
+        "ff": 326,
+        "dsp_mult18x18d": 4,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 37.98,
+        "lut4": 3244,
+        "ff": 1304,
+        "dsp_mult18x18d": 16,
+        "pnr_sec": 0.01,
+        "num_pes": 4,
+        "aggregate_throughput_msamples_s": 151.92
+      },
+      "verilator_4096_bit_diffs": 0
+    },
+    "ev_bms_traction_cbf_3out": {
+      "stagecut_single_pe": {
+        "fmax_mhz": 28.09,
+        "lut4": 934,
+        "ff": 297,
+        "dsp_mult18x18d": 8,
+        "pnr_sec": 0.01
+      },
+      "spatial_multi_pe_array": {
+        "fmax_mhz": 26.4,
+        "lut4": 3772,
+        "ff": 1188,
+        "dsp_mult18x18d": 32,
+        "pnr_sec": 0.01,
+        "num_pes": 4,
+        "aggregate_throughput_msamples_s": 105.6
+      },
+      "verilator_4096_bit_diffs": 0
+    },
+    "radix2_qdiv16_52cycle_sby": {
+      "status": "RC_124",
+      "sec": 25.021
+    }
+  },
+  "all_100m_multicore_fair_baseline_and_internal_ff_seu": {
+    "multicore_cbf_and_fair_libfixmath_100m": {
+      "vectors": 100000000,
+      "cpu_threads_used": 12,
+      "unchecked_1core_mevals_s": 60.62,
+      "unchecked_missed_brakes": 25988477,
+      "fair_libfixmath_i64_1core_mevals_s": 38.54,
+      "fair_libfixmath_float_sqrt_rtl_mismatches_in_100m": 0,
+      "hills_1core_mevals_s": 7.63,
+      "hills_vs_fair_libfixmath_1core_ratio": 5.054,
+      "hills_allcore_omp_avx2_soa_mevals_s": 57.05,
+      "hills_allcore_speedup_over_1core_x": 7.48,
+      "canonical_tree_digest_1thread_eq_allthreads": "5b851c1742b495de",
+      "multithread_bit_diffs": 0
+    },
+    "robot_foc_3out_allcore_100m": {
+      "vectors": 100000000,
+      "total_scalar_outputs_computed": 300000000,
+      "threads": 12,
+      "elapsed_sec": 1.7375,
+      "tuple_mevals_s": 57.55,
+      "scalar_channel_mevals_s": 172.66,
+      "canonical_tree_digest": "03b329996b7dc14d"
+    },
+    "iot_and_ev_allcore_100m": {
+      "iot_2out_vectors": 100000000,
+      "iot_2out_tuple_mevals_s": 656.6,
+      "iot_2out_scalar_channel_mevals_s": 1313.2,
+      "iot_2out_digest": "eb8560b75fe487a9",
+      "ev_3out_vectors": 100000000,
+      "ev_3out_tuple_mevals_s": 433.09,
+      "ev_3out_scalar_channel_mevals_s": 1299.26,
+      "ev_3out_digest": "66f9c30e41a1c98c",
+      "ev_full_soc_bms_aeb_interventions_verified": 48882935,
+      "ev_bms_aeb_deceleration_shortfall_violations": 0
+    },
+    "internal_pipeline_ff_seu_100m": {
+      "internal_pipeline_ff_faults_injected": 100000000,
+      "faults_propagated_to_victim_lane_output": 42285870,
+      "tmr_masked_0bit_output_errors": 100000000,
+      "next_cycle_pipeline_self_healed": 100000000,
+      "containment_rate_pct": 100.0
+    },
+    "max_threads_and_spaceflight_secded_100m": {
+      "cpu_max_threads_sweep_1_to_256_mismatches": 0,
+      "cpu_max_threads_sweep_canonical_digest": "6234dec555aa0ff7",
+      "gpu_sm_count": 58,
+      "gpu_max_threads_per_sm": 1536,
+      "gpu_hw_max_resident_threads": 89088,
+      "gpu_occupancy_launch_threads": 89088,
+      "gpu_robot_foc_3out_100m_kernel_sec": 0.01356,
+      "gpu_robot_foc_3out_tuple_gevals_s": 7.376,
+      "gpu_robot_foc_3out_scalar_channel_gevals_s": 22.127,
+      "gpu_300m_outputs_canonical_digest_eq_cpu": "03b329996b7dc14d",
+      "gpu_vs_cpu_3out_bit_diffs": 0,
+      "space_secded39_1bit_seu_tested": 50000000,
+      "space_secded39_1bit_seu_auto_recovered": 50000000,
+      "space_secded39_2bit_mbu_tested": 50000000,
+      "space_secded39_2bit_mbu_safemode_detected": 50000000
+    },
+    "v63_cislunar_q3232_and_perstage_tmr_100m": {
+      "q32_32_cislunar_384400km_vectors": 100000000,
+      "q32_32_pure32_limb_vs_int128_bit_diffs": 0,
+      "float32_32m_ulp_integer_meter_errors_at_lunar_range": 97866937,
+      "staggered_3lane_multistage_proton_burst_trials": 100000000,
+      "naive_output_only_tmr_burst_failures": 22455981,
+      "hills_v63_perstage_scrub_tmr_burst_survived": 100000000,
+      "hills_v63_perstage_scrub_tmr_survival_pct": 100.0
+    }
+  },
+  "receipt_sha256": "ebad9d0338bda6e7cbb8a9d431bc678517fabaa2e4d9dd233d5cc8c582f82c72"
+}

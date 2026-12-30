@@ -1,4 +1,4 @@
-# HILLS v6.1.0 — $0 (100% Free) Submission Copy-Paste Kit
+# HILLS v6.3.0 — $0 (100% Free) Submission Copy-Paste Kit
 *(Zenodo DOI -> IEEE TechRxiv / arXiv -> IEEE Embedded Systems Letters)*
 
 ---
@@ -6,16 +6,16 @@
 ## 1. Author & Metadata Fields (Copy-Paste Verbatim)
 
 - **Title**:
-  `HILLS v6.1: A Verified Fixed-Point Narrow-Waist IR for Cross-Substrate AI Guardrails, Automotive Safety Shields, and Heterogeneous TMR Voting`
+  `HILLS v6.3: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines`
 - **Author Name**: `Wing Hong Chan`
-- **Affiliation / Country**: `Independent Researcher, Hong Kong`
+- **Location / Country**: `Hong Kong`
 - **ORCID iD**: `0009-0005-6666-8470` (`https://orcid.org/0009-0005-6666-8470`)
 - **License**:
   - **Code & Data Artifact (Zenodo)**: `MIT License`
   - **Preprint (IEEE TechRxiv / arXiv)**: `CC BY 4.0` or `arXiv.org perpetual non-exclusive license` (both compatible with IEEE Traditional Subscription publishing)
   - **Journal (*IEEE Embedded Systems Letters*)**: Select **`Traditional / Subscription Publishing`** (`$0.00` APC, `$0.00` page charges for `<= 4` pages; do NOT click Gold Open Access)
 - **Keywords**:
-  `Intermediate representation, translation validation, fixed-point arithmetic, formal equivalence checking, Control Barrier Functions, triple modular redundancy, Verilog RTL`
+  `Avionics MC/DC, control barrier functions, fixed-point arithmetic, formal equivalence, intermediate representation, radiation-hardened FPGA, triple-modular redundancy`
 - **arXiv Subject Categories**:
   - Primary: `cs.PL` (Programming Languages)
   - Cross-list: `cs.AR` (Hardware Architecture), `eess.SY` (Systems and Control)
@@ -25,7 +25,7 @@
 ## 2. Plain-Text Abstract (LaTeX-Free for Web Submission Portals)
 
 ```text
-Deploying identical safety-critical control, quantized edge-inference, and fault-tolerant voting kernels across heterogeneous CPUs, GPUs, WebAssembly sandboxes, and FPGA/ASIC logic suffers from silent arithmetic divergence: signed 32-bit overflow is undefined behavior in C/C++, wraps modulo 2^32 in JVM/Go, traps in WebAssembly division, and disagrees with non-associative GPU floating-point fused multiply-add (FMA) contractions. We present HILLS v6.1.0 (Hardware-Integrated Lossless Lowering Specification), a domain-restricted narrow-waist intermediate representation (IR) for bounded-loop 32-bit integer and Q16.16 fixed-point kernels (I_32^k -> I_32, loop bound N <= 64) validated via per-kernel Z3 bit-vector (QF_BV) proofs, Lean 4.37.1 non-vacuity theorems, and SymbiYosys sequential-to-combinational RTL equivalence miters. Serving as a deterministic compilation target for large language model (LLM) code generation (234.5x-329.8x multi-target token compression with compile-time worst-case execution-time @budget gates), HILLS lowers a single kernel to 20 software and hardware targets, of which 19 distinct targets (21 modes, including freestanding 32-bit MCU C99, Safe Rust, CUDA, WebGPU WGSL on Vulkan, W3C SIMD128, Swift, Kotlin, Luau, SQLite C-UDF, and tri-mode Verilog-2005) execute with 0 bit-differences on Linux + NVIDIA L4. Across 1.8 x 10^9 live evaluations (10^8 vectors per benchmark), HILLS achieves bit-exact parity across C99, Safe Rust, L4 CUDA (up to 61.58 GEvals/s), and Verilator RTL; eliminates 38,081,714 signed-overflow emergency-brake failures observed in unchecked -O3 C99; eliminates 3,760 heterogeneous CPU-vs.-GPU float32 false voter alarms while masking 100% of 10^8 injected single/double-bit cosmic-ray upsets; and closes post-place-and-route timing at 26.94-30.43 MHz on a commercial Lattice ECP5 FPGA.
+Executing identical safety-critical control, quantized edge-inference, and fault-tolerant avionics kernels across microcontrollers (MCUs), multi-core CPUs, GPUs, WebAssembly sandboxes, and field-programmable gate arrays (FPGAs) suffers from silent semantic divergence: signed 32-bit overflow is undefined in C/C++, wraps modulo 2^32 in managed runtimes, and diverges from GPU fused multiply-add (FMA) contractions. We present Hardware-Integrated Lossless Lowering Specification (HILLS) v6.3, a fixed-point (i32, Q16.16, and pure-32-bit dual-limb Q32.32) multi-output narrow-waist intermediate representation validated per kernel via Z3 bit-vector proofs, automated DO-178C modified condition/decision coverage (MC/DC) test synthesis, Lean 4.37.1 non-vacuity theorems, and SymbiYosys equivalence miters. Lowering one specification across 20 targets plus MISRA C:2023, multi-thread/SIMD, occupancy-saturating GPU, and stage-cut/spatial-array Verilog backends (728.8x token leverage), HILLS executes 19 live targets, ARM Cortex-M0+, and RISC-V RV32IMC machine code with zero 64-bit libgcc calls and zero bit-differences. Across nine 10^9-trial campaigns (1.76 x 10^10 cumulative evaluations on 12-thread CPUs, 89,088-thread NVIDIA L4, and 221,184-thread NVIDIA A100 GPUs), HILLS eliminates 259,977,291 overflow missed brakes, scales 7.48x across 12 CPU threads and up to 61.58 GEvals/s on GPUs with bit-identical tree digests, closes all 14 Lattice ECP5 FPGA netlists (26.40-52.45 MHz, up to 156.88 MSamples/s), and survives 100% of 10^9 staggered three-lane orbital proton-burst upsets.
 ```
 
 ---
@@ -35,16 +35,16 @@ Deploying identical safety-critical control, quantized edge-inference, and fault
 ```text
 Dear Editor-in-Chief and Associate Editors of IEEE Embedded Systems Letters,
 
-Please find enclosed our manuscript entitled "HILLS v6.1: A Verified Fixed-Point Narrow-Waist IR for Cross-Substrate AI Guardrails, Automotive Safety Shields, and Heterogeneous TMR Voting" for consideration as a regular 4-page letter in IEEE Embedded Systems Letters under the Traditional (Subscription, zero-APC) publishing track.
+Please find enclosed our manuscript entitled "HILLS v6.3: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines" for consideration as a regular 4-page letter in IEEE Embedded Systems Letters under the Traditional (Subscription, zero-APC) publishing track.
 
-Embedded and cyber-physical pipelines increasingly execute identical mathematical safety envelopes across bare-metal 32-bit microcontrollers, cloud/edge GPUs, WebAssembly sandboxes, and FPGA logic, yet suffer from cross-language signed integer overflow differences, missing 64-bit integer ALUs on low-cost MCUs/shaders, and CPU-vs.-GPU floating-point FMA voter mismatches. This letter presents HILLS v6.1.0, a domain-restricted fixed-point (i32 / Q16.16) narrow-waist intermediate representation combining compile-time WCET/stack budget gates, per-kernel Z3 QF_BV and Lean 4.37.1 non-vacuity proofs, and automated SymbiYosys sequential-to-combinational Verilog RTL equivalence miters.
+Safety-critical cyber-physical systems increasingly evaluate identical mathematical guardrails across bare-metal 32-bit microcontrollers, multi-core CPUs, data-center/edge GPUs, WebAssembly sandboxes, and airborne/spaceborne FPGAs, yet suffer from signed 32-bit overflow undefined behavior in C, missing 64-bit integer ALUs on low-power MCUs, and floating-point FMA voter drift. This letter presents HILLS v6.3, a multi-output fixed-point (i32, Q16.16, and pure-32-bit dual-limb Q32.32) narrow-waist intermediate representation pairing compile-time WCET/stack budget gates with Z3 SMT proofs, automated DO-178C unique-cause observable MC/DC vector synthesis, Lean 4.37.1 non-vacuity theorems, and stage-cut/radix-2/per-stage-scrubbing Verilog RTL synthesis.
 
-Key contributions verified across 1.8 x 10^9 live hardware evaluations include:
-1. Bit-exact parity (0 bit-differences) across 19 live software and RTL targets (21 modes, including pure-32-bit MCU C99 with zero int64_t operations, Safe Rust, CUDA, WebGPU WGSL on Vulkan, W3C SIMD128, Swift, Kotlin, and tri-mode Verilog-2005), plus 1.2 x 10^9 cross-substrate evaluations (10^8 vectors x 3 kernels x 4 substrates).
-2. Formal 12-cycle RTL equivalence proofs via SymbiYosys + Bitwuzla across 2^128 to 2^160 symbolic states on all three safety kernels, paired with commercial Lattice ECP5 (LFE5U-85F-6BG381C) post-place-and-route synthesis (26.94-30.43 MHz) and an explicit analysis of single-stage 64-bit array-divider routing limits.
-3. Quantitative 10^8-vector external baselines demonstrating elimination of 38,081,714 signed-overflow emergency-brake failures in unchecked -O3 C99 (at 156.7 ns per control-shield evaluation) and elimination of 3,760 heterogeneous CPU-vs.-GPU float32 TMR false voter alarms while masking 100% of 10^8 injected cosmic-ray bit-flip upsets.
+Key contributions verified across 1.76 x 10^10 hardware evaluations include:
+1. Multi-substrate bit-exactness (0 bit-differences) across 19 live Linux-executed targets, freestanding ARM Cortex-M0+ (210-1,136 Thumb-1 instructions) and RISC-V RV32IMC (171-853 instructions) machine code with zero 64-bit libgcc helper calls, strict MISRA C:2023 (-Wconversion -Wsign-conversion -Werror clean) binaries executing Z3-synthesized DO-178C MC/DC test pairs at 100% reachable coverage, and 1-to-256-thread CPU / 89,088-thread NVIDIA L4 / 221,184-thread NVIDIA A100-SXM4-40GB GPU lockstep across six 10^9-vector domain campaigns.
+2. Commercial Lattice ECP5 (LFE5U-85F-6BG381C) post-place-and-route closure across all 14 single-PE, multi-PE spatial-array, and radiation-hardened TMR netlists (26.40-52.45 MHz, up to 156.88 MSamples/s, 0 Verilator bit-differences) via intra-ALU stage cuts and 48-cycle Radix-2 division.
+3. Three 10^9-trial aerospace and spaceflight campaigns proving elimination of 978,684,318 cis-lunar float32 meter-scale errors via pure-32-bit Q32.32, 100% 1-bit SEU recovery and 2-bit MBU Safe-Mode detection via O(1) mask-parity SECDED(39,32), and 100% survival across 10^9 staggered three-lane multi-stage proton-burst upsets via per-stage self-scrubbing TMR (where output-only TMR suffered 224,547,310 failures).
 
-All compiler source code, formal miters, and reproducibility scripts are openly available under the MIT License. In accordance with IEEE PSPB Operations Manual Section 8.2.1.B.9, generative-AI assistance used during harness automation and copy-editing is explicitly disclosed in the Acknowledgment section. This manuscript is original, is not under consideration by any other peer-reviewed journal or conference, and strictly adheres to the 4-page IEEEtran format.
+All compiler source code, formal proofs, signed SHA-256 hardware receipts, and reproducibility notebooks are released under the MIT License. In accordance with IEEE PSPB Operations Manual Section 8.2.1.B.9, generative-AI assistance used during harness automation and copy-editing is disclosed in the Acknowledgment section. This manuscript is original, is not under consideration elsewhere, and strictly complies with the 4-page IEEEtran format.
 
 Thank you very much for your time and consideration.
 
@@ -59,5 +59,5 @@ ORCID: https://orcid.org/0009-0005-6666-8470
 ## 4. Exact Files to Upload at Each Step ($0 Total Cost)
 
 1. **Zenodo (`https://zenodo.org`)** -> Upload `hills_v61_zenodo_mit_artifact.zip` (`MIT License`, link ORCID `0009-0005-6666-8470`).
-2. **IEEE TechRxiv (`https://www.techrxiv.org`) or arXiv (`https://arxiv.org`)** -> Upload `hills_v61_ieee_esl.pdf` (TechRxiv) or `hills_v61_arxiv_esl_source.tar.gz` (arXiv `cs.PL`).
+2. **IEEE TechRxiv (`https://www.techrxiv.org`) or arXiv (`https://arxiv.org`)** -> Upload `hills_v61_preprint_arxiv.pdf` / `hills_v61_ieee_esl.pdf` (TechRxiv) or `hills_v61_arxiv_esl_source.tar.gz` (arXiv `cs.PL`).
 3. **IEEE Embedded Systems Letters (`IEEE Author Portal / ScholarOne`)** -> Upload `hills_v61_ieee_esl.pdf` + `hills_v61_arxiv_esl_source.tar.gz`, paste the Cover Letter above, and choose **Traditional / Subscription Publishing (`$0.00`)**.

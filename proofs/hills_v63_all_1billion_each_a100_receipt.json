@@ -1,0 +1,125 @@
+{
+  "schema": "hills.v6.3.all_9_suites_1_billion_each_receipt",
+  "timestamp_utc": "2026-12-30T14:27:41.276896+00:00",
+  "hills_version": "6.3.0",
+  "gpu_hardware": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+  "vectors_per_suite": 1000000000,
+  "suites_verified_at_1_billion_each": 9,
+  "results": {
+    "vectors_per_suite": 1000000000,
+    "cpu_threads": 12,
+    "gpu_sms": 108,
+    "gpu_hw_max_resident_threads": 221184,
+    "domains": {
+      "K1_hills_grade_1000": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 1000000000,
+        "cpu_12thr_sec": 2.2862,
+        "cpu_mevals_s": 437.41,
+        "gpu_l4_sec": 0.18659,
+        "gpu_gevals_s": 5.359,
+        "gpu_goutputs_s": 5.359,
+        "canonical_tree_digest_1e9": "24c06211063b54f9",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 0,
+        "ev_full_soc_aeb_interventions_1e9": 0,
+        "ev_aeb_violations_1e9": 0
+      },
+      "K2_iot_kalman_anomaly_2out": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 2000000000,
+        "cpu_12thr_sec": 3.7008,
+        "cpu_mevals_s": 270.21,
+        "gpu_l4_sec": 0.2789,
+        "gpu_gevals_s": 3.585,
+        "gpu_goutputs_s": 7.171,
+        "canonical_tree_digest_1e9": "e02fafef2a138fcf",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 0,
+        "ev_full_soc_aeb_interventions_1e9": 0,
+        "ev_aeb_violations_1e9": 0
+      },
+      "K3_aiot_auto_cbf_shield": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 1000000000,
+        "cpu_12thr_sec": 21.6468,
+        "cpu_mevals_s": 46.2,
+        "gpu_l4_sec": 0.20795,
+        "gpu_gevals_s": 4.809,
+        "gpu_goutputs_s": 4.809,
+        "canonical_tree_digest_1e9": "cbd072339f3de102",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 259977291,
+        "ev_full_soc_aeb_interventions_1e9": 0,
+        "ev_aeb_violations_1e9": 0
+      },
+      "K4_robot_foc_cbf_3out": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 3000000000,
+        "cpu_12thr_sec": 16.8206,
+        "cpu_mevals_s": 59.45,
+        "gpu_l4_sec": 0.39114,
+        "gpu_gevals_s": 2.557,
+        "gpu_goutputs_s": 7.67,
+        "canonical_tree_digest_1e9": "b9dd37aa5567b8e4",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 0,
+        "ev_full_soc_aeb_interventions_1e9": 0,
+        "ev_aeb_violations_1e9": 0
+      },
+      "K5_ev_bms_traction_cbf_3out": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 3000000000,
+        "cpu_12thr_sec": 4.4353,
+        "cpu_mevals_s": 225.47,
+        "gpu_l4_sec": 0.35967,
+        "gpu_gevals_s": 2.78,
+        "gpu_goutputs_s": 8.341,
+        "canonical_tree_digest_1e9": "778f7cd302f9001c",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 0,
+        "ev_full_soc_aeb_interventions_1e9": 829591909,
+        "ev_aeb_violations_1e9": 0
+      },
+      "K6_aero_pdg_glideslope": {
+        "vectors": 1000000000,
+        "scalar_outputs_per_device": 1000000000,
+        "cpu_12thr_sec": 3.4154,
+        "cpu_mevals_s": 292.79,
+        "gpu_l4_sec": 0.19098,
+        "gpu_gevals_s": 5.236,
+        "gpu_goutputs_s": 5.236,
+        "canonical_tree_digest_1e9": "f468316e686055e9",
+        "cpu_vs_gpu_1e9_bit_diffs": 0,
+        "unchecked_c99_missed_brakes_1e9": 0,
+        "ev_full_soc_aeb_interventions_1e9": 0,
+        "ev_aeb_violations_1e9": 0
+      },
+      "S7_internal_pipeline_ff_seu_1e9": {
+        "trials": 1000000000,
+        "elapsed_sec": 3.4733,
+        "lane_corruptions": 422858614,
+        "tmr_masked_0_err": 1000000000,
+        "next_cycle_self_healed": 1000000000
+      },
+      "S8_spaceflight_secded39_1e9": {
+        "trials": 1000000000,
+        "elapsed_sec": 49.8141,
+        "seu_1bit_tested": 500000000,
+        "seu_1bit_recovered": 500000000,
+        "mbu_2bit_tested": 500000000,
+        "mbu_2bit_safemode_detected": 500000000
+      },
+      "S9_cislunar_q3232_and_perstage_tmr_1e9": {
+        "trials": 1000000000,
+        "elapsed_sec": 6.6666,
+        "q32_32_vs_int128_bit_diffs_1e9": 0,
+        "float32_32m_ulp_meter_errors_1e9": 978684318,
+        "naive_output_only_tmr_burst_failures_1e9": 224547310,
+        "hills_v63_perstage_scrub_tmr_survived_1e9": 1000000000
+      }
+    },
+    "total_wall_clock_sec": 114.5
+  },
+  "receipt_sha256": "4504c4c20c73f86daaea9a0c28f4f2a7c9717e1a8b0b8f97a9ea1a20b466b5bf"
+}

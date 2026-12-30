@@ -3,41 +3,33 @@
 \citation{dietz2015ioc}
 \citation{leroy2009compcert}
 \citation{lopes2021alive2}
-\citation{demoura2008z3}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces HILLS v6.1 narrow-waist compilation and per-kernel verification pipeline ($19/20$ targets live-executed on Linux + L4; \texttt  {metal\_msl} source-emitted).}}{1}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces HILLS v6.3 multi-output narrow-waist compilation, MC/DC synthesis, and hardware-saturating execution pipeline ($19/20$ general targets live-executed plus bare-metal ARM/RISC-V and 14 Lattice ECP5 netlists).}}{1}{}\protected@file@percent }
 \newlabel{fig:arch}{{1}{1}}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction and Architectural Scope}{1}{}\protected@file@percent }
-\citation{ragankelley2013halide}
+\citation{demoura2008z3}
 \citation{moura2021lean4}
+\citation{ragankelley2013halide}
 \citation{wolf2013yosys}
-\citation{niemetz2023bitwuzla}
 \citation{ames2017cbf}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Total 32-Bit Fixed-Point Calculus and Verification}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Core 64-Bit-Free Fixed-Point Operators}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}1}Packed $4\times \text  {INT8}$ Saturating Dot-Product (\texttt  {sdot4\_i8})}{2}{}\protected@file@percent }
-\newlabel{eq:sdot4}{{1}{2}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}2}Pure-32-Bit Restoring Square Root (\texttt  {qsqrt16})}{2}{}\protected@file@percent }
-\newlabel{eq:qsqrt16}{{2}{2}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}3}Symmetric $0.5$-ULP Round-to-Nearest-Even (\texttt  {qmul16\_rne})}{2}{}\protected@file@percent }
-\newlabel{eq:qmul_rne}{{3}{2}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Static \texttt  {@budget} Gates, Lean\nobreakspace  {}4, and SymbiYosys RTL Miters}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Cross-Domain Safety Kernel Formulations}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}AI RLVR Anti-Reward-Hacking Rubric}{2}{}\protected@file@percent }
-\newlabel{eq:rlvr}{{4}{2}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}AIoT and Automotive CBF Safety Shield}{2}{}\protected@file@percent }
-\newlabel{eq:cbf}{{5}{2}}
 \citation{blackmore2010pdg}
+\citation{niemetz2023bitwuzla}
 \citation{marsaglia2003xorshift}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Formal Equivalence, Token Leverage, and Lattice ECP5 (LFE5U-85F-6BG381C) Post-Place-and-Route (P\&R) Results}}{3}{}\protected@file@percent }
-\newlabel{tab:formal_fpga}{{I}{3}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Aerospace Glideslope and SEU Bitwise TMR Voting}{3}{}\protected@file@percent }
-\newlabel{eq:pdg}{{6}{3}}
-\newlabel{eq:tmr}{{7}{3}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Evaluation ($1.8\times 10^9$ Evaluations)}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}1}19/20 Live Multi-Target Parity and Hallucination Gate}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}2}Formal RTL Equivalence and Lattice ECP5 P\&R}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}3}Cross-Substrate Parity, C99 Safety Tax, and SEU Voting}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion and Future Work}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Total Fixed-Point Calculus and Hardware Lowering}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}32-Bit-Limb Operators, \texttt  {Q32.32}, and SECDED(39,32)}{2}{}\protected@file@percent }
+\newlabel{eq:qmul}{{1}{2}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Max-Thread CPU/GPU Scaling and Radix-2/Scrub-TMR RTL}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Six-Domain Safety Kernel Suite}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Evaluation ($1.76\times 10^{10}$ Evaluations)}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces All-$10^9$ ($1{,}000{,}000{,}000$-Vector per Suite) Multi-Core CPU vs.\ Max-Occupancy NVIDIA A100 (221,184 Threads) \& L4 (89,088 Threads) Parity}}{3}{}\protected@file@percent }
+\newlabel{tab:multicore_100m}{{I}{3}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Bare-Metal 32-Bit MCU Machine Code (0 64-Bit \texttt  {libgcc} Calls) and Commercial Lattice ECP5 (LFE5U-85F-6BG381C) Post-P\&R Closure}}{3}{}\protected@file@percent }
+\newlabel{tab:mcu_fpga}{{II}{3}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Spaceflight Radiation Fault-Injection Campaigns ($N = 10^9$ Trials Each)}}{3}{}\protected@file@percent }
+\newlabel{tab:space_seu}{{III}{3}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}1}19/20 Live Targets, Bare-Metal MCUs, MISRA, and MC/DC}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}2}ECP5 FPGA Closure Across All 14 Netlists}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-}3}Max-Thread CPU/A100/L4 Scaling and $10^9$-Trial Space Faults}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{3}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{lattner2021mlir}{1}
@@ -47,16 +39,12 @@
 \bibcite{leroy2009compcert}{5}
 \bibcite{lopes2021alive2}{6}
 \bibcite{demoura2008z3}{7}
-\bibcite{ragankelley2013halide}{8}
-\bibcite{moura2021lean4}{9}
+\bibcite{moura2021lean4}{8}
+\bibcite{ragankelley2013halide}{9}
 \bibcite{wolf2013yosys}{10}
-\bibcite{niemetz2023bitwuzla}{11}
-\bibcite{ames2017cbf}{12}
-\bibcite{blackmore2010pdg}{13}
+\bibcite{ames2017cbf}{11}
+\bibcite{blackmore2010pdg}{12}
+\bibcite{niemetz2023bitwuzla}{13}
 \bibcite{marsaglia2003xorshift}{14}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Unified $10^8$-Vector ($100{,}000{,}000$) Cross-Substrate Lockstep Parity ($1.2\times 10^9$ Total Evaluations, 0 Bit-Differences)}}{4}{}\protected@file@percent }
-\newlabel{tab:100m_cross}{{II}{4}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces $10^8$-Vector External Baselines: C99 Safety Tax and Overflow Failures vs.\ Aerospace Heterogeneous TMR and SEU Injection}}{4}{}\protected@file@percent }
-\newlabel{tab:baselines_100m}{{III}{4}}
 \@writefile{toc}{\contentsline {section}{References}{4}{}\protected@file@percent }
 \gdef \@abspage@last{4}
