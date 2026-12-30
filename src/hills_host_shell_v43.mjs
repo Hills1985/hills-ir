@@ -1,6 +1,6 @@
 /**
  * HILLS v4.3.0 — Six Full-Application Rewrite Guardrails & Zero-Copy Host Shell Bridge
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Solves all 6 structural barriers when migrating 100% of a real interactive application / simulator

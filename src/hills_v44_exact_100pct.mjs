@@ -1,6 +1,6 @@
 /**
  * HILLS v4.4.0 — 100% Zero-Loss Balanced-Ternary Progressive LoD & Exact Speculative Verifier
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Bridges the Shannon information gap honestly without losing a single bit or Top-1 token:

@@ -1,7 +1,7 @@
 {
   "name": "hills-ir",
-  "version": "6.0.0",
-  "description": "HILLS: Hardware-Integrated Lossless Lowering Specification â€” Z3-proven 0-bit deterministic 9-target narrow-waist compiler, ternary AI runtime, 10D tensor-train, and surge-bounded storage/silicon toolkit.",
+  "version": "6.3.0",
+  "description": "HILLS v6.3.0: Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics DO-178C MC/DC, MISRA C:2023, and Radiation-Tolerant FPGA Pipelines.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
@@ -15,6 +15,8 @@
     },
     "./core": "./src/hills_core.mjs",
     "./narrow-waist": "./src/hills_narrow_waist.mjs",
+    "./multicore-hdl": "./src/hills_v62_multicore_hdl.mjs",
+    "./avionics-space": "./src/hills_v63_avionics_space.mjs",
     "./storage": "./src/hills_storage_antisurge.mjs",
     "./accel": "./src/hills_lossless_accel.mjs",
     "./omni-mind": "./src/hills_v4_omni_mind.mjs",
@@ -38,21 +40,21 @@
     "CITATION.cff"
   ],
   "scripts": {
-    "test": "python proofs/verify_master_suite_v50.py --compact"
+    "test": "node tests/verify_v63_avionics_do178c_misra_q3232_space.mjs"
   },
   "keywords": [
     "compiler",
     "intermediate-representation",
     "webassembly",
     "verilog",
-    "bitnet",
-    "ternary-neural-network",
+    "avionics-mcdc",
+    "misra-c",
     "fixed-point",
     "deterministic",
     "formal-verification",
     "z3"
   ],
-  "author": "Wing Hong Chan",
+  "author": "Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0"

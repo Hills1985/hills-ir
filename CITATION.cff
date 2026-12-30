@@ -1,24 +1,28 @@
 cff-version: 1.2.0
-title: "HILLS: Hardware-Integrated Lossless Lowering Specification"
+title: "HILLS v6.3: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines"
 message: "If you use HILLS in academic work or software, please cite it using the metadata below."
 type: software
 authors:
   - family-names: "Chan"
     given-names: "Wing Hong"
-    affiliation: "Independent Researcher, Hong Kong"
-version: "5.8.0"
-date-released: "2026-12-28"
+    orcid: "https://orcid.org/0009-0005-6666-8470"
+version: "6.3.0"
+date-released: "2026-12-30"
 license: "MIT"
 keywords:
   - "intermediate representation"
-  - "bit-exact determinism"
-  - "ternary neural networks"
-  - "BitNet"
   - "fixed-point arithmetic"
-  - "hardware-software co-design"
-  - "Verilog synthesis"
+  - "formal equivalence"
+  - "avionics MC/DC"
+  - "MISRA C:2023"
+  - "control barrier functions"
+  - "radiation-hardened FPGA"
+  - "triple-modular redundancy"
 abstract: >-
-  HILLS (Hardware-Integrated Lossless Lowering Specification) is a deterministic,
-  zero-floating-point-drift intermediate representation and kernel runtime for
-  cross-target simulation and ternary (BitNet b1.58) edge/sharded inference across
-  JavaScript/WebAssembly, Python, ANSI C99, Safe Rust, and synthesizable Verilog-2005 RTL.
+  HILLS (Hardware-Integrated Lossless Lowering Specification) v6.3.0 is a verified
+  multi-output fixed-point (i32, Q16.16, and pure-32-bit dual-limb Q32.32) narrow-waist
+  intermediate representation pairing Z3 bit-vector proofs, automated DO-178C MC/DC test
+  synthesis, Lean 4.37.1 non-vacuity theorems, and SymbiYosys RTL equivalence with code
+  generation across 20 general targets, MISRA C:2023, bare-metal ARM Cortex-M0+ / RISC-V
+  RV32IMC, occupancy-saturating multi-core CPU/GPU backends, and stage-cut/radix-2/per-stage
+  self-scrubbing TMR FPGA pipelines.

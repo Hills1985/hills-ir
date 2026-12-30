@@ -1,6 +1,6 @@
 /**
  * HILLS v3.2.0 — Four-Stage Lossless Acceleration Stack (`0-Bit` Output Drift)
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Multiplies four algebraically exact, zero-GC SoA optimizations without changing

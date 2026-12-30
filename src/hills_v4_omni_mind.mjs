@@ -7,7 +7,7 @@
  *   3. `Code-to-Everything` (`Code-to-4D` Spatio-Temporal Visual-Hull SDF + Damped Modal Acoustic Emitter in `.hills`)
  *   4. `Train AI Mind`: Zero-Backprop Counterfactual Discrete Ternary Evolution + Z3 Mind-to-Code Crystallization
  *
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  */
 

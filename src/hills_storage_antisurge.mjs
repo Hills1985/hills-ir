@@ -1,6 +1,6 @@
 /**
  * HILLS v3.1 — Host HMB-Aligned Burst Coalescer & Zero-Swap Double-Buffered Shard Streamer
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Bridges the verified Narrow-Waist `anti_surge_pacer` law to real host OS storage & memory:

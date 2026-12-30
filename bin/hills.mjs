@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * HILLS v4.1.0 — Command-Line Interface (`hills`)
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * HILLS v6.3.0 — Command-Line Interface (`hills`)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  */
 
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import {
   HILLS_VERSION,
   compileNarrowWaistAll9,
-  compileNarrowWaistAll11,
+  compileNarrowWaistV63,
   HILLS_CODE_TO_4D_KERNEL_SRC,
 } from "../src/index.mjs";
 
@@ -26,10 +26,16 @@ if (cmd === "info" || cmd === "--version" || cmd === "-v") {
   console.log(JSON.stringify({
     name: "hills-ir",
     version: HILLS_VERSION,
-    author: "Wing Hong Chan (Independent Researcher, Hong Kong)",
+    author: "Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)",
     license: "MIT",
     frontends: ["hills", "python", "typescript", "c99", "java"],
-    targets: ["wasm", "csharp", "java", "go", "js", "python", "c99", "rust", "wgsl", "luau", "verilog2005"],
+    targets: [
+      "wasm", "wasm_simd128", "c99", "c99_mcu32", "c99_simd_hal", "misra_c2023_c99", "c99_multicore_soa",
+      "rust", "rust_multithread", "cuda_hal", "cuda_max_threads", "metal_msl", "wgsl",
+      "python", "js", "go", "java", "kotlin", "swift", "csharp", "luau", "sqlite_c_ext",
+      "verilog2005", "verilog_pipelined_axi", "verilog_stagecut_pe", "verilog_space_tmr",
+      "verilog_space_perstage_scrub_tmr", "lean4_proof"
+    ],
   }, null, 2));
   process.exit(0);
 }
@@ -61,7 +67,7 @@ if (cmd === "compile") {
     else if (args[i] === "--out" && args[i + 1]) outFile = args[++i];
   }
   const src = fs.readFileSync(inFile, "utf8");
-  const bundle = compileNarrowWaistAll11(src, "auto");
+  const bundle = compileNarrowWaistV63(src, { dialect: "auto" });
   if (!(target in bundle.targets)) {
     console.error(`Unknown target '${target}'. Available: ${Object.keys(bundle.targets).join(", ")}`);
     process.exit(2);

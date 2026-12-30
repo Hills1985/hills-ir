@@ -1,6 +1,6 @@
 /**
  * HILLS v1.0 — Hardware-Integrated Lossless Lowering Specification
- * Author: Wing Hong Chan (Independent Researcher, Hong Kong)
+ * Author: Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)
  * License: MIT
  *
  * Four-Layer Anti-Regression Precision Architecture:

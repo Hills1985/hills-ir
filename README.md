@@ -1,6 +1,6 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v5.5.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v6.3.0`)
 
-**Author:** Wing Hong Chan — *Independent Researcher, Hong Kong*  
+**Author:** Wing Hong Chan (Hong Kong, ORCID: [0009-0005-6666-8470](https://orcid.org/0009-0005-6666-8470))  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))
 
 **HILLS** is a **Narrow-Waist Proof-Carrying Intermediate Specification** ("書同文": *many surface dialects, one formally verified semantic core*) and deterministic runtime for cross-target simulation and ternary (`{-1, 0, +1}`, BitNet b1.58) neural inference across **11 lossless targets**: **W3C WebAssembly (`.wasm` with linear memory & loops)**, **Java 8–21+ JVM (`.java`)**, **Go 1.20+ (`Golang`, `.go`)**, **C# / .NET CLR (`.cs`)**, **JavaScript (`.mjs`)**, **Python 3 (`.py`)**, **Portable UB-Free ANSI C99 / ISO C++ `extern "C"` (`.c`)**, **`#![forbid(unsafe_code)]` Safe Rust (`.rs`)**, **WebGPU (`.wgsl`)**, **Luau (`.luau`)**, and **synthesizable `II = 1` loop-unrolled Verilog-2005 RTL (`.v`)**.
