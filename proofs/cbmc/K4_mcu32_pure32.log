@@ -1,0 +1,128 @@
+CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux
+Parsing /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c
+Converting
+Type-checking K4_mcu32_pure32
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop hills_sdot4_i8.0 iteration 1 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 2 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 3 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 4 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 1 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 2 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 3 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_sdot4_i8.0 iteration 4 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 47 function hills_sdot4_i8 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 1 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 2 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 3 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 4 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 5 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 6 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 7 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 8 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 9 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 10 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 11 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 12 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 13 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 14 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 15 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 16 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 17 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 18 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 19 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 20 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 21 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 22 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 23 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qsqrt16.0 iteration 24 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 59 function hills_qsqrt16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 1 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 2 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 3 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 4 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 5 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 6 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 7 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 8 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 9 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 10 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 11 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 12 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 13 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 14 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 15 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 16 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 17 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 18 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 19 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 20 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 21 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 22 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 23 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 24 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 25 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 26 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 27 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 28 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 29 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 30 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 31 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 32 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 33 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 34 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 35 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 36 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 37 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 38 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 39 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 40 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 41 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 42 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 43 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 44 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 45 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 46 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 47 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop hills_qdiv16.0 iteration 48 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 26 function hills_qdiv16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 1 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 2 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 3 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 4 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 5 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 6 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 7 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 8 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 9 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 10 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 11 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 12 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 13 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 14 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 15 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 16 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 17 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 18 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 19 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 20 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 21 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 22 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 23 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Unwinding loop ref_qsqrt16.0 iteration 24 file /tmp/hills_cbmc_K4_54mvza_n/K4_mcu32_pure32.c line 136 function ref_qsqrt16 thread 0
+Runtime Symex: 0.0387079s
+size of program expression: 2512 steps
+simple slicing removed 5 assignments
+Generated 2 VCC(s), 2 remaining after simplification
+Runtime Postprocess Equation: 0.000242132s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.111811s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 3.513e-06s
+
+
+[TIMEOUT after 90s]

@@ -1,0 +1,7 @@
+{
+  "schema": "hills_v92_sby_v1",
+  "timestamp_utc": "2026-12-31T10:28:57.218423+00:00",
+  "status": "BLOCKED",
+  "error": "Neither sby nor yowasp-sby found on PATH",
+  "results": []
+}
