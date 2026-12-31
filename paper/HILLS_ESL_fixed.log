@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 11:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 12:39
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -608,6 +608,12 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
+7.
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
 LaTeX Font Info:    Trying to load font information for U+msa on input line 17.
 
 
@@ -620,21 +626,15 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 17.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-7.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
-File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
-Underfull \hbox (badness 2837) in paragraph at lines 17--17
-[][][]\OT1/ptm/m/n/8 W. H. Chan is an In-de-pen-dent Re-searcher in Hong Kong (
-OR-
- []
-
-
 Underfull \hbox (badness 3240) in paragraph at lines 28--29
 \OT1/pcr/m/n/10 __aeabi_ldivmod\OT1/ptm/m/n/10 ) onto bare-metal 32-bit mi-cro-
 con-
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 30--31
+[]\OT1/ptm/m/n/10 We present \OT1/ptm/b/n/10 HILLS\OT1/ptm/m/n/10 , a re-strict
+ed, to-tal Q16.16 fixed-
  []
 
 
@@ -730,48 +730,49 @@ m/n/10 ,
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/ptm/m/n/10 (7 axiom-audited; \OT1/pcr/m/n/10 iterState_congr \OT1/ptm/m/n/
-10 is a helper)
- []
-
-
-Underfull \hbox (badness 1953) in paragraph at lines 98--99
-\OT1/ptm/m/n/10 over an ab-stract \OT1/pcr/m/n/10 Int\OT1/ptm/m/n/10 /\OT1/pcr/
-m/n/10 sat32 \OT1/ptm/m/n/10 model with 8 ex-pres-sion
- []
-
-
-Underfull \hbox (badness 5431) in paragraph at lines 98--99
-\OT1/ptm/m/n/10 the full checker ad-di-tion-ally tracks \OT1/pcr/m/n/10 I8X4 \O
-T1/ptm/m/n/10 and \OT1/pcr/m/n/10 LIT\OT1/ptm/m/n/10 .
+\OT1/ptm/m/n/10 the-o-rems over an 8-constructor, 3-type \OT1/pcr/m/n/10 Int\OT
+1/ptm/m/n/10 /\OT1/pcr/m/n/10 sat32
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/pcr/m/n/10 #print axioms \OT1/ptm/m/n/10 con-firms zero \OT1/pcr/m/n/10 so
-rryAx \OT1/ptm/m/n/10 and
+\OT1/ptm/m/n/10 model cov-er-ing ex-pres-sion/statement low-er-ing, masked
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 98--99
+\OT1/ptm/m/n/10 mem-ory, and \OT1/pcr/m/n/10 HasQType \OT1/ptm/m/n/10 unique-ne
+ss) plus an ex-tended
+ []
+
+
+Underfull \hbox (badness 3271) in paragraph at lines 98--99
+\OT1/ptm/m/n/10 proof file (10 ad-di-tional zero-\OT1/pcr/m/n/10 sorry \OT1/ptm
+/m/n/10 the-o-rems adding
+ []
+
+
+Underfull \hbox (badness 4505) in paragraph at lines 98--99
+\OT1/pcr/m/n/10 sdot4 $\OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@
+\OT1/cmr/m/n/10 65[]024\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 65[]536]$\OT1/ptm/m/n
+/10 , 13-constructor \OT1/pcr/m/n/10 ExtExpr
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/ptm/m/n/10 zero cus-tom ax-ioms (\OT1/pcr/m/n/10 mem_mask_in_bounds \OT1/p
-tm/m/n/10 and
+\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 qtype5_expr_deterministic \OT1/ptm/m/n/10 uses
+ zero ax-ioms;
+ []
+
+
+Underfull \hbox (badness 4266) in paragraph at lines 98--99
+\OT1/ptm/m/n/10 re-main-ing the-o-rems use only Lean core \OT1/pcr/m/n/10 [prop
+ext,
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/pcr/m/n/10 qtype_expr_deterministic \OT1/ptm/m/n/10 use none; the
- []
-
-
-Underfull \hbox (badness 1436) in paragraph at lines 98--99
-\OT1/ptm/m/n/10 re-main-ing the-o-rems use only \OT1/pcr/m/n/10 propext \OT1/pt
-m/m/n/10 and Lean core
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/pcr/m/n/10 [Classical.choice, Quot.sound]\OT1/ptm/m/n/10 ). Nei-ther the
+\OT1/pcr/m/n/10 Classical.choice, Quot.sound]\OT1/ptm/m/n/10 ). Nei-ther the
  []
 
 
@@ -786,55 +787,43 @@ Underfull \hbox (badness 5741) in paragraph at lines 100--101
  []
 
 
-Underfull \hbox (badness 3088) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 2005 mod-ule matches its 4-stage AXI-Stream pipeline
+Underfull \hbox (badness 4001) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 pass un-bounded $\OML/cmm/m/it/10 k$\OT1/ptm/m/n/10 -induction 
+(\OT1/pcr/m/n/10 mode prove\OT1/ptm/m/n/10 , depth 15,
  []
 
 
-Underfull \hbox (badness 1931) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 Sep-a-rately, mono-lithic C99 emit-ter trans-la-tion val-i-da-t
-ion
- []
-
-
-Underfull \hbox (badness 5652) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 with \OT1/pcr/m/n/10 CBMC 5.95.1 --smt2 \OT1/ptm/m/n/10 and \OT
-1/pcr/m/n/10 Bitwuzla 0.9.1
+Underfull \hbox (badness 2753) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 non-vacuity \OT1/pcr/m/n/10 cover\OT1/ptm/m/n/10 , 6/6 PASS in 
+0.47--1.69 s) across
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 --unwind 50 --unwinding-assertions\OT1/ptm/m/n
-/10 ) against
+\OT1/ptm/m/n/10 com-bi-na-tional, 4-stage AXI-Stream, and 2-state FSM
  []
 
 
-Underfull \hbox (badness 2591) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 bud-get (0 coun-terex-am-ples/failures; full emit-ter re-mains
+Underfull \hbox (badness 3229) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 RTL. The placed se-quen-tial stage-cut \OT1/pcr/m/n/10 K3/K4 \O
+T1/ptm/m/n/10 RTL is
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 103--104
-[]\OT1/ptm/m/n/10 We eval-u-ate six author-written safety ker-nels: \OT1/pcr/m/
-n/10 K1
+Underfull \hbox (badness 10000) in paragraph at lines 100--101
+\OT1/pcr/m/n/10 --smt2 \OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 Bitwuzla 0.9.1 \OT1/
+ptm/m/n/10 (\OT1/pcr/m/n/10 --unwind 50
  []
 
 
-Underfull \hbox (badness 3826) in paragraph at lines 103--104
-\OT1/ptm/m/n/10 (4-in rubric scorer), \OT1/pcr/m/n/10 K2 \OT1/ptm/m/n/10 (4-in 
-Kalman anomaly fil-ter,
+Underfull \hbox (badness 2781) in paragraph at lines 103--104
+\OT1/ptm/m/n/10 scorer, \OT1/pcr/m/n/10 K2 \OT1/ptm/m/n/10 Kalman lane 0, \OT1/
+pcr/m/n/10 K3 \OT1/ptm/m/n/10 au-to-mo-tive CBF with
  []
 
 
-Underfull \hbox (badness 3417) in paragraph at lines 103--104
-\OT1/ptm/m/n/10 lane 0), \OT1/pcr/m/n/10 K5 \OT1/ptm/m/n/10 (5-in EV BMS trac-t
-ion guard, lane 0),
- []
-
-
-Underfull \hbox (badness 1997) in paragraph at lines 103--104
-\OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 K6 \OT1/ptm/m/n/10 (4-in aerospace glides-l
-ope mon-i-tor). Hardware-
+Underfull \hbox (badness 6220) in paragraph at lines 103--104
+\OT1/ptm/m/n/10 MIT Li-cense). Val-i-da-tion runs on Ubuntu 24.04 CI
  []
 
 
@@ -843,98 +832,44 @@ Underfull \hbox (badness 6944) in paragraph at lines 103--104
 /pcr/m/n/10 qemu-arm 10.2.1\OT1/ptm/m/n/10 ,
  []
 
+LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <10> not available
+(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 107.
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-[]\OT1/ptm/m/it/10 x86[]64 Opt Ma-trix & UB-San\OT1/ptm/m/n/10 : 10
+Underfull \hbox (badness 5217) in paragraph at lines 109--110
+\OT1/ptm/m/n/10 across 484k checks). Com-bi-na-tional \OT1/pcr/m/n/10 K3/K4 \OT
+1/ptm/m/n/10 need
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\OT1/ptm/m/n/10 con-figs (GCC 15.2/Clang 21.1 $\OMS/cmsy/m/n/10 ^^B$
+Underfull \hbox (badness 1484) in paragraph at lines 179--180
+\OT1/ptm/m/n/10 2.25$\OMS/cmsy/m/n/10 ^^B$\OT1/ptm/m/n/10 ), and out-per-forms 
+\OT1/pcr/m/n/10 float32 \OT1/ptm/m/n/10 by up to 4.9$\OMS/cmsy/m/n/10 ^^B$ \OT1
+/ptm/m/n/10 on
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\OT1/pcr/m/n/10 -O0/-O1/-O2/-O3/-Os\OT1/ptm/m/n/10 , 600,000 evals)
+Underfull \hbox (badness 1924) in paragraph at lines 184--185
+\OT1/ptm/m/n/10 RTL miters (5/6 $\OML/cmm/m/it/10 k$\OT1/ptm/m/n/10 -induction,
+ 6/6 depth-11 BMC), and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\OT1/ptm/m/n/10 and strict UB-San (\OT1/pcr/m/n/10 -fsanitize=undefined
+Underfull \hbox (badness 2173) in paragraph at lines 184--185
+\OT1/pcr/m/n/10 LFE5U-85F/25F \OT1/ptm/m/n/10 PnR tim-ing clo-sure with em-pir-
+i-cally
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-\OT1/pcr/m/n/10 -fno-sanitize-recover=all\OT1/ptm/m/n/10 , 120,000 evals)
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-[]\OT1/ptm/m/it/10 ARM Cortex-M0+ (COM-PILED) vs. ARMv7-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-\OT1/ptm/m/it/10 A (EM-U-LATED)\OT1/ptm/m/n/10 : Bare-metal Cortex-M0+
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 -mcpu=cortex-m0plus -mthumb
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-\OT1/pcr/m/n/10 -O2\OT1/ptm/m/n/10 ) shows stan-dard 64-bit C99 pulls
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
-\OT1/pcr/m/n/10 __aeabi_lmul\OT1/ptm/m/n/10 /\OT1/pcr/m/n/10 __aeabi_ldivmod \O
-T1/ptm/m/n/10 on all 6
- []
-
-
-Underfull \hbox (badness 5985) in paragraph at lines 108--109
-\OT1/ptm/m/n/10 ker-nels, whereas MCU32 achieves \OT1/ptm/b/n/10 zero ex-ter-na
-l
- []
-
-
-Underfull \hbox (badness 6893) in paragraph at lines 108--109
-\OT1/ptm/m/n/10 Sep-a-rately, ARMv7-A Linux user-mode em-u-la-tion
- []
-
-
-Underfull \hbox (badness 7704) in paragraph at lines 108--109
-\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 qemu-arm\OT1/ptm/m/n/10 , 120,000 evals) match
-es x86[]64 on
- []
-
-
-Underfull \hbox (badness 5161) in paragraph at lines 108--109
-\OT1/ptm/m/n/10 ev-ery ker-nel us-ing 32-bit FNV-1a rolling hashes
- []
-
-
-Underfull \hbox (badness 2302) in paragraph at lines 109--110
-\OT1/ptm/m/n/10 SW). Com-bi-na-tional \OT1/pcr/m/n/10 K3/K4 \OT1/ptm/m/n/10 map
- to 14,496/10,977
- []
-
-
-Underfull \hbox (badness 1590) in paragraph at lines 186--187
-[]\OT1/ptm/m/it/10 Conclusion\OT1/ptm/m/n/10 : HILLS com-bines a to-tal Q16.16 
-narrow-
+Underfull \hbox (badness 3503) in paragraph at lines 184--185
+\OT1/ptm/m/n/10 https : / / github . com / Hills1985 / hills-[]ir$, Zen-odo con
+-cept DOI
  []
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-88.
+86.
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [3] [4
-
-]
+) [3] [4]
 (./HILLS_ESL_fixed.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -942,13 +877,13 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 14761 strings out of 476182
- 297389 string characters out of 5795594
- 1959975 words of memory out of 5000000
- 36489 multiletter control sequences out of 15000+600000
- 606827 words of font info for 133 fonts, out of 8000000 for 9000
+ 14775 strings out of 476182
+ 297529 string characters out of 5795594
+ 1962975 words of memory out of 5000000
+ 36497 multiletter control sequences out of 15000+600000
+ 608989 words of font info for 141 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 102i,19n,107p,2254b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,19n,107p,1863b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/
@@ -956,24 +891,26 @@ texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.p
-fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texliv
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times
-/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></
-usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on HILLS_ESL_fixed.pdf (4 pages, 282389 bytes).
+pe1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/urw/courier/ucrb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
+/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr
+o8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/urw/times/utmri8a.pfb>
+Output written on HILLS_ESL_fixed.pdf (4 pages, 294159 bytes).
 PDF statistics:
- 136 PDF objects out of 1000 (max. 8388607)
- 83 compressed objects within 1 object stream
+ 146 PDF objects out of 1000 (max. 8388607)
+ 89 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  13 words of extra memory for PDF output out of 10000 (max. 10000000)
 
