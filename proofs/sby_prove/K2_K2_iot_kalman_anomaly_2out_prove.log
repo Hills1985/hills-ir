@@ -1,0 +1,67 @@
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] Removing directory '/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove'.
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] Copy '/tmp/hills_prove_K2_bapyx582/miter_iot_kalman_anomaly_2out_o0.v' to '/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove/src/miter_iot_kalman_anomaly_2out_o0.v'.
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0: smtbmc bitwuzla
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] base: starting process "cd /tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] base: finished (returncode=0)
+SBY 12:10:40 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] prep: starting process "cd /tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] prep: finished (returncode=0)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] smt2: starting process "cd /tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] smt2: finished (returncode=0)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: starting process "cd /tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 15  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: starting process "cd /tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 15  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: finished (returncode=0)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: finished (returncode=0)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for induction
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: engine_0 did not produce any traces
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] summary: successful proof by k-induction.
+SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] DONE (PASS, rc=0)
+

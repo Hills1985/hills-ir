@@ -1,0 +1,151 @@
+{
+  "schema": "hills_v93_sby_upgrade_v1",
+  "timestamp_utc": "2026-12-31T12:18:19.670736+00:00",
+  "tools": {
+    "sby": "SBY v0.72",
+    "yosys": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "bitwuzla": "0.9.1",
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)"
+  },
+  "sby_prove_k_induction": [
+    {
+      "id": "K1",
+      "stem": "K1_hills_grade_1000",
+      "mode": "prove",
+      "depth": 15,
+      "status": "PASS",
+      "elapsed_sec": 3.535,
+      "returncode": 0,
+      "log_file": "proofs/sby_prove/K1_K1_hills_grade_1000_prove.log",
+      "summary_tail": [
+        "SBY 12:10:38 [/tmp/hills_prove_K1_mls15rto/K1_hills_grade_1000_prove] engine_0.basecase: ##   0:00:00  Status: passed",
+        "SBY 12:10:40 [/tmp/hills_prove_K1_mls15rto/K1_hills_grade_1000_prove] engine_0.induction: ##   0:00:03  Status: passed",
+        "SBY 12:10:40 [/tmp/hills_prove_K1_mls15rto/K1_hills_grade_1000_prove] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K2",
+      "stem": "K2_iot_kalman_anomaly_2out",
+      "mode": "prove",
+      "depth": 15,
+      "status": "PASS",
+      "elapsed_sec": 1.029,
+      "returncode": 0,
+      "log_file": "proofs/sby_prove/K2_K2_iot_kalman_anomaly_2out_prove.log",
+      "summary_tail": [
+        "SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.basecase: ##   0:00:00  Status: passed",
+        "SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] engine_0.induction: ##   0:00:00  Status: passed",
+        "SBY 12:10:41 [/tmp/hills_prove_K2_bapyx582/K2_iot_kalman_anomaly_2out_prove] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K3",
+      "stem": "K3_aiot_auto_cbf_shield",
+      "mode": "prove",
+      "depth": 15,
+      "status": "PASS",
+      "elapsed_sec": 31.681,
+      "returncode": 0,
+      "log_file": "proofs/sby_prove/K3_K3_aiot_auto_cbf_shield_prove.log",
+      "summary_tail": [
+        "SBY 12:10:43 [/tmp/hills_prove_K3_ilpkzvkr/K3_aiot_auto_cbf_shield_prove] engine_0.basecase: ##   0:00:01  Status: passed",
+        "SBY 12:11:13 [/tmp/hills_prove_K3_ilpkzvkr/K3_aiot_auto_cbf_shield_prove] engine_0.induction: ##   0:00:30  Status: passed",
+        "SBY 12:11:13 [/tmp/hills_prove_K3_ilpkzvkr/K3_aiot_auto_cbf_shield_prove] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K4",
+      "stem": "K4_robot_foc_cbf_3out",
+      "mode": "prove",
+      "depth": 15,
+      "status": "TIMEOUT",
+      "elapsed_sec": 60.009,
+      "returncode": -1,
+      "log_file": "proofs/sby_prove/K4_K4_robot_foc_cbf_3out_prove.log",
+      "summary_tail": [
+        "SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Status: passed",
+        "[TIMEOUT after 60s]"
+      ]
+    },
+    {
+      "id": "K5",
+      "stem": "K5_ev_bms_traction_cbf_3out",
+      "mode": "prove",
+      "depth": 15,
+      "status": "PASS",
+      "elapsed_sec": 2.305,
+      "returncode": 0,
+      "log_file": "proofs/sby_prove/K5_K5_ev_bms_traction_cbf_3out_prove.log",
+      "summary_tail": [
+        "SBY 12:12:14 [/tmp/hills_prove_K5_qrmbr4t1/K5_ev_bms_traction_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Status: passed",
+        "SBY 12:12:15 [/tmp/hills_prove_K5_qrmbr4t1/K5_ev_bms_traction_cbf_3out_prove] engine_0.induction: ##   0:00:01  Status: passed",
+        "SBY 12:12:15 [/tmp/hills_prove_K5_qrmbr4t1/K5_ev_bms_traction_cbf_3out_prove] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K6",
+      "stem": "K6_aero_pdg_glideslope",
+      "mode": "prove",
+      "depth": 15,
+      "status": "PASS",
+      "elapsed_sec": 1.546,
+      "returncode": 0,
+      "log_file": "proofs/sby_prove/K6_K6_aero_pdg_glideslope_prove.log",
+      "summary_tail": [
+        "SBY 12:12:16 [/tmp/hills_prove_K6_4gjamoxb/K6_aero_pdg_glideslope_prove] engine_0.basecase: ##   0:00:00  Status: passed",
+        "SBY 12:12:17 [/tmp/hills_prove_K6_4gjamoxb/K6_aero_pdg_glideslope_prove] engine_0.induction: ##   0:00:01  Status: passed",
+        "SBY 12:12:17 [/tmp/hills_prove_K6_4gjamoxb/K6_aero_pdg_glideslope_prove] DONE (PASS, rc=0)"
+      ]
+    }
+  ],
+  "stagecut_k3_k4_verification": [
+    {
+      "id": "K3",
+      "sby_miter": {
+        "id": "K3",
+        "depth": 106,
+        "status": "TIMEOUT",
+        "elapsed_sec": 180.008,
+        "returncode": -1,
+        "log_file": "proofs/sby_stagecut/K3_stagecut_sby.log",
+        "summary_tail": [
+          "SBY 12:12:30 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:12  Status: failed",
+          "SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] DONE (FAIL, rc=2)",
+          "[TIMEOUT after 180s]"
+        ]
+      },
+      "iverilog_sim": {
+        "status": "PASS",
+        "vectors": 1000,
+        "mismatches": 0,
+        "min_latency_cycles": 96,
+        "max_latency_cycles": 96,
+        "initiation_interval_cycles": "97-97 (non-pipelined multi-cycle PE)"
+      }
+    },
+    {
+      "id": "K4",
+      "sby_miter": {
+        "id": "K4",
+        "depth": 106,
+        "status": "TIMEOUT",
+        "elapsed_sec": 180.017,
+        "returncode": -1,
+        "log_file": "proofs/sby_stagecut/K4_stagecut_sby.log",
+        "summary_tail": [
+          "SBY 12:15:34 [/tmp/hills_scm_K4_s4bhu7_l/K4_sc_cover] engine_0: ##   0:00:14  Status: failed",
+          "SBY 12:15:34 [/tmp/hills_scm_K4_s4bhu7_l/K4_sc_cover] DONE (FAIL, rc=2)",
+          "[TIMEOUT after 180s]"
+        ]
+      },
+      "iverilog_sim": {
+        "status": "PASS",
+        "vectors": 1000,
+        "mismatches": 0,
+        "min_latency_cycles": 99,
+        "max_latency_cycles": 99,
+        "initiation_interval_cycles": "100-100 (non-pipelined multi-cycle PE)"
+      }
+    }
+  ]
+}

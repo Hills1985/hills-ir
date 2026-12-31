@@ -1,0 +1,57 @@
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] Removing directory '/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove'.
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] Copy '/tmp/hills_prove_K4_7eoi6bw9/miter_robot_foc_cbf_3out_o0.v' to '/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove/src/miter_robot_foc_cbf_3out_o0.v'.
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0: smtbmc bitwuzla
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] base: starting process "cd /tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] base: finished (returncode=0)
+SBY 12:11:13 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] prep: starting process "cd /tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] prep: finished (returncode=0)
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] smt2: starting process "cd /tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] smt2: finished (returncode=0)
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: starting process "cd /tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 15  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: starting process "cd /tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 15  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 12:11:14 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:01  Trying induction in step 12..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 10..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 10..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 11..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 11..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 12..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 12..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 13..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 13..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 14..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 14..
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: finished (returncode=0)
+SBY 12:11:15 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 12:11:23 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:09  Trying induction in step 11..
+SBY 12:11:24 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:10  Trying induction in step 10..
+SBY 12:11:42 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:28  Trying induction in step 9..
+SBY 12:12:08 [/tmp/hills_prove_K4_7eoi6bw9/K4_robot_foc_cbf_3out_prove] engine_0.induction: ##   0:00:54  Trying induction in step 8..
+
+
+[TIMEOUT after 60s]

@@ -1,0 +1,270 @@
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] Removing directory '/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc'.
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] Copy '/tmp/hills_scm_K3_iyje49cm/K3_sc_miter.sv' to '/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc/src/K3_sc_miter.sv'.
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: smtbmc bitwuzla
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] Removing directory '/tmp/hills_scm_K3_iyje49cm/K3_sc_cover'.
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] Copy '/tmp/hills_scm_K3_iyje49cm/K3_sc_miter.sv' to '/tmp/hills_scm_K3_iyje49cm/K3_sc_cover/src/K3_sc_miter.sv'.
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: smtbmc bitwuzla
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] base: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] base: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] base: finished (returncode=0)
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] prep: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] base: finished (returncode=0)
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] prep: finished (returncode=0)
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] prep: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] smt2: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] smt2: finished (returncode=0)
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_bmc; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 106  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] prep: finished (returncode=0)
+SBY 12:12:17 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] smt2: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] smt2: finished (returncode=0)
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: starting process "cd /tmp/hills_scm_K3_iyje49cm/K3_sc_cover; yosys-smtbmc -s bitwuzla --presat --unroll -c --noprogress -t 106  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 16..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 17..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 18..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 19..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 20..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 21..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 22..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 23..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 12:12:18 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 24..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 25..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 11..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:00  Checking cover reachability in step 26..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 12..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 12..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 27..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 13..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 13..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 28..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 29..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 14..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 14..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 30..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 15..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 15..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 31..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 16..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 16..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 32..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 17..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 33..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 17..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 18..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 34..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 18..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 35..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 19..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 36..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 19..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 37..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 20..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 38..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 20..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 39..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assumptions in step 21..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 40..
+SBY 12:12:19 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:01  Checking assertions in step 21..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 22..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:01  Checking cover reachability in step 41..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 22..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 42..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 23..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 43..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 23..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 24..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 44..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 24..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 25..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 45..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 25..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 46..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 26..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 47..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 48..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 26..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assumptions in step 27..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 49..
+SBY 12:12:20 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:02  Checking assertions in step 27..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:02  Checking cover reachability in step 50..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assumptions in step 28..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 51..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assertions in step 28..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assumptions in step 29..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 52..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assertions in step 29..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 53..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assumptions in step 30..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 54..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assertions in step 30..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assumptions in step 31..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 55..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 56..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:03  Checking assertions in step 31..
+SBY 12:12:21 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 57..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:03  Checking cover reachability in step 58..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assumptions in step 32..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 59..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 60..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assertions in step 32..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 61..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assumptions in step 33..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 62..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 63..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assertions in step 33..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 64..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assumptions in step 34..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 65..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:04  Checking cover reachability in step 66..
+SBY 12:12:22 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:04  Checking assertions in step 34..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assumptions in step 35..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 67..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 68..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assertions in step 35..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 69..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assumptions in step 36..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 70..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assertions in step 36..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 71..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assumptions in step 37..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:05  Checking cover reachability in step 72..
+SBY 12:12:23 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:05  Checking assertions in step 37..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assumptions in step 38..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:06  Checking cover reachability in step 73..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assertions in step 38..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assumptions in step 39..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:06  Checking cover reachability in step 74..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assertions in step 39..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:06  Checking cover reachability in step 75..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assumptions in step 40..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:06  Checking cover reachability in step 76..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assertions in step 40..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:06  Checking cover reachability in step 77..
+SBY 12:12:24 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:06  Checking assumptions in step 41..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 78..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:07  Checking assertions in step 41..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 79..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:07  Checking assumptions in step 42..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 80..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 81..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:07  Checking assertions in step 42..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 82..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:07  Checking assumptions in step 43..
+SBY 12:12:25 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:07  Checking cover reachability in step 83..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 84..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:08  Checking assertions in step 43..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 85..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:08  Checking assumptions in step 44..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 86..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:08  Checking assertions in step 44..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 87..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:08  Checking assumptions in step 45..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 88..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:08  Checking cover reachability in step 89..
+SBY 12:12:26 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:08  Checking assertions in step 45..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:09  Checking assumptions in step 46..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:09  Checking cover reachability in step 90..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:09  Checking cover reachability in step 91..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:09  Checking assertions in step 46..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:09  Checking assumptions in step 47..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:09  Checking cover reachability in step 92..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:09  Checking cover reachability in step 93..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:09  Checking assertions in step 47..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:09  Checking assumptions in step 48..
+SBY 12:12:27 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:09  Checking cover reachability in step 94..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:10  Checking assertions in step 48..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:10  Checking cover reachability in step 95..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:10  Checking assumptions in step 49..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:10  Checking cover reachability in step 96..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:10  Checking cover reachability in step 97..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:10  Checking assertions in step 49..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:10  Checking cover reachability in step 98..
+SBY 12:12:28 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:10  Checking assumptions in step 50..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:10  Checking cover reachability in step 99..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:11  Checking assertions in step 50..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:11  Checking cover reachability in step 100..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:11  Checking assumptions in step 51..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:11  Checking cover reachability in step 101..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:11  Checking cover reachability in step 102..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:11  Checking assertions in step 51..
+SBY 12:12:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:11  Checking cover reachability in step 103..
+SBY 12:12:30 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:12  Checking cover reachability in step 104..
+SBY 12:12:30 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:12  Checking cover reachability in step 105..
+SBY 12:12:30 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:12  Unreached cover statement at K3_stagecut_miter: K3_sc_miter.sv:505.7-505.22 (_witness_.cover_K3_sc_miter_sv_505_cover_17)
+SBY 12:12:30 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: ##   0:00:12  Status: failed
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: finished (returncode=1)
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] engine_0: Status returned by engine: FAIL
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary: engine_0 did not produce any traces
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary: unreached cover statements:
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] summary:   K3_stagecut_miter._witness_.cover_K3_sc_miter_sv_505_cover_17 at K3_sc_miter.sv:505.7-505.22
+SBY 12:12:31 [/tmp/hills_scm_K3_iyje49cm/K3_sc_cover] DONE (FAIL, rc=2)
+SBY 12:12:35 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:00:17  Checking assumptions in step 52..
+SBY 12:13:35 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:17  waiting for solver (1 minute)
+SBY 12:13:36 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:18  Checking assertions in step 52..
+SBY 12:13:36 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:18  Checking assumptions in step 53..
+SBY 12:13:38 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:20  Checking assertions in step 53..
+SBY 12:13:39 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:21  Checking assumptions in step 54..
+SBY 12:13:41 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:23  Checking assertions in step 54..
+SBY 12:13:41 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:23  Checking assumptions in step 55..
+SBY 12:13:45 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:27  Checking assertions in step 55..
+SBY 12:13:45 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:27  Checking assumptions in step 56..
+SBY 12:13:50 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:32  Checking assertions in step 56..
+SBY 12:13:50 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:32  Checking assumptions in step 57..
+SBY 12:13:52 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:34  Checking assertions in step 57..
+SBY 12:13:52 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:34  Checking assumptions in step 58..
+SBY 12:13:54 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:36  Checking assertions in step 58..
+SBY 12:13:54 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:01:36  Checking assumptions in step 59..
+SBY 12:14:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:11  Checking assertions in step 59..
+SBY 12:14:29 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:11  Checking assumptions in step 60..
+SBY 12:14:45 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:27  Checking assertions in step 60..
+SBY 12:14:45 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:27  Checking assumptions in step 61..
+SBY 12:14:53 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:35  Checking assertions in step 61..
+SBY 12:14:53 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:35  Checking assumptions in step 62..
+SBY 12:15:00 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:42  Checking assertions in step 62..
+SBY 12:15:00 [/tmp/hills_scm_K3_iyje49cm/K3_sc_bmc] engine_0: ##   0:02:42  Checking assumptions in step 63..
+
+
+[TIMEOUT after 180s]
