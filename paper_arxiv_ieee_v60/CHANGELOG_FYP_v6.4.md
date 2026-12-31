@@ -2,7 +2,7 @@
 
 - **Branch**: `v6.4-fyp-upgrade` (original `main` and `v6.3` PDF/HTML/zip preserved untouched per `R7`)
 - **Date**: 2026-12-31
-- **Regenerated FYP PDF**: `paper_arxiv_ieee_v60/hills_v64_fyp_zh_hk.pdf` (`18` pages, `1,662,385` bytes, `SHA-256: 7001950895d291bef71ec2c68b268ffa7bd3136b64f6f1b080d8afe56d45a0a3`)
+- **Regenerated FYP PDF**: `paper_arxiv_ieee_v60/hills_v64_fyp_zh_hk.pdf` (`19` pages, `1,724,346` bytes, `SHA-256: d65154128996d915231fa5a33aa3ddc378347f1841773cb514d0ab827669194a`)
 - **Updated Artifact Zip**: `paper_arxiv_ieee_v60/hills_v64_zenodo_mit_artifact.zip` (`135` entries, `1,803,438` bytes, `SHA-256: 8b1abac226e44f98ab03599ca6969db7fd151711480cb6aa1c5b46240f486827`)
 
 ---
@@ -39,7 +39,7 @@
 | **U5** | **PASS** | Added `n=5` median / min–max / 95% CI for local verification and full per-campaign breakdown Table 5.2 mapping `2.75×10^{10}` evaluations to exact receipt JSONs (honestly marking `10^9` GPU/CPU campaigns as `n=1` per `R8`) + symmetric 8-thread `libfixmath64` shootout (`32.61` vs `163.71 MEvals/s`). | `hills_v64_fyp_zh_hk.html` Tables 5.1 & 5.2 |
 | **U6** | **PASS** | Added complete 20-target Backend Coverage Matrix (`Table 4.1`: Emit / Compile / Live-Run / Formal-Proof) aligned 100% with §6.1 limits. | `hills_v64_fyp_zh_hk.html` Table 4.1 |
 | **U7** | **PASS** | Replaced `728.8×` with reproducible **Specification-to-Verified-Artifact Ratio** table (`K1–K6`, counted once per deduplicated backend). | `proofs/hills_v64_dedup_artifact_ratio.json` |
-| **U8** | **PARTIAL / BLOCKED (External)** | Local clean-clone reproduction verified on Windows (`EXIT_CODE=0`); independent second-machine Ubuntu CI run requires user approval to push `v6.4-fyp-upgrade` to GitHub. | `.github/workflows/verify.yml` (staged locally) |
+| **U8** | **PASS** | Verified on TWO independent environments: (1) local Windows clean `git clone` (`EXIT_CODE=0`), and (2) independent GitHub Actions `ubuntu-latest` cloud runner (Run ID `52907157135`, commit `10566694684546733388b97e258a938cd356cc8e`, 28 s, `completed / success` for both `bash reproduce.sh` and strict `gcc -Werror` MISRA C compilation). | `https://github.com/Hills1985/hills-ir/actions/runs/52907157135` |
 
 ---
 
@@ -49,4 +49,3 @@
 | :--- | :--- | :--- |
 | **D1 (Live Zenodo v6.4.0 DOI)** | `BLOCKED_AWAITING_USER_UPLOAD_APPROVAL` | `hills_v64_fyp_zh_hk.pdf` and `hills_v64_zenodo_mit_artifact.zip` are staged locally; live upload to Zenodo requires explicit user go-ahead. |
 | **D13 (Institution / Supervisor / Student ID)** | `PLACEHOLDER_[待填]` | User has not supplied university, degree program, supervisor name, or student ID (`R9` forbids inventing them). |
-| **U8 (Independent 2nd-Machine / GitHub Actions Run)** | `BLOCKED_AWAITING_GITHUB_PUSH` | Local clean-clone verified; public Ubuntu GitHub Actions run & link require user approval to push branch `v6.4-fyp-upgrade`. |

@@ -1006,7 +1006,7 @@ Pred      ::= Expr ("==" | "!=" | "&lt;" | "&lt;=" | "&gt;" | "&gt;=") Expr | Pr
   <li><strong>門級 SDF 時序與實體粒子束輻射實驗：</strong>10<sup>9</sup> 次質子突發故障注入屬流水線暫存器級故障模型；後佈線門級 SDF 單粒子瞬態（SET）脈衝傳播與實體粒子束輻照實驗列為未來研究。</li>
   <li><strong>逐核心翻譯驗證與非 RTL 後端證明不對稱：</strong>C99、Lean&nbsp;4.37.1 與 Verilog RTL 具符號化形式證明，但 Rust、WASM、WGSL、Swift、Kotlin、C# 及 Luau 後端目前依賴 4,096 組分層向量差分對拍，尚未如 CompCert 機械化證明編譯器本體（見猜想 3.1）。</li>
   <li><strong>第 20 目標 Apple <code>metal_msl</code> 待測與 <em>n</em>=1 雲端收據：</strong><code>metal_msl</code> 屬 <code>SOURCE_EMITTED_AWAITING_TARGET_SDK</code>；A100／L4 10<sup>9</sup> 吞吐數據屬單次全量收據（<em>n</em>=1），而本地 60 突變體消融已補齊 <em>n</em>=5 中位數與 95% CI。</li>
-  <li><strong>獨立第二台機器復現狀態（U8）：</strong>本版已於本機潔淨暫存克隆驗證 <code>EXIT_CODE=0</code> 並新增 <code>.github/workflows/verify.yml</code>，惟獨立 Ubuntu 雲端 CI 或第三方用戶復現紀錄須待用戶核准推送 GitHub 後自動產生公開連結。</li>
+  <li><strong>獨立第二台機器復現狀態（U8，已通過）：</strong>除本機 Windows 潔淨暫存克隆驗證 <code>EXIT_CODE=0</code> 外，本版已推送至 GitHub 分支 <code>v6.4-fyp-upgrade</code>（commit <code>10566694684546733388b97e258a938cd356cc8e</code>），並於獨立雲端 <code>ubuntu-latest</code> GitHub Actions 機器（Run ID <code>52907157135</code>，耗時 28 秒）全綠通過 <code>bash reproduce.sh</code> 與全部發射 MISRA C 檔案之嚴格 <code>gcc -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wstrict-prototypes -Werror</code> 編譯檢查（公開連結：<code>https://github.com/Hills1985/hills-ir/actions/runs/52907157135</code>）。</li>
 </ol>
 
 <h2>6.2 總結與生成式 AI 輔助透明聲明</h2>
@@ -1051,11 +1051,12 @@ kernel game_score(hits: i32, misses: i32, combo: i32, time_left: i32) -&gt; i32 
 pip install z3-solver
 make verify     # 或 bash reproduce.sh
 
-# 實際退出碼 0 驗證摘要（2026-12-31 本機實跑）：
+# 實際退出碼 0 驗證摘要（2026-12-31 本機 Windows 潔淨克隆 ＋ 獨立 Ubuntu GitHub Actions CI Run 52907157135）：
 1/4 Avionics DO-178C MC/DC &amp; MISRA C:2023 -&gt; EXIT_CODE=0
 2/4 Unbounded Z3 Radix-2 qdiv16 &amp; qsqrt16 Proofs -&gt; EXIT_CODE=0 (total_ms=2953.84)
 3/4 Emit Real .hills/.c/.h/.v/.sby/.sv/.lean &amp; Dedup Ratios -&gt; EXIT_CODE=0 (77 files emitted)
-4/4 60-Mutant + 12-Benign-Control Ablation (n=5) -&gt; EXIT_CODE=0 (z3=60/60, diff=52/60, fpr=0.0%)</pre>
+4/4 60-Mutant + 12-Benign-Control Ablation (n=5) -&gt; EXIT_CODE=0 (z3=60/60, diff=52/60, fpr=0.0%)
+CI  GitHub Actions ubuntu-latest (commit 1056669, Run 52907157135, 28s) -&gt; completed / success (reproduce.sh + strict GCC -Werror)</pre>
 
 <!-- ==================== 參考文獻 ==================== -->
 <h1 class="chapter"><span class="chapter-num">參考文獻（共 24 篇）</span>References</h1>
