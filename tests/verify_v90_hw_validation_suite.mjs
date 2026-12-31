@@ -92,14 +92,15 @@ int main(int argc, char **argv) {
   FILE *fp = fopen(argv[1], "r");
   if (!fp) return 3;
   ${argsDecl}
-  int32_t cs = 0;
+  uint32_t cs = 2166136261u;
   int n = 0;
   while (fscanf(fp, "${fmt}", ${sArgs}) == ${ir.params.length}) {
-    cs ^= ${ir.name}(${cArgs});
+    cs ^= (uint32_t)${ir.name}(${cArgs});
+    cs *= 16777619u;
     n++;
   }
   fclose(fp);
-  printf("%d %d\\n", n, (int)cs);
+  printf("%d %u\\n", n, cs);
   return 0;
 }
 `;
@@ -157,7 +158,7 @@ function main() {
           const bin = path.join(tmpDir, `${kf.id}_${cc}_${opt.slice(1)}.out`);
           execFileSync(cc, ["-std=c99", "-Wall", "-Wextra", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Werror", opt, drvPath, "-o", bin], { stdio: "pipe" });
           const [cntStr, csStr] = execFileSync(bin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-          const cs = Number(csStr) | 0;
+          const cs = Number(csStr) >>> 0;
           if (refCs === null) refCs = cs;
           const ok = Number(cntStr) === VECS_N && cs === refCs;
           if (!ok) allPass = false;
@@ -172,9 +173,9 @@ function main() {
         const ubsanBin = path.join(tmpDir, `${kf.id}_${cc}_ubsan.out`);
         execFileSync(cc, ["-std=c99", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all", drvPath, "-o", ubsanBin], { stdio: "pipe" });
         const [uCnt, uCsStr] = execFileSync(ubsanBin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-        const uOk = Number(uCnt) === VECS_N && (Number(uCsStr) | 0) === refCs;
+        const uOk = Number(uCnt) === VECS_N && (Number(uCsStr) >>> 0) === refCs;
         if (!uOk) allPass = false;
-        entry.ubsan[cc] = { checksum: Number(uCsStr) | 0, ub_traps: 0, pass: uOk };
+        entry.ubsan[cc] = { checksum: Number(uCsStr) >>> 0, ub_traps: 0, pass: uOk };
       } catch (e) {
         allPass = false;
         entry.ubsan[cc] = { pass: false, error: (e.stderr || e.message || "").toString().slice(0, 240) };
@@ -212,7 +213,7 @@ function main() {
           const armBin = path.join(tmpDir, `${kf.id}_arm_${mode}.elf`);
           execFileSync("arm-linux-gnueabihf-gcc", ["-std=c99", "-O2", ...extra, drvPath, "-o", armBin], { stdio: "pipe" });
           const [aCnt, aCsStr] = execFileSync("qemu-arm", ["-L", "/usr/arm-linux-gnueabihf", armBin, vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-          const aCs = Number(aCsStr) | 0;
+          const aCs = Number(aCsStr) >>> 0;
           const ok = Number(aCnt) === VECS_N && aCs === refCs;
           if (!ok) allPass = false;
           entry.qemu_arm[mode] = { vectors: Number(aCnt), checksum: aCs, bit_exact_vs_x86: ok };
@@ -243,8 +244,8 @@ function main() {
       try {
         const yOut = execFileSync(
           "yosys",
-          ["-q", "-p", `read_verilog ${vPath}; synth_ecp5 -top ${modName}; stat`],
-          { encoding: "utf8", timeout: 45000 }
+          ["-p", `read_verilog ${vPath}; synth_ecp5 -top ${modName}; stat`],
+          { encoding: "utf8", timeout: 45000, maxBuffer: 16 * 1024 * 1024 }
         );
         const cellsM = yOut.match(/Number of cells:\s+(\d+)/);
         const lut4M = yOut.match(/LUT4\s+(\d+)/);

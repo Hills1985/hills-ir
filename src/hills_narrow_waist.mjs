@@ -177,7 +177,19 @@ export function parseExpr(str, isPython = false) {
     pos++;
     return t;
   };
+  let astDepth = 0;
+  const MAX_AST_DEPTH = 64;
   function parsePrimary() {
+    if (++astDepth > MAX_AST_DEPTH) {
+      throw new Error(`HILLS_DEPTH_ERR: expression nesting exceeds ${MAX_AST_DEPTH}`);
+    }
+    try {
+      return parsePrimaryInner();
+    } finally {
+      astDepth--;
+    }
+  }
+  function parsePrimaryInner() {
     const t = peek();
     if (!t) throw new Error("HILLS_PARSE_ERR: unexpected EOF");
     if (t.k === "op" && t.v === "-") {
