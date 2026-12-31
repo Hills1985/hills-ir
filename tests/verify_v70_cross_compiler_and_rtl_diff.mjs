@@ -156,25 +156,27 @@ function runVerilogDriver(vCode, ir, vecs, tmpDir) {
   const vvpPath = path.join(tmpDir, `${ir.name}.vvp`);
   fs.writeFileSync(vPath, vCode, "utf8");
 
-  // Detect module name & port names from emitted Verilog-2005
-  const modMatch = vCode.match(/module\s+([A-Za-z0-9_]+)\s*\(/);
+  // Detect module name & output port name from emitted Verilog-2005
+  const modMatch = vCode.match(/module\s+([A-Za-z0-9_]+)/);
   const modName = modMatch ? modMatch[1] : ir.name;
+  const outMatch = vCode.match(/output\s+wire\s+signed\s+\[31:0\]\s+([A-Za-z0-9_]+)/);
+  const outPort = outMatch ? outMatch[1] : "out_o";
   const regDecls = ir.params.map((p) => `  reg signed [31:0] ${p};`).join("\n");
   const portConns = [
     ...ir.params.map((p) => `.${p}(${p})`),
-    `.result(result)`,
+    `.${outPort}(${outPort})`,
   ].join(", ");
 
   const stimLines = vecs.map((row) => {
-    const assigns = ir.params.map((p, idx) => `${p} = 32'sd${row[idx]};`).join(" ");
-    return `    ${assigns} #1; $display("%0d", result);`;
+    const assigns = ir.params.map((p, idx) => `${p} = $signed(32'h${(row[idx] >>> 0).toString(16).padStart(8, "0")});`).join(" ");
+    return `    ${assigns} #1; $display("%0d", ${outPort});`;
   }).join("\n");
 
   const tb = `
 \`timescale 1ns/1ps
 module tb;
 ${regDecls}
-  wire signed [31:0] result;
+  wire signed [31:0] ${outPort};
   ${modName} dut (${portConns});
   initial begin
 ${stimLines}
