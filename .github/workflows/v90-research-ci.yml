@@ -34,7 +34,7 @@ jobs:
         run: node tests/verify_v90_hw_validation_suite.mjs
 
       - name: Commit Real Hardware-Validation Receipt back to v9.0-research-upgrade ([skip ci])
-        if: github.ref == 'refs/heads/v9.0-research-upgrade'
+        if: always() && github.ref == 'refs/heads/v9.0-research-upgrade'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

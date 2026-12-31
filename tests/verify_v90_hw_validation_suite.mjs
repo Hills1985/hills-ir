@@ -190,16 +190,21 @@ function main() {
       }
     }
 
-    // 3. Real QEMU ARM Emulation (arm-linux-gnueabihf-gcc -static + qemu-arm)
+    // 3. Real QEMU ARM Emulation (arm-linux-gnueabihf-gcc + qemu-arm -L /usr/arm-linux-gnueabihf)
     if (tools.arm_linux_gcc && tools.qemu_arm) {
       for (const [mode, extra] of [["c99_64bit", []], ["pure_32bit_mcu", ["-DHILLS_PURE_32BIT_MCU"]]]) {
-        const armBin = path.join(tmpDir, `${kf.id}_arm_${mode}.elf`);
-        execFileSync("arm-linux-gnueabihf-gcc", ["-std=c99", "-O2", "-static", ...extra, drvPath, "-o", armBin], { stdio: "pipe" });
-        const [aCnt, aCsStr] = execFileSync("qemu-arm", [armBin, vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-        const aCs = Number(aCsStr) | 0;
-        const ok = Number(aCnt) === VECS_N && aCs === refCs;
-        if (!ok) allPass = false;
-        entry.qemu_arm[mode] = { vectors: Number(aCnt), checksum: aCs, bit_exact_vs_x86: ok };
+        try {
+          const armBin = path.join(tmpDir, `${kf.id}_arm_${mode}.elf`);
+          execFileSync("arm-linux-gnueabihf-gcc", ["-std=c99", "-O2", ...extra, drvPath, "-o", armBin], { stdio: "pipe" });
+          const [aCnt, aCsStr] = execFileSync("qemu-arm", ["-L", "/usr/arm-linux-gnueabihf", armBin, vecPath], { encoding: "utf8" }).trim().split(/\s+/);
+          const aCs = Number(aCsStr) | 0;
+          const ok = Number(aCnt) === VECS_N && aCs === refCs;
+          if (!ok) allPass = false;
+          entry.qemu_arm[mode] = { vectors: Number(aCnt), checksum: aCs, bit_exact_vs_x86: ok };
+        } catch (e) {
+          allPass = false;
+          entry.qemu_arm[mode] = { bit_exact_vs_x86: false, error: (e.stderr || e.message || "").toString().slice(0, 240) };
+        }
       }
     }
 
