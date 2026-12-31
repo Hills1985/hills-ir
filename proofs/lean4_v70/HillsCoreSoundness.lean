@@ -27,7 +27,7 @@ def qmul16RneSpec (a b : Int) : Int :=
   let q0 := p / 65536
   let r := p % 65536
   let inc : Int :=
-    if r > 32768 || (r == 32768 && (q0 % 2 != 0)) then 1 else 0
+    if r > 32768 ∨ (r = 32768 ∧ q0 % 2 ≠ 0) then 1 else 0
   sat32 (q0 + inc)
 
 def clampSpec (x lo hi : Int) : Int :=
@@ -150,7 +150,7 @@ theorem eval_lower_stmt_sound (s : CoreStmt) (env : Env) :
   | seq s1 s2 ih1 ih2 =>
       simp [lowerStmt, evalTargetStmt, evalStmt, ih1, ih2]
   | ifElse c s1 s2 ih1 ih2 =>
-      simp [lowerStmt, evalTargetStmt, evalStmt, eval_lower_expr_sound]
+      simp only [lowerStmt, evalTargetStmt, evalStmt, eval_lower_expr_sound]
       split
       · exact ih1 env
       · exact ih2 env
