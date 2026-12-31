@@ -1,0 +1,39 @@
+name: Build HILLS v8.0 IEEE Paper PDF (pdflatex)
+
+on:
+  push:
+    branches: [ v8.0-research-upgrade ]
+    paths:
+      - 'paper/HILLS_v8_IEEE_Paper.tex'
+      - '.github/workflows/build-v80-pdf.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-v8-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live (IEEEtran + TikZ/PGFPlots)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-publishers texlive-pictures texlive-fonts-recommended
+      - name: Compile paper/HILLS_v8_IEEE_Paper.tex (2 passes)
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error HILLS_v8_IEEE_Paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error HILLS_v8_IEEE_Paper.tex
+          ls -lh HILLS_v8_IEEE_Paper.pdf
+      - name: Commit paper/HILLS_v8_IEEE_Paper.pdf back to v8.0-research-upgrade ([skip ci])
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin v8.0-research-upgrade || true
+          git add paper/HILLS_v8_IEEE_Paper.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v8.0): compile paper/HILLS_v8_IEEE_Paper.pdf via pdflatex [skip ci]"
+            git push origin HEAD:v8.0-research-upgrade
+          fi

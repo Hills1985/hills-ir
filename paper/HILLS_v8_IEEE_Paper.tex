@@ -115,7 +115,7 @@ In \texttt{proofs/lean4\_v80/HillsV8Soundness.lean}, verified on Ubuntu CI Run~\
 \end{itemize}
 \emph{Formal Boundary}: Lean~4.37.1 mechanizes the abstract Layer~A IR and lowering model, not the 2,601-line JavaScript string emitter or downstream GCC/Clang/Verilog toolchains.
 
-\section{Software--Hardware Differential, Fuzzing & Ablation (RQ3)}
+\section{Software--Hardware Differential, Fuzzing \& Ablation (RQ3)}
 On Ubuntu~24.04 CI (Run~\texttt{52918309474}; GCC~15.2.0, Clang~21.1.8, Rust~1.100.1, Icarus Verilog~12.0), end-to-end differential verification across 4 kernels and 13 configurations (WebAssembly, GCC/Clang at \texttt{-O0/-O2/-O3/-Os}, MCU32, Safe Rust, and Verilog-2005 RTL simulation) achieves \textbf{0 bit mismatches across 484,000 evaluations}. Parser/IR fuzzing achieves \textbf{5,000/5,000} valid parses, 0 alpha-invariance mismatches, 1,600/1,600 zero-mismatch JS-vs-WASM random executions, and \textbf{5,000/5,000} cleanly rejected malformed inputs (0 crashes). In our 60-mutant ablation ($n=5$), Z3 detects \textbf{60/60 (100.0\%)} vs.\ \textbf{52/60 (86.67\%)} for 64-vector stratified testing with \textbf{0/12 (0.0\%)} benign false positives (median 1,020.28~ms).
 
 \section{Experimental Methodology and Results (RQ4)}
