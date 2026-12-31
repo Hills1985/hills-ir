@@ -1,6 +1,6 @@
 {
   "schema": "hills_v70_dual_solver_primitives_v1",
-  "timestamp_utc": "2026-12-31T05:33:26.438183+00:00",
+  "timestamp_utc": "2026-12-31T06:09:49.327095+00:00",
   "z3_version": "5.5.0",
   "cvc5_version": "1.5.0",
   "obligations_total": 7,
@@ -11,63 +11,63 @@
       "obligation": "sadd32_pure32_vs_i64_spec",
       "description": "Pure-32-bit branchless overflow-mask hills_sadd32 == sat32(sext64(a)+sext64(b)) over all 2^64 pairs",
       "z3_verdict": "unsat",
-      "z3_ms": 18.519,
+      "z3_ms": 21.775,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 18.143,
+      "cvc5_ms": 5.762,
       "dual_solver_pass": true
     },
     {
       "obligation": "ssub32_pure32_vs_i64_spec",
       "description": "Pure-32-bit branchless overflow-mask hills_ssub32 == sat32(sext64(a)-sext64(b)) over all 2^64 pairs",
       "z3_verdict": "unsat",
-      "z3_ms": 15.605,
+      "z3_ms": 16.012,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 9.238,
+      "cvc5_ms": 5.463,
       "dual_solver_pass": true
     },
     {
       "obligation": "hills_sar_portable_vs_bvashr",
       "description": "Portable uint32 complement hills_sar(a, s) == bvashr(a, s & 31) over all 2^64 pairs",
       "z3_verdict": "unsat",
-      "z3_ms": 22.84,
+      "z3_ms": 18.114,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 21.222,
+      "cvc5_ms": 16.493,
       "dual_solver_pass": true
     },
     {
       "obligation": "qmul16_rne_hi_lo_vs_i64_spec",
       "description": "Pure-32-bit (hi, lo) RNE rounding + saturation == 64-bit exact floor+RNE spec over all 2^64 (hi,lo) product words",
       "z3_verdict": "unsat",
-      "z3_ms": 12.704,
+      "z3_ms": 9.059,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 17.834,
+      "cvc5_ms": 11.727,
       "dual_solver_pass": true
     },
     {
       "obligation": "qdiv16_pure32_rem_no_u32_overflow",
       "description": "Pure-32-bit restoring qdiv16 step invariant: rem < ub <= 2^31 implies (rem<<1)|bit fits in uint32 without wrap AND post-step rem' < ub",
       "z3_verdict": "unsat",
-      "z3_ms": 28.046,
+      "z3_ms": 25.612,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 129.882,
+      "cvc5_ms": 114.622,
       "dual_solver_pass": true
     },
     {
       "obligation": "qsqrt16_peak_rem_fits_u32",
       "description": "Radix-2 qsqrt16 invariant: for all x in [1, 2^31-1], exact root <= 11,863,283 and peak shifted remainder <= 47,453,135 < 2^26",
       "z3_verdict": "unsat",
-      "z3_ms": 190.805,
+      "z3_ms": 149.436,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 153.736,
+      "cvc5_ms": 116.032,
       "dual_solver_pass": true
     },
     {
       "obligation": "sdot4_i8_exact_closed_interval",
       "description": "4-lane signed int8 dot product lies in attained closed interval [-65024, 65536]",
       "z3_verdict": "unsat",
-      "z3_ms": 1342.467,
+      "z3_ms": 1148.611,
       "cvc5_verdict": "unsat",
-      "cvc5_ms": 5951.976,
+      "cvc5_ms": 5645.372,
       "dual_solver_pass": true
     }
   ]

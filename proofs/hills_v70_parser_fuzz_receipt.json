@@ -1,7 +1,7 @@
 {
   "schema": "hills_v70_parser_fuzz_v1",
-  "timestamp_utc": "2026-12-31T05:56:44.599Z",
-  "elapsed_ms": 1158.96,
+  "timestamp_utc": "2026-12-31T06:10:08.754Z",
+  "elapsed_ms": 959.72,
   "valid_kernels_tested": 5000,
   "valid_parsed_ok": 5000,
   "valid_parse_failures": 0,
