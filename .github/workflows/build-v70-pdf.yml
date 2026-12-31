@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install TeX Live (IEEEtran + pdflatex)
+      - name: Install TeX Live (IEEEtran + pdflatex + TikZ/PGFPlots)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -25,6 +25,7 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             texlive-publishers \
+            texlive-pictures \
             texlive-fonts-recommended
 
       - name: Compile hills_v70_ieee_trans.tex with pdflatex (2 passes)
@@ -38,6 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin v7.0-research-upgrade || true
           git add research_v7/hills_v70_ieee_trans.pdf
           if ! git diff --cached --quiet; then
             git commit -m "ci(v7.0): compile IEEE Transactions PDF via pdflatex [skip ci]"

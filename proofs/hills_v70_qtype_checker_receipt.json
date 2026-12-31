@@ -1,0 +1,123 @@
+{
+  "schema": "hills_v70_qtype_checker_v1",
+  "timestamp_utc": "2026-12-31T05:57:59.531Z",
+  "positive_kernels_passed": 7,
+  "positive_kernels_total": 7,
+  "negative_mismatches_rejected": 12,
+  "negative_mismatches_total": 12,
+  "all_pass": true,
+  "positive_results": [
+    {
+      "id": "K1_hills_grade_1000",
+      "ok": true,
+      "returnTypes": [
+        "I32"
+      ],
+      "errors": []
+    },
+    {
+      "id": "K2_iot_kalman_anomaly_2out",
+      "ok": true,
+      "returnTypes": [],
+      "errors": []
+    },
+    {
+      "id": "K3_aiot_auto_cbf_shield",
+      "ok": true,
+      "returnTypes": [
+        "Q16"
+      ],
+      "errors": []
+    },
+    {
+      "id": "K4_robot_foc_cbf_3out",
+      "ok": true,
+      "returnTypes": [],
+      "errors": []
+    },
+    {
+      "id": "K5_ev_bms_traction_cbf_3out",
+      "ok": true,
+      "returnTypes": [],
+      "errors": []
+    },
+    {
+      "id": "K6_aero_pdg_glideslope",
+      "ok": true,
+      "returnTypes": [
+        "Q16"
+      ],
+      "errors": []
+    },
+    {
+      "id": "K_game_score",
+      "ok": true,
+      "returnTypes": [
+        "I32"
+      ],
+      "errors": []
+    }
+  ],
+  "negative_results": [
+    {
+      "id": "NEG01_q16_plus_raw_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (sadd32): dimensional scale mismatch Q16 vs I32"
+    },
+    {
+      "id": "NEG02_q16_raw_mul",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (bin:*): raw integer '*' forbidden on Q16; use qmul16_rne/qdiv16"
+    },
+    {
+      "id": "NEG03_q16_raw_div",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (bin:/): raw integer '/' forbidden on Q16; use qmul16_rne/qdiv16"
+    },
+    {
+      "id": "NEG04_qmul_on_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (qmul16_rne:arg0): expected Q16, got I32"
+    },
+    {
+      "id": "NEG05_qdiv_on_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (qdiv16:arg1): expected Q16, got I32"
+    },
+    {
+      "id": "NEG06_qsqrt_on_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (qsqrt16:arg0): expected Q16, got I32"
+    },
+    {
+      "id": "NEG07_sdot4_on_q16",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (sdot4_i8:arg0): expected I8X4, got Q16"
+    },
+    {
+      "id": "NEG08_cmp_q16_vs_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (cmp:<=): dimensional scale mismatch Q16 vs I32"
+    },
+    {
+      "id": "NEG09_ct_select_mixed_branches",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (ct_select:branches): dimensional scale mismatch Q16 vs I32"
+    },
+    {
+      "id": "NEG10_clamp_mixed_bounds",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (clamp:x_lo): dimensional scale mismatch Q16 vs I32"
+    },
+    {
+      "id": "NEG11_smul32_on_q16",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (smul32): integer saturating 'smul32' forbidden on Q16; use qmul16_rne/qdiv16"
+    },
+    {
+      "id": "NEG12_assign_q16_to_i32",
+      "statically_rejected": true,
+      "first_error": "HILLS_QTYPE_ERR (assign:x): dimensional scale mismatch I32 vs Q16"
+    }
+  ]
+}
