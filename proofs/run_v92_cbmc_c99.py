@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """
-HILLS v9.2 (T3) — Dual-Mode CBMC C99 Emitter Translation Validation (K1--K6).
+HILLS v9.2 (T3) — Dual-Mode CBMC + Bitwuzla C99 Emitter Translation Validation (K1--K6).
 
 For every kernel K1--K6, verifies BOTH:
   (a) Emitted 64-bit C99 mode
   (b) Emitted Pure-32-bit MCU mode (-DHILLS_PURE_32BIT_MCU)
 against an independent plain 64-bit mathematical reference specification over
-ALL int32_t inputs using CBMC (symbolic bit-vector model checking).
+ALL int32_t inputs using CBMC (--smt2 --outfile) + Bitwuzla (QF_AUFBV).
 
-Records exact CBMC version, command lines, unwinding bounds, PASS/FAIL/TIMEOUT,
-and saves full logs under proofs/cbmc/ + proofs/hills_v92_cbmc_receipt.json.
+The reference spec uses:
+  - Exact division-free Euclidean floor-shift for Q16.16 RNE (Z3-proved identical
+    to (p/65536, p%65536) across all 2^64 int64 values).
+  - Exact mathematical uniqueness spec for qsqrt16: r^2 <= (x<<16) < (r+1)^2
+    (zero loop unwinding, independent of HILLS's restoring sqrt algorithm).
+
+Outputs:
+  proofs/cbmc/<kernel>_<mode>.log
+  proofs/hills_v92_cbmc_receipt.json
 """
+import argparse
 import datetime
 import json
 import shutil
@@ -22,8 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "proofs" / "cbmc"
 RECEIPT_PATH = ROOT / "proofs" / "hills_v92_cbmc_receipt.json"
-TIMEOUT_SEC = 90
-SOLVER_FLAGS = ["--z3"]
+TIMEOUT_SEC = 600
 
 KERNELS = [
     ("K1", "artifacts_v64/hills/K1_hills_grade_1000.hills", "ref_k1", 4),
@@ -38,6 +45,8 @@ REF_SPEC_C = r"""
 #include <stdint.h>
 #include <assert.h>
 
+unsigned int nondet_uint(void);
+
 static int32_t ref_sat32(int64_t v) {
   if (v > 2147483647LL) return 2147483647;
   if (v < (-2147483647LL - 1LL)) return (-2147483647 - 1);
@@ -49,10 +58,10 @@ static int32_t ref_abs32(int32_t x) { return x == (-2147483647 - 1) ? 2147483647
 static int32_t ref_clamp(int32_t x, int32_t lo, int32_t hi) { return x < lo ? lo : (x > hi ? hi : x); }
 static int32_t ref_qmul16_rne(int32_t a, int32_t b) {
   int64_t p = (int64_t)a * (int64_t)b;
-  int64_t q0 = p / 65536LL;
-  int64_t r = p % 65536LL;
-  if (r < 0) { r += 65536LL; q0 -= 1LL; }
-  int64_t inc = (r > 32768LL || (r == 32768LL && (q0 & 1LL))) ? 1LL : 0LL;
+  uint64_t up = (uint64_t)p;
+  uint64_t r = up & 0xFFFFULL;
+  int64_t q0 = (p >= 0) ? (int64_t)(up >> 16) : (int64_t)(~((~up) >> 16));
+  int64_t inc = (r > 32768ULL || (r == 32768ULL && (q0 & 1LL))) ? 1LL : 0LL;
   return ref_sat32(q0 + inc);
 }
 static int32_t ref_qdiv16(int32_t a, int32_t b) {
@@ -63,17 +72,8 @@ static int32_t ref_qdiv16(int32_t a, int32_t b) {
 static int32_t ref_qsqrt16(int32_t x) {
   if (x <= 0) return 0;
   uint64_t n = ((uint64_t)(uint32_t)x) << 16;
-  uint64_t r = 0;
-  uint64_t bit = 1ULL << 46;
-  for (int i = 0; i < 24; ++i) {
-    if (n >= r + bit) {
-      n -= r + bit;
-      r = (r >> 1) + bit;
-    } else {
-      r >>= 1;
-    }
-    bit >>= 2;
-  }
+  uint64_t r = (uint64_t)(nondet_uint() & 0xFFFFFFu);
+  __CPROVER_assume(r * r <= n && (r + 1ULL) * (r + 1ULL) > n);
   return (int32_t)r;
 }
 static int32_t ref_sdot4(int32_t a, int32_t b) {
@@ -172,26 +172,34 @@ int main(void) {{
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kernel", default=None, help="Run only one kernel ID (e.g. K1)")
+    ap.add_argument("--out-receipt", default=str(RECEIPT_PATH), help="Output receipt JSON path")
+    args = ap.parse_args()
+    out_receipt = Path(args.out_receipt)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     cbmc_bin = shutil.which("cbmc")
-    if not cbmc_bin:
+    bw_bin = shutil.which("bitwuzla")
+    if not cbmc_bin or not bw_bin:
         receipt = {
-            "schema": "hills_v92_cbmc_v1",
+            "schema": "hills_v92_cbmc_v2",
             "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "status": "BLOCKED",
-            "error": "cbmc not found on PATH",
+            "error": f"Missing binary: cbmc={cbmc_bin} bitwuzla={bw_bin}",
             "results": [],
         }
-        RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        print("T3_CBMC_BLOCKED: cbmc not found")
+        out_receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        print("T3_CBMC_BLOCKED")
         return
 
     cbmc_ver = subprocess.run([cbmc_bin, "--version"], capture_output=True, text=True, timeout=15).stdout.strip()
+    bw_ver = subprocess.run([bw_bin, "--version"], capture_output=True, text=True, timeout=15).stdout.strip()
     results = []
     pass_c99 = 0
     pass_mcu32 = 0
 
-    for kid, rel_path, ref_fn, arity in KERNELS:
+    selected = [k for k in KERNELS if (args.kernel is None or k[0] == args.kernel)]
+    for kid, rel_path, ref_fn, arity in selected:
         dumped = dump_hills_c99(rel_path)
         hills_fn = dumped["name"]
         hills_c99 = dumped["c99"]
@@ -199,52 +207,67 @@ def main():
 
         for mode_name, extra_defs in [("c99_64bit", []), ("mcu32_pure32", ["-DHILLS_PURE_32BIT_MCU"])]:
             with tempfile.TemporaryDirectory(prefix=f"hills_cbmc_{kid}_") as td:
-                c_file = Path(td) / f"{kid}_{mode_name}.c"
+                td_p = Path(td)
+                c_file = td_p / f"{kid}_{mode_name}.c"
+                smt_file = td_p / f"{kid}_{mode_name}.smt2"
                 c_file.write_text(harness_src, encoding="utf-8")
-                cmd = [
+
+                cbmc_cmd = [
                     cbmc_bin,
-                    *SOLVER_FLAGS,
                     *extra_defs,
                     "--unwind", "50",
                     "--unwinding-assertions",
                     "--bounds-check",
                     "--div-by-zero-check",
+                    "--smt2",
+                    "--outfile", str(smt_file),
                     str(c_file),
                 ]
                 t0 = time.perf_counter()
-                status = "FAIL"
-                rc = -1
-                log_text = ""
-                try:
-                    p = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SEC)
-                    elapsed = round(time.perf_counter() - t0, 3)
-                    rc = p.returncode
-                    log_text = (p.stdout or "") + "\n" + (p.stderr or "")
-                    if rc == 0 and "VERIFICATION SUCCESSFUL" in log_text:
-                        status = "PASS"
-                        if mode_name == "c99_64bit":
-                            pass_c99 += 1
-                        else:
-                            pass_mcu32 += 1
-                    elif "VERIFICATION FAILED" in log_text:
-                        status = "FAIL"
-                    else:
-                        status = "ERROR"
-                except subprocess.TimeoutExpired as e:
-                    elapsed = round(time.perf_counter() - t0, 3)
-                    status = "TIMEOUT"
-                    out_s = e.stdout.decode("utf-8", errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-                    err_s = e.stderr.decode("utf-8", errors="replace") if isinstance(e.stderr, bytes) else (e.stderr or "")
-                    log_text = out_s + "\n" + err_s + f"\n[TIMEOUT after {TIMEOUT_SEC}s]\n"
+                cp = subprocess.run(cbmc_cmd, capture_output=True, text=True, timeout=60)
+                cbmc_log = (cp.stdout or "") + "\n" + (cp.stderr or "")
 
+                status = "ERROR"
+                rc = cp.returncode
+                bw_log = ""
+                if cp.returncode == 0 and smt_file.exists():
+                    # Strip unsupported get-value/get-model if present? Bitwuzla handles standard SMT2.
+                    bw_cmd = [bw_bin, str(smt_file)]
+                    try:
+                        bp = subprocess.run(bw_cmd, capture_output=True, text=True, timeout=TIMEOUT_SEC)
+                        elapsed = round(time.perf_counter() - t0, 3)
+                        rc = bp.returncode
+                        bw_log = (bp.stdout or "") + "\n" + (bp.stderr or "")
+                        first_tok = (bp.stdout or "").strip().splitlines()[0].strip() if (bp.stdout or "").strip() else ""
+                        if bp.returncode == 0 and first_tok == "unsat":
+                            status = "PASS"
+                            if mode_name == "c99_64bit":
+                                pass_c99 += 1
+                            else:
+                                pass_mcu32 += 1
+                        elif first_tok == "sat":
+                            status = "FAIL"
+                        else:
+                            status = "ERROR"
+                    except subprocess.TimeoutExpired as e:
+                        elapsed = round(time.perf_counter() - t0, 3)
+                        status = "TIMEOUT"
+                        rc = -1
+                        out_s = e.stdout.decode("utf-8", errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+                        err_s = e.stderr.decode("utf-8", errors="replace") if isinstance(e.stderr, bytes) else (e.stderr or "")
+                        bw_log = out_s + "\n" + err_s + f"\n[TIMEOUT after {TIMEOUT_SEC}s]\n"
+                else:
+                    elapsed = round(time.perf_counter() - t0, 3)
+
+                full_log = "=== CBMC --smt2 ===\n" + cbmc_log + "\n=== BITWUZLA ===\n" + bw_log
                 log_file = LOG_DIR / f"{kid}_{mode_name}.log"
-                log_file.write_text(log_text, encoding="utf-8")
-                tail = [ln.strip() for ln in log_text.splitlines() if any(k in ln for k in ("VERIFICATION", "SUCCESS", "FAILURE", "TIMEOUT", "Runtime"))]
+                log_file.write_text(full_log, encoding="utf-8")
+                tail = [ln.strip() for ln in full_log.splitlines() if any(k in ln for k in ("unsat", "sat", "VCC", "Runtime", "TIMEOUT", "error", "ERROR"))]
                 results.append({
                     "id": kid,
                     "kernel_fn": hills_fn,
                     "mode": mode_name,
-                    "command": " ".join(["cbmc", *SOLVER_FLAGS, *extra_defs, "--unwind", "50", "--unwinding-assertions", "--bounds-check", "--div-by-zero-check", f"{kid}_{mode_name}.c"]),
+                    "command": f"cbmc {' '.join(extra_defs)} --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile {kid}_{mode_name}.smt2 {kid}_{mode_name}.c && bitwuzla {kid}_{mode_name}.smt2".replace("  ", " "),
                     "unwind_bound": 50,
                     "timeout_sec": TIMEOUT_SEC,
                     "elapsed_sec": elapsed,
@@ -253,21 +276,22 @@ def main():
                     "log_file": str(log_file.relative_to(ROOT)).replace("\\", "/"),
                     "summary_tail": tail[-6:],
                 })
-                print(f"T3_CBMC {kid} {mode_name}: {status} in {elapsed}s (rc={rc})")
+                print(f"T3_CBMC_BW {kid} {mode_name}: {status} in {elapsed}s (rc={rc})")
 
     receipt = {
-        "schema": "hills_v92_cbmc_v1",
+        "schema": "hills_v92_cbmc_v2",
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "cbmc_version": cbmc_ver,
+        "smt_solver": f"bitwuzla {bw_ver}",
         "timeout_sec_per_check": TIMEOUT_SEC,
         "pass_c99_64bit": pass_c99,
         "pass_mcu32_pure32": pass_mcu32,
         "total_kernels": len(KERNELS),
-        "scope_note": "Proves bit-equivalence of emitted C99/MCU32 functions against independent 64-bit mathematical reference over all int32_t inputs under --unwind 50 --unwinding-assertions. Does not cover Rust/WASM/RTL emitters.",
+        "scope_note": "CBMC --smt2 + Bitwuzla verifies emitted C99/MCU32 functions against an independent 64-bit mathematical reference over all int32_t inputs under --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check. Does not cover Rust/WASM/RTL emitters.",
         "results": results,
     }
-    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(f"T3_CBMC_DONE|c99_64bit={pass_c99}/6|mcu32_pure32={pass_mcu32}/6")
+    out_receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(f"T3_CBMC_BW_DONE|c99_64bit={pass_c99}/{len(selected)}|mcu32_pure32={pass_mcu32}/{len(selected)}")
 
 
 if __name__ == "__main__":

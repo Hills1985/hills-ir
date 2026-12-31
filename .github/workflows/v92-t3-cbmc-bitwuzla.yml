@@ -1,0 +1,92 @@
+name: HILLS v9.2 T3 CBMC + Bitwuzla (6-Way Parallel, 600s/Check)
+
+on:
+  push:
+    branches: ["v9.2-esl-final-experiments"]
+    paths:
+      - "proofs/run_v92_cbmc_c99.py"
+      - ".github/workflows/v92-t3-cbmc-bitwuzla.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cbmc_kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: [K1, K2, K3, K4, K5, K6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install CBMC & Bitwuzla (OSS CAD Suite) and verify ${{ matrix.kernel }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cbmc curl jq
+          OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
+          curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
+          source "$HOME/oss-cad-suite/environment"
+          python3 proofs/run_v92_cbmc_c99.py --kernel ${{ matrix.kernel }} --out-receipt proofs/cbmc/${{ matrix.kernel }}_receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbmc-${{ matrix.kernel }}
+          path: proofs/cbmc/
+
+  merge_and_commit:
+    needs: [cbmc_kernel]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: _cbmc_parts
+      - name: Merge 6 kernel receipts and commit back to branch
+        run: |
+          mkdir -p proofs/cbmc
+          find _cbmc_parts -name '*.log' -exec cp {} proofs/cbmc/ \;
+          python3 - << 'PY'
+          import datetime, json
+          from pathlib import Path
+          parts = sorted(Path("_cbmc_parts").rglob("*_receipt.json"))
+          all_res = []
+          meta = {}
+          for p in parts:
+              d = json.loads(p.read_text(encoding="utf-8"))
+              meta = d
+              all_res.extend(d.get("results", []))
+          all_res.sort(key=lambda r: (r["id"], r["mode"]))
+          pass_c99 = sum(1 for r in all_res if r["mode"] == "c99_64bit" and r["status"] == "PASS")
+          pass_mcu32 = sum(1 for r in all_res if r["mode"] == "mcu32_pure32" and r["status"] == "PASS")
+          merged = {
+              "schema": "hills_v92_cbmc_v2",
+              "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "cbmc_version": meta.get("cbmc_version", "unknown"),
+              "smt_solver": meta.get("smt_solver", "bitwuzla"),
+              "timeout_sec_per_check": 600,
+              "pass_c99_64bit": pass_c99,
+              "pass_mcu32_pure32": pass_mcu32,
+              "total_kernels": 6,
+              "scope_note": meta.get("scope_note", ""),
+              "results": all_res,
+          }
+          Path("proofs/hills_v92_cbmc_receipt.json").write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+          print(f"MERGED_T3_CBMC|c99_64bit={pass_c99}/6|mcu32_pure32={pass_mcu32}/6")
+          PY
+          rm -rf _cbmc_parts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proofs/hills_v92_cbmc_receipt.json proofs/cbmc/*.log
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v9.2): update T3 CBMC + Bitwuzla 600s/check 6-way parallel receipt [skip ci]"
+            git pull --rebase origin v9.2-esl-final-experiments || true
+            git push origin v9.2-esl-final-experiments
+          fi

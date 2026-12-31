@@ -1,11 +1,6 @@
 name: HILLS v9.2 ESL Experiments (T2-T4 Fix Run)
 
 on:
-  push:
-    branches: ["v9.2-esl-final-experiments"]
-    paths:
-      - "proofs/run_v92_*.py"
-      - ".github/workflows/v92-esl-experiments.yml"
   workflow_dispatch:
 
 permissions:
