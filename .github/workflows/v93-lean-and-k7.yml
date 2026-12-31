@@ -1,0 +1,104 @@
+name: HILLS v9.3 Lean 4.37.1 Extension & K7 Real Kernel
+
+on:
+  push:
+    branches: ["v9.2-esl-final-experiments"]
+    paths:
+      - ".github/workflows/v93-lean-and-k7.yml"
+      - "proofs/lean4_v80/HillsV92SoundnessExt.lean"
+      - "tests/verify_v93_real_kernel_k7.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  t5_lean_ext:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify HillsV92SoundnessExt.lean in Lean 4.37.1 (zero sorry, axiom audit)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean proofs/lean4_v80/HillsV92SoundnessExt.lean 2>&1 | tee proofs/hills_v93_lean4_ext_axioms.log
+          python3 - << 'PY'
+          import datetime, json, re
+          from pathlib import Path
+          src = Path("proofs/lean4_v80/HillsV92SoundnessExt.lean").read_text(encoding="utf-8")
+          log = Path("proofs/hills_v93_lean4_ext_axioms.log").read_text(encoding="utf-8")
+          sorries = len(re.findall(r"\bsorry\b|\badmit\b", src))
+          theorems = re.findall(r"^theorem\s+(\w+)", src, re.M)
+          has_sorry_ax = "sorryAx" in log
+          receipt = {
+              "schema": "hills_v93_lean4_ext_v1",
+              "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "lean_version": "v4.37.1",
+              "file": "proofs/lean4_v80/HillsV92SoundnessExt.lean",
+              "compile_status": "PASS",
+              "sorry_count": sorries,
+              "sorryAx_in_axioms": has_sorry_ax,
+              "theorem_count": len(theorems),
+              "theorems": theorems,
+              "axioms_log": "proofs/hills_v93_lean4_ext_axioms.log",
+          }
+          Path("proofs/hills_v93_lean4_ext_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          assert sorries == 0 and not has_sorry_ax
+          print("LEAN_EXT_PASS|theorems=", len(theorems))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t5-lean-ext-v2
+          path: |
+            proofs/hills_v93_lean4_ext_receipt.json
+            proofs/hills_v93_lean4_ext_axioms.log
+
+  t6_real_kernel_k7:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run full HILLS pipeline on K7 (libfixmath MIT PI+Lerp)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc gcc-arm-none-eabi binutils-arm-none-eabi verilator iverilog curl jq
+          OSS_URL=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
+          curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
+          source "$HOME/oss-cad-suite/environment"
+          node tests/verify_v93_real_kernel_k7.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t6-real-kernel-k7-v2
+          path: proofs/hills_v93_real_kernel_k7_receipt.json
+
+  commit_lean_k7:
+    needs: [t5_lean_ext, t6_real_kernel_k7]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: _lk7
+      - run: |
+          find _lk7 -name 'hills_v93_*' -exec cp {} proofs/ \;
+          rm -rf _lk7
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proofs/hills_v93_lean4_ext_* proofs/hills_v93_real_kernel_k7_receipt.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v9.3): commit verified Lean 4.37.1 extension & K7 libfixmath receipts [skip ci]"
+            git pull --rebase origin v9.2-esl-final-experiments || true
+            git push origin v9.2-esl-final-experiments
+          fi

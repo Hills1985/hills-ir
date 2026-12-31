@@ -1,0 +1,721 @@
+kernel,configuration,compiler,host,run_idx,ns_per_eval,fnv1a_hex,xor_checksum,source_file,source_row
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,5.944996,,4,datasets_v8/all6_kernels_n30_raw.csv,1
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,5.855792,,4,datasets_v8/all6_kernels_n30_raw.csv,2
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,5.969720,,4,datasets_v8/all6_kernels_n30_raw.csv,3
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,6.104100,,4,datasets_v8/all6_kernels_n30_raw.csv,4
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,5.993148,,4,datasets_v8/all6_kernels_n30_raw.csv,5
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,5.872660,,4,datasets_v8/all6_kernels_n30_raw.csv,6
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,5.933440,,4,datasets_v8/all6_kernels_n30_raw.csv,7
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,5.866736,,4,datasets_v8/all6_kernels_n30_raw.csv,8
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,5.876852,,4,datasets_v8/all6_kernels_n30_raw.csv,9
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,5.848876,,4,datasets_v8/all6_kernels_n30_raw.csv,10
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,5.901112,,4,datasets_v8/all6_kernels_n30_raw.csv,11
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,5.814636,,4,datasets_v8/all6_kernels_n30_raw.csv,12
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,5.811764,,4,datasets_v8/all6_kernels_n30_raw.csv,13
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,5.847576,,4,datasets_v8/all6_kernels_n30_raw.csv,14
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,5.821840,,4,datasets_v8/all6_kernels_n30_raw.csv,15
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,5.860288,,4,datasets_v8/all6_kernels_n30_raw.csv,16
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,5.779768,,4,datasets_v8/all6_kernels_n30_raw.csv,17
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,5.804504,,4,datasets_v8/all6_kernels_n30_raw.csv,18
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,5.779900,,4,datasets_v8/all6_kernels_n30_raw.csv,19
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,5.811124,,4,datasets_v8/all6_kernels_n30_raw.csv,20
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,5.774964,,4,datasets_v8/all6_kernels_n30_raw.csv,21
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,5.809548,,4,datasets_v8/all6_kernels_n30_raw.csv,22
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,5.773264,,4,datasets_v8/all6_kernels_n30_raw.csv,23
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,5.780716,,4,datasets_v8/all6_kernels_n30_raw.csv,24
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,5.807952,,4,datasets_v8/all6_kernels_n30_raw.csv,25
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,5.767236,,4,datasets_v8/all6_kernels_n30_raw.csv,26
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,5.799900,,4,datasets_v8/all6_kernels_n30_raw.csv,27
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,5.776892,,4,datasets_v8/all6_kernels_n30_raw.csv,28
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,5.814120,,4,datasets_v8/all6_kernels_n30_raw.csv,29
+K1,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,5.777352,,4,datasets_v8/all6_kernels_n30_raw.csv,30
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,4.407204,,4,datasets_v8/all6_kernels_n30_raw.csv,31
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,4.304696,,4,datasets_v8/all6_kernels_n30_raw.csv,32
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,4.267500,,4,datasets_v8/all6_kernels_n30_raw.csv,33
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,4.256852,,4,datasets_v8/all6_kernels_n30_raw.csv,34
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,4.286516,,4,datasets_v8/all6_kernels_n30_raw.csv,35
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,4.386372,,4,datasets_v8/all6_kernels_n30_raw.csv,36
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,4.386312,,4,datasets_v8/all6_kernels_n30_raw.csv,37
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,4.263048,,4,datasets_v8/all6_kernels_n30_raw.csv,38
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,4.255240,,4,datasets_v8/all6_kernels_n30_raw.csv,39
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,4.298588,,4,datasets_v8/all6_kernels_n30_raw.csv,40
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,4.261248,,4,datasets_v8/all6_kernels_n30_raw.csv,41
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,4.321144,,4,datasets_v8/all6_kernels_n30_raw.csv,42
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,4.260484,,4,datasets_v8/all6_kernels_n30_raw.csv,43
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,4.341376,,4,datasets_v8/all6_kernels_n30_raw.csv,44
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,4.328264,,4,datasets_v8/all6_kernels_n30_raw.csv,45
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,4.266948,,4,datasets_v8/all6_kernels_n30_raw.csv,46
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,4.247508,,4,datasets_v8/all6_kernels_n30_raw.csv,47
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,4.264104,,4,datasets_v8/all6_kernels_n30_raw.csv,48
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,4.297376,,4,datasets_v8/all6_kernels_n30_raw.csv,49
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,4.256164,,4,datasets_v8/all6_kernels_n30_raw.csv,50
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,4.247120,,4,datasets_v8/all6_kernels_n30_raw.csv,51
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,4.258124,,4,datasets_v8/all6_kernels_n30_raw.csv,52
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,4.357188,,4,datasets_v8/all6_kernels_n30_raw.csv,53
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,4.259692,,4,datasets_v8/all6_kernels_n30_raw.csv,54
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,4.306472,,4,datasets_v8/all6_kernels_n30_raw.csv,55
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,4.265676,,4,datasets_v8/all6_kernels_n30_raw.csv,56
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,4.256788,,4,datasets_v8/all6_kernels_n30_raw.csv,57
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,4.287856,,4,datasets_v8/all6_kernels_n30_raw.csv,58
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,4.259988,,4,datasets_v8/all6_kernels_n30_raw.csv,59
+K1,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,4.266800,,4,datasets_v8/all6_kernels_n30_raw.csv,60
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,2.584180,,4,datasets_v8/all6_kernels_n30_raw.csv,61
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2.733168,,4,datasets_v8/all6_kernels_n30_raw.csv,62
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,2.750080,,4,datasets_v8/all6_kernels_n30_raw.csv,63
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2.649212,,4,datasets_v8/all6_kernels_n30_raw.csv,64
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,2.712900,,4,datasets_v8/all6_kernels_n30_raw.csv,65
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,2.697456,,4,datasets_v8/all6_kernels_n30_raw.csv,66
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,2.664432,,4,datasets_v8/all6_kernels_n30_raw.csv,67
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,2.696404,,4,datasets_v8/all6_kernels_n30_raw.csv,68
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,2.737980,,4,datasets_v8/all6_kernels_n30_raw.csv,69
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,2.603592,,4,datasets_v8/all6_kernels_n30_raw.csv,70
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,2.629464,,4,datasets_v8/all6_kernels_n30_raw.csv,71
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,2.622140,,4,datasets_v8/all6_kernels_n30_raw.csv,72
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,2.594632,,4,datasets_v8/all6_kernels_n30_raw.csv,73
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,2.638056,,4,datasets_v8/all6_kernels_n30_raw.csv,74
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,2.635648,,4,datasets_v8/all6_kernels_n30_raw.csv,75
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,2.593760,,4,datasets_v8/all6_kernels_n30_raw.csv,76
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,2.626088,,4,datasets_v8/all6_kernels_n30_raw.csv,77
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,2.677736,,4,datasets_v8/all6_kernels_n30_raw.csv,78
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,2.595824,,4,datasets_v8/all6_kernels_n30_raw.csv,79
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,2.648424,,4,datasets_v8/all6_kernels_n30_raw.csv,80
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,2.633952,,4,datasets_v8/all6_kernels_n30_raw.csv,81
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,2.599272,,4,datasets_v8/all6_kernels_n30_raw.csv,82
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,2.632432,,4,datasets_v8/all6_kernels_n30_raw.csv,83
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,2.654500,,4,datasets_v8/all6_kernels_n30_raw.csv,84
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,2.595452,,4,datasets_v8/all6_kernels_n30_raw.csv,85
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,2.648644,,4,datasets_v8/all6_kernels_n30_raw.csv,86
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,2.639200,,4,datasets_v8/all6_kernels_n30_raw.csv,87
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,2.597424,,4,datasets_v8/all6_kernels_n30_raw.csv,88
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,2.632148,,4,datasets_v8/all6_kernels_n30_raw.csv,89
+K1,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,2.593112,,4,datasets_v8/all6_kernels_n30_raw.csv,90
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,2.291396,,4,datasets_v8/all6_kernels_n30_raw.csv,91
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2.299912,,4,datasets_v8/all6_kernels_n30_raw.csv,92
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,2.355688,,4,datasets_v8/all6_kernels_n30_raw.csv,93
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2.257948,,4,datasets_v8/all6_kernels_n30_raw.csv,94
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,2.296584,,4,datasets_v8/all6_kernels_n30_raw.csv,95
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,2.291204,,4,datasets_v8/all6_kernels_n30_raw.csv,96
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,2.257144,,4,datasets_v8/all6_kernels_n30_raw.csv,97
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,2.327512,,4,datasets_v8/all6_kernels_n30_raw.csv,98
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,2.258104,,4,datasets_v8/all6_kernels_n30_raw.csv,99
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,2.405104,,4,datasets_v8/all6_kernels_n30_raw.csv,100
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,2.174368,,4,datasets_v8/all6_kernels_n30_raw.csv,101
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,2.141888,,4,datasets_v8/all6_kernels_n30_raw.csv,102
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,2.137692,,4,datasets_v8/all6_kernels_n30_raw.csv,103
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,2.093200,,4,datasets_v8/all6_kernels_n30_raw.csv,104
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,2.169100,,4,datasets_v8/all6_kernels_n30_raw.csv,105
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,2.094276,,4,datasets_v8/all6_kernels_n30_raw.csv,106
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,2.184184,,4,datasets_v8/all6_kernels_n30_raw.csv,107
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,2.093412,,4,datasets_v8/all6_kernels_n30_raw.csv,108
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,2.135324,,4,datasets_v8/all6_kernels_n30_raw.csv,109
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,2.142696,,4,datasets_v8/all6_kernels_n30_raw.csv,110
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,2.144320,,4,datasets_v8/all6_kernels_n30_raw.csv,111
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,2.092720,,4,datasets_v8/all6_kernels_n30_raw.csv,112
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,2.171944,,4,datasets_v8/all6_kernels_n30_raw.csv,113
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,2.092008,,4,datasets_v8/all6_kernels_n30_raw.csv,114
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,2.175928,,4,datasets_v8/all6_kernels_n30_raw.csv,115
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,2.094160,,4,datasets_v8/all6_kernels_n30_raw.csv,116
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,2.145808,,4,datasets_v8/all6_kernels_n30_raw.csv,117
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,2.141800,,4,datasets_v8/all6_kernels_n30_raw.csv,118
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,2.093300,,4,datasets_v8/all6_kernels_n30_raw.csv,119
+K1,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,2.170732,,4,datasets_v8/all6_kernels_n30_raw.csv,120
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,4.455268,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,121
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,4.491012,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,122
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,4.288576,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,123
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,4.275320,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,124
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,4.258116,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,125
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,4.519172,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,126
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,4.517036,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,127
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,4.315128,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,128
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,4.288636,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,129
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,4.375464,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,130
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,4.346008,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,131
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,4.303744,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,132
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,4.371532,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,133
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,4.380624,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,134
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,4.430920,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,135
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,4.397792,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,136
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,4.418800,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,137
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,4.313840,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,138
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,4.394308,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,139
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,4.379116,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,140
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,4.462508,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,141
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,4.490208,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,142
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,4.342664,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,143
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,4.287852,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,144
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,4.296296,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,145
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,4.286608,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,146
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,4.286952,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,147
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,4.288352,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,148
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,4.285868,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,149
+K2,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,4.286716,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,150
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,10.919812,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,151
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,10.795244,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,152
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,10.847200,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,153
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,10.774864,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,154
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,10.702316,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,155
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,10.773428,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,156
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,10.796248,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,157
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,10.800180,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,158
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,10.710620,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,159
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,10.778404,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,160
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,10.835276,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,161
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,10.732244,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,162
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,10.794144,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,163
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,10.772052,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,164
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,10.693972,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,165
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,10.796824,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,166
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,10.775340,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,167
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,10.802040,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,168
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,10.768540,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,169
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,10.796676,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,170
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,10.793856,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,171
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,10.719032,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,172
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,10.799604,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,173
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,10.754944,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,174
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,10.696004,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,175
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,10.758684,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,176
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,11.093444,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,177
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,10.804720,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,178
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,10.723960,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,179
+K2,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,10.783612,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,180
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,2.799468,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,181
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2.690948,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,182
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,2.762304,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,183
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2.861756,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,184
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,2.715416,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,185
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,2.727496,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,186
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,2.722740,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,187
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,2.696052,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,188
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,2.770824,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,189
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,2.767276,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,190
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,2.762884,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,191
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,2.692492,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,192
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,2.854140,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,193
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,2.732628,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,194
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,2.693004,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,195
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,2.724956,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,196
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,2.731520,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,197
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,2.706256,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,198
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,2.777264,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,199
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,2.768792,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,200
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,2.701380,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,201
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,2.738916,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,202
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,2.722924,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,203
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,2.694972,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,204
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,2.722456,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,205
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,2.721236,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,206
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,2.696168,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,207
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,2.722476,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,208
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,2.734392,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,209
+K2,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,2.725120,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,210
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,3.148860,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,211
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,3.107864,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,212
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,3.119276,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,213
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,3.026148,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,214
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,3.056420,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,215
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,3.054616,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,216
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,3.048240,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,217
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,4.293224,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,218
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,3.059444,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,219
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,3.025100,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,220
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,3.124752,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,221
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,3.059576,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,222
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,3.072856,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,223
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,3.026568,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,224
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,3.101076,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,225
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,3.070584,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,226
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,3.054340,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,227
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,3.006528,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,228
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,3.095804,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,229
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,3.057060,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,230
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,3.101724,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,231
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,3.021296,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,232
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,3.059268,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,233
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,3.710724,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,234
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,3.083612,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,235
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,3.063712,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,236
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,3.023752,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,237
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,3.058388,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,238
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,3.059284,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,239
+K2,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,3.047740,,-919507220,datasets_v8/all6_kernels_n30_raw.csv,240
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,38.347660,,-113741,datasets_v8/all6_kernels_n30_raw.csv,241
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,38.181768,,-113741,datasets_v8/all6_kernels_n30_raw.csv,242
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,37.996380,,-113741,datasets_v8/all6_kernels_n30_raw.csv,243
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,37.995508,,-113741,datasets_v8/all6_kernels_n30_raw.csv,244
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,37.974748,,-113741,datasets_v8/all6_kernels_n30_raw.csv,245
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,38.249752,,-113741,datasets_v8/all6_kernels_n30_raw.csv,246
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,38.013480,,-113741,datasets_v8/all6_kernels_n30_raw.csv,247
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,37.990788,,-113741,datasets_v8/all6_kernels_n30_raw.csv,248
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,38.072052,,-113741,datasets_v8/all6_kernels_n30_raw.csv,249
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,38.092200,,-113741,datasets_v8/all6_kernels_n30_raw.csv,250
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,37.979136,,-113741,datasets_v8/all6_kernels_n30_raw.csv,251
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,38.182872,,-113741,datasets_v8/all6_kernels_n30_raw.csv,252
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,37.978688,,-113741,datasets_v8/all6_kernels_n30_raw.csv,253
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,38.012492,,-113741,datasets_v8/all6_kernels_n30_raw.csv,254
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,37.958392,,-113741,datasets_v8/all6_kernels_n30_raw.csv,255
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,38.023564,,-113741,datasets_v8/all6_kernels_n30_raw.csv,256
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,37.994756,,-113741,datasets_v8/all6_kernels_n30_raw.csv,257
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,38.069924,,-113741,datasets_v8/all6_kernels_n30_raw.csv,258
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,38.394444,,-113741,datasets_v8/all6_kernels_n30_raw.csv,259
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,37.986400,,-113741,datasets_v8/all6_kernels_n30_raw.csv,260
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,37.985520,,-113741,datasets_v8/all6_kernels_n30_raw.csv,261
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,38.089100,,-113741,datasets_v8/all6_kernels_n30_raw.csv,262
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,37.985120,,-113741,datasets_v8/all6_kernels_n30_raw.csv,263
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,37.947736,,-113741,datasets_v8/all6_kernels_n30_raw.csv,264
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,38.027256,,-113741,datasets_v8/all6_kernels_n30_raw.csv,265
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,38.143868,,-113741,datasets_v8/all6_kernels_n30_raw.csv,266
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,37.963376,,-113741,datasets_v8/all6_kernels_n30_raw.csv,267
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,37.983244,,-113741,datasets_v8/all6_kernels_n30_raw.csv,268
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,38.104120,,-113741,datasets_v8/all6_kernels_n30_raw.csv,269
+K3,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,37.954220,,-113741,datasets_v8/all6_kernels_n30_raw.csv,270
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,126.145604,,-113741,datasets_v8/all6_kernels_n30_raw.csv,271
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,126.450560,,-113741,datasets_v8/all6_kernels_n30_raw.csv,272
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,126.310448,,-113741,datasets_v8/all6_kernels_n30_raw.csv,273
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,126.258220,,-113741,datasets_v8/all6_kernels_n30_raw.csv,274
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,126.507748,,-113741,datasets_v8/all6_kernels_n30_raw.csv,275
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,126.617648,,-113741,datasets_v8/all6_kernels_n30_raw.csv,276
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,126.237372,,-113741,datasets_v8/all6_kernels_n30_raw.csv,277
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,126.459868,,-113741,datasets_v8/all6_kernels_n30_raw.csv,278
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,126.633516,,-113741,datasets_v8/all6_kernels_n30_raw.csv,279
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,126.340124,,-113741,datasets_v8/all6_kernels_n30_raw.csv,280
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,126.466308,,-113741,datasets_v8/all6_kernels_n30_raw.csv,281
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,126.327348,,-113741,datasets_v8/all6_kernels_n30_raw.csv,282
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,126.399424,,-113741,datasets_v8/all6_kernels_n30_raw.csv,283
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,126.559544,,-113741,datasets_v8/all6_kernels_n30_raw.csv,284
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,126.459992,,-113741,datasets_v8/all6_kernels_n30_raw.csv,285
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,126.429236,,-113741,datasets_v8/all6_kernels_n30_raw.csv,286
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,126.668308,,-113741,datasets_v8/all6_kernels_n30_raw.csv,287
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,126.528468,,-113741,datasets_v8/all6_kernels_n30_raw.csv,288
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,126.444872,,-113741,datasets_v8/all6_kernels_n30_raw.csv,289
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,126.633588,,-113741,datasets_v8/all6_kernels_n30_raw.csv,290
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,126.613852,,-113741,datasets_v8/all6_kernels_n30_raw.csv,291
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,125.623508,,-113741,datasets_v8/all6_kernels_n30_raw.csv,292
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,126.380352,,-113741,datasets_v8/all6_kernels_n30_raw.csv,293
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,126.425424,,-113741,datasets_v8/all6_kernels_n30_raw.csv,294
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,125.253448,,-113741,datasets_v8/all6_kernels_n30_raw.csv,295
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,125.583524,,-113741,datasets_v8/all6_kernels_n30_raw.csv,296
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,125.349732,,-113741,datasets_v8/all6_kernels_n30_raw.csv,297
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,125.198932,,-113741,datasets_v8/all6_kernels_n30_raw.csv,298
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,125.075676,,-113741,datasets_v8/all6_kernels_n30_raw.csv,299
+K3,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,125.477168,,-113741,datasets_v8/all6_kernels_n30_raw.csv,300
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,61.416452,,-113741,datasets_v8/all6_kernels_n30_raw.csv,301
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,58.710632,,-113741,datasets_v8/all6_kernels_n30_raw.csv,302
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,57.758048,,-113741,datasets_v8/all6_kernels_n30_raw.csv,303
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,57.903672,,-113741,datasets_v8/all6_kernels_n30_raw.csv,304
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,57.730288,,-113741,datasets_v8/all6_kernels_n30_raw.csv,305
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,57.972352,,-113741,datasets_v8/all6_kernels_n30_raw.csv,306
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,57.884468,,-113741,datasets_v8/all6_kernels_n30_raw.csv,307
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,57.845056,,-113741,datasets_v8/all6_kernels_n30_raw.csv,308
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,57.852964,,-113741,datasets_v8/all6_kernels_n30_raw.csv,309
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,57.795368,,-113741,datasets_v8/all6_kernels_n30_raw.csv,310
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,57.868016,,-113741,datasets_v8/all6_kernels_n30_raw.csv,311
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,57.491188,,-113741,datasets_v8/all6_kernels_n30_raw.csv,312
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,57.925280,,-113741,datasets_v8/all6_kernels_n30_raw.csv,313
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,58.078636,,-113741,datasets_v8/all6_kernels_n30_raw.csv,314
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,57.870796,,-113741,datasets_v8/all6_kernels_n30_raw.csv,315
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,57.890572,,-113741,datasets_v8/all6_kernels_n30_raw.csv,316
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,57.962300,,-113741,datasets_v8/all6_kernels_n30_raw.csv,317
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,57.922656,,-113741,datasets_v8/all6_kernels_n30_raw.csv,318
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,58.095336,,-113741,datasets_v8/all6_kernels_n30_raw.csv,319
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,57.847496,,-113741,datasets_v8/all6_kernels_n30_raw.csv,320
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,57.910576,,-113741,datasets_v8/all6_kernels_n30_raw.csv,321
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,57.942192,,-113741,datasets_v8/all6_kernels_n30_raw.csv,322
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,57.734312,,-113741,datasets_v8/all6_kernels_n30_raw.csv,323
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,57.575484,,-113741,datasets_v8/all6_kernels_n30_raw.csv,324
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,57.971580,,-113741,datasets_v8/all6_kernels_n30_raw.csv,325
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,58.228720,,-113741,datasets_v8/all6_kernels_n30_raw.csv,326
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,57.894112,,-113741,datasets_v8/all6_kernels_n30_raw.csv,327
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,57.716904,,-113741,datasets_v8/all6_kernels_n30_raw.csv,328
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,57.759648,,-113741,datasets_v8/all6_kernels_n30_raw.csv,329
+K3,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,57.829500,,-113741,datasets_v8/all6_kernels_n30_raw.csv,330
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,139.223184,,-113741,datasets_v8/all6_kernels_n30_raw.csv,331
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,138.557528,,-113741,datasets_v8/all6_kernels_n30_raw.csv,332
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,138.232804,,-113741,datasets_v8/all6_kernels_n30_raw.csv,333
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,138.707396,,-113741,datasets_v8/all6_kernels_n30_raw.csv,334
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,138.284968,,-113741,datasets_v8/all6_kernels_n30_raw.csv,335
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,138.701964,,-113741,datasets_v8/all6_kernels_n30_raw.csv,336
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,138.529792,,-113741,datasets_v8/all6_kernels_n30_raw.csv,337
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,138.383092,,-113741,datasets_v8/all6_kernels_n30_raw.csv,338
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,138.277456,,-113741,datasets_v8/all6_kernels_n30_raw.csv,339
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,138.326100,,-113741,datasets_v8/all6_kernels_n30_raw.csv,340
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,139.099712,,-113741,datasets_v8/all6_kernels_n30_raw.csv,341
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,139.571476,,-113741,datasets_v8/all6_kernels_n30_raw.csv,342
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,139.089648,,-113741,datasets_v8/all6_kernels_n30_raw.csv,343
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,138.270596,,-113741,datasets_v8/all6_kernels_n30_raw.csv,344
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,138.131044,,-113741,datasets_v8/all6_kernels_n30_raw.csv,345
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,138.169384,,-113741,datasets_v8/all6_kernels_n30_raw.csv,346
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,138.263136,,-113741,datasets_v8/all6_kernels_n30_raw.csv,347
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,138.100560,,-113741,datasets_v8/all6_kernels_n30_raw.csv,348
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,138.542192,,-113741,datasets_v8/all6_kernels_n30_raw.csv,349
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,138.686576,,-113741,datasets_v8/all6_kernels_n30_raw.csv,350
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,138.429532,,-113741,datasets_v8/all6_kernels_n30_raw.csv,351
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,138.135068,,-113741,datasets_v8/all6_kernels_n30_raw.csv,352
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,138.088988,,-113741,datasets_v8/all6_kernels_n30_raw.csv,353
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,138.369632,,-113741,datasets_v8/all6_kernels_n30_raw.csv,354
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,138.251092,,-113741,datasets_v8/all6_kernels_n30_raw.csv,355
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,138.090104,,-113741,datasets_v8/all6_kernels_n30_raw.csv,356
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,142.158060,,-113741,datasets_v8/all6_kernels_n30_raw.csv,357
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,138.480708,,-113741,datasets_v8/all6_kernels_n30_raw.csv,358
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,138.161988,,-113741,datasets_v8/all6_kernels_n30_raw.csv,359
+K3,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,138.274376,,-113741,datasets_v8/all6_kernels_n30_raw.csv,360
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,56.051244,,234604,datasets_v8/all6_kernels_n30_raw.csv,361
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,55.889836,,234604,datasets_v8/all6_kernels_n30_raw.csv,362
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,55.790216,,234604,datasets_v8/all6_kernels_n30_raw.csv,363
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,55.769436,,234604,datasets_v8/all6_kernels_n30_raw.csv,364
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,55.976608,,234604,datasets_v8/all6_kernels_n30_raw.csv,365
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,55.979988,,234604,datasets_v8/all6_kernels_n30_raw.csv,366
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,55.965044,,234604,datasets_v8/all6_kernels_n30_raw.csv,367
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,55.841544,,234604,datasets_v8/all6_kernels_n30_raw.csv,368
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,55.867632,,234604,datasets_v8/all6_kernels_n30_raw.csv,369
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,55.819248,,234604,datasets_v8/all6_kernels_n30_raw.csv,370
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,55.927984,,234604,datasets_v8/all6_kernels_n30_raw.csv,371
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,55.736040,,234604,datasets_v8/all6_kernels_n30_raw.csv,372
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,55.772128,,234604,datasets_v8/all6_kernels_n30_raw.csv,373
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,55.815300,,234604,datasets_v8/all6_kernels_n30_raw.csv,374
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,55.741904,,234604,datasets_v8/all6_kernels_n30_raw.csv,375
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,55.790912,,234604,datasets_v8/all6_kernels_n30_raw.csv,376
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,55.966224,,234604,datasets_v8/all6_kernels_n30_raw.csv,377
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,55.954236,,234604,datasets_v8/all6_kernels_n30_raw.csv,378
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,55.933856,,234604,datasets_v8/all6_kernels_n30_raw.csv,379
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,55.842384,,234604,datasets_v8/all6_kernels_n30_raw.csv,380
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,55.716716,,234604,datasets_v8/all6_kernels_n30_raw.csv,381
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,55.731768,,234604,datasets_v8/all6_kernels_n30_raw.csv,382
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,55.832852,,234604,datasets_v8/all6_kernels_n30_raw.csv,383
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,55.978480,,234604,datasets_v8/all6_kernels_n30_raw.csv,384
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,55.879216,,234604,datasets_v8/all6_kernels_n30_raw.csv,385
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,55.852520,,234604,datasets_v8/all6_kernels_n30_raw.csv,386
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,55.703376,,234604,datasets_v8/all6_kernels_n30_raw.csv,387
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,55.769988,,234604,datasets_v8/all6_kernels_n30_raw.csv,388
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,55.842112,,234604,datasets_v8/all6_kernels_n30_raw.csv,389
+K4,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,55.958676,,234604,datasets_v8/all6_kernels_n30_raw.csv,390
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,150.019368,,234604,datasets_v8/all6_kernels_n30_raw.csv,391
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,153.265696,,234604,datasets_v8/all6_kernels_n30_raw.csv,392
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,150.169472,,234604,datasets_v8/all6_kernels_n30_raw.csv,393
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,150.292376,,234604,datasets_v8/all6_kernels_n30_raw.csv,394
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,150.210644,,234604,datasets_v8/all6_kernels_n30_raw.csv,395
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,150.143296,,234604,datasets_v8/all6_kernels_n30_raw.csv,396
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,150.958936,,234604,datasets_v8/all6_kernels_n30_raw.csv,397
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,150.059616,,234604,datasets_v8/all6_kernels_n30_raw.csv,398
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,148.996232,,234604,datasets_v8/all6_kernels_n30_raw.csv,399
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,148.365800,,234604,datasets_v8/all6_kernels_n30_raw.csv,400
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,148.178944,,234604,datasets_v8/all6_kernels_n30_raw.csv,401
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,148.041624,,234604,datasets_v8/all6_kernels_n30_raw.csv,402
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,148.272360,,234604,datasets_v8/all6_kernels_n30_raw.csv,403
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,150.292096,,234604,datasets_v8/all6_kernels_n30_raw.csv,404
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,150.432424,,234604,datasets_v8/all6_kernels_n30_raw.csv,405
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,148.281588,,234604,datasets_v8/all6_kernels_n30_raw.csv,406
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,148.469372,,234604,datasets_v8/all6_kernels_n30_raw.csv,407
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,148.407628,,234604,datasets_v8/all6_kernels_n30_raw.csv,408
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,148.106724,,234604,datasets_v8/all6_kernels_n30_raw.csv,409
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,148.120132,,234604,datasets_v8/all6_kernels_n30_raw.csv,410
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,148.237264,,234604,datasets_v8/all6_kernels_n30_raw.csv,411
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,148.321944,,234604,datasets_v8/all6_kernels_n30_raw.csv,412
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,148.126616,,234604,datasets_v8/all6_kernels_n30_raw.csv,413
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,148.460564,,234604,datasets_v8/all6_kernels_n30_raw.csv,414
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,148.219724,,234604,datasets_v8/all6_kernels_n30_raw.csv,415
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,148.510612,,234604,datasets_v8/all6_kernels_n30_raw.csv,416
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,148.275708,,234604,datasets_v8/all6_kernels_n30_raw.csv,417
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,148.317820,,234604,datasets_v8/all6_kernels_n30_raw.csv,418
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,149.152408,,234604,datasets_v8/all6_kernels_n30_raw.csv,419
+K4,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,148.245848,,234604,datasets_v8/all6_kernels_n30_raw.csv,420
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,76.214212,,234604,datasets_v8/all6_kernels_n30_raw.csv,421
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,75.962056,,234604,datasets_v8/all6_kernels_n30_raw.csv,422
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,75.949140,,234604,datasets_v8/all6_kernels_n30_raw.csv,423
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,75.851464,,234604,datasets_v8/all6_kernels_n30_raw.csv,424
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,75.785800,,234604,datasets_v8/all6_kernels_n30_raw.csv,425
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,75.915160,,234604,datasets_v8/all6_kernels_n30_raw.csv,426
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,75.698036,,234604,datasets_v8/all6_kernels_n30_raw.csv,427
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,75.872504,,234604,datasets_v8/all6_kernels_n30_raw.csv,428
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,75.905900,,234604,datasets_v8/all6_kernels_n30_raw.csv,429
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,75.788568,,234604,datasets_v8/all6_kernels_n30_raw.csv,430
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,75.808212,,234604,datasets_v8/all6_kernels_n30_raw.csv,431
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,76.077868,,234604,datasets_v8/all6_kernels_n30_raw.csv,432
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,75.965484,,234604,datasets_v8/all6_kernels_n30_raw.csv,433
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,75.818744,,234604,datasets_v8/all6_kernels_n30_raw.csv,434
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,76.273648,,234604,datasets_v8/all6_kernels_n30_raw.csv,435
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,76.053124,,234604,datasets_v8/all6_kernels_n30_raw.csv,436
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,75.883852,,234604,datasets_v8/all6_kernels_n30_raw.csv,437
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,75.638720,,234604,datasets_v8/all6_kernels_n30_raw.csv,438
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,75.785064,,234604,datasets_v8/all6_kernels_n30_raw.csv,439
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,75.643080,,234604,datasets_v8/all6_kernels_n30_raw.csv,440
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,75.510936,,234604,datasets_v8/all6_kernels_n30_raw.csv,441
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,75.785672,,234604,datasets_v8/all6_kernels_n30_raw.csv,442
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,75.498828,,234604,datasets_v8/all6_kernels_n30_raw.csv,443
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,75.675876,,234604,datasets_v8/all6_kernels_n30_raw.csv,444
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,75.755796,,234604,datasets_v8/all6_kernels_n30_raw.csv,445
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,75.642376,,234604,datasets_v8/all6_kernels_n30_raw.csv,446
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,75.627000,,234604,datasets_v8/all6_kernels_n30_raw.csv,447
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,75.774048,,234604,datasets_v8/all6_kernels_n30_raw.csv,448
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,75.909588,,234604,datasets_v8/all6_kernels_n30_raw.csv,449
+K4,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,75.728672,,234604,datasets_v8/all6_kernels_n30_raw.csv,450
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,164.790276,,234604,datasets_v8/all6_kernels_n30_raw.csv,451
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,164.154500,,234604,datasets_v8/all6_kernels_n30_raw.csv,452
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,163.610204,,234604,datasets_v8/all6_kernels_n30_raw.csv,453
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,166.708280,,234604,datasets_v8/all6_kernels_n30_raw.csv,454
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,169.684148,,234604,datasets_v8/all6_kernels_n30_raw.csv,455
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,177.743092,,234604,datasets_v8/all6_kernels_n30_raw.csv,456
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,164.008724,,234604,datasets_v8/all6_kernels_n30_raw.csv,457
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,169.634696,,234604,datasets_v8/all6_kernels_n30_raw.csv,458
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,188.069720,,234604,datasets_v8/all6_kernels_n30_raw.csv,459
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,173.742100,,234604,datasets_v8/all6_kernels_n30_raw.csv,460
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,168.980996,,234604,datasets_v8/all6_kernels_n30_raw.csv,461
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,168.469852,,234604,datasets_v8/all6_kernels_n30_raw.csv,462
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,169.928348,,234604,datasets_v8/all6_kernels_n30_raw.csv,463
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,176.947344,,234604,datasets_v8/all6_kernels_n30_raw.csv,464
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,187.743444,,234604,datasets_v8/all6_kernels_n30_raw.csv,465
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,173.403076,,234604,datasets_v8/all6_kernels_n30_raw.csv,466
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,171.898864,,234604,datasets_v8/all6_kernels_n30_raw.csv,467
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,163.228112,,234604,datasets_v8/all6_kernels_n30_raw.csv,468
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,161.337676,,234604,datasets_v8/all6_kernels_n30_raw.csv,469
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,160.923960,,234604,datasets_v8/all6_kernels_n30_raw.csv,470
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,161.340216,,234604,datasets_v8/all6_kernels_n30_raw.csv,471
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,161.219616,,234604,datasets_v8/all6_kernels_n30_raw.csv,472
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,161.132304,,234604,datasets_v8/all6_kernels_n30_raw.csv,473
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,161.068620,,234604,datasets_v8/all6_kernels_n30_raw.csv,474
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,161.073984,,234604,datasets_v8/all6_kernels_n30_raw.csv,475
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,161.522292,,234604,datasets_v8/all6_kernels_n30_raw.csv,476
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,161.276816,,234604,datasets_v8/all6_kernels_n30_raw.csv,477
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,166.507064,,234604,datasets_v8/all6_kernels_n30_raw.csv,478
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,160.948604,,234604,datasets_v8/all6_kernels_n30_raw.csv,479
+K4,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,161.528500,,234604,datasets_v8/all6_kernels_n30_raw.csv,480
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,8.818636,,165490,datasets_v8/all6_kernels_n30_raw.csv,481
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,8.841636,,165490,datasets_v8/all6_kernels_n30_raw.csv,482
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,8.798052,,165490,datasets_v8/all6_kernels_n30_raw.csv,483
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,8.908048,,165490,datasets_v8/all6_kernels_n30_raw.csv,484
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,8.787432,,165490,datasets_v8/all6_kernels_n30_raw.csv,485
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,8.846864,,165490,datasets_v8/all6_kernels_n30_raw.csv,486
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,8.805704,,165490,datasets_v8/all6_kernels_n30_raw.csv,487
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,8.898280,,165490,datasets_v8/all6_kernels_n30_raw.csv,488
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,8.824120,,165490,datasets_v8/all6_kernels_n30_raw.csv,489
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,8.810140,,165490,datasets_v8/all6_kernels_n30_raw.csv,490
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,8.819312,,165490,datasets_v8/all6_kernels_n30_raw.csv,491
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,8.782816,,165490,datasets_v8/all6_kernels_n30_raw.csv,492
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,8.816200,,165490,datasets_v8/all6_kernels_n30_raw.csv,493
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,8.809068,,165490,datasets_v8/all6_kernels_n30_raw.csv,494
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,8.788408,,165490,datasets_v8/all6_kernels_n30_raw.csv,495
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,8.776616,,165490,datasets_v8/all6_kernels_n30_raw.csv,496
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,8.776728,,165490,datasets_v8/all6_kernels_n30_raw.csv,497
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,8.801572,,165490,datasets_v8/all6_kernels_n30_raw.csv,498
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,8.806740,,165490,datasets_v8/all6_kernels_n30_raw.csv,499
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,8.788796,,165490,datasets_v8/all6_kernels_n30_raw.csv,500
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,8.783100,,165490,datasets_v8/all6_kernels_n30_raw.csv,501
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,8.764948,,165490,datasets_v8/all6_kernels_n30_raw.csv,502
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,8.756508,,165490,datasets_v8/all6_kernels_n30_raw.csv,503
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,8.785132,,165490,datasets_v8/all6_kernels_n30_raw.csv,504
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,8.861620,,165490,datasets_v8/all6_kernels_n30_raw.csv,505
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,8.910632,,165490,datasets_v8/all6_kernels_n30_raw.csv,506
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,8.785084,,165490,datasets_v8/all6_kernels_n30_raw.csv,507
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,8.758460,,165490,datasets_v8/all6_kernels_n30_raw.csv,508
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,8.741620,,165490,datasets_v8/all6_kernels_n30_raw.csv,509
+K5,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,8.759528,,165490,datasets_v8/all6_kernels_n30_raw.csv,510
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,11.251892,,165490,datasets_v8/all6_kernels_n30_raw.csv,511
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,11.248944,,165490,datasets_v8/all6_kernels_n30_raw.csv,512
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,11.232984,,165490,datasets_v8/all6_kernels_n30_raw.csv,513
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,11.191992,,165490,datasets_v8/all6_kernels_n30_raw.csv,514
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,11.220180,,165490,datasets_v8/all6_kernels_n30_raw.csv,515
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,11.212436,,165490,datasets_v8/all6_kernels_n30_raw.csv,516
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,11.142660,,165490,datasets_v8/all6_kernels_n30_raw.csv,517
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,11.172176,,165490,datasets_v8/all6_kernels_n30_raw.csv,518
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,11.199672,,165490,datasets_v8/all6_kernels_n30_raw.csv,519
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,11.157160,,165490,datasets_v8/all6_kernels_n30_raw.csv,520
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,11.177624,,165490,datasets_v8/all6_kernels_n30_raw.csv,521
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,11.083932,,165490,datasets_v8/all6_kernels_n30_raw.csv,522
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,11.190816,,165490,datasets_v8/all6_kernels_n30_raw.csv,523
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,11.135240,,165490,datasets_v8/all6_kernels_n30_raw.csv,524
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,11.190620,,165490,datasets_v8/all6_kernels_n30_raw.csv,525
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,11.124620,,165490,datasets_v8/all6_kernels_n30_raw.csv,526
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,11.149724,,165490,datasets_v8/all6_kernels_n30_raw.csv,527
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,11.225252,,165490,datasets_v8/all6_kernels_n30_raw.csv,528
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,11.204236,,165490,datasets_v8/all6_kernels_n30_raw.csv,529
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,11.249720,,165490,datasets_v8/all6_kernels_n30_raw.csv,530
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,11.205812,,165490,datasets_v8/all6_kernels_n30_raw.csv,531
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,11.161348,,165490,datasets_v8/all6_kernels_n30_raw.csv,532
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,11.141536,,165490,datasets_v8/all6_kernels_n30_raw.csv,533
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,11.142112,,165490,datasets_v8/all6_kernels_n30_raw.csv,534
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,11.235816,,165490,datasets_v8/all6_kernels_n30_raw.csv,535
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,11.205320,,165490,datasets_v8/all6_kernels_n30_raw.csv,536
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,11.213204,,165490,datasets_v8/all6_kernels_n30_raw.csv,537
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,11.212700,,165490,datasets_v8/all6_kernels_n30_raw.csv,538
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,11.195124,,165490,datasets_v8/all6_kernels_n30_raw.csv,539
+K5,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,11.151892,,165490,datasets_v8/all6_kernels_n30_raw.csv,540
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,2.517944,,165490,datasets_v8/all6_kernels_n30_raw.csv,541
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2.582352,,165490,datasets_v8/all6_kernels_n30_raw.csv,542
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,2.515252,,165490,datasets_v8/all6_kernels_n30_raw.csv,543
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2.542124,,165490,datasets_v8/all6_kernels_n30_raw.csv,544
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,2.546632,,165490,datasets_v8/all6_kernels_n30_raw.csv,545
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,2.498524,,165490,datasets_v8/all6_kernels_n30_raw.csv,546
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,2.657684,,165490,datasets_v8/all6_kernels_n30_raw.csv,547
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,2.559236,,165490,datasets_v8/all6_kernels_n30_raw.csv,548
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,2.508784,,165490,datasets_v8/all6_kernels_n30_raw.csv,549
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,2.518528,,165490,datasets_v8/all6_kernels_n30_raw.csv,550
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,2.470796,,165490,datasets_v8/all6_kernels_n30_raw.csv,551
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,2.503328,,165490,datasets_v8/all6_kernels_n30_raw.csv,552
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,2.497968,,165490,datasets_v8/all6_kernels_n30_raw.csv,553
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,2.467236,,165490,datasets_v8/all6_kernels_n30_raw.csv,554
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,2.512964,,165490,datasets_v8/all6_kernels_n30_raw.csv,555
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,2.512352,,165490,datasets_v8/all6_kernels_n30_raw.csv,556
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,2.477336,,165490,datasets_v8/all6_kernels_n30_raw.csv,557
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,2.527836,,165490,datasets_v8/all6_kernels_n30_raw.csv,558
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,2.462448,,165490,datasets_v8/all6_kernels_n30_raw.csv,559
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,2.504096,,165490,datasets_v8/all6_kernels_n30_raw.csv,560
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,2.503304,,165490,datasets_v8/all6_kernels_n30_raw.csv,561
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,2.477972,,165490,datasets_v8/all6_kernels_n30_raw.csv,562
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,2.515840,,165490,datasets_v8/all6_kernels_n30_raw.csv,563
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,2.517792,,165490,datasets_v8/all6_kernels_n30_raw.csv,564
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,2.475000,,165490,datasets_v8/all6_kernels_n30_raw.csv,565
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,2.508304,,165490,datasets_v8/all6_kernels_n30_raw.csv,566
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,2.473848,,165490,datasets_v8/all6_kernels_n30_raw.csv,567
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,2.508156,,165490,datasets_v8/all6_kernels_n30_raw.csv,568
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,2.507680,,165490,datasets_v8/all6_kernels_n30_raw.csv,569
+K5,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,2.470528,,165490,datasets_v8/all6_kernels_n30_raw.csv,570
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,3.520148,,165490,datasets_v8/all6_kernels_n30_raw.csv,571
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,3.515724,,165490,datasets_v8/all6_kernels_n30_raw.csv,572
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,3.524512,,165490,datasets_v8/all6_kernels_n30_raw.csv,573
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,3.617008,,165490,datasets_v8/all6_kernels_n30_raw.csv,574
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,3.481620,,165490,datasets_v8/all6_kernels_n30_raw.csv,575
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,3.452112,,165490,datasets_v8/all6_kernels_n30_raw.csv,576
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,3.496268,,165490,datasets_v8/all6_kernels_n30_raw.csv,577
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,3.424688,,165490,datasets_v8/all6_kernels_n30_raw.csv,578
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,3.469572,,165490,datasets_v8/all6_kernels_n30_raw.csv,579
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,3.469452,,165490,datasets_v8/all6_kernels_n30_raw.csv,580
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,3.454764,,165490,datasets_v8/all6_kernels_n30_raw.csv,581
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,3.466216,,165490,datasets_v8/all6_kernels_n30_raw.csv,582
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,3.472788,,165490,datasets_v8/all6_kernels_n30_raw.csv,583
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,3.457616,,165490,datasets_v8/all6_kernels_n30_raw.csv,584
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,3.435764,,165490,datasets_v8/all6_kernels_n30_raw.csv,585
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,3.458444,,165490,datasets_v8/all6_kernels_n30_raw.csv,586
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,3.463748,,165490,datasets_v8/all6_kernels_n30_raw.csv,587
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,3.469632,,165490,datasets_v8/all6_kernels_n30_raw.csv,588
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,3.474408,,165490,datasets_v8/all6_kernels_n30_raw.csv,589
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,3.460084,,165490,datasets_v8/all6_kernels_n30_raw.csv,590
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,3.465956,,165490,datasets_v8/all6_kernels_n30_raw.csv,591
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,3.465216,,165490,datasets_v8/all6_kernels_n30_raw.csv,592
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,3.422900,,165490,datasets_v8/all6_kernels_n30_raw.csv,593
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,3.458000,,165490,datasets_v8/all6_kernels_n30_raw.csv,594
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,3.484144,,165490,datasets_v8/all6_kernels_n30_raw.csv,595
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,3.472252,,165490,datasets_v8/all6_kernels_n30_raw.csv,596
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,3.464660,,165490,datasets_v8/all6_kernels_n30_raw.csv,597
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,3.461432,,165490,datasets_v8/all6_kernels_n30_raw.csv,598
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,3.456592,,165490,datasets_v8/all6_kernels_n30_raw.csv,599
+K5,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,3.423340,,165490,datasets_v8/all6_kernels_n30_raw.csv,600
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,4.320112,,461065,datasets_v8/all6_kernels_n30_raw.csv,601
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,4.376356,,461065,datasets_v8/all6_kernels_n30_raw.csv,602
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,4.170640,,461065,datasets_v8/all6_kernels_n30_raw.csv,603
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,4.128020,,461065,datasets_v8/all6_kernels_n30_raw.csv,604
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,4.116792,,461065,datasets_v8/all6_kernels_n30_raw.csv,605
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,4.131524,,461065,datasets_v8/all6_kernels_n30_raw.csv,606
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,4.261880,,461065,datasets_v8/all6_kernels_n30_raw.csv,607
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,4.128204,,461065,datasets_v8/all6_kernels_n30_raw.csv,608
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,4.117976,,461065,datasets_v8/all6_kernels_n30_raw.csv,609
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,4.164672,,461065,datasets_v8/all6_kernels_n30_raw.csv,610
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,4.135556,,461065,datasets_v8/all6_kernels_n30_raw.csv,611
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,4.201480,,461065,datasets_v8/all6_kernels_n30_raw.csv,612
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,4.125640,,461065,datasets_v8/all6_kernels_n30_raw.csv,613
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,4.121772,,461065,datasets_v8/all6_kernels_n30_raw.csv,614
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,4.126812,,461065,datasets_v8/all6_kernels_n30_raw.csv,615
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,4.123404,,461065,datasets_v8/all6_kernels_n30_raw.csv,616
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,4.343028,,461065,datasets_v8/all6_kernels_n30_raw.csv,617
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,4.382832,,461065,datasets_v8/all6_kernels_n30_raw.csv,618
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,4.350260,,461065,datasets_v8/all6_kernels_n30_raw.csv,619
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,4.125664,,461065,datasets_v8/all6_kernels_n30_raw.csv,620
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,4.131256,,461065,datasets_v8/all6_kernels_n30_raw.csv,621
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,4.119044,,461065,datasets_v8/all6_kernels_n30_raw.csv,622
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,4.113376,,461065,datasets_v8/all6_kernels_n30_raw.csv,623
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,4.113108,,461065,datasets_v8/all6_kernels_n30_raw.csv,624
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,4.584120,,461065,datasets_v8/all6_kernels_n30_raw.csv,625
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,4.247184,,461065,datasets_v8/all6_kernels_n30_raw.csv,626
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,4.133824,,461065,datasets_v8/all6_kernels_n30_raw.csv,627
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,4.112396,,461065,datasets_v8/all6_kernels_n30_raw.csv,628
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,4.327364,,461065,datasets_v8/all6_kernels_n30_raw.csv,629
+K6,gcc_c99_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,4.504116,,461065,datasets_v8/all6_kernels_n30_raw.csv,630
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,9.764612,,461065,datasets_v8/all6_kernels_n30_raw.csv,631
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,9.715380,,461065,datasets_v8/all6_kernels_n30_raw.csv,632
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,9.609052,,461065,datasets_v8/all6_kernels_n30_raw.csv,633
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,9.593016,,461065,datasets_v8/all6_kernels_n30_raw.csv,634
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,9.675072,,461065,datasets_v8/all6_kernels_n30_raw.csv,635
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,9.629960,,461065,datasets_v8/all6_kernels_n30_raw.csv,636
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,9.657496,,461065,datasets_v8/all6_kernels_n30_raw.csv,637
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,9.583748,,461065,datasets_v8/all6_kernels_n30_raw.csv,638
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,9.595384,,461065,datasets_v8/all6_kernels_n30_raw.csv,639
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,9.607400,,461065,datasets_v8/all6_kernels_n30_raw.csv,640
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,9.585440,,461065,datasets_v8/all6_kernels_n30_raw.csv,641
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,9.635020,,461065,datasets_v8/all6_kernels_n30_raw.csv,642
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,9.616488,,461065,datasets_v8/all6_kernels_n30_raw.csv,643
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,9.555672,,461065,datasets_v8/all6_kernels_n30_raw.csv,644
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,9.565052,,461065,datasets_v8/all6_kernels_n30_raw.csv,645
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,9.638996,,461065,datasets_v8/all6_kernels_n30_raw.csv,646
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,9.595628,,461065,datasets_v8/all6_kernels_n30_raw.csv,647
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,9.579808,,461065,datasets_v8/all6_kernels_n30_raw.csv,648
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,9.721168,,461065,datasets_v8/all6_kernels_n30_raw.csv,649
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,9.652600,,461065,datasets_v8/all6_kernels_n30_raw.csv,650
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,9.617196,,461065,datasets_v8/all6_kernels_n30_raw.csv,651
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,9.627568,,461065,datasets_v8/all6_kernels_n30_raw.csv,652
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,9.574372,,461065,datasets_v8/all6_kernels_n30_raw.csv,653
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,9.554796,,461065,datasets_v8/all6_kernels_n30_raw.csv,654
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,9.634472,,461065,datasets_v8/all6_kernels_n30_raw.csv,655
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,9.604736,,461065,datasets_v8/all6_kernels_n30_raw.csv,656
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,9.647996,,461065,datasets_v8/all6_kernels_n30_raw.csv,657
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,9.579764,,461065,datasets_v8/all6_kernels_n30_raw.csv,658
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,9.597356,,461065,datasets_v8/all6_kernels_n30_raw.csv,659
+K6,gcc_mcu32_O3,gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0,linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,9.568148,,461065,datasets_v8/all6_kernels_n30_raw.csv,660
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,2.458604,,461065,datasets_v8/all6_kernels_n30_raw.csv,661
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2.549032,,461065,datasets_v8/all6_kernels_n30_raw.csv,662
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,2.434048,,461065,datasets_v8/all6_kernels_n30_raw.csv,663
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,2.524732,,461065,datasets_v8/all6_kernels_n30_raw.csv,664
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,2.469472,,461065,datasets_v8/all6_kernels_n30_raw.csv,665
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,2.430456,,461065,datasets_v8/all6_kernels_n30_raw.csv,666
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,2.489656,,461065,datasets_v8/all6_kernels_n30_raw.csv,667
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,2.432876,,461065,datasets_v8/all6_kernels_n30_raw.csv,668
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,2.539340,,461065,datasets_v8/all6_kernels_n30_raw.csv,669
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,2.584036,,461065,datasets_v8/all6_kernels_n30_raw.csv,670
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,2.430580,,461065,datasets_v8/all6_kernels_n30_raw.csv,671
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,2.465152,,461065,datasets_v8/all6_kernels_n30_raw.csv,672
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,2.462588,,461065,datasets_v8/all6_kernels_n30_raw.csv,673
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,2.431772,,461065,datasets_v8/all6_kernels_n30_raw.csv,674
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,2.493940,,461065,datasets_v8/all6_kernels_n30_raw.csv,675
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,2.431440,,461065,datasets_v8/all6_kernels_n30_raw.csv,676
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,2.514316,,461065,datasets_v8/all6_kernels_n30_raw.csv,677
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,2.481464,,461065,datasets_v8/all6_kernels_n30_raw.csv,678
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,2.430356,,461065,datasets_v8/all6_kernels_n30_raw.csv,679
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,2.487744,,461065,datasets_v8/all6_kernels_n30_raw.csv,680
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,2.432776,,461065,datasets_v8/all6_kernels_n30_raw.csv,681
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,2.500400,,461065,datasets_v8/all6_kernels_n30_raw.csv,682
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,2.518980,,461065,datasets_v8/all6_kernels_n30_raw.csv,683
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,2.431528,,461065,datasets_v8/all6_kernels_n30_raw.csv,684
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,2.469324,,461065,datasets_v8/all6_kernels_n30_raw.csv,685
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,2.473696,,461065,datasets_v8/all6_kernels_n30_raw.csv,686
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,2.432896,,461065,datasets_v8/all6_kernels_n30_raw.csv,687
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,2.494604,,461065,datasets_v8/all6_kernels_n30_raw.csv,688
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,2.431232,,461065,datasets_v8/all6_kernels_n30_raw.csv,689
+K6,clang_c99_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,2.470244,,461065,datasets_v8/all6_kernels_n30_raw.csv,690
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,4.162604,,461065,datasets_v8/all6_kernels_n30_raw.csv,691
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,4.254728,,461065,datasets_v8/all6_kernels_n30_raw.csv,692
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,4.155988,,461065,datasets_v8/all6_kernels_n30_raw.csv,693
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,4,4.225212,,461065,datasets_v8/all6_kernels_n30_raw.csv,694
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,5,4.152636,,461065,datasets_v8/all6_kernels_n30_raw.csv,695
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,6,4.226236,,461065,datasets_v8/all6_kernels_n30_raw.csv,696
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,7,4.167724,,461065,datasets_v8/all6_kernels_n30_raw.csv,697
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,8,4.159716,,461065,datasets_v8/all6_kernels_n30_raw.csv,698
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,9,4.167792,,461065,datasets_v8/all6_kernels_n30_raw.csv,699
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,10,4.174552,,461065,datasets_v8/all6_kernels_n30_raw.csv,700
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,11,4.155588,,461065,datasets_v8/all6_kernels_n30_raw.csv,701
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,12,4.175696,,461065,datasets_v8/all6_kernels_n30_raw.csv,702
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,13,4.209644,,461065,datasets_v8/all6_kernels_n30_raw.csv,703
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,14,4.166832,,461065,datasets_v8/all6_kernels_n30_raw.csv,704
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,15,4.182904,,461065,datasets_v8/all6_kernels_n30_raw.csv,705
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,16,4.162528,,461065,datasets_v8/all6_kernels_n30_raw.csv,706
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,17,4.187160,,461065,datasets_v8/all6_kernels_n30_raw.csv,707
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,18,4.214884,,461065,datasets_v8/all6_kernels_n30_raw.csv,708
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,19,4.163204,,461065,datasets_v8/all6_kernels_n30_raw.csv,709
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,20,4.188972,,461065,datasets_v8/all6_kernels_n30_raw.csv,710
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,21,4.204692,,461065,datasets_v8/all6_kernels_n30_raw.csv,711
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,22,4.166668,,461065,datasets_v8/all6_kernels_n30_raw.csv,712
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,23,4.150432,,461065,datasets_v8/all6_kernels_n30_raw.csv,713
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,24,4.131420,,461065,datasets_v8/all6_kernels_n30_raw.csv,714
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,25,4.129652,,461065,datasets_v8/all6_kernels_n30_raw.csv,715
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,26,4.129156,,461065,datasets_v8/all6_kernels_n30_raw.csv,716
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,27,4.129676,,461065,datasets_v8/all6_kernels_n30_raw.csv,717
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,28,4.127972,,461065,datasets_v8/all6_kernels_n30_raw.csv,718
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,29,4.128836,,461065,datasets_v8/all6_kernels_n30_raw.csv,719
+K6,clang_mcu32_O3,Ubuntu clang version 21.1.8 (6ubuntu1),linux 7.0.0-1024-azure x64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,30,4.158236,,461065,datasets_v8/all6_kernels_n30_raw.csv,720

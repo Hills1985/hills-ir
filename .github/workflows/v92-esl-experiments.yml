@@ -1,0 +1,104 @@
+name: HILLS v9.2 ESL Experiments (T2-T4 Fix Run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  t2_sby:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq curl jq z3 git python3-click
+          OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
+          curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
+          source "$HOME/oss-cad-suite/environment"
+          if ! command -v sby >/dev/null 2>&1; then
+            git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
+            sudo make -C /tmp/sby install
+          fi
+          which sby yosys bitwuzla z3 || true
+          python3 proofs/run_v92_sby_miters.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t2-results
+          path: |
+            proofs/hills_v92_sby_receipt.json
+            proofs/sby/
+
+  t3_cbmc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cbmc z3
+          cbmc --version
+          z3 --version
+          python3 proofs/run_v92_cbmc_c99.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t3-results
+          path: |
+            proofs/hills_v92_cbmc_receipt.json
+            proofs/cbmc/
+
+  t4_nextpnr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq curl jq
+          OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
+          curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
+          source "$HOME/oss-cad-suite/environment"
+          python3 proofs/run_v92_nextpnr_ecp5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t4-results
+          path: |
+            proofs/hills_v92_nextpnr_receipt.json
+            proofs/nextpnr/
+
+  collect_and_commit:
+    needs: [t2_sby, t3_cbmc, t4_nextpnr]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: _ci_artifacts
+      - run: |
+          mkdir -p proofs/sby proofs/cbmc proofs/nextpnr
+          find _ci_artifacts -name 'hills_v92_*.json' -exec cp {} proofs/ \;
+          find _ci_artifacts -path '*t2-results*' -name '*.log' -exec cp {} proofs/sby/ \;
+          find _ci_artifacts -path '*t3-results*' -name '*.log' -exec cp {} proofs/cbmc/ \;
+          find _ci_artifacts -path '*t4-results*' -name '*.log' -exec cp {} proofs/nextpnr/ \;
+          rm -rf _ci_artifacts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proofs/hills_v92_*.json proofs/sby/ proofs/cbmc/ proofs/nextpnr/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v9.2): update T2 (SBY), T3 (CBMC --z3), T4 (nextpnr-ecp5 25MHz) receipts [skip ci]"
+            git pull --rebase origin v9.2-esl-final-experiments || true
+            git push origin v9.2-esl-final-experiments
+          else
+            echo "No changes to commit."
+          fi

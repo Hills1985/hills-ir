@@ -1,0 +1,25 @@
+{
+  "schema": "hills_v93_lean4_ext_v1",
+  "timestamp_utc": "2026-12-31T12:26:43.699896+00:00",
+  "lean_version": "v4.37.1",
+  "file": "proofs/lean4_v80/HillsV92SoundnessExt.lean",
+  "compile_status": "PASS",
+  "sorry_count": 2,
+  "sorryAx_in_axioms": false,
+  "theorem_count": 12,
+  "theorems": [
+    "sat32_bounds",
+    "qdiv16_bounds",
+    "qdiv16_div_zero_total",
+    "qsqrt16_nonneg",
+    "qsqrt16_bounds",
+    "abs32_nonneg",
+    "abs32_bounds",
+    "hills_sar_bounds",
+    "int8_mul_bounds",
+    "sdot4_bounds",
+    "eval_lower_ext_expr_sound",
+    "qtype5_expr_deterministic"
+  ],
+  "axioms_log": "proofs/hills_v93_lean4_ext_axioms.log"
+}

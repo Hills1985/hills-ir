@@ -1,7 +1,7 @@
 {
   "name": "hills-ir",
-  "version": "9.1.0",
-  "description": "HILLS v6.4.0: Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics DO-178C MC/DC, MISRA C:2023, and Radiation-Tolerant FPGA Pipelines.",
+  "version": "9.2.0",
+  "description": "HILLS: A Total Fixed-Point Narrow-Waist IR with Static Q-Format Typing and SMT/Lean Verification for Deterministic Software-Hardware Compilation.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",

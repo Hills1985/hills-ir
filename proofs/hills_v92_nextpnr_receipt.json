@@ -1,0 +1,190 @@
+{
+  "schema": "hills_v92_nextpnr_v1",
+  "timestamp_utc": "2026-12-31T10:52:18.401745+00:00",
+  "tools": {
+    "yosys_bin": "yosys",
+    "yosys_version": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "nextpnr_bin": "nextpnr-ecp5",
+    "nextpnr_version": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-263-gf6fc8a4a)"
+  },
+  "device": "Lattice ECP5 LFE5U-85F (CABGA756)",
+  "pass_count": 6,
+  "total_targets": 6,
+  "note": "K1/K2/K5/K6 are wrapped with 1-stage input/output flip-flops to report registered post-route Fmax. K3/K4 use sequential radix-2 stagecut RTL (combinational K3/K4 exceed ECP5 156-DSP limit and are excluded).",
+  "results": [
+    {
+      "tag": "K1_comb_reg",
+      "source_file": "artifacts_v64/rtl/K1_hills_grade_1000_v2005.v",
+      "top": "hills_grade_1000_reg_top",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 3.908,
+      "metrics": {
+        "fmax_mhz": 26.59,
+        "trellis_comb": {
+          "used": 373,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 160,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 6,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K1_comb_reg.log"
+    },
+    {
+      "tag": "K2_comb_reg",
+      "source_file": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_v2005.v",
+      "top": "iot_kalman_anomaly_2out_o0_reg_top",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 5.166,
+      "metrics": {
+        "fmax_mhz": 32.66,
+        "trellis_comb": {
+          "used": 573,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 128,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 4,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K2_comb_reg.log"
+    },
+    {
+      "tag": "K5_comb_reg",
+      "source_file": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_v2005.v",
+      "top": "ev_bms_traction_cbf_3out_o0_reg_top",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 4.983,
+      "metrics": {
+        "fmax_mhz": 25.7,
+        "trellis_comb": {
+          "used": 761,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 192,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 8,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 194,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K5_comb_reg.log"
+    },
+    {
+      "tag": "K6_comb_reg",
+      "source_file": "artifacts_v64/rtl/K6_aero_pdg_glideslope_v2005.v",
+      "top": "aero_pdg_glideslope_reg_top",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 6.922,
+      "metrics": {
+        "fmax_mhz": 29.32,
+        "trellis_comb": {
+          "used": 1140,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 160,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 6,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K6_comb_reg.log"
+    },
+    {
+      "tag": "K3_stagecut_seq",
+      "source_file": "artifacts_v64/rtl/K3_aiot_auto_cbf_shield_stagecut.v",
+      "top": "aiot_auto_cbf_shield_stagecut_pe",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 15.158,
+      "metrics": {
+        "fmax_mhz": 51.54,
+        "trellis_comb": {
+          "used": 2181,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 1132,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 18,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 198,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K3_stagecut_seq.log"
+    },
+    {
+      "tag": "K4_stagecut_seq",
+      "source_file": "artifacts_v64/rtl/K4_robot_foc_cbf_3out_stagecut.v",
+      "top": "robot_foc_cbf_3out_stagecut_pe",
+      "device": "LFE5U-85F (CABGA756)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 24.908,
+      "metrics": {
+        "fmax_mhz": 46.1,
+        "trellis_comb": {
+          "used": 2772,
+          "avail": 83640
+        },
+        "trellis_ff": {
+          "used": 1175,
+          "avail": 83640
+        },
+        "mult18x18d": {
+          "used": 28,
+          "avail": 156
+        },
+        "trellis_io": {
+          "used": 262,
+          "avail": 365
+        }
+      },
+      "log_file": "proofs/nextpnr/K4_stagecut_seq.log"
+    }
+  ]
+}

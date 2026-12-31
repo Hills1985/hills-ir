@@ -1,0 +1,10 @@
+'HillsV93Ext.qdiv16_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qdiv16_div_zero_total' depends on axioms: [propext]
+'HillsV93Ext.qsqrt16_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qsqrt16_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.abs32_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.abs32_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.hills_sar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.sdot4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.eval_lower_ext_expr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qtype5_expr_deterministic' does not depend on any axioms

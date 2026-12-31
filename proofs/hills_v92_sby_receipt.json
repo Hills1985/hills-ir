@@ -1,0 +1,136 @@
+{
+  "schema": "hills_v92_sby_v1",
+  "timestamp_utc": "2026-12-31T10:51:15.174227+00:00",
+  "tools": {
+    "sby_bin": "sby",
+    "sby_version": "SBY v0.72",
+    "yosys_version": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "solver": "bitwuzla",
+    "solver_version": "0.9.1"
+  },
+  "timeout_sec_per_kernel": 120,
+  "pass_count": 6,
+  "total_kernels": 6,
+  "results": [
+    {
+      "id": "K1",
+      "stem": "K1_hills_grade_1000",
+      "source_sby": "artifacts_v64/formal/K1_hills_grade_1000.sby",
+      "source_miter": "artifacts_v64/formal/K1_hills_grade_1000_miter.sv",
+      "aliased_filename": "miter_hills_grade_1000.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 0.579,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K1_K1_hills_grade_1000.log",
+      "summary_tail": [
+        "SBY 10:51:10 [/tmp/hills_sby_K1_x1uuplvh/K1_hills_grade_1000_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:10 [/tmp/hills_sby_K1_x1uuplvh/K1_hills_grade_1000_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:10 [/tmp/hills_sby_K1_x1uuplvh/K1_hills_grade_1000_cover] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:10 [/tmp/hills_sby_K1_x1uuplvh/K1_hills_grade_1000_cover] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K2",
+      "stem": "K2_iot_kalman_anomaly_2out",
+      "source_sby": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out.sby",
+      "source_miter": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out_miter.sv",
+      "aliased_filename": "miter_iot_kalman_anomaly_2out_o0.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 0.466,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K2_K2_iot_kalman_anomaly_2out.log",
+      "summary_tail": [
+        "SBY 10:51:10 [/tmp/hills_sby_K2_ceqo3v74/K2_iot_kalman_anomaly_2out_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:10 [/tmp/hills_sby_K2_ceqo3v74/K2_iot_kalman_anomaly_2out_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:10 [/tmp/hills_sby_K2_ceqo3v74/K2_iot_kalman_anomaly_2out_cover] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:10 [/tmp/hills_sby_K2_ceqo3v74/K2_iot_kalman_anomaly_2out_cover] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K3",
+      "stem": "K3_aiot_auto_cbf_shield",
+      "source_sby": "artifacts_v64/formal/K3_aiot_auto_cbf_shield.sby",
+      "source_miter": "artifacts_v64/formal/K3_aiot_auto_cbf_shield_miter.sv",
+      "aliased_filename": "miter_aiot_auto_cbf_shield.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 1.606,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K3_K3_aiot_auto_cbf_shield.log",
+      "summary_tail": [
+        "SBY 10:51:12 [/tmp/hills_sby_K3_hm6rd48y/K3_aiot_auto_cbf_shield_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:12 [/tmp/hills_sby_K3_hm6rd48y/K3_aiot_auto_cbf_shield_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:12 [/tmp/hills_sby_K3_hm6rd48y/K3_aiot_auto_cbf_shield_cover] engine_0: ##   0:00:01  Status: passed",
+        "SBY 10:51:12 [/tmp/hills_sby_K3_hm6rd48y/K3_aiot_auto_cbf_shield_cover] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K4",
+      "stem": "K4_robot_foc_cbf_3out",
+      "source_sby": "artifacts_v64/formal/K4_robot_foc_cbf_3out.sby",
+      "source_miter": "artifacts_v64/formal/K4_robot_foc_cbf_3out_miter.sv",
+      "aliased_filename": "miter_robot_foc_cbf_3out_o0.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 1.688,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K4_K4_robot_foc_cbf_3out.log",
+      "summary_tail": [
+        "SBY 10:51:13 [/tmp/hills_sby_K4_kw3ovn22/K4_robot_foc_cbf_3out_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:13 [/tmp/hills_sby_K4_kw3ovn22/K4_robot_foc_cbf_3out_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:13 [/tmp/hills_sby_K4_kw3ovn22/K4_robot_foc_cbf_3out_cover] engine_0: ##   0:00:01  Status: passed",
+        "SBY 10:51:13 [/tmp/hills_sby_K4_kw3ovn22/K4_robot_foc_cbf_3out_cover] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K5",
+      "stem": "K5_ev_bms_traction_cbf_3out",
+      "source_sby": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out.sby",
+      "source_miter": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out_miter.sv",
+      "aliased_filename": "miter_ev_bms_traction_cbf_3out_o0.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 0.587,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K5_K5_ev_bms_traction_cbf_3out.log",
+      "summary_tail": [
+        "SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "id": "K6",
+      "stem": "K6_aero_pdg_glideslope",
+      "source_sby": "artifacts_v64/formal/K6_aero_pdg_glideslope.sby",
+      "source_miter": "artifacts_v64/formal/K6_aero_pdg_glideslope_miter.sv",
+      "aliased_filename": "miter_aero_pdg_glideslope.v",
+      "solver": "bitwuzla",
+      "engine_note": "original",
+      "timeout_sec": 120,
+      "elapsed_sec": 0.575,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/sby/K6_K6_aero_pdg_glideslope.log",
+      "summary_tail": [
+        "SBY 10:51:15 [/tmp/hills_sby_K6_fyid02az/K6_aero_pdg_glideslope_bmc] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:15 [/tmp/hills_sby_K6_fyid02az/K6_aero_pdg_glideslope_bmc] DONE (PASS, rc=0)",
+        "SBY 10:51:15 [/tmp/hills_sby_K6_fyid02az/K6_aero_pdg_glideslope_cover] engine_0: ##   0:00:00  Status: passed",
+        "SBY 10:51:15 [/tmp/hills_sby_K6_fyid02az/K6_aero_pdg_glideslope_cover] DONE (PASS, rc=0)"
+      ]
+    }
+  ]
+}

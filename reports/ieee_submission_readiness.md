@@ -1,3 +1,6 @@
+> **[HISTORICAL SNAPSHOT — SUPERSEDED BY `v9.2.0`]**  
+> This audit was recorded at `v9.0` (before Run `52934520736` reconciled Yosys synthesis to 6/6, and before `v9.2` added single-host Linux GCC/Clang six-kernel fair baselines, SymbiYosys 6/6 PASS, `nextpnr-ecp5` 6/6 PASS, and CBMC+Bitwuzla verification). Retained for provenance only; see [`reports/hardware_validation.md`](./hardware_validation.md), [`VERSION_MAP.md`](../VERSION_MAP.md), and [`paper/HILLS_ESL_fixed.pdf`](../paper/HILLS_ESL_fixed.pdf) for current authoritative results.
+
 # HILLS v9.0 — Independent 3-Reviewer Evaluation & Final Acceptance-Readiness Audit
 
 - **Primary Target Venue Recommended**: **IEEE Embedded Systems Letters (ESL)** (4-page short journal, traditional subscription mode = \$0 APC, exact match for embedded SW–HW fixed-point + formal verification).

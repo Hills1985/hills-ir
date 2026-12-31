@@ -1,0 +1,405 @@
+{
+  "schema": "hills_v93_nextpnr_small_v1",
+  "timestamp_utc": "2026-12-31T12:11:29.985689+00:00",
+  "target_freq_mhz": 25.0,
+  "io_timing_assumption": "Unconstrained synthetic I/O pins (--freq 25 internal register-to-register clock constraint; 1-stage I/O register wrappers on K1/K2/K5/K6).",
+  "existing_85f_lut4_audit": {
+    "K1_comb_reg": {
+      "fmax_mhz": 26.59,
+      "lut4_exact": 339,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 373,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 160,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 6,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 162,
+        "avail": 365
+      }
+    },
+    "K2_comb_reg": {
+      "fmax_mhz": 32.66,
+      "lut4_exact": 529,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 573,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 128,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 4,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 162,
+        "avail": 365
+      }
+    },
+    "K3_stagecut_seq": {
+      "fmax_mhz": 51.54,
+      "lut4_exact": 2025,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 2181,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 1132,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 18,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 198,
+        "avail": 365
+      }
+    },
+    "K4_stagecut_seq": {
+      "fmax_mhz": 46.1,
+      "lut4_exact": 2574,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 2772,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 1175,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 28,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 262,
+        "avail": 365
+      }
+    },
+    "K5_comb_reg": {
+      "fmax_mhz": 25.7,
+      "lut4_exact": 699,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 761,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 192,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 8,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 194,
+        "avail": 365
+      }
+    },
+    "K6_comb_reg": {
+      "fmax_mhz": 29.32,
+      "lut4_exact": 1054,
+      "ccu2c_exact": null,
+      "trellis_comb": {
+        "used": 1140,
+        "avail": 83640
+      },
+      "trellis_ff": {
+        "used": 160,
+        "avail": 83640
+      },
+      "mult18x18d": {
+        "used": 6,
+        "avail": 156
+      },
+      "trellis_io": {
+        "used": 162,
+        "avail": 365
+      }
+    }
+  },
+  "results": [
+    {
+      "tag": "K1_comb_reg",
+      "device": "LFE5U-25F (CABGA381)",
+      "top": "hills_grade_1000_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 3.075,
+      "metrics": {
+        "fmax_mhz": 26.83,
+        "lut4_exact": 339,
+        "ccu2c_exact": null,
+        "trellis_comb": {
+          "used": 373,
+          "avail": 24288
+        },
+        "trellis_ff": {
+          "used": 160,
+          "avail": 24288
+        },
+        "mult18x18d": {
+          "used": 6,
+          "avail": 28
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 197
+        }
+      },
+      "log_file": "proofs/nextpnr_small/K1_comb_reg_25k.log"
+    },
+    {
+      "tag": "K1_comb_reg",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "hills_grade_1000_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 0.734,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K1_comb_reg_45k.log"
+    },
+    {
+      "tag": "K2_comb_reg",
+      "device": "LFE5U-25F (CABGA381)",
+      "top": "iot_kalman_anomaly_2out_o0_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 5.034,
+      "metrics": {
+        "fmax_mhz": 32.67,
+        "lut4_exact": 529,
+        "ccu2c_exact": null,
+        "trellis_comb": {
+          "used": 573,
+          "avail": 24288
+        },
+        "trellis_ff": {
+          "used": 128,
+          "avail": 24288
+        },
+        "mult18x18d": {
+          "used": 4,
+          "avail": 28
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 197
+        }
+      },
+      "log_file": "proofs/nextpnr_small/K2_comb_reg_25k.log"
+    },
+    {
+      "tag": "K2_comb_reg",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "iot_kalman_anomaly_2out_o0_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 1.805,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K2_comb_reg_45k.log"
+    },
+    {
+      "tag": "K5_comb_reg",
+      "device": "LFE5U-25F (CABGA381)",
+      "top": "ev_bms_traction_cbf_3out_o0_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 4.445,
+      "metrics": {
+        "fmax_mhz": 26.86,
+        "lut4_exact": 699,
+        "ccu2c_exact": null,
+        "trellis_comb": {
+          "used": 761,
+          "avail": 24288
+        },
+        "trellis_ff": {
+          "used": 192,
+          "avail": 24288
+        },
+        "mult18x18d": {
+          "used": 8,
+          "avail": 28
+        },
+        "trellis_io": {
+          "used": 194,
+          "avail": 197
+        }
+      },
+      "log_file": "proofs/nextpnr_small/K5_comb_reg_25k.log"
+    },
+    {
+      "tag": "K5_comb_reg",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "ev_bms_traction_cbf_3out_o0_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 1.14,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K5_comb_reg_45k.log"
+    },
+    {
+      "tag": "K6_comb_reg",
+      "device": "LFE5U-25F (CABGA381)",
+      "top": "aero_pdg_glideslope_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 5.837,
+      "metrics": {
+        "fmax_mhz": 30.27,
+        "lut4_exact": 1054,
+        "ccu2c_exact": null,
+        "trellis_comb": {
+          "used": 1140,
+          "avail": 24288
+        },
+        "trellis_ff": {
+          "used": 160,
+          "avail": 24288
+        },
+        "mult18x18d": {
+          "used": 6,
+          "avail": 28
+        },
+        "trellis_io": {
+          "used": 162,
+          "avail": 197
+        }
+      },
+      "log_file": "proofs/nextpnr_small/K6_comb_reg_25k.log"
+    },
+    {
+      "tag": "K6_comb_reg",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "aero_pdg_glideslope_reg_top",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 1.448,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K6_comb_reg_45k.log"
+    },
+    {
+      "tag": "K3_stagecut_seq",
+      "device": "LFE5U-25F (CABGA381)",
+      "top": "aiot_auto_cbf_shield_stagecut_pe",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 2.697,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": 2025,
+        "ccu2c_exact": null,
+        "trellis_comb": {
+          "used": 2181,
+          "avail": 24288
+        },
+        "trellis_ff": {
+          "used": 1132,
+          "avail": 24288
+        },
+        "mult18x18d": {
+          "used": 18,
+          "avail": 28
+        },
+        "trellis_io": {
+          "used": 198,
+          "avail": 197
+        }
+      },
+      "log_file": "proofs/nextpnr_small/K3_stagecut_seq_25k.log"
+    },
+    {
+      "tag": "K3_stagecut_seq",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "aiot_auto_cbf_shield_stagecut_pe",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 2.572,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K3_stagecut_seq_45k.log"
+    },
+    {
+      "tag": "K4_stagecut_seq",
+      "device": "LFE5U-45F (CABGA756)",
+      "top": "robot_foc_cbf_3out_stagecut_pe",
+      "target_freq_mhz": 25.0,
+      "status": "PNR_FAIL",
+      "returncode": 125,
+      "elapsed_sec": 3.203,
+      "metrics": {
+        "fmax_mhz": null,
+        "lut4_exact": null,
+        "ccu2c_exact": null,
+        "trellis_comb": null,
+        "trellis_ff": null,
+        "mult18x18d": null,
+        "trellis_io": null
+      },
+      "log_file": "proofs/nextpnr_small/K4_stagecut_seq_45k.log"
+    }
+  ]
+}

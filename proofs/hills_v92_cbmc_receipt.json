@@ -1,0 +1,256 @@
+{
+  "schema": "hills_v92_cbmc_v2",
+  "timestamp_utc": "2026-12-31T12:34:39.127304+00:00",
+  "workflow_run_id": "52962065970",
+  "commit_sha": "74c39e4",
+  "cbmc_version": "5.95.1 (cbmc-5.95.1)",
+  "smt_solver": "bitwuzla 0.9.1",
+  "timeout_sec_per_check": 600,
+  "pass_c99_64bit": 4,
+  "pass_mcu32_pure32": 1,
+  "total_kernels": 6,
+  "total_checks": 12,
+  "scope_note": "CBMC --smt2 + Bitwuzla verifies emitted C99/MCU32 functions against an independent 64-bit mathematical reference over all int32_t inputs under --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check. Does not cover Rust/WASM/RTL emitters.",
+  "results": [
+    {
+      "id": "K1",
+      "kernel_fn": "hills_grade_1000",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K1_c99_64bit.smt2 K1_c99_64bit.c && bitwuzla K1_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 1.021,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/cbmc/K1_c99_64bit.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.0484e-05s",
+        "Runtime Convert SSA: 0.00103223s",
+        "Runtime Solver: 3.2725e-05s",
+        "Runtime decision procedure: 0.00109213s",
+        "unsat"
+      ]
+    },
+    {
+      "id": "K1",
+      "kernel_fn": "hills_grade_1000",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K1_mcu32_pure32.smt2 K1_mcu32_pure32.c && bitwuzla K1_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.106,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K1_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.3901e-05s",
+        "Runtime Convert SSA: 0.00120825s",
+        "Runtime Solver: 3.3631e-05s",
+        "Runtime decision procedure: 0.00126783s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K2",
+      "kernel_fn": "iot_kalman_anomaly_2out_o0",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K2_c99_64bit.smt2 K2_c99_64bit.c && bitwuzla K2_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 0.546,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/cbmc/K2_c99_64bit.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.5992e-05s",
+        "Runtime Convert SSA: 0.00108564s",
+        "Runtime Solver: 4.7729e-05s",
+        "Runtime decision procedure: 0.00117292s",
+        "unsat"
+      ]
+    },
+    {
+      "id": "K2",
+      "kernel_fn": "iot_kalman_anomaly_2out_o0",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K2_mcu32_pure32.smt2 K2_mcu32_pure32.c && bitwuzla K2_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.148,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K2_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.7502e-05s",
+        "Runtime Convert SSA: 0.00153941s",
+        "Runtime Solver: 3.8191e-05s",
+        "Runtime decision procedure: 0.00161519s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K3",
+      "kernel_fn": "aiot_auto_cbf_shield",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K3_c99_64bit.smt2 K3_c99_64bit.c && bitwuzla K3_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.365,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K3_c99_64bit.log",
+      "summary_tail": [
+        "Generated 3 VCC(s), 3 remaining after simplification",
+        "Runtime Postprocess Equation: 6.8055e-05s",
+        "Runtime Convert SSA: 0.00571107s",
+        "Runtime Solver: 0.000187783s",
+        "Runtime decision procedure: 0.00595258s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K3",
+      "kernel_fn": "aiot_auto_cbf_shield",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K3_mcu32_pure32.smt2 K3_mcu32_pure32.c && bitwuzla K3_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.201,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K3_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 2 VCC(s), 2 remaining after simplification",
+        "Runtime Postprocess Equation: 0.000214507s",
+        "Runtime Convert SSA: 0.0136257s",
+        "Runtime Solver: 0.000389134s",
+        "Runtime decision procedure: 0.014087s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K4",
+      "kernel_fn": "robot_foc_cbf_3out_o0",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K4_c99_64bit.smt2 K4_c99_64bit.c && bitwuzla K4_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.394,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K4_c99_64bit.log",
+      "summary_tail": [
+        "Generated 3 VCC(s), 3 remaining after simplification",
+        "Runtime Postprocess Equation: 5.5894e-05s",
+        "Runtime Convert SSA: 0.00660044s",
+        "Runtime Solver: 0.000213278s",
+        "Runtime decision procedure: 0.00687647s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K4",
+      "kernel_fn": "robot_foc_cbf_3out_o0",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K4_mcu32_pure32.smt2 K4_mcu32_pure32.c && bitwuzla K4_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.209,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K4_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 2 VCC(s), 2 remaining after simplification",
+        "Runtime Postprocess Equation: 0.000178573s",
+        "Runtime Convert SSA: 0.0138803s",
+        "Runtime Solver: 0.000446293s",
+        "Runtime decision procedure: 0.0143952s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K5",
+      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K5_c99_64bit.smt2 K5_c99_64bit.c && bitwuzla K5_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 0.205,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/cbmc/K5_c99_64bit.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.9448e-05s",
+        "Runtime Convert SSA: 0.00152129s",
+        "Runtime Solver: 5.1776e-05s",
+        "Runtime decision procedure: 0.00160617s",
+        "unsat"
+      ]
+    },
+    {
+      "id": "K5",
+      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K5_mcu32_pure32.smt2 K5_mcu32_pure32.c && bitwuzla K5_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 600.089,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K5_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 2.4145e-05s",
+        "Runtime Convert SSA: 0.00182225s",
+        "Runtime Solver: 6.3093e-05s",
+        "Runtime decision procedure: 0.00191759s",
+        "[TIMEOUT after 600s]"
+      ]
+    },
+    {
+      "id": "K6",
+      "kernel_fn": "aero_pdg_glideslope",
+      "mode": "c99_64bit",
+      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K6_c99_64bit.smt2 K6_c99_64bit.c && bitwuzla K6_c99_64bit.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 0.138,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/cbmc/K6_c99_64bit.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 1.6187e-05s",
+        "Runtime Convert SSA: 0.00127922s",
+        "Runtime Solver: 3.5393e-05s",
+        "Runtime decision procedure: 0.0013529s",
+        "unsat"
+      ]
+    },
+    {
+      "id": "K6",
+      "kernel_fn": "aero_pdg_glideslope",
+      "mode": "mcu32_pure32",
+      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check --smt2 --outfile K6_mcu32_pure32.smt2 K6_mcu32_pure32.c && bitwuzla K6_mcu32_pure32.smt2",
+      "unwind_bound": 50,
+      "timeout_sec": 600,
+      "elapsed_sec": 251.546,
+      "returncode": 0,
+      "status": "PASS",
+      "log_file": "proofs/cbmc/K6_mcu32_pure32.log",
+      "summary_tail": [
+        "Generated 1 VCC(s), 1 remaining after simplification",
+        "Runtime Postprocess Equation: 2.2202e-05s",
+        "Runtime Convert SSA: 0.00167064s",
+        "Runtime Solver: 6.9221e-05s",
+        "Runtime decision procedure: 0.00178186s",
+        "unsat"
+      ]
+    }
+  ]
+}
