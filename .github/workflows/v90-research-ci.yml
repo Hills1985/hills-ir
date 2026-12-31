@@ -1,0 +1,46 @@
+name: HILLS v9.0 Level 1-2 Hardware Validation CI (ARM Cortex-M0+ + QEMU ARM + UBSan + Verilator + Yosys)
+
+on:
+  push:
+    branches: [ v9.0-research-upgrade ]
+  pull_request:
+    branches: [ v9.0-research-upgrade ]
+
+permissions:
+  contents: write
+
+jobs:
+  hw-validate-v90:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ARM GCC, QEMU ARM, GCC, Clang, Verilator, Yosys, Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc clang binutils \
+            gcc-arm-none-eabi binutils-arm-none-eabi \
+            gcc-arm-linux-gnueabihf libc6-dev-armhf-cross \
+            qemu-user \
+            verilator yosys iverilog
+
+      - name: Run v9.0 Level 1 & Level 2 Hardware-Oriented Validation Suite (K1-K6)
+        run: node tests/verify_v90_hw_validation_suite.mjs
+
+      - name: Commit Real Hardware-Validation Receipt back to v9.0-research-upgrade ([skip ci])
+        if: github.ref == 'refs/heads/v9.0-research-upgrade'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin v9.0-research-upgrade || true
+          git add proofs/hills_v90_hw_validation_receipt.json
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v8.2/v9.0): record ARM Cortex-M0+, QEMU ARM, UBSan, Verilator & Yosys ECP5 receipt [skip ci]"
+            git push origin HEAD:v9.0-research-upgrade
+          fi
