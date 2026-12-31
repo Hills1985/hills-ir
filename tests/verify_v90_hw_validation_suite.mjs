@@ -163,30 +163,40 @@ function main() {
         entry.x86_opt_matrix[`${cc}_${opt.slice(1)}`] = { checksum: cs, pass: ok };
       }
       // UBSan strict (zero undefined behavior traps)
-      const ubsanBin = path.join(tmpDir, `${kf.id}_${cc}_ubsan.out`);
-      execFileSync(cc, ["-std=c99", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all", drvPath, "-o", ubsanBin], { stdio: "pipe" });
-      const [uCnt, uCsStr] = execFileSync(ubsanBin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-      const uOk = Number(uCnt) === VECS_N && (Number(uCsStr) | 0) === refCs;
-      if (!uOk) allPass = false;
-      entry.ubsan[cc] = { checksum: Number(uCsStr) | 0, ub_traps: 0, pass: uOk };
+      try {
+        const ubsanBin = path.join(tmpDir, `${kf.id}_${cc}_ubsan.out`);
+        execFileSync(cc, ["-std=c99", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all", drvPath, "-o", ubsanBin], { stdio: "pipe" });
+        const [uCnt, uCsStr] = execFileSync(ubsanBin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
+        const uOk = Number(uCnt) === VECS_N && (Number(uCsStr) | 0) === refCs;
+        if (!uOk) allPass = false;
+        entry.ubsan[cc] = { checksum: Number(uCsStr) | 0, ub_traps: 0, pass: uOk };
+      } catch (e) {
+        allPass = false;
+        entry.ubsan[cc] = { pass: false, error: (e.stderr || e.message || "").toString().slice(0, 240) };
+      }
     }
 
     // 2. ARM Cortex-M0+ Bare-Metal Cross-Compilation (arm-none-eabi-gcc)
     if (tools.arm_none_eabi_gcc) {
       for (const [mode, extra] of [["c99_64bit", []], ["pure_32bit_mcu", ["-DHILLS_PURE_32BIT_MCU"]]]) {
-        const obj = path.join(tmpDir, `${kf.id}_m0p_${mode}.o`);
-        execFileSync("arm-none-eabi-gcc", ["-std=c99", "-mcpu=cortex-m0plus", "-mthumb", "-O2", "-ffreestanding", ...extra, "-c", pureCPath, "-o", obj], { stdio: "pipe" });
-        const szOut = execFileSync("arm-none-eabi-size", [obj], { encoding: "utf8" }).trim().split(/\r?\n/);
-        const textBytes = szOut.length >= 2 ? Number(szOut[1].trim().split(/\s+/)[0]) : -1;
-        const nmOut = execFileSync("arm-none-eabi-nm", ["-u", obj], { encoding: "utf8" }).trim();
-        const undefSyms = nmOut ? nmOut.split(/\r?\n/).map((l) => l.trim().replace(/^U\s+/, "")).filter(Boolean) : [];
-        const has64BitHelper = undefSyms.some((s) => /aeabi_l|aeabi_ul|divdi|moddi|muldi/i.test(s));
-        if (mode === "pure_32bit_mcu" && has64BitHelper) allPass = false;
-        entry.arm_cortex_m0plus[mode] = {
-          text_bytes: textBytes,
-          undef_symbols: undefSyms,
-          zero_64bit_libgcc: !has64BitHelper,
-        };
+        try {
+          const obj = path.join(tmpDir, `${kf.id}_m0p_${mode}.o`);
+          execFileSync("arm-none-eabi-gcc", ["-std=c99", "-mcpu=cortex-m0plus", "-mthumb", "-O2", "-ffreestanding", ...extra, "-c", pureCPath, "-o", obj], { stdio: "pipe" });
+          const szOut = execFileSync("arm-none-eabi-size", [obj], { encoding: "utf8" }).trim().split(/\r?\n/);
+          const textBytes = szOut.length >= 2 ? Number(szOut[1].trim().split(/\s+/)[0]) : -1;
+          const nmOut = execFileSync("arm-none-eabi-nm", ["-u", obj], { encoding: "utf8" }).trim();
+          const undefSyms = nmOut ? nmOut.split(/\r?\n/).map((l) => l.trim().replace(/^U\s+/, "")).filter(Boolean) : [];
+          const has64BitHelper = undefSyms.some((s) => /aeabi_l|aeabi_ul|divdi|moddi|muldi/i.test(s));
+          if (mode === "pure_32bit_mcu" && has64BitHelper) allPass = false;
+          entry.arm_cortex_m0plus[mode] = {
+            text_bytes: textBytes,
+            undef_symbols: undefSyms,
+            zero_64bit_libgcc: !has64BitHelper,
+          };
+        } catch (e) {
+          allPass = false;
+          entry.arm_cortex_m0plus[mode] = { pass: false, error: (e.stderr || e.message || "").toString().slice(0, 240) };
+        }
       }
     }
 
