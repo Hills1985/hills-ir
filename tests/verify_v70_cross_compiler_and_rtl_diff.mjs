@@ -103,6 +103,7 @@ function runCDriver(compiler, flags, cCode, ir, vecs, tmpDir, tag) {
 ${cCode}
 #include <stdio.h>
 int main(int argc, char **argv) {
+  if (argc < 2) return 2;
   FILE *fp = fopen(argv[1], "r");
   if (!fp) return 2;
   ${argsDecl}
