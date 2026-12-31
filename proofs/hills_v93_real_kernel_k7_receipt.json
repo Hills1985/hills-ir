@@ -1,0 +1,30 @@
+{
+  "schema": "hills_v93_real_kernel_k7_v1",
+  "timestamp_utc": "2026-12-31T12:20:04.167Z",
+  "kernel_id": "K7",
+  "kernel_name": "libfixmath_pi_lerp",
+  "source_file": "artifacts_v64/hills/K7_libfixmath_pi_ctrl.hills",
+  "upstream_reference": "libfixmath (MIT License, https://github.com/PetteriAimonen/libfixmath)",
+  "q_format_typecheck": "PASS",
+  "vectors_sw": 10000,
+  "vectors_rtl": 1000,
+  "js_fnv1a": "b15b5662",
+  "c99_fnv1a": "b15b5662",
+  "mcu32_fnv1a": "b15b5662",
+  "wasm_mismatches": 0,
+  "sw_all_bit_exact": true,
+  "verilator_warnings": 3,
+  "iverilog_mismatches": 0,
+  "arm_cortex_m0plus": {
+    "status": "PASS",
+    "c99_64b_undef": [
+      "__aeabi_lmul"
+    ],
+    "mcu32_undef": [],
+    "mcu32_text_bytes": 1020
+  },
+  "ecp5_25f_pnr": {
+    "status": "ERROR",
+    "error": "Command failed: nextpnr-ecp5 --25k --package CABGA381 --json k7.json --textcfg k7.config --freq 25 --seed 1\n\n\nInfo: Logic utilisation before packing:\nInfo:     Total LUT4s:      1861/24288     7%\nInfo"
+  }
+}

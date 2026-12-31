@@ -1,0 +1,27 @@
+proofs/lean4_v80/HillsV92SoundnessExt.lean:118:9: error: unknown tactic
+proofs/lean4_v80/HillsV92SoundnessExt.lean:117:61: error: unsolved goals
+x : Int
+hx : x ≤ I32_MAX
+h✝ : ¬x ≤ 0
+hnat : x.toNat ≤ 2147483647
+hsq : (x.toNat * 65536).sqrt * (x.toNat * 65536).sqrt ≤ x.toNat * 65536
+⊢ (x.toNat * 65536).sqrt ≤ 11863283
+proofs/lean4_v80/HillsV92SoundnessExt.lean:112:4: error: unsolved goals
+case right.isFalse
+x : Int
+hx : x ≤ I32_MAX
+h✝ : ¬x ≤ 0
+hnat : x.toNat ≤ 2147483647
+hsq : (x.toNat * 65536).sqrt * (x.toNat * 65536).sqrt ≤ x.toNat * 65536
+hbound : (x.toNat * 65536).sqrt ≤ 11863283
+⊢ Int.ofNat (x.toNat * 65536).sqrt ≤ 11863283
+'HillsV93Ext.qdiv16_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qdiv16_div_zero_total' depends on axioms: [propext]
+'HillsV93Ext.qsqrt16_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qsqrt16_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HillsV93Ext.abs32_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.abs32_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.hills_sar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.sdot4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.eval_lower_ext_expr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV93Ext.qtype5_expr_deterministic' does not depend on any axioms
