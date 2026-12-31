@@ -1,11 +1,6 @@
 name: HILLS v9.2 T3 CBMC + Bitwuzla (6-Way Parallel, 600s/Check)
 
 on:
-  push:
-    branches: ["v9.2-esl-final-experiments"]
-    paths:
-      - "proofs/run_v92_cbmc_c99.py"
-      - ".github/workflows/v92-t3-cbmc-bitwuzla.yml"
   workflow_dispatch:
 
 permissions:
