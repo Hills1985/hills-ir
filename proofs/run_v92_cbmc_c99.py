@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "proofs" / "cbmc"
 RECEIPT_PATH = ROOT / "proofs" / "hills_v92_cbmc_receipt.json"
-TIMEOUT_SEC = 120
+TIMEOUT_SEC = 90
 
 KERNELS = [
     ("K1", "artifacts_v64/hills/K1_hills_grade_1000.hills", "ref_k1", 4),

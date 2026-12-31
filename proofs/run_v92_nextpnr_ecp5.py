@@ -30,8 +30,8 @@ TIMEOUT_SEC = 180
 
 COMB_TARGETS = [
     ("K1_comb_reg", "K1_hills_grade_1000_v2005.v", "hills_grade_1000", ["hard_fails", "deduct_i8x4", "weights_i8x4", "scale_q16"]),
-    ("K2_comb_reg", "K2_iot_kalman_anomaly_2out_v2005.v", "iot_kalman_anomaly_2out", ["raw_sample_q16", "prev_est_q16", "gain_q16", "thresh_q16"]),
-    ("K5_comb_reg", "K5_ev_bms_traction_cbf_3out_v2005.v", "ev_bms_traction_cbf_3out", ["adas_i8x4", "w_i8x4", "speed_q16", "dist_q16", "bms_regen_cap_q16"]),
+    ("K2_comb_reg", "K2_iot_kalman_anomaly_2out_v2005.v", "iot_kalman_anomaly_2out_o0", ["raw_sample_q16", "prev_est_q16", "gain_q16", "thresh_q16"]),
+    ("K5_comb_reg", "K5_ev_bms_traction_cbf_3out_v2005.v", "ev_bms_traction_cbf_3out_o0", ["adas_i8x4", "w_i8x4", "speed_q16", "dist_q16", "bms_regen_cap_q16"]),
     ("K6_comb_reg", "K6_aero_pdg_glideslope_v2005.v", "aero_pdg_glideslope", ["alt_q16", "vz_q16", "horiz_q16", "thrust_cmd_q16"]),
 ]
 
