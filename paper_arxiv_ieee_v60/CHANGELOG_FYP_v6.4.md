@@ -3,7 +3,7 @@
 - **Branch**: `v6.4-fyp-upgrade` (original `main` and `v6.3` PDF/HTML/zip preserved untouched per `R7`)
 - **Date**: 2026-12-31
 - **Regenerated FYP PDF**: `paper_arxiv_ieee_v60/hills_v64_fyp_zh_hk.pdf` (`19` pages, `1,724,346` bytes, `SHA-256: d65154128996d915231fa5a33aa3ddc378347f1841773cb514d0ab827669194a`)
-- **Updated Artifact Zip**: `paper_arxiv_ieee_v60/hills_v64_zenodo_mit_artifact.zip` (`135` entries, `1,803,438` bytes, `SHA-256: 8b1abac226e44f98ab03599ca6969db7fd151711480cb6aa1c5b46240f486827`)
+- **Updated Artifact Zip**: `paper_arxiv_ieee_v60/hills_v64_zenodo_mit_artifact.zip` (`135` entries, `1,845,589` bytes, `SHA-256: 93aa91b8c234757bf9f86073110b8f3bf84dcfdd4f3bde38815b26184c658eb8`)
 
 ---
 
