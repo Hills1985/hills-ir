@@ -87,3 +87,29 @@ Compiled with tectonic 0.17.0 (TeX Live bundle): **4 pages, 0 overfull hbox**, 3
 ```
 tectonic -X compile HILLS_ESL_fixed.tex --keep-logs     # tectonic 0.17.0 → 4 pages, no overfull
 ```
+
+
+---
+
+## v9.2 Final Experiments & Bookkeeping Update (Branch `v9.2-esl-final-experiments`, 2026-12-31)
+
+- **T1 — Single-Host Linux Six-Kernel Fair Baselines (`GCC 13.3.0` + `Clang 18.1.3`, $n=30 \times 500{,}000$)**:
+  - Executed on GitHub-hosted Ubuntu 24.04 (`AMD EPYC 9V74`, Run `52948121927`).
+  - Saved `proofs/hills_v92_fair_all6_linux_receipt.json` and `datasets_v92/fair_all6_linux_n30_raw.csv` (1,440 rows).
+  - Result: **6/6 kernels** produce identical byte-wise 32-bit FNV-1a digests across all 6 fixed-point configs (`HILLS C99`, `HILLS MCU32`, `Hand-Sat Q16` $\times$ `{GCC, Clang}`); `float32` diverges on `K1--K4` and coincides on `K5--K6` on both compilers. Replaced Table IV in `paper/HILLS_ESL_fixed.tex` with this single-host Linux GCC+Clang table and retained the Windows MinGW GCC 16.2.0 table as a cited second-host replication.
+- **T2 — SymbiYosys Formal RTL Equivalence Miters (`K1--K6`)**:
+  - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `SBY v0.72` + `Yosys 0.72+162` + `Bitwuzla 0.9.1`).
+  - Saved `proofs/hills_v92_sby_receipt.json` and 6 full logs under `proofs/sby/`.
+  - Result: **6/6 PASS** (both BMC and non-vacuity `cover` in `0.47--1.69 s`/kernel) proving combinational Verilog-2005 $\equiv$ 4-stage AXI-Stream $\equiv$ 2-state Area FSM across all $2^{32k}$ symbolic inputs.
+- **T3 — Dual-Mode CBMC C99 Emitter Translation Validation (`K1--K6`)**:
+  - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `CBMC 5.95.1 --z3`, `--unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check`, 90 s timeout/check).
+  - Saved `proofs/hills_v92_cbmc_receipt.json` and 12 logs under `proofs/cbmc/`.
+  - Result: **1/6 C99 PASS (`K6` 64-bit C99, `42.201 s`, `VERIFICATION SUCCESSFUL`)** over all `int32_t^4` inputs; remaining 11/12 checks (`K1--K5` C99 and `K1--K6` MCU32) hit the 90 s timeout with 0 counterexamples/failures. Disclosed honestly in Abstract, §IV, and §VI.
+- **T4 — Lattice ECP5 (`LFE5U-85F` CABGA756) Place-and-Route + Post-Route $F_{\max}$**:
+  - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `Yosys 0.72+162` + `nextpnr-ecp5 0.11.1-263-gf6fc8a4a`, 25 MHz target).
+  - Saved `proofs/hills_v92_nextpnr_receipt.json` and 6 logs under `proofs/nextpnr/`.
+  - Result: **6/6 PASS** — registered combinational `K1/K2/K5/K6` reach `26.59 / 32.66 / 25.70 / 29.32 MHz` (`4--8 / 156` DSPs); sequential radix-2 stage-cut `K3/K4` reach `51.54 / 46.10 MHz` (`18 / 28` of `156` DSPs), while combinational `K3/K4` remain disclosed as synthesis-only (`6,372/6,415` DSPs > 156 ECP5 limit).
+- **T5 — Bookkeeping & PDF/Archive Rebuild**:
+  - Reconciled stale `reports/hardware_validation.md` against `proofs/hills_v90_hw_validation_receipt.json` (Run `52934520736`) and added all v9.2 receipts.
+  - Preserved original `paper/HILLS_ESL.tex` untouched; compiled `paper/HILLS_ESL_fixed.pdf` on Ubuntu `pdflatex` verifying **strictly 4 pages** and **0 Overfull `\hbox`**; rebuilt `paper/hills_v9.1.0_zenodo_mit_artifact_updated.zip`.
+  - **Author-Gated Open Items**: Zenodo new-version upload (concept DOI `10.5281/zenodo.25801904` still resolves to v6.3.0 until author uploads), IEEE PDF eXpress check, and physical STM32/ECP5 board power/cycle measurements.

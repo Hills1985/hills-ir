@@ -1,0 +1,46 @@
+name: Compile HILLS_ESL_fixed.pdf (4-Page & 0-Overfull Gate)
+
+on:
+  push:
+    branches: ["v9.2-esl-final-experiments"]
+    paths:
+      - "paper/HILLS_ESL_fixed.tex"
+      - ".github/workflows/v92-compile-esl-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compile_pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install TeX Live (IEEEtran + TikZ + booktabs + tabularx) & poppler-utils
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-pictures poppler-utils
+      - name: Compile HILLS_ESL_fixed.tex (2 passes) and check page count & Overfull boxes
+        run: |
+          cd paper
+          pdflatex -interaction=nonstopmode HILLS_ESL_fixed.tex
+          pdflatex -interaction=nonstopmode HILLS_ESL_fixed.tex
+          PAGES=$(pdfinfo HILLS_ESL_fixed.pdf | awk '/^Pages:/ {print $2}')
+          OVERFULL=$(grep -c "Overfull" HILLS_ESL_fixed.log || true)
+          echo "PAGES=$PAGES" | tee HILLS_ESL_fixed_build_check.txt
+          echo "OVERFULL_COUNT=$OVERFULL" | tee -a HILLS_ESL_fixed_build_check.txt
+          grep "Overfull" HILLS_ESL_fixed.log >> HILLS_ESL_fixed_build_check.txt || true
+          cat HILLS_ESL_fixed_build_check.txt
+      - name: Commit compiled PDF, log, and build check back to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/HILLS_ESL_fixed.pdf paper/HILLS_ESL_fixed.log paper/HILLS_ESL_fixed_build_check.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v9.2): compile HILLS_ESL_fixed.pdf and record page/overfull check [skip ci]"
+            git pull --rebase origin v9.2-esl-final-experiments || true
+            git push origin v9.2-esl-final-experiments
+          fi

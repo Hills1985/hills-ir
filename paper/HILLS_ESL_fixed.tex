@@ -17,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-Safety-critical embedded kernels---such as motor field-oriented control shields, Kalman anomaly filters, braking guards, and aerospace glideslope monitors---must execute deterministically across hosted C99, bare-metal 32-bit microcontrollers, WebAssembly, Safe Rust, and FPGA RTL. Conventional C99 and floating-point toolchains break bit-exact equivalence through signed-integer undefined behavior (UB), compiler-dependent FMA contraction, and external 64-bit \texttt{libgcc} calls on 32-bit MCUs. We present \textbf{HILLS}, a restricted, total Q16.16 fixed-point narrow-waist intermediate representation (IR) combining explicit saturating and round-to-nearest-even semantics, static Q-format compatibility typing, and zero-optimization lowering backed by SMT and Lean~4 verification. On GitHub-hosted Ubuntu~24.04 runners, we establish SMT-checked primitives, an abstract Lean-checked lowering model, and differentially tested emitters: (i) 10/10 fixed-point primitive obligations proved \texttt{UNSAT} in Z3~5.5.0 and CVC5~1.5.0; (ii) 8 zero-\texttt{sorry} Lean~4.37.1 theorems about an 8-constructor, 3-type abstract model (audited via \texttt{\#print axioms}); (iii) static Q-format checking accepting 7/7 kernels and rejecting 12/12 scale-confusion defects; (iv) zero bit mismatches across x86\_64 (\texttt{-O0}--\texttt{-Os}; 600k evals), QEMU ARMv7-A, Rust, WebAssembly, and Icarus Verilog, plus zero UBSan traps on 120k x86\_64 evals; and (v) ARM Cortex-M0+ cross-compilation with zero external \texttt{libgcc} symbols on 6/6 kernels (128--896~B \texttt{.text}), Verilator 0-warning lint, and Yosys ECP5 synthesis estimates (155--14,496 LUT4; K3/K4 exceed ECP5 multiplier capacity). The parser, Q-format checker, 2,601-line JavaScript emitter, and downstream toolchains remain in the trusted computing base (TCB); physical board power is future work.
+Safety-critical embedded kernels---such as motor field-oriented control shields, Kalman anomaly filters, braking guards, and aerospace glideslope monitors---must execute deterministically across hosted C99, bare-metal 32-bit microcontrollers, WebAssembly, Safe Rust, and FPGA RTL. Conventional C99 and floating-point toolchains break bit-exact equivalence through signed-integer undefined behavior (UB), compiler-dependent FMA contraction, and external 64-bit \texttt{libgcc} calls on 32-bit MCUs. We present \textbf{HILLS}, a restricted, total Q16.16 fixed-point narrow-waist intermediate representation (IR) combining explicit saturating and round-to-nearest-even semantics, static Q-format compatibility typing, and zero-optimization lowering backed by SMT and Lean~4 verification. On GitHub-hosted Ubuntu~24.04 runners, we establish SMT-checked primitives, an abstract Lean-checked lowering model, formal RTL miters, and differentially tested emitters: (i) 10/10 fixed-point primitive obligations proved \texttt{UNSAT} in Z3~5.5.0 and CVC5~1.5.0; (ii) 8 zero-\texttt{sorry} Lean~4.37.1 theorems over an 8-constructor, 3-type abstract model (audited via \texttt{\#print axioms}); (iii) static Q-format checking accepting 7/7 kernels and rejecting 12/12 scale-confusion defects; (iv) zero bit mismatches across x86\_64 (\texttt{-O0}--\texttt{-Os}; 600k evals), QEMU ARMv7-A, Rust, WebAssembly, and Icarus Verilog, plus zero UBSan traps (120k evals); (v) SymbiYosys~0.72/Bitwuzla~0.9.1 formal RTL equivalence passing 6/6 miters (0.47--1.69~s); and (vi) ARM Cortex-M0+ cross-compilation with zero external \texttt{libgcc} symbols on 6/6 kernels (128--896~B \texttt{.text}) and \texttt{nextpnr-ecp5} place-and-route on \texttt{LFE5U-85F} closing timing on 6/6 kernels (25.70--51.54~MHz, 4--28/156 DSPs, using sequential radix-2 stage-cut RTL for division kernels). The parser, Q-format checker, 2,601-line JavaScript emitter (CBMC proves \texttt{K6} C99 in 42.2~s; 11/12 checks time out at 90~s), and downstream toolchains remain in the trusted computing base (TCB); physical board power is future work.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -27,7 +27,7 @@ ARM Cortex-M0+, fixed-point arithmetic, intermediate representation, Lean~4, SMT
 \section{Introduction}
 \IEEEPARstart{D}{eterministic} numerical execution across heterogeneous software and hardware substrates is critical for cyber-physical safety monitors. Standard toolchains violate bit-exactness in three ways: ISO C99 leaves signed integer overflow and invalid shifts as undefined behavior (UB)~\cite{dietz2015}; IEEE-754 \texttt{float32} diverges across compilers and GPUs due to FMA contraction; and 64-bit fixed-point C helpers pull external \texttt{libgcc} routines (\texttt{\_\_aeabi\_lmul}, \texttt{\_\_aeabi\_ldivmod}) onto bare-metal 32-bit microcontrollers.
 
-We present \textbf{HILLS}, a restricted, total Q16.16 fixed-point narrow-waist IR designed for deterministic software--hardware compilation of safety kernels. By eliminating dynamic memory, recursion, floating-point types, and general IR optimization passes, HILLS pairs a mechanically verified abstract core model with differentially tested multi-target emitters spanning C99, pure-32-bit MCU C99, Safe Rust, WebAssembly, and Verilog-2005 RTL. Relative to our earlier v6.3 prototype~\cite{chan2026hills63}, this letter contributes: (1) a static Q-format compatibility checker; (2) 10/10 dual-solver Z3/CVC5 primitive proofs and 8 zero-\texttt{sorry} Lean~4.37.1 core theorems with \texttt{\#print axioms} auditing; (3) ARM Cortex-M0+ bare-metal cross-compilation, QEMU ARMv7-A emulation, strict UBSan, Verilator lint, and Yosys ECP5 synthesis estimates; and (4) $n=30$ benchmarks across all six benchmark kernels with raw CSVs and internally consistent Median and Mean 95\% confidence intervals.
+We present \textbf{HILLS}, a restricted, total Q16.16 fixed-point narrow-waist IR designed for deterministic software--hardware compilation of safety kernels. By eliminating dynamic memory, recursion, floating-point types, and general IR optimization passes, HILLS pairs a mechanically verified abstract core model with differentially tested multi-target emitters spanning C99, pure-32-bit MCU C99, Safe Rust, WebAssembly, and Verilog-2005 RTL. Relative to our earlier prototype~\cite{chan2026hills63}, this letter contributes: (1) a static Q-format compatibility checker; (2) 10/10 dual-solver Z3/CVC5 primitive proofs, 8 zero-\texttt{sorry} Lean~4.37.1 core theorems with \texttt{\#print axioms} auditing, and 6/6 SymbiYosys/Bitwuzla RTL equivalence miters; (3) ARM Cortex-M0+ cross-compilation, QEMU ARMv7-A emulation, UBSan, Verilator lint, and Lattice ECP5 \texttt{nextpnr-ecp5} place-and-route with post-route $F_{\max}$; and (4) single-host Linux GCC/Clang $n=30$ fair baselines across all six kernels with FNV-1a digests and raw CSVs.
 
 \section{Related Work}
 Table~\ref{tab:related} positions HILLS against representative verified compilation, formal analysis, and hardware-IR systems. CompCert~\cite{leroy2009} mechanizes full C compiler passes in Coq; Alive2~\cite{lopes2021} validates LLVM IR optimizations via Z3; Verus~\cite{lattuada2023} verifies Rust code with SMT; Frama-C~\cite{kirchner2015} proves C source assertions; Lustre/SCADE~\cite{halbwachs1991} provides synchronous dataflow semantics for avionics; Daisy~\cite{darulova2018} bounds finite-precision rounding errors; and MLIR~\cite{lattner2021} provides extensible compiler dialects. HILLS occupies a complementary narrow-waist niche: enforcing total Q16.16 semantics and zero-optimization lowering to achieve verified-core plus tested-emitter lockstep across x86\_64, ARM, WebAssembly, Rust, and Verilog RTL.
@@ -49,7 +49,7 @@ Frama-C~\cite{kirchner2015} & C source & Source WP & No & C only \\
 Lustre~\cite{halbwachs1991} & Sync.\ DF & Dataflow & No & C / HDL \\
 Daisy~\cite{darulova2018} & Num.\ expr & Error bounds & Fixed/FP & C / Scala \\
 MLIR~\cite{lattner2021} & Multi-IR & External & Dialect & CPU/GPU \\
-\textbf{HILLS} & Safety IR & Core + 10 ops & \textbf{Q16/I32} & \textbf{SW + RTL} \\
+\textbf{HILLS} & Safety IR & Core + Miters & \textbf{Q16/I32} & \textbf{SW + RTL} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -60,24 +60,24 @@ Fig.~\ref{fig:arch} illustrates the five-stage HILLS pipeline: (1) surface parsi
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  box/.style={rectangle, draw=black!80, fill=black!5, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.2cm, minimum height=0.56cm},
-  gate/.style={rectangle, draw=black!80, fill=black!12, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.2cm, minimum height=0.56cm},
-  tgt/.style={rectangle, draw=black!80, fill=white, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.0cm, minimum height=0.52cm},
+  box/.style={rectangle, draw=black!80, fill=black!5, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.2cm, minimum height=0.54cm},
+  gate/.style={rectangle, draw=black!80, fill=black!12, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.2cm, minimum height=0.54cm},
+  tgt/.style={rectangle, draw=black!80, fill=white, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.0cm, minimum height=0.50cm},
   arr/.style={-{Stealth[length=2mm]}, thick}
 ]
 \node[box] (src) {Surface Kernel\\(\texttt{.hills})};
 \node[box, right=0.50cm of src] (ir) {Alpha-Normalized\\Canonical IR};
-\node[gate, below=0.42cm of ir] (qt) {Static Q-Format\\\& 17-Op Allowlist};
+\node[gate, below=0.38cm of ir] (qt) {Static Q-Format\\\& 17-Op Allowlist};
 \node[gate, left=0.50cm of qt] (fv) {10/10 Z3+CVC5\\\& 8 Lean~4 Thms};
-\node[tgt, below=0.42cm of fv] (sw) {x86 / ARM M0+\\Rust / WASM};
-\node[tgt, below=0.42cm of qt] (rtl) {Verilog-2005 RTL\\Verilator / Yosys};
+\node[tgt, below=0.38cm of fv] (sw) {x86 / ARM M0+\\Rust / WASM};
+\node[tgt, below=0.38cm of qt] (rtl) {Verilog-2005 RTL\\SBY / nextpnr-ecp5};
 \draw[arr] (src) -- (ir);
 \draw[arr] (ir) -- (qt);
 \draw[arr] (qt) -- (fv);
 \draw[arr] (fv) -- (sw);
 \draw[arr] (qt) -- (rtl);
 \end{tikzpicture}
-\caption{HILLS pipeline: syntax-directed zero-optimization lowering paired with static Q-format checking and SMT/Lean~4 verification.}
+\caption{HILLS pipeline: syntax-directed zero-optimization lowering paired with static Q-format checking, SMT/Lean~4 verification, and RTL PnR.}
 \label{fig:arch}
 \end{figure}
 
@@ -92,49 +92,51 @@ Saturating $\mathrm{qdiv16}(a,b)$ guards $b=0$ and saturates $\mathrm{trunc}_0(a
 
 \textbf{Static Q-Format Compatibility Typing.} Our type checker enforces $\Gamma \vdash e : \tau$ over $\{\texttt{Q16}, \texttt{I32}, \texttt{I8X4}, \texttt{BOOL}, \texttt{LIT}\}$: Q16 intrinsics require \texttt{Q16} operands; raw \texttt{*/\%} and \texttt{smul32/sdiv32} are rejected on \texttt{Q16}; additive, comparison, \texttt{clamp}, and select ops require matching scales; and explicit shifts mediate conversions. Automated tests accept \textbf{7/7} kernels (\texttt{K1--K6} plus \texttt{game\_score}) and statically reject \textbf{12/12} scale-confusion defects; no soundness or completeness proof for this JavaScript checker is claimed. This enforces Q-format compatibility rather than general SI physical-unit analysis.
 
-\section{Formal Verification: Dual-Solver SMT and Lean~4}
+\section{Formal Verification: SMT, Lean~4, SBY, and CBMC}
 \textbf{10/10 Dual-Solver SMT Proofs.} We verify 10 bit-vector (\texttt{QF\_BV}) obligations independently in Z3~5.5.0~\cite{demoura2008} and CVC5~1.5.0~\cite{barbosa2022}: pure-32-bit \texttt{sadd32}, \texttt{ssub32}, portable \texttt{hills\_sar}, \texttt{qmul16\_rne} hi/lo saturation, pure-32-bit \texttt{qdiv16} inductive non-overflow at $b=I_{\min}$, \texttt{qsqrt16} peak remainder $<2^{26}$, \texttt{sdot4\_i8} closed interval $[-65{,}024, 65{,}536]$, \texttt{clamp} idempotence, \texttt{abs32} non-negativity, and negative RNE ties-to-even. All \textbf{10/10 return \texttt{unsat}} in both solvers (fastest 2.36~ms; worst-case \texttt{sdot4\_i8} in CVC5: 6,591.48~ms).
 
-\textbf{Lean~4.37.1 Mechanized Abstract Lowering and Typing.} On GitHub-hosted Ubuntu~24.04 runners, Lean~4.37.1 compiles our proof file with \texttt{sorry\_count = 0}, proving 8 theorems (7 axiom-audited; \texttt{iterState\_congr} is a helper) over an abstract \texttt{Int}/\texttt{sat32} model with 8 expression constructors and 3 types (\texttt{Q16}, \texttt{I32}, \texttt{BOOL}). The model proves expression/statement lowering identities between the IR and an abstract target sharing the same primitive-semantics functions, a masked-memory bound (\texttt{mem\_mask\_in\_bounds}), and \texttt{HasQType} uniqueness (\texttt{qtype\_expr\_deterministic}); the full checker additionally tracks \texttt{I8X4} and \texttt{LIT}. \texttt{\#print axioms} confirms zero \texttt{sorryAx} and zero custom axioms (\texttt{mem\_mask\_in\_bounds} and \texttt{qtype\_expr\_deterministic} use none; the remaining theorems use only \texttt{propext} and Lean core \texttt{[Classical.choice, Quot.sound]}). The model neither covers the 2,601-line JavaScript emitter nor refines the JavaScript checker (both TCB).
+\textbf{Lean~4.37.1 Mechanized Abstract Model.} On GitHub-hosted Ubuntu~24.04 runners, Lean~4.37.1 compiles our proof file with \texttt{sorry\_count = 0}, proving 8 theorems (7 axiom-audited; \texttt{iterState\_congr} is a helper) over an abstract \texttt{Int}/\texttt{sat32} model with 8 expression constructors and 3 types (\texttt{Q16}, \texttt{I32}, \texttt{BOOL}). The model proves expression/statement lowering identities between the IR and an abstract target sharing the same primitive-semantics functions, a masked-memory bound (\texttt{mem\_mask\_in\_bounds}), and \texttt{HasQType} uniqueness (\texttt{qtype\_expr\_deterministic}); the full checker additionally tracks \texttt{I8X4} and \texttt{LIT}. \texttt{\#print axioms} confirms zero \texttt{sorryAx} and zero custom axioms (\texttt{mem\_mask\_in\_bounds} and \texttt{qtype\_expr\_deterministic} use none; the remaining theorems use only \texttt{propext} and Lean core \texttt{[Classical.choice, Quot.sound]}). Neither the 2,601-line JavaScript emitter nor the JavaScript checker is mechanically verified (both TCB).
+
+\textbf{SymbiYosys RTL Miters \& CBMC Emitter Checks.} Using SymbiYosys~0.72 (\texttt{Yosys~0.72+162}, \texttt{Bitwuzla~0.9.1}), all \textbf{6/6 formal RTL miters} pass both BMC and non-vacuity \texttt{cover} checks in \textbf{0.47--1.69~s} per kernel, proving that each emitted combinational Verilog-2005 module matches its 4-stage AXI-Stream pipeline and 2-state Area FSM across all $2^{32k}$ symbolic inputs. Separately, bounded C99 emitter translation validation with \texttt{CBMC~5.95.1 --z3} (\texttt{--unwind 50 --unwinding-assertions}) against an independent 64-bit reference proves \texttt{K6} 64-bit C99 equivalent over all $\mathbb{Z}_{32}^4$ inputs in \textbf{42.2~s} (\texttt{VERIFICATION SUCCESSFUL}), while \texttt{K1--K5} C99 and \texttt{K1--K6} MCU32 hit the 90~s solver budget (0 counterexamples/failures; nonlinear 64-bit multiplication and divider loops remain TCB).
 
 \section{Cross-Architecture, RTL, and Benchmark Evaluation}
-We evaluate six author-written, single-cycle benchmark kernels: \texttt{K1} (4-in rubric scorer), \texttt{K2} (4-in Kalman anomaly filter, lane~0), \texttt{K3} (5-in automotive CBF braking/current shield with \texttt{qsqrt16}/\texttt{qdiv16}), \texttt{K4} (5-in robotic FOC shield, lane~0), \texttt{K5} (5-in EV BMS traction guard, lane~0), and \texttt{K6} (4-in aerospace glideslope monitor). All tests run on GitHub-hosted Ubuntu~24.04 runners (AMD EPYC~9V45, GCC~15.2.0, Clang~21.1.8, Rust~1.100.1, \texttt{arm-none-eabi-gcc~14.2.1}, \texttt{qemu-arm~10.2.1}, Verilator~5.032, Yosys~0.52, Icarus Verilog~12.0).
+We evaluate six author-written safety kernels: \texttt{K1} (4-in rubric scorer), \texttt{K2} (4-in Kalman anomaly filter, lane~0), \texttt{K3} (5-in automotive CBF braking/current shield with \texttt{qsqrt16}/\texttt{qdiv16}), \texttt{K4} (5-in robotic FOC shield, lane~0), \texttt{K5} (5-in EV BMS traction guard, lane~0), and \texttt{K6} (4-in aerospace glideslope monitor). Hardware-oriented checks run on GitHub-hosted Ubuntu~24.04 runners (\texttt{arm-none-eabi-gcc~14.2.1}, \texttt{qemu-arm~10.2.1}, Verilator~5.032, Yosys~0.52/0.72, \texttt{nextpnr-ecp5~0.11.1}, Icarus Verilog~12.0).
 
-\textbf{Hardware-Oriented Validation (No Physical Boards).} Table~\ref{tab:all6} summarizes our Level~1/2 validation across \texttt{K1--K6}, explicitly separating compilation, emulation, simulation, lint, and synthesis estimates:
+\textbf{Hardware-Oriented Validation (No Physical Boards).} Table~\ref{tab:all6} summarizes our validation across \texttt{K1--K6}, separating compilation, emulation, simulation, lint, synthesis, and post-route PnR:
 \begin{itemize}
-  \item \emph{x86\_64 Opt Matrix \& UBSan}: 10 configs (GCC/Clang $\times$ \texttt{-O0/-O1/-O2/-O3/-Os}, 600,000 evals) and strict UBSan (\texttt{-fsanitize=undefined -fno-sanitize-recover=all}, 120,000 evals) yield \textbf{0 mismatches and 0 UB traps}.
-  \item \emph{ARM Cortex-M0+ (COMPILED) vs.\ ARMv7-A (EMULATED)}: Bare-metal Cortex-M0+ (\texttt{-mcpu=cortex-m0plus -mthumb -O2}) shows standard 64-bit C99 pulls \texttt{\_\_aeabi\_lmul}/\texttt{\_\_aeabi\_ldivmod} on all 6 kernels, whereas MCU32 achieves \textbf{zero external \texttt{libgcc} symbols on 6/6 kernels} (128--896~B \texttt{.text}). Separately, ARMv7-A Linux user-mode emulation (\texttt{qemu-arm}, 120,000 evals) matches x86\_64 on every kernel using 32-bit FNV-1a rolling hashes ($h_{i+1}=(h_i\oplus y_i)\cdot 16777619 \bmod 2^{32}$, eliminating XOR cancellation on constant outputs).
-  \item \emph{RTL Lint, Simulation \& Synthesis}: All 6 Verilog-2005 modules pass Verilator~5.032 with \textbf{0 warnings}; Icarus Verilog~12.0 matches JS/WASM/C99/Rust with 0 mismatches across 484,000 cross-substrate checks (4,000 RTL + 480,000 SW); and Yosys~0.52 \texttt{synth\_ecp5} produces logic synthesis estimates of 155--458 LUT4 for non-division kernels versus 10,977--14,496 LUT4 for combinational \texttt{qdiv16}/\texttt{qsqrt16} (\texttt{K3/K4}), which Yosys maps to 6,415 and 6,372 $18\times18$ multipliers, respectively. The largest ECP5 device has 156 multipliers, so \texttt{K3/K4} are synthesis-only estimates and are not placeable on one ECP5; no timing was obtained.
-  \item \emph{Automated Testing \& Ablation}: A 10,000-case suite (5,000 grammar-generated valid kernels + 5,000 template-based malformed inputs) achieves 5,000/5,000 valid parses, 0 alpha-hash mismatches, 1,600/1,600 JS-vs-WASM vector executions (200 kernels $\times$ 8 vectors), and 5,000/5,000 malformed rejections (0 crashes). On 60 author-crafted mutants (5 fault classes $\times$ 12, 5 repeated runs) plus 12 semantics-preserving benign controls, Z3 detects \textbf{60/60 (100\%)} vs.\ \textbf{52/60 (86.7\%)} for 64-vector stratified testing with \textbf{0/12 (0\%)} false positives.
+  \item \emph{x86\_64 Opt Matrix \& UBSan}: 10 configs (GCC~15.2/Clang~21.1 $\times$ \texttt{-O0/-O1/-O2/-O3/-Os}, 600,000 evals) and strict UBSan (\texttt{-fsanitize=undefined -fno-sanitize-recover=all}, 120,000 evals) yield \textbf{0 mismatches and 0 UB traps}.
+  \item \emph{ARM Cortex-M0+ (COMPILED) vs.\ ARMv7-A (EMULATED)}: Bare-metal Cortex-M0+ (\texttt{-mcpu=cortex-m0plus -mthumb -O2}) shows standard 64-bit C99 pulls \texttt{\_\_aeabi\_lmul}/\texttt{\_\_aeabi\_ldivmod} on all 6 kernels, whereas MCU32 achieves \textbf{zero external \texttt{libgcc} symbols on 6/6 kernels} (128--896~B \texttt{.text}). Separately, ARMv7-A Linux user-mode emulation (\texttt{qemu-arm}, 120,000 evals) matches x86\_64 on every kernel using 32-bit FNV-1a rolling hashes ($h_{i+1}=(h_i\oplus y_i)\cdot 16777619 \bmod 2^{32}$).
+  \item \emph{RTL Lint, Simulation, Synthesis \& ECP5 PnR}: All 6 Verilog-2005 modules pass Verilator~5.032 with \textbf{0 warnings} and Icarus Verilog~12.0 with 0 mismatches across 484,000 cross-substrate checks (4,000 RTL + 480,000 SW). Combinational \texttt{K3/K4} map to 14,496/10,977 LUT4 and 6,372/6,415 $18\times 18$ multipliers (exceeding ECP5's 156-DSP limit; synthesis-only, not placeable). With \texttt{nextpnr-ecp5} on \texttt{LFE5U-85F} (CABGA756, 25~MHz target), all \textbf{6/6 kernels place, route, and close timing}: registered combinational \texttt{K1/K2/K5/K6} achieve \textbf{25.70--32.66~MHz} (4--8/156 DSPs), while sequential radix-2 stage-cut \texttt{K3/K4} achieve \textbf{51.54~MHz} (18/156 DSPs) and \textbf{46.10~MHz} (28/156 DSPs).
+  \item \emph{Automated Testing \& Ablation}: A 10,000-case suite (5,000 grammar-generated valid kernels + 5,000 malformed inputs) achieves 5,000/5,000 valid parses, 0 alpha-hash mismatches, 1,600/1,600 JS-vs-WASM executions, and 5,000/5,000 rejections (0 crashes). On 60 author-crafted mutants (5 classes $\times$ 12, $n=5$ runs) plus 12 benign controls, Z3 detects \textbf{60/60 (100\%)} vs.\ \textbf{52/60 (86.7\%)} for 64-vector testing with \textbf{0/12 (0\%)} false positives.
 \end{itemize}
 
 \begin{table*}[t]
 \centering
-\caption{Cross-Architecture ARM Cortex-M0+ (Compiled), QEMU ARMv7-A (Emulated), Verilator/Yosys ECP5 (Synthesis Estimate), and x86\_64 $n=30$ Latency across All Six Benchmark Kernels (\texttt{K1--K6})}
+\caption{Cross-Architecture ARM Cortex-M0+ (Compiled), QEMU ARMv7-A (Emulated), SymbiYosys (Formal), and \texttt{LFE5U-85F} Post-Route PnR (\texttt{K1--K6})}
 \label{tab:all6}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabularx}{\textwidth}{@{}lXccccc@{}}
 \toprule
-Kernel & M0+ 64b (\texttt{libgcc}) & M0+ MCU32 (\texttt{libgcc}) & QEMU ARM (FNV-1a) & Yosys ECP5 LUT4 / Cells & x86 GCC C99/MCU & x86 Clang C99/MCU \\
+Kernel & M0+ 64b (\texttt{libgcc}) & M0+ MCU32 (\texttt{libgcc}) & QEMU ARM (FNV-1a) & SBY/Bitwuzla & ECP5 PnR LUT4 / FF / DSP & ECP5 $F_{\max}$ \\
 \midrule
-\texttt{K1} (Grade) & 124~B (\texttt{lmul}) & \textbf{128~B (None)} & Exact (\texttt{3714968414}) & 155 / 253 & 5.81 / 4.27~ns & 2.63 / 2.17~ns \\
-\texttt{K2} (Kalman) & 376~B (\texttt{lmul}) & \textbf{220~B (None)} & Exact (\texttt{3351712818}) & 170 / 360 & 4.34 / 10.78~ns & 2.73 / 3.06~ns \\
-\texttt{K3} (CBF) & 556~B (\texttt{ldiv,lmul}) & \textbf{864~B (None)} & Exact (\texttt{1930326867}) & 14,496 / 26,715 & 38.00 / 126.41~ns & 57.89 / 138.35~ns \\
-\texttt{K4} (FOC) & 628~B (\texttt{ldiv,lmul}) & \textbf{896~B (None)} & Exact (\texttt{2524570377}) & 10,977 / 20,500 & 55.84 / 148.43~ns & 75.80 / 164.47~ns \\
-\texttt{K5} (EV BMS) & 204~B (\texttt{lmul}) & \textbf{212~B (None)} & Exact (\texttt{1189475876}) & 336 / 656 & 8.80 / 11.19~ns & 2.51 / 3.47~ns \\
-\texttt{K6} (Aero) & 256~B (\texttt{lmul}) & \textbf{268~B (None)} & Exact (\texttt{1234420997}) & 458 / 925 & 4.13 / 9.61~ns & 2.47 / 4.16~ns \\
+\texttt{K1} (Grade) & 124~B (\texttt{lmul}) & \textbf{128~B (None)} & Exact (\texttt{3714968414}) & PASS (0.58~s) & 373 / 160 / 6 & 26.59~MHz \\
+\texttt{K2} (Kalman) & 376~B (\texttt{lmul}) & \textbf{220~B (None)} & Exact (\texttt{3351712818}) & PASS (0.47~s) & 573 / 128 / 4 & 32.66~MHz \\
+\texttt{K3} (CBF) & 556~B (\texttt{ldiv,lmul}) & \textbf{864~B (None)} & Exact (\texttt{1930326867}) & PASS (1.61~s) & 2,181 / 1,132 / 18$^*$ & \textbf{51.54~MHz}$^*$ \\
+\texttt{K4} (FOC) & 628~B (\texttt{ldiv,lmul}) & \textbf{896~B (None)} & Exact (\texttt{2524570377}) & PASS (1.69~s) & 2,772 / 1,175 / 28$^*$ & \textbf{46.10~MHz}$^*$ \\
+\texttt{K5} (EV BMS) & 204~B (\texttt{lmul}) & \textbf{212~B (None)} & Exact (\texttt{1189475876}) & PASS (0.59~s) & 761 / 192 / 8 & 25.70~MHz \\
+\texttt{K6} (Aero) & 256~B (\texttt{lmul}) & \textbf{268~B (None)} & Exact (\texttt{1234420997}) & PASS (0.58~s) & 1,140 / 160 / 6 & 29.32~MHz \\
 \bottomrule
-\multicolumn{7}{@{}l@{}}{\scriptsize Verilator~5.032: 0 warnings on 6/6; x86\_64 \texttt{-O0}--\texttt{-Os} (600k) and UBSan (120k): 0 mismatches/traps.}
+\multicolumn{7}{@{}l@{}}{\scriptsize $^*$Sequential radix-2 stage-cut RTL (\texttt{K3/K4}); combinational \texttt{K3/K4} need 6,372/6,415 DSPs (>156 ECP5 limit). \texttt{K1/K2/K5/K6} use 1-stage I/O register wrappers.}
 \end{tabularx}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{\texttt{K3} Fair Multi-Baseline Statistics ($n=30 \times 500{,}000$ Evals/Baseline, GitHub-Hosted Ubuntu~24.04, \texttt{-O3})}
+\caption{\texttt{K3} Detailed Multi-Baseline Statistics ($n=30 \times 500{,}000$ Evals/Baseline, GitHub-Hosted Ubuntu~24.04, GCC~15.2 / Clang~21.1, \texttt{-O3})}
 \label{tab:k3}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4.8pt}
 \begin{tabularx}{\textwidth}{@{}lXcccc@{}}
 \toprule
 Baseline (Compiler) & Median (ns) & Order-Stat 95\% CI (Med.) & Mean $\pm$ SD (ns) & Student-$t$ 95\% CI (Mean) & XOR Checksum$^*$ \\
@@ -149,39 +151,39 @@ HILLS MCU32 (Clang 21.1) & 138.39 & $[138.28, 139.59]$ & 141.00 $\pm$ 5.87 & $[1
 Hand-Sat Q16 (Clang 21.1) & 31.57 & $[31.56, 31.63]$ & 31.60 $\pm$ 0.06 & $[31.57, 31.62]$ & \texttt{-173344} \\
 Strict \texttt{float32} (Clang 21.1) & \textbf{9.33} & $[9.32, 9.36]$ & 9.35 $\pm$ 0.07 & $[9.33, 9.38]$ & \texttt{-182595}$^\dagger$ \\
 \bottomrule
-\multicolumn{6}{@{}l@{}}{\scriptsize $^*$XOR accumulator $\bigoplus_{i} y_i$ over 500,000 deterministic \texttt{xorshift32} vectors per run. $^\dagger$Float rounding drift vs.\ exact Q16.16.}
+\multicolumn{6}{@{}l@{}}{\scriptsize $^*$XOR accumulator $\bigoplus_{i} y_i$ over 500,000 deterministic \texttt{xorshift32} vectors per run (Table~\ref{tab:all6fair} confirms FNV-1a \texttt{fb1249aa}). $^\dagger$Float rounding drift vs.\ exact Q16.16.}
 \end{tabularx}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Six-Kernel Fair Baselines on a Second Host (Windows x86-64, MinGW GCC~16.2.0; $n=30 \times 500{,}000$ Evals/Configuration, Median ns/eval)}
+\caption{Single-Host Linux Six-Kernel Fair Baselines (Ubuntu~24.04 AMD EPYC~9V74, GCC~13.3.0 \& Clang~18.1.3, \texttt{-O3}; $n=30 \times 500{,}000$, Median ns/eval)}
 \label{tab:all6fair}
-\footnotesize
-\setlength{\tabcolsep}{7pt}
-\begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}lXXXXXXXXc@{}}
 \toprule
-Kernel & HILLS C99 & HILLS MCU32 & Hand-sat Q16 & Strict \texttt{float32} \\
+Kernel & GCC C99 & GCC MCU32 & GCC Hand-Sat & GCC \texttt{f32} & Clang C99 & Clang MCU32 & Clang Hand-Sat & Clang \texttt{f32} & Fixed FNV-1a \\
 \midrule
-\texttt{K1} & 3.71 & 3.68 & 3.73 & 13.71 \\
-\texttt{K2} & 8.10 & 8.59 & 7.30 & 6.01 \\
-\texttt{K3} & 34.96 & 85.38 & 33.12 & 21.66 \\
-\texttt{K4} & 38.63 & 89.19 & 38.56 & 24.48 \\
-\texttt{K5} & 8.36 & 10.37 & 7.51 & 17.76 \\
-\texttt{K6} & 4.04 & 6.66 & 3.97 & 21.19 \\
+\texttt{K1} & 4.61 & 4.86 & 4.99 & 15.94 & 2.08 & 1.70 & 2.08 & 7.64 & \texttt{6b81606a} \\
+\texttt{K2} & 7.47 & 8.84 & 7.12 & 7.46 & 2.00 & 2.23 & 2.00 & 2.74 & \texttt{e3b60f41} \\
+\texttt{K3} & 45.22 & 118.03 & 34.42 & 28.34 & 47.05 & 116.76 & 27.94 & 6.41 & \texttt{fb1249aa} \\
+\texttt{K4} & 63.06 & 137.14 & 52.09 & 34.31 & 62.20 & 139.47 & 32.17 & 9.92 & \texttt{c6690227} \\
+\texttt{K5} & 6.95 & 9.84 & 7.16 & 23.26 & 1.96 & 2.73 & 1.95 & 11.03 & \texttt{f0a02d48} \\
+\texttt{K6} & 3.72 & 5.99 & 4.07 & 23.47 & 1.92 & 3.05 & 1.93 & 8.95 & \texttt{056505c9} \\
 \bottomrule
-\multicolumn{5}{@{}p{\textwidth}@{}}{\scriptsize FNV-1a over 500,000 outputs (untimed pass): HILLS C99 = HILLS MCU32 = hand-sat Q16 on 6/6 kernels; \texttt{float32} differs on \texttt{K1--K4} and coincides on \texttt{K5--K6}. This host differs from Table~\ref{tab:k3}: compare within-table ratios only.}
+\multicolumn{10}{@{}p{\textwidth}@{}}{\scriptsize Untimed FNV-1a over 500,000 outputs: all 6 fixed-point configs (HILLS C99/MCU32, Hand-Sat $\times$ GCC/Clang) match identically on 6/6 kernels; \texttt{float32} diverges on \texttt{K1--K4} and coincides on \texttt{K5--K6} on both compilers. Second-host Windows MinGW GCC~16.2.0 replication matches all 6 FNV-1a verdicts (archived in repo).}
 \end{tabularx}
 \end{table*}
 
-\textbf{Statistical Benchmarks ($n=30$).} Table~\ref{tab:k3} reports co-located $n=30$ timings on \texttt{K3} with both the exact order-statistic 95\% CI for the Median ($[x_{(10)}, x_{(21)}]$, 95.72\% coverage) and the Student-$t$ 95\% CI for the Mean ($t_{0.975,29}=2.04523$). Under GCC~15.2, HILLS C99 (38.06~ns) is 1.35$\times$ faster than hand-written saturating Q16.16 (51.51~ns), while Clang~21.1's hardware \texttt{sqrtss} accelerates \texttt{float32} to 9.33~ns (6.2$\times$ faster than HILLS C99 on Clang, at the cost of floating-point rounding drift). The advantage is compiler-specific: on Clang, HILLS C99 (57.83~ns) is 1.83$\times$ slower than hand-sat Q16 (31.57~ns); on GCC, strict \texttt{float32} (26.66~ns) is 1.43$\times$ faster than HILLS C99; and MCU32 costs 2.3--3.3$\times$ against C99 on \texttt{K2/K3/K4/K6} (GCC).
+\textbf{Statistical Benchmarks ($n=30$).} Table~\ref{tab:k3} reports co-located $n=30$ timings on \texttt{K3} with exact order-statistic 95\% CIs for the Median ($[x_{(10)}, x_{(21)}]$, 95.72\% coverage) and Student-$t$ 95\% CIs for the Mean ($t_{0.975,29}=2.04523$). Under GCC~15.2, HILLS C99 (38.06~ns) is 1.35$\times$ faster than hand-written saturating Q16.16 (51.51~ns), while Clang~21.1's hardware \texttt{sqrtss} accelerates \texttt{float32} to 9.33~ns (6.2$\times$ faster than HILLS C99 on Clang, at the cost of floating-point rounding drift).
 
-\textbf{Six-Kernel Fair Baselines.} A second host (Windows x86-64, MinGW GCC~16.2.0; $n=30 \times 500{,}000$ evals) repeats the four configurations of Table~\ref{tab:k3} for all six kernels (Table~\ref{tab:all6fair}); because this host is not the Linux CI host, only within-table ratios are meaningful. HILLS C99 is 0--11\% slower than hand-written saturating Q16.16 (median ratio 0.90--1.00), and the two produce identical FNV-1a digests on 6/6 kernels; strict \texttt{float32} digests differ on \texttt{K1--K4} and coincide on \texttt{K5--K6}. MCU32 is at most 2.4$\times$ slower than C99 (\texttt{K3/K4}); \texttt{float32} is faster on \texttt{K2/K3/K4} but 2.1--5.2$\times$ slower on \texttt{K1/K5/K6} due to input/output conversion.
+\textbf{Single-Host Linux Six-Kernel Fair Baselines.} Table~\ref{tab:all6fair} executes all six kernels $\times$ four baselines $\times$ both compilers (GCC~13.3.0 and Clang~18.1.3) on one co-located Ubuntu~24.04 runner ($n=30 \times 500{,}000$). All six fixed-point configurations yield identical byte-wise 32-bit FNV-1a digests on \textbf{6/6 kernels}, whereas strict \texttt{float32} diverges on \texttt{K1--K4} and coincides on \texttt{K5--K6}. On non-division kernels (\texttt{K1/K2/K5/K6}), HILLS C99 matches or beats hand-written saturating Q16.16 (Clang: 1.92--2.08~ns vs.\ 1.93--2.08~ns; GCC: 3.72--7.47~ns vs.\ 4.07--7.16~ns) and outperforms \texttt{float32} by 1.4--6.3$\times$ due to fixed-to-float conversion overhead. On division/sqrt kernels (\texttt{K3/K4}), HILLS C99 trails hand-sat by 1.21--1.93$\times$ and MCU32 costs 2.2--2.6$\times$ over C99 to eliminate 64-bit \texttt{libgcc} calls. A second-host Windows/MinGW GCC~16.2.0 replication confirms the same 6/6 FNV-1a verdicts (CSV archived in repo).
 
 \section{Limitations and Conclusion}
-\emph{Limitations}: (1) Physical STM32/ECP5 board power (mW), bare-metal cycle counters, and post-route FPGA timing were \textbf{not performed} (no physical boards owned); Yosys maps \texttt{K3/K4} to 6,372/6,415 $18\times18$ multipliers (largest ECP5: 156), so those two are synthesis-only estimates and not placeable; (2) Lean~4 covers an 8-constructor, 3-type abstract model (\texttt{Int}/\texttt{sat32}); the 2,601-line JavaScript emitter and the JavaScript Q-format checker are TCB, not mechanically verified; (3) \texttt{K1--K6} are loop-free monitoring kernels (bounded loops/memory are verified in Lean~4 and grammar tests) and \texttt{K2/K4/K5} benchmarks evaluate projected lane~0; (4) shared cloud VMs exhibit run-to-run variance, so comparisons are strictly co-located, and the six-kernel fair baselines of Table~\ref{tab:all6fair} come from a separate Windows/MinGW GCC~16.2.0 host, so only within-table ratios apply; and (5) Apple Metal MSL remains emit-only awaiting macOS hardware.
+\emph{Limitations}: (1) Physical STM32/ECP5 board power (mW) and bare-metal cycle counters were \textbf{not performed} (no physical boards owned); combinational \texttt{K3/K4} exceed ECP5's 156-DSP limit (requiring the sequential stage-cut RTL placed in Table~\ref{tab:all6}); (2) Lean~4 covers an 8-constructor, 3-type abstract model (\texttt{Int}/\texttt{sat32}), and CBMC proves \texttt{K6} C99 while timing out at 90~s on 11/12 checks, so the 2,601-line JavaScript emitter and checker remain TCB; (3) \texttt{K1--K6} are loop-free monitoring kernels and \texttt{K2/K4/K5} benchmarks evaluate projected lane~0; (4) shared cloud VMs exhibit variance, so comparisons are strictly co-located per table; and (5) Apple Metal MSL remains emit-only awaiting macOS hardware.
 
-\emph{Conclusion}: HILLS demonstrates that combining a total Q16.16 narrow-waist IR, static Q-format typing, 10/10 dual-solver SMT proofs, and 8 zero-\texttt{sorry} Lean~4.37.1 core theorems yields empirically bit-exact, UB-free execution across x86\_64, ARM Cortex-M0+ cross-compilation (zero \texttt{libgcc} on \texttt{K1--K6}), QEMU ARMv7-A, Rust, WebAssembly, and Verilog-2005 RTL. All source code, proofs, raw CSVs, and the Dockerfile are publicly archived at \url{https://github.com/Hills1985/hills-ir} and Zenodo (concept DOI \texttt{10.5281/zenodo.25801904}).
+\emph{Conclusion}: HILLS combines a total Q16.16 narrow-waist IR, static Q-format typing, 10/10 dual-solver SMT proofs, 8 zero-\texttt{sorry} Lean~4.37.1 core theorems, 6/6 SymbiYosys/Bitwuzla RTL miters, and 6/6 \texttt{LFE5U-85F} post-route PnR timing closure (25.70--51.54~MHz) with empirically bit-exact, UB-free execution across x86\_64, ARM Cortex-M0+ (zero \texttt{libgcc}), QEMU ARMv7-A, Rust, WebAssembly, and Verilog-2005 RTL. All code, proofs, raw CSVs, and the Dockerfile are archived at \url{https://github.com/Hills1985/hills-ir} (Zenodo concept DOI \texttt{10.5281/zenodo.25801904}).
 
 \emph{Generative AI Disclosure (IEEE PSPB \S8.2.1.B.9)}: Google Gemini assisted under author supervision with scripting, CI automation, and manuscript editing; all formal proofs, axiom logs, hardware-validation receipts, and claims were reviewed and verified by the author.
 
