@@ -1,0 +1,18 @@
+{
+  "schema": "hills_v70_parser_fuzz_v1",
+  "timestamp_utc": "2026-12-31T05:34:17.736Z",
+  "elapsed_ms": 1145.05,
+  "valid_kernels_tested": 5000,
+  "valid_parsed_ok": 5000,
+  "valid_parse_failures": 0,
+  "alpha_invariance_matches": 5000,
+  "alpha_invariance_mismatches": 0,
+  "js_vs_wasm_kernels_executed": 200,
+  "js_vs_wasm_vectors_executed": 1600,
+  "js_vs_wasm_bit_mismatches": 0,
+  "malformed_inputs_tested": 5000,
+  "malformed_cleanly_rejected": 4583,
+  "malformed_unexpectedly_accepted": 417,
+  "malformed_unhandled_crashes": 0,
+  "first_error": null
+}

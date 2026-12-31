@@ -1,0 +1,53 @@
+name: HILLS v7.0 Research Verification CI (Dual-Solver + Fuzz + Cross-Compiler + RTL)
+
+on:
+  push:
+    branches: [ v7.0-research-upgrade ]
+  pull_request:
+    branches: [ v7.0-research-upgrade ]
+
+jobs:
+  verify-v70:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Z3, CVC5, GCC, Clang, Rust, Icarus Verilog
+        run: |
+          python -m pip install --upgrade pip z3-solver cvc5
+          sudo apt-get update && sudo apt-get install -y gcc clang rustc iverilog
+
+      - name: 1. Dual-Solver (Z3 + CVC5) Fixed-Point Primitives Proof
+        run: python proofs/verify_v70_dual_solver_primitives.py
+
+      - name: 2. 10,000-Case Parser & JS-vs-WASM Fuzzing Suite
+        run: node tests/fuzz_v70_parser_and_ir.mjs
+
+      - name: 3. Cross-Compiler (GCC/Clang -O0..-O3 + MCU32 + Rust) & Verilog-2005 RTL Differential Suite
+        run: node tests/verify_v70_cross_compiler_and_rtl_diff.mjs
+
+      - name: 4. Print Receipt Summaries
+        if: always()
+        run: |
+          echo "=== DUAL SOLVER RECEIPT ==="
+          cat proofs/hills_v70_dual_solver_receipt.json || true
+          echo "=== PARSER FUZZ RECEIPT ==="
+          cat proofs/hills_v70_parser_fuzz_receipt.json || true
+          echo "=== CROSS COMPILER + RTL DIFF RECEIPT ==="
+          cat proofs/hills_v70_cross_compiler_rtl_diff_receipt.json || true
+
+      - name: Upload v7.0 Verification Receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hills-v70-sprint2-receipts
+          path: proofs/hills_v70_*.json
