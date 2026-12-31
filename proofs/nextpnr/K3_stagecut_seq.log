@@ -7,10 +7,10 @@
  \----------------------------------------------------------------------------/
  Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)
 
--- Running command `read_verilog /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v; synth_ecp5 -top aiot_auto_cbf_shield_stagecut_pe -json /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.json' --
+-- Running command `read_verilog /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v; synth_ecp5 -top aiot_auto_cbf_shield_stagecut_pe -json /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.json' --
 
-1. Executing Verilog-2005 frontend: /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v
-Parsing Verilog input from `/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v' to AST representation.
+1. Executing Verilog-2005 frontend: /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v
+Parsing Verilog input from `/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v' to AST representation.
 Generating RTLIL representation for module `\hills_qsqrt16_seq'.
 Generating RTLIL representation for module `\hills_qdiv16_radix2_seq'.
 Generating RTLIL representation for module `\aiot_auto_cbf_shield_stagecut_pe'.
@@ -132,9 +132,9 @@ Removed 0 unused modules.
 Cleaned up 0 empty switches.
 
 2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 2 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167 in module aiot_auto_cbf_shield_stagecut_pe.
-Marked 5 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41 in module hills_qdiv16_radix2_seq.
-Marked 4 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21 in module hills_qsqrt16_seq.
+Marked 2 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167 in module aiot_auto_cbf_shield_stagecut_pe.
+Marked 5 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41 in module hills_qdiv16_radix2_seq.
+Marked 4 switch rules as full_case in process $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21 in module hills_qsqrt16_seq.
 Removed a total of 0 dead cases.
 
 2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -144,129 +144,129 @@ Promoted 0 assignments to connections.
 2.4.4. Executing PROC_INIT pass (extract init attributes).
 
 2.4.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
-Found async reset \rst_n in `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
-Found async reset \rst_n in `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Found async reset \rst_n in `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
+Found async reset \rst_n in `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
+Found async reset \rst_n in `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
 
 2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~14 debug messages>
 
 2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
-Creating decoders for process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
-Creating decoders for process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating decoders for process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
+Creating decoders for process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
+Creating decoders for process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
 <suppressed ~48 debug messages>
 
 2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\out_o' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\out_o' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1070' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\state' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\state' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1075' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\out_vld' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\out_vld' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1080' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_feat_i8x4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_feat_i8x4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1085' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_w_i8x4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_w_i8x4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1090' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_speed_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_speed_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1095' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_dist_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_dist_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1100' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_iq_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_iq_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1105' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_0' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_0' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1110' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_raw_nn' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_raw_nn' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1115' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_cmd_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_cmd_q16' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1120' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_v_pos' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_v_pos' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1125' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_1' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_1' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1130' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_d_stop' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_d_stop' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1135' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_iq_clamped' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_iq_clamped' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1140' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_2' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_2' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1145' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_3' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_3' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1150' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_mag_sq' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_mag_sq' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1155' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___sq_4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___sq_4' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1160' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_mag_i' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_mag_i' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1165' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_5' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___mul_5' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1170' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dnum_6' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dnum_6' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1175' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dden_7' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dden_7' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1180' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dq_8' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r___dq_8' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1185' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_safe_cmd' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_safe_cmd' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1190' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_need_brake' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\r_need_brake' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1195' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\sq_start' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\sq_start' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1200' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\sq_x' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\sq_x' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1205' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_start' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_start' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1210' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_a' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_a' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1215' with positive edge clock and positive level reset.
-Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_b' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
+Creating register for signal `\aiot_auto_cbf_shield_stagecut_pe.\dv_b' using process `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
   created $adff cell `$procdff$1220' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\done_o' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\done_o' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1225' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\running' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\running' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1230' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\step_k' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\step_k' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1235' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\rem_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\rem_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1240' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\q_o' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\q_o' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1245' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\neg_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\neg_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1250' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\ua_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\ua_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1255' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\ub_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\ub_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1260' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\q_lo_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\q_lo_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1265' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qdiv16_radix2_seq.\q_hi_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
+Creating register for signal `\hills_qdiv16_radix2_seq.\q_hi_r' using process `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
   created $adff cell `$procdff$1270' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\done_o' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\done_o' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1275' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\y_o' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\y_o' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1280' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\running' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\running' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1285' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\step_k' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\step_k' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1290' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\ux_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\ux_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1295' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\rem_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\rem_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1300' with positive edge clock and positive level reset.
-Creating register for signal `\hills_qsqrt16_seq.\root_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Creating register for signal `\hills_qsqrt16_seq.\root_r' using process `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
   created $adff cell `$procdff$1305' with positive edge clock and positive level reset.
 
 2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 5 empty switches in `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
-Removing empty process `aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:199$proc$167'.
-Found and cleaned up 5 empty switches in `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
-Removing empty process `hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:67$proc$41'.
-Found and cleaned up 4 empty switches in `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
-Removing empty process `hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:21$proc$21'.
+Found and cleaned up 5 empty switches in `\aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
+Removing empty process `aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:199$proc$167'.
+Found and cleaned up 5 empty switches in `\hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
+Removing empty process `hills_qdiv16_radix2_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:67$proc$41'.
+Found and cleaned up 4 empty switches in `\hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
+Removing empty process `hills_qsqrt16_seq.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:21$proc$21'.
 Cleaned up 14 empty switches.
 
 2.4.12. Executing OPT_EXPR pass (perform const folding).
@@ -671,14 +671,14 @@ Finding duplicate cells in `\aiot_auto_cbf_shield_stagecut_pe'.
 Removed a total of 0 cells.
 
 2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $flatten\u_qdiv.$procdff$1250 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:79$xor$52_Y, Q = \u_qdiv.neg_r).
+Adding EN signal on $flatten\u_qdiv.$procdff$1250 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:79$xor$52_Y, Q = \u_qdiv.neg_r).
 Adding EN signal on $procdff$1220 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = \r___dden_7, Q = \dv_b).
-Adding EN signal on $flatten\u_qdiv.$procdff$1255 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$ternary$55_Y, Q = \u_qdiv.ua_r).
+Adding EN signal on $flatten\u_qdiv.$procdff$1255 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$ternary$55_Y, Q = \u_qdiv.ua_r).
 Adding EN signal on $procdff$1215 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = \r___dnum_6, Q = \dv_a).
 Adding EN signal on $procdff$1180 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = \__clp_10, Q = \r___dden_7).
 Adding EN signal on $flatten\u_qdiv.$procdff$1270 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$0\q_hi_r[15:0], Q = \u_qdiv.q_hi_r).
 Adding EN signal on $flatten\u_qdiv.$procdff$1245 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$0\q_o[31:0], Q = \u_qdiv.q_o).
-Adding EN signal on $flatten\u_qdiv.$procdff$1260 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$ternary$58_Y, Q = \u_qdiv.ub_r).
+Adding EN signal on $flatten\u_qdiv.$procdff$1260 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$ternary$58_Y, Q = \u_qdiv.ub_r).
 Adding EN signal on $flatten\u_qdiv.$procdff$1240 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$0\rem_r[31:0], Q = \u_qdiv.rem_r).
 Adding EN signal on $flatten\u_qdiv.$procdff$1235 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$0\step_k[5:0], Q = \u_qdiv.step_k).
 Adding EN signal on $flatten\u_qdiv.$procdff$1230 ($adff) from module aiot_auto_cbf_shield_stagecut_pe (D = $flatten\u_qdiv.$0\running[0:0], Q = \u_qdiv.running).
@@ -790,105 +790,105 @@ Optimizing module aiot_auto_cbf_shield_stagecut_pe.
 2.14.23. Finished fast OPT passes. (There is nothing left to do.)
 
 2.15. Executing WREDUCE pass (reducing word size of cells).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$72 ($mul) from unsigned to signed.
-Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$72 ($mul).
-Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$72 ($mul).
-Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$72 ($mul).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$73 ($mul) from unsigned to signed.
-Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$73 ($mul).
-Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$73 ($mul).
-Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$73 ($mul).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 ($add) from unsigned to signed.
-Removed top 2 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 ($add).
-Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 ($add).
-Removed top 1 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 ($add).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$75 ($mul) from unsigned to signed.
-Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$75 ($mul).
-Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$75 ($mul).
-Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$75 ($mul).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76 ($add) from unsigned to signed.
-Removed top 1 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76 ($add).
-Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76 ($add).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$77 ($mul) from unsigned to signed.
-Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$77 ($mul).
-Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$77 ($mul).
-Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$77 ($mul).
-Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$78 ($add).
-Removed top 15 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$gt$80 ($gt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$gt$80 ($gt).
-Removed top 15 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$lt$81 ($lt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$lt$81 ($lt).
-Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$lt$85 ($lt).
-Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$gt$87 ($gt).
-Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$lt$91 ($lt).
-Removed top 9 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$gt$92 ($gt).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95 ($mul) from unsigned to signed.
-Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95 ($mul).
-Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95 ($mul).
-Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$ternary$100 ($mux).
-Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$add$101 ($add).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$gt$102 ($gt).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$lt$103 ($lt).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108 ($add) from unsigned to signed.
-Removed top 2 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108 ($add).
-Removed top 2 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108 ($add).
-Removed top 1 bits (of 33) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108 ($add).
-Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$gt$109 ($gt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$gt$109 ($gt).
-Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$lt$110 ($lt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$lt$110 ($lt).
-Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$lt$113 ($lt).
-Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$gt$114 ($gt).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117 ($mul) from unsigned to signed.
-Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117 ($mul).
-Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117 ($mul).
-Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$ternary$122 ($mux).
-Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$add$123 ($add).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$gt$124 ($gt).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$lt$125 ($lt).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128 ($mul) from unsigned to signed.
-Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128 ($mul).
-Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128 ($mul).
-Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$ternary$133 ($mux).
-Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$add$134 ($add).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$gt$135 ($gt).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$lt$136 ($lt).
-Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139 ($add) from unsigned to signed.
-Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139 ($add).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139 ($add).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$gt$140 ($gt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$lt$141 ($lt).
-Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144 ($mul).
-Removed top 44 bits (of 48) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144 ($mul).
-Removed top 12 bits (of 48) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144 ($mul).
-Removed top 13 bits (of 49) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$gt$151 ($gt).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$gt$151 ($gt).
-Removed top 13 bits (of 49) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$lt$152 ($lt).
-Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$lt$152 ($lt).
-Removed top 14 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:192$lt$155 ($lt).
-Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$gt$159 ($gt).
-Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$ternary$160 ($mux).
-Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:196$ternary$164 ($mux).
-Removed top 4 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:38$sub$27 ($sub).
-Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:28$le$25 ($le).
-Removed top 30 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:15$or$11 ($or).
-Removed top 30 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$shr$6 ($shr).
-Removed top 1 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$ge$5 ($ge).
-Removed top 1 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$sub$2 ($sub).
-Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:19$ternary$20 ($mux).
-Removed top 30 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$ternary$9 ($mux).
-Removed top 5 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:94$sub$70 ($sub).
-Removed top 1 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:89$gt$62 ($gt).
-Removed top 31 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$sub$57 ($sub).
-Removed top 31 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$sub$54 ($sub).
-Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$lt$53 ($lt).
-Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:79$lt$51 ($lt).
-Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$gt$46 ($gt).
-Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:62$ge$34 ($ge).
-Removed top 31 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$shr$30 ($shr).
-Removed top 1 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$sub$29 ($sub).
-Removed top 1 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$ge$28 ($ge).
-Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$ternary$33 ($mux).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$72 ($mul) from unsigned to signed.
+Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$72 ($mul).
+Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$72 ($mul).
+Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$72 ($mul).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$73 ($mul) from unsigned to signed.
+Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$73 ($mul).
+Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$73 ($mul).
+Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$73 ($mul).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 ($add) from unsigned to signed.
+Removed top 2 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 ($add).
+Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 ($add).
+Removed top 1 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 ($add).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$75 ($mul) from unsigned to signed.
+Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$75 ($mul).
+Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$75 ($mul).
+Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$75 ($mul).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76 ($add) from unsigned to signed.
+Removed top 1 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76 ($add).
+Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76 ($add).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$77 ($mul) from unsigned to signed.
+Removed top 10 bits (of 18) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$77 ($mul).
+Removed top 10 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$77 ($mul).
+Removed top 2 bits (of 18) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$77 ($mul).
+Removed top 2 bits (of 18) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$78 ($add).
+Removed top 15 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$gt$80 ($gt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$gt$80 ($gt).
+Removed top 15 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$lt$81 ($lt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$lt$81 ($lt).
+Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$lt$85 ($lt).
+Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$gt$87 ($gt).
+Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$lt$91 ($lt).
+Removed top 9 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$gt$92 ($gt).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95 ($mul) from unsigned to signed.
+Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95 ($mul).
+Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95 ($mul).
+Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$ternary$100 ($mux).
+Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$add$101 ($add).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$gt$102 ($gt).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$lt$103 ($lt).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108 ($add) from unsigned to signed.
+Removed top 2 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108 ($add).
+Removed top 2 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108 ($add).
+Removed top 1 bits (of 33) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108 ($add).
+Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$gt$109 ($gt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$gt$109 ($gt).
+Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$lt$110 ($lt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$lt$110 ($lt).
+Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$lt$113 ($lt).
+Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$gt$114 ($gt).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117 ($mul) from unsigned to signed.
+Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117 ($mul).
+Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117 ($mul).
+Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$ternary$122 ($mux).
+Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$add$123 ($add).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$gt$124 ($gt).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$lt$125 ($lt).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128 ($mul) from unsigned to signed.
+Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128 ($mul).
+Removed top 32 bits (of 64) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128 ($mul).
+Removed top 48 bits (of 49) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$ternary$133 ($mux).
+Removed top 47 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$add$134 ($add).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$gt$135 ($gt).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$lt$136 ($lt).
+Converting cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139 ($add) from unsigned to signed.
+Removed top 1 bits (of 33) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139 ($add).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139 ($add).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$gt$140 ($gt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$lt$141 ($lt).
+Removed top 32 bits (of 64) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144 ($mul).
+Removed top 44 bits (of 48) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144 ($mul).
+Removed top 12 bits (of 48) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144 ($mul).
+Removed top 13 bits (of 49) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$gt$151 ($gt).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$gt$151 ($gt).
+Removed top 13 bits (of 49) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$lt$152 ($lt).
+Removed top 17 bits (of 49) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$lt$152 ($lt).
+Removed top 14 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:192$lt$155 ($lt).
+Removed top 12 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$gt$159 ($gt).
+Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$ternary$160 ($mux).
+Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:196$ternary$164 ($mux).
+Removed top 4 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:38$sub$27 ($sub).
+Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:28$le$25 ($le).
+Removed top 30 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:15$or$11 ($or).
+Removed top 30 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$shr$6 ($shr).
+Removed top 1 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$ge$5 ($ge).
+Removed top 1 bits (of 5) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$sub$2 ($sub).
+Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:19$ternary$20 ($mux).
+Removed top 30 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$ternary$9 ($mux).
+Removed top 5 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:94$sub$70 ($sub).
+Removed top 1 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:89$gt$62 ($gt).
+Removed top 31 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$sub$57 ($sub).
+Removed top 31 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$sub$54 ($sub).
+Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$lt$53 ($lt).
+Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:79$lt$51 ($lt).
+Removed top 31 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$gt$46 ($gt).
+Removed top 1 bits (of 33) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:62$ge$34 ($ge).
+Removed top 31 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$shr$30 ($shr).
+Removed top 1 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$sub$29 ($sub).
+Removed top 1 bits (of 6) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$ge$28 ($ge).
+Removed top 31 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$ternary$33 ($mux).
 Removed top 1 bits (of 2) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$auto$simple.cc:214:make_patterns_logic$1388 ($ne).
 Removed top 1 bits (of 32) from FF cell aiot_auto_cbf_shield_stagecut_pe.$auto$ff.cc:338:slice$1439 ($adffe).
 Removed top 1 bits (of 2) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$auto$simple.cc:214:make_patterns_logic$1441 ($ne).
@@ -898,34 +898,34 @@ Removed top 31 bits (of 32) from FF cell aiot_auto_cbf_shield_stagecut_pe.$auto$
 Removed top 2 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1025 ($mux).
 Removed top 1 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1014 ($mux).
 Removed top 6 bits (of 32) from FF cell aiot_auto_cbf_shield_stagecut_pe.$auto$ff.cc:338:slice$1497 ($adffe).
-Removed top 6 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$83 ($mux).
+Removed top 6 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$83 ($mux).
 Removed top 2 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1019 ($mux).
 Removed top 1 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1012 ($mux).
 Removed top 1 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1008 ($mux).
-Removed top 6 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82 ($mux).
+Removed top 6 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82 ($mux).
 Removed top 2 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1017 ($mux).
 Removed top 1 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1006 ($mux).
-Removed top 2 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$ternary$16 ($mux).
-Removed top 2 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15 ($sub).
-Removed top 2 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15 ($sub).
-Removed top 2 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15 ($sub).
+Removed top 2 bits (of 32) from mux cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$ternary$16 ($mux).
+Removed top 2 bits (of 32) from port Y of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15 ($sub).
+Removed top 2 bits (of 32) from port A of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15 ($sub).
+Removed top 2 bits (of 32) from port B of cell aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15 ($sub).
 Removed top 2 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1019_Y.
 Removed top 2 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1017_Y.
 Removed top 1 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1012_Y.
 Removed top 1 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1008_Y.
-Removed top 2 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15_Y.
+Removed top 2 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15_Y.
 Removed top 1 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$procmux$1006_Y.
 Removed top 1 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$0\root_r[31:0].
 Removed top 2 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$0\rem_r[31:0].
-Removed top 30 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$shr$6_Y.
-Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$ternary$160_Y.
-Removed top 30 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$and$7_Y.
-Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$and$31_Y.
-Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$shr$30_Y.
-Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$ternary$133_Y.
-Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$ternary$122_Y.
-Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$ternary$100_Y.
-Removed top 6 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y.
+Removed top 30 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$shr$6_Y.
+Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$ternary$160_Y.
+Removed top 30 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$and$7_Y.
+Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$and$31_Y.
+Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$shr$30_Y.
+Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$ternary$133_Y.
+Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$ternary$122_Y.
+Removed top 48 bits (of 49) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$ternary$100_Y.
+Removed top 6 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y.
 Removed top 31 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.__fw_need_brake.
 Removed top 6 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.__fw_raw_nn.
 Removed top 6 bits (of 32) from wire aiot_auto_cbf_shield_stagecut_pe.__fw___mul_0.
@@ -1006,161 +1006,161 @@ No more expansions possible.
 
 2.24. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module aiot_auto_cbf_shield_stagecut_pe:
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
-  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:94$sub$70 ($sub).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$sub$54 ($sub).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$sub$57 ($sub).
-  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:38$sub$27 ($sub).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:91$neg$68 ($neg).
-  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15 ($sub).
-  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$sub$2 ($sub).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:63$sub$35 ($sub).
-  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$sub$29 ($sub).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$add$134 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$add$123 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$add$101 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$78 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76 ($add).
-  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 ($add).
-  merging $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$74 into $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76.
-  merging $macc model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$76 into $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$78.
-  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$add$101.
-  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108.
-  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$add$123.
-  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$add$134.
-  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$sub$29.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:63$sub$35.
-  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$sub$2.
-  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:91$neg$68.
-  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:38$sub$27.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$sub$57.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$sub$54.
-  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:94$sub$70.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
-  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
-  creating $macc cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$add$78: $auto$alumacc.cc:424:replace_macc$1604
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$lt$53 ($lt): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:79$lt$51 ($lt): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:89$gt$62 ($gt): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$gt$46 ($gt): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$lt$53.
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:65$lt$39 ($lt): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:64$ge$37 ($ge): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:65$lt$39.
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:91$ge$66 ($ge): new $alu
-  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:28$le$25 ($le): new $alu
-  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:17$ge$14 ($ge): new $alu
-  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$ge$5 ($ge): merged with $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$sub$2.
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:196$le$163 ($le): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$gt$159 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:192$gt$156 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:192$lt$155 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$lt$152 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$gt$151 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$lt$141 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$gt$140 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$lt$136 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$gt$135 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$gt$129 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$lt$125 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$gt$124 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$gt$118 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$gt$114 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$lt$113 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$lt$110 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$gt$109 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$lt$103 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$gt$102 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$gt$96 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$gt$92 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$lt$91 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$gt$87 ($gt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$lt$85 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$lt$81 ($lt): new $alu
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$gt$80 ($gt): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:62$ge$34 ($ge): new $alu
-  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$ge$28 ($ge): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$sub$29.
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$eq$130 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$gt$129.
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$eq$119 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$gt$118.
-  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$eq$97 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$gt$96.
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:62$ge$34: $auto$alumacc.cc:577:replace_alu$1640
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$gt$80: $auto$alumacc.cc:577:replace_alu$1653
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$lt$81: $auto$alumacc.cc:577:replace_alu$1666
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$lt$85: $auto$alumacc.cc:577:replace_alu$1673
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$gt$87: $auto$alumacc.cc:577:replace_alu$1680
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$lt$91: $auto$alumacc.cc:577:replace_alu$1693
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$gt$92: $auto$alumacc.cc:577:replace_alu$1700
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$gt$96, $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$eq$97: $auto$alumacc.cc:577:replace_alu$1713
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$gt$102: $auto$alumacc.cc:577:replace_alu$1724
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:161$lt$103: $auto$alumacc.cc:577:replace_alu$1737
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$gt$109: $auto$alumacc.cc:577:replace_alu$1744
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:164$lt$110: $auto$alumacc.cc:577:replace_alu$1757
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$lt$113: $auto$alumacc.cc:577:replace_alu$1764
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:166$gt$114: $auto$alumacc.cc:577:replace_alu$1771
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$gt$118, $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$eq$119: $auto$alumacc.cc:577:replace_alu$1784
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$gt$124: $auto$alumacc.cc:577:replace_alu$1795
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:172$lt$125: $auto$alumacc.cc:577:replace_alu$1808
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$gt$129, $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$eq$130: $auto$alumacc.cc:577:replace_alu$1815
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$gt$135: $auto$alumacc.cc:577:replace_alu$1826
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178$lt$136: $auto$alumacc.cc:577:replace_alu$1839
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$gt$140: $auto$alumacc.cc:577:replace_alu$1846
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:181$lt$141: $auto$alumacc.cc:577:replace_alu$1859
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$gt$151: $auto$alumacc.cc:577:replace_alu$1866
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:189$lt$152: $auto$alumacc.cc:577:replace_alu$1879
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:192$lt$155: $auto$alumacc.cc:577:replace_alu$1886
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:192$gt$156: $auto$alumacc.cc:577:replace_alu$1893
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$gt$159: $auto$alumacc.cc:577:replace_alu$1906
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:196$le$163: $auto$alumacc.cc:577:replace_alu$1919
-  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:17$ge$14: $auto$alumacc.cc:577:replace_alu$1930
-  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:28$le$25: $auto$alumacc.cc:577:replace_alu$1943
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:91$ge$66: $auto$alumacc.cc:577:replace_alu$1954
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:65$lt$39, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:64$ge$37: $auto$alumacc.cc:577:replace_alu$1967
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:89$gt$62: $auto$alumacc.cc:577:replace_alu$1980
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:79$lt$51: $auto$alumacc.cc:577:replace_alu$1991
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$lt$53, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$gt$46: $auto$alumacc.cc:577:replace_alu$1998
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2011
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2014
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2017
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2020
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2023
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2026
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563: $auto$alumacc.cc:577:replace_alu$2029
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2032
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2035
-  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2038
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:94$sub$70: $auto$alumacc.cc:577:replace_alu$2041
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$sub$54: $auto$alumacc.cc:577:replace_alu$2044
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$sub$57: $auto$alumacc.cc:577:replace_alu$2047
-  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:38$sub$27: $auto$alumacc.cc:577:replace_alu$2050
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:91$neg$68: $auto$alumacc.cc:577:replace_alu$2053
-  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:18$sub$15: $auto$alumacc.cc:577:replace_alu$2056
-  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$sub$2, $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:14$ge$5: $auto$alumacc.cc:577:replace_alu$2059
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:63$sub$35: $auto$alumacc.cc:577:replace_alu$2072
-  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$sub$29, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:60$ge$28: $auto$alumacc.cc:577:replace_alu$2075
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:180$add$139: $auto$alumacc.cc:577:replace_alu$2088
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177$add$134: $auto$alumacc.cc:577:replace_alu$2091
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:171$add$123: $auto$alumacc.cc:577:replace_alu$2094
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:163$add$108: $auto$alumacc.cc:577:replace_alu$2097
-  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:160$add$101: $auto$alumacc.cc:577:replace_alu$2100
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
+  creating $macc model for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559 ($add).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:94$sub$70 ($sub).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$sub$54 ($sub).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$sub$57 ($sub).
+  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:38$sub$27 ($sub).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:91$neg$68 ($neg).
+  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15 ($sub).
+  creating $macc model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$sub$2 ($sub).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:63$sub$35 ($sub).
+  creating $macc model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$sub$29 ($sub).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$add$134 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$add$123 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$add$101 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$78 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76 ($add).
+  creating $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 ($add).
+  merging $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$74 into $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76.
+  merging $macc model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$76 into $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$78.
+  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$add$101.
+  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108.
+  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$add$123.
+  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$add$134.
+  creating $alu model for $macc $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$sub$29.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:63$sub$35.
+  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$sub$2.
+  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:91$neg$68.
+  creating $alu model for $macc $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:38$sub$27.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$sub$57.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$sub$54.
+  creating $alu model for $macc $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:94$sub$70.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567.
+  creating $alu model for $macc $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571.
+  creating $macc cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$add$78: $auto$alumacc.cc:424:replace_macc$1604
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$lt$53 ($lt): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:79$lt$51 ($lt): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:89$gt$62 ($gt): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$gt$46 ($gt): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$lt$53.
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:65$lt$39 ($lt): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:64$ge$37 ($ge): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:65$lt$39.
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:91$ge$66 ($ge): new $alu
+  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:28$le$25 ($le): new $alu
+  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:17$ge$14 ($ge): new $alu
+  creating $alu model for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$ge$5 ($ge): merged with $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$sub$2.
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:196$le$163 ($le): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$gt$159 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:192$gt$156 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:192$lt$155 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$lt$152 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$gt$151 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$lt$141 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$gt$140 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$lt$136 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$gt$135 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$gt$129 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$lt$125 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$gt$124 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$gt$118 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$gt$114 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$lt$113 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$lt$110 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$gt$109 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$lt$103 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$gt$102 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$gt$96 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$gt$92 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$lt$91 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$gt$87 ($gt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$lt$85 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$lt$81 ($lt): new $alu
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$gt$80 ($gt): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:62$ge$34 ($ge): new $alu
+  creating $alu model for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$ge$28 ($ge): merged with $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$sub$29.
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$eq$130 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$gt$129.
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$eq$119 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$gt$118.
+  creating $alu model for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$eq$97 ($eq): merged with $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$gt$96.
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:62$ge$34: $auto$alumacc.cc:577:replace_alu$1640
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$gt$80: $auto$alumacc.cc:577:replace_alu$1653
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$lt$81: $auto$alumacc.cc:577:replace_alu$1666
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$lt$85: $auto$alumacc.cc:577:replace_alu$1673
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$gt$87: $auto$alumacc.cc:577:replace_alu$1680
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$lt$91: $auto$alumacc.cc:577:replace_alu$1693
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$gt$92: $auto$alumacc.cc:577:replace_alu$1700
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$gt$96, $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$eq$97: $auto$alumacc.cc:577:replace_alu$1713
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$gt$102: $auto$alumacc.cc:577:replace_alu$1724
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:161$lt$103: $auto$alumacc.cc:577:replace_alu$1737
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$gt$109: $auto$alumacc.cc:577:replace_alu$1744
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:164$lt$110: $auto$alumacc.cc:577:replace_alu$1757
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$lt$113: $auto$alumacc.cc:577:replace_alu$1764
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:166$gt$114: $auto$alumacc.cc:577:replace_alu$1771
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$gt$118, $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$eq$119: $auto$alumacc.cc:577:replace_alu$1784
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$gt$124: $auto$alumacc.cc:577:replace_alu$1795
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:172$lt$125: $auto$alumacc.cc:577:replace_alu$1808
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$gt$129, $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$eq$130: $auto$alumacc.cc:577:replace_alu$1815
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$gt$135: $auto$alumacc.cc:577:replace_alu$1826
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178$lt$136: $auto$alumacc.cc:577:replace_alu$1839
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$gt$140: $auto$alumacc.cc:577:replace_alu$1846
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:181$lt$141: $auto$alumacc.cc:577:replace_alu$1859
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$gt$151: $auto$alumacc.cc:577:replace_alu$1866
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:189$lt$152: $auto$alumacc.cc:577:replace_alu$1879
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:192$lt$155: $auto$alumacc.cc:577:replace_alu$1886
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:192$gt$156: $auto$alumacc.cc:577:replace_alu$1893
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$gt$159: $auto$alumacc.cc:577:replace_alu$1906
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:196$le$163: $auto$alumacc.cc:577:replace_alu$1919
+  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:17$ge$14: $auto$alumacc.cc:577:replace_alu$1930
+  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:28$le$25: $auto$alumacc.cc:577:replace_alu$1943
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:91$ge$66: $auto$alumacc.cc:577:replace_alu$1954
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:65$lt$39, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:64$ge$37: $auto$alumacc.cc:577:replace_alu$1967
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:89$gt$62: $auto$alumacc.cc:577:replace_alu$1980
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:79$lt$51: $auto$alumacc.cc:577:replace_alu$1991
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$lt$53, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$gt$46: $auto$alumacc.cc:577:replace_alu$1998
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2011
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2014
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2017
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2020
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1571: $auto$alumacc.cc:577:replace_alu$2023
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$1567: $auto$alumacc.cc:577:replace_alu$2026
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:185$mul$144.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1563: $auto$alumacc.cc:577:replace_alu$2029
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174$mul$128.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2032
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:168$mul$117.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2035
+  creating $alu cell for $techmap$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:157$mul$95.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$1559: $auto$alumacc.cc:577:replace_alu$2038
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:94$sub$70: $auto$alumacc.cc:577:replace_alu$2041
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$sub$54: $auto$alumacc.cc:577:replace_alu$2044
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$sub$57: $auto$alumacc.cc:577:replace_alu$2047
+  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:38$sub$27: $auto$alumacc.cc:577:replace_alu$2050
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:91$neg$68: $auto$alumacc.cc:577:replace_alu$2053
+  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:18$sub$15: $auto$alumacc.cc:577:replace_alu$2056
+  creating $alu cell for $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$sub$2, $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:14$ge$5: $auto$alumacc.cc:577:replace_alu$2059
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:63$sub$35: $auto$alumacc.cc:577:replace_alu$2072
+  creating $alu cell for $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$sub$29, $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:60$ge$28: $auto$alumacc.cc:577:replace_alu$2075
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:180$add$139: $auto$alumacc.cc:577:replace_alu$2088
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177$add$134: $auto$alumacc.cc:577:replace_alu$2091
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:171$add$123: $auto$alumacc.cc:577:replace_alu$2094
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:163$add$108: $auto$alumacc.cc:577:replace_alu$2097
+  creating $alu cell for $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:160$add$101: $auto$alumacc.cc:577:replace_alu$2100
   created 59 $alu and 1 $macc cells.
 
 2.25. Executing OPT pass (performing simple optimizations).
@@ -1180,8 +1180,8 @@ Running muxtree optimizer on module \aiot_auto_cbf_shield_stagecut_pe..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$ternary$160.
-    dead port 2/2 on $mux $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:194$ternary$160.
+    dead port 1/2 on $mux $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$ternary$160.
+    dead port 2/2 on $mux $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:194$ternary$160.
 Removed 2 multiplexer ports.
 <suppressed ~146 debug messages>
 
@@ -1211,9 +1211,9 @@ Optimizing module aiot_auto_cbf_shield_stagecut_pe.
 Running muxtree optimizer on module \aiot_auto_cbf_shield_stagecut_pe..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:80$ternary$55: \dv_a -> { 1'0 \dv_a [30:0] }
-      Replacing known input bits on port A of cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:81$ternary$58: \dv_b -> { 1'0 \dv_b [30:0] }
-      Replacing known input bits on port B of cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93: \r_speed_q16 -> { 1'0 \r_speed_q16 [30:0] }
+      Replacing known input bits on port A of cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:80$ternary$55: \dv_a -> { 1'0 \dv_a [30:0] }
+      Replacing known input bits on port A of cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:81$ternary$58: \dv_b -> { 1'0 \dv_b [30:0] }
+      Replacing known input bits on port B of cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93: \r_speed_q16 -> { 1'0 \r_speed_q16 [30:0] }
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
 <suppressed ~146 debug messages>
@@ -1334,42 +1334,42 @@ Removed 0 multiplexer ports.
 
 2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \aiot_auto_cbf_shield_stagecut_pe.
-    Consolidated identical input bits for $mux cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48:
-      Old ports: A=0, B=32'10000000000000000000000000000000, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48_Y
-      New ports: A=1'0, B=1'1, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48_Y [31]
-      New connections: $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48_Y [30:0] = 31'0000000000000000000000000000000
-    Consolidated identical input bits for $mux cell $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$ternary$4:
-      Old ports: A=6'000000, B={ $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$shl$3_Y [5:4] \u_qsqrt.step_k [2:0] 1'0 }, Y=\u_qsqrt.sh_amt
-      New ports: A=5'00000, B={ $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:13$shl$3_Y [5:4] \u_qsqrt.step_k [2:0] }, Y=\u_qsqrt.sh_amt [5:1]
+    Consolidated identical input bits for $mux cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48:
+      Old ports: A=0, B=32'10000000000000000000000000000000, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48_Y [31]
+      New connections: $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48_Y [30:0] = 31'0000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$ternary$4:
+      Old ports: A=6'000000, B={ $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$shl$3_Y [5:4] \u_qsqrt.step_k [2:0] 1'0 }, Y=\u_qsqrt.sh_amt
+      New ports: A=5'00000, B={ $flatten\u_qsqrt.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:13$shl$3_Y [5:4] \u_qsqrt.step_k [2:0] }, Y=\u_qsqrt.sh_amt [5:1]
       New connections: \u_qsqrt.sh_amt [0] = 1'0
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93:
-      Old ports: A=2621440, B={ 1'0 \r_speed_q16 [30:0] }, Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93_Y
-      New ports: A=31'0000000001010000000000000000000, B=\r_speed_q16 [30:0], Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93_Y [30:0]
-      New connections: $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93_Y [31] = 1'0
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89:
-      Old ports: A=327680, B={ \r_raw_nn 6'000000 }, Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89_Y
-      New ports: A=26'00000000000001010000000000, B=\r_raw_nn, Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89_Y [31:6]
-      New connections: $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89_Y [5:0] = 6'000000
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82:
-      Old ports: A={ \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 }, B=26'00000000000000000000000000, Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y
-      New ports: A=\__d4s_0, B=18'000000000000000000, Y=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17:0]
-      New connections: $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [25:18] = { $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17] }
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93:
+      Old ports: A=2621440, B={ 1'0 \r_speed_q16 [30:0] }, Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93_Y
+      New ports: A=31'0000000001010000000000000000000, B=\r_speed_q16 [30:0], Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93_Y [30:0]
+      New connections: $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93_Y [31] = 1'0
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89:
+      Old ports: A=327680, B={ \r_raw_nn 6'000000 }, Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89_Y
+      New ports: A=26'00000000000001010000000000, B=\r_raw_nn, Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89_Y [31:6]
+      New connections: $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89_Y [5:0] = 6'000000
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82:
+      Old ports: A={ \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 [17] \__d4s_0 }, B=26'00000000000000000000000000, Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y
+      New ports: A=\__d4s_0, B=18'000000000000000000, Y=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17:0]
+      New connections: $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [25:18] = { $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17] }
   Optimizing cells in module \aiot_auto_cbf_shield_stagecut_pe.
-    Consolidated identical input bits for $mux cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49:
-      Old ports: A=2147483647, B=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48_Y, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y
-      New ports: A=2'01, B={ $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$48_Y [31] 1'0 }, Y={ $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [31] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] }
-      New connections: $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [30:1] = { $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:76$ternary$49_Y [0] }
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$94:
-      Old ports: A=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93_Y, B=0, Y=\__clp_2
-      New ports: A=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:155$ternary$93_Y [30:0], B=31'0000000000000000000000000000000, Y=\__clp_2 [30:0]
+    Consolidated identical input bits for $mux cell $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49:
+      Old ports: A=2147483647, B=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48_Y, Y=$flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y
+      New ports: A=2'01, B={ $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$48_Y [31] 1'0 }, Y={ $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [31] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] }
+      New connections: $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [30:1] = { $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] $flatten\u_qdiv.$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:76$ternary$49_Y [0] }
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$94:
+      Old ports: A=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93_Y, B=0, Y=\__clp_2
+      New ports: A=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:155$ternary$93_Y [30:0], B=31'0000000000000000000000000000000, Y=\__clp_2 [30:0]
       New connections: \__clp_2 [31] = 1'0
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$90:
-      Old ports: A=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89_Y, B=32'11111111111110110000000000000000, Y=\__clp_1
-      New ports: A=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:153$ternary$89_Y [31:6], B=26'11111111111110110000000000, Y=\__clp_1 [31:6]
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$90:
+      Old ports: A=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89_Y, B=32'11111111111110110000000000000000, Y=\__clp_1
+      New ports: A=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:153$ternary$89_Y [31:6], B=26'11111111111110110000000000, Y=\__clp_1 [31:6]
       New connections: \__clp_1 [5:0] = 6'000000
-    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$83:
-      Old ports: A=26'11111111111111111111111111, B=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y, Y=\__d4o_0
-      New ports: A=18'111111111111111111, B=$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:150$ternary$82_Y [17:0], Y=\__d4o_0 [17:0]
+    Consolidated identical input bits for $mux cell $/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$83:
+      Old ports: A=26'11111111111111111111111111, B=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y, Y=\__d4o_0
+      New ports: A=18'111111111111111111, B=$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:150$ternary$82_Y [17:0], Y=\__d4o_0 [17:0]
       New connections: \__d4o_0 [25:18] = { \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] \__d4o_0 [17] }
   Optimizing cells in module \aiot_auto_cbf_shield_stagecut_pe.
 Performed a total of 9 changes.
@@ -1511,10 +1511,10 @@ Using extmapper simplemap for cells of type $adffe.
 Using extmapper simplemap for cells of type $ne.
 Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper maccmap for cells of type $macc_v2.
-  add $techmap1552$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$72.Y (16 bits, signed)
-  add $techmap1553$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$73.Y (16 bits, signed)
-  add $techmap1554$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$75.Y (16 bits, signed)
-  add $techmap1555$/tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:148$mul$77.Y (16 bits, signed)
+  add $techmap1552$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$72.Y (16 bits, signed)
+  add $techmap1553$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$73.Y (16 bits, signed)
+  add $techmap1554$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$75.Y (16 bits, signed)
+  add $techmap1555$/tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:148$mul$77.Y (16 bits, signed)
 Using template $paramod$ba2b8c117ce4915aa78c6334bae512cf5c3ff68e\_80_ccu2c_alu for cells of type $alu.
 Using template $paramod$f9ff466c9b9a68555c41df08348b1615aa9bc5ec\_80_ccu2c_alu for cells of type $alu.
 Using template $paramod$b52b1c34c6942a4262a8b287ee6ae3a092dfc180\_90_alu for cells of type $alu.
@@ -2149,11 +2149,11 @@ ABC: K = 7. Memory (bytes): Truth =    0. Cut =   80. Obj =  160. Set =  816. Cu
 ABC: Node =    4227.  Ch =   421.  Total mem =    3.79 MB. Peak cut mem =    0.06 MB.
 ABC: P:  Del = 5762.00.  Ar =    3145.0.  Edge =     4749.  Cut =    32041.  T =     0.00 sec
 ABC: P:  Del = 5762.00.  Ar =    3137.0.  Edge =     4643.  Cut =    32007.  T =     0.00 sec
-ABC: P:  Del = 5762.00.  Ar =    1206.0.  Edge =     3455.  Cut =    49269.  T =     0.00 sec
-ABC: F:  Del = 5762.00.  Ar =    1050.0.  Edge =     3242.  Cut =    47147.  T =     0.00 sec
+ABC: P:  Del = 5762.00.  Ar =    1206.0.  Edge =     3455.  Cut =    49269.  T =     0.01 sec
+ABC: F:  Del = 5762.00.  Ar =    1050.0.  Edge =     3242.  Cut =    47147.  T =     0.01 sec
 ABC: A:  Del = 5762.00.  Ar =    1040.0.  Edge =     3087.  Cut =    46305.  T =     0.01 sec
 ABC: A:  Del = 5762.00.  Ar =    1038.0.  Edge =     3088.  Cut =    46071.  T =     0.01 sec
-ABC: Total time =     0.03 sec
+ABC: Total time =     0.04 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: + &ps -l 
@@ -2163,10 +2163,10 @@ ABC: LUT = 842 : 2=173 20.5 %  3=433 51.4 %  4=195 23.2 %  5=16 1.9 %  6=24 2.9 
 ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 2 carries.
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &verify -y 
-ABC: Networks are equivalent.  Time =     0.22 sec
+ABC: Networks are equivalent.  Time =     0.29 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + time 
-ABC: elapse: 0.89 seconds, total: 0.89 seconds
+ABC: elapse: 1.15 seconds, total: 1.15 seconds
 
 2.46.17.6. Executing AIGER frontend.
 <suppressed ~10 debug messages>
@@ -2529,9 +2529,9 @@ Found and reported 0 problems.
 
 2.53. Executing JSON backend.
 
-End of script. Logfile hash: 9bca30dc70, time: 2.14s, user: 1.15s, system: 0.15s, MEM: 82.76 MB peak
+End of script. Logfile hash: 2fba60f4b7, time: 2.69s, user: 1.41s, system: 0.19s, MEM: 82.70 MB peak
 Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 41% 1x abc9_exe (0 sec), 12% 12x techmap (0 sec), ...
+Time spent: 42% 1x abc9_exe (1 sec), 12% 12x techmap (0 sec), ...
 
 
 === NEXTPNR-ECP5 ===
@@ -2557,7 +2557,7 @@ Info:     597 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info: Promoting globals...
 Info:     promoting clock net clk$TRELLIS_IO_IN to global network
-Info: Checksum: 0xf1d8cdf3
+Info: Checksum: 0x394848ad
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:     198/    365    54%
@@ -2597,21 +2597,21 @@ Info:     at initial placer iter 1, wirelen = 18464
 Info:     at initial placer iter 2, wirelen = 18273
 Info:     at initial placer iter 3, wirelen = 18274
 Info: Running main analytical placer, max placement attempts per cell = 1559378.
-Info:     at iteration #1, type ALL: wirelen solved = 18176, spread = 41280, legal = 43667; time = 0.03s
-Info:     at iteration #2, type ALL: wirelen solved = 18633, spread = 32095, legal = 34842; time = 0.02s
-Info:     at iteration #3, type ALL: wirelen solved = 18859, spread = 33509, legal = 35255; time = 0.02s
-Info:     at iteration #4, type ALL: wirelen solved = 19086, spread = 32701, legal = 34837; time = 0.02s
+Info:     at iteration #1, type ALL: wirelen solved = 18176, spread = 41280, legal = 43667; time = 0.04s
+Info:     at iteration #2, type ALL: wirelen solved = 18633, spread = 32095, legal = 34842; time = 0.03s
+Info:     at iteration #3, type ALL: wirelen solved = 18859, spread = 33509, legal = 35255; time = 0.03s
+Info:     at iteration #4, type ALL: wirelen solved = 19086, spread = 32701, legal = 34837; time = 0.03s
 Info:     at iteration #5, type ALL: wirelen solved = 19272, spread = 32145, legal = 34457; time = 0.03s
-Info:     at iteration #6, type ALL: wirelen solved = 19503, spread = 32914, legal = 34870; time = 0.02s
-Info:     at iteration #7, type ALL: wirelen solved = 19501, spread = 31456, legal = 33076; time = 0.02s
-Info:     at iteration #8, type ALL: wirelen solved = 19728, spread = 32484, legal = 34669; time = 0.02s
-Info:     at iteration #9, type ALL: wirelen solved = 19773, spread = 34313, legal = 34509; time = 0.02s
-Info:     at iteration #10, type ALL: wirelen solved = 20136, spread = 34999, legal = 36356; time = 0.02s
-Info:     at iteration #11, type ALL: wirelen solved = 20116, spread = 35284, legal = 36685; time = 0.02s
-Info:     at iteration #12, type ALL: wirelen solved = 20140, spread = 34667, legal = 36781; time = 0.02s
-Info: HeAP Placer Time: 0.54s
-Info:   of which solving equations: 0.26s
-Info:   of which spreading cells: 0.04s
+Info:     at iteration #6, type ALL: wirelen solved = 19503, spread = 32914, legal = 34870; time = 0.03s
+Info:     at iteration #7, type ALL: wirelen solved = 19501, spread = 31456, legal = 33076; time = 0.03s
+Info:     at iteration #8, type ALL: wirelen solved = 19728, spread = 32484, legal = 34669; time = 0.03s
+Info:     at iteration #9, type ALL: wirelen solved = 19773, spread = 34313, legal = 34509; time = 0.03s
+Info:     at iteration #10, type ALL: wirelen solved = 20136, spread = 34999, legal = 36356; time = 0.03s
+Info:     at iteration #11, type ALL: wirelen solved = 20116, spread = 35284, legal = 36685; time = 0.03s
+Info:     at iteration #12, type ALL: wirelen solved = 20140, spread = 34667, legal = 36781; time = 0.03s
+Info: HeAP Placer Time: 0.66s
+Info:   of which solving equations: 0.34s
+Info:   of which spreading cells: 0.05s
 Info:   of which strict legalisation: 0.03s
 
 Info: Running simulated annealing placer for refinement.
@@ -2621,9 +2621,9 @@ Info:   at iteration #10: temp = 0.000000, timing cost = 1240, wirelen = 25301
 Info:   at iteration #15: temp = 0.000000, timing cost = 1157, wirelen = 25125
 Info:   at iteration #20: temp = 0.000000, timing cost = 1213, wirelen = 24998
 Info:   at iteration #20: temp = 0.000000, timing cost = 1208, wirelen = 24999 
-Info: SA placement time 2.67s
+Info: SA placement time 3.64s
 
-Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 53.65 MHz (PASS at 50.00 MHz)
+Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 53.65 MHz (PASS at 25.00 MHz)
 
 Info: Estimated post-place max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 12.80 ns
 Info: Estimated post-place max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 9.40 ns
@@ -2632,27 +2632,27 @@ Info: Slack histogram:
 Info:  legend: times are in ps
 Info:          * represents 10 endpoint(s)
 Info:          + represents [1,10) endpoint(s)
-Info: [  1362,   2244) |*****+
-Info: [  2244,   3126) |***+
-Info: [  3126,   4008) |**+
-Info: [  4008,   4890) |**+
-Info: [  4890,   5772) |*+
-Info: [  5772,   6654) |+
-Info: [  6654,   7536) | 
-Info: [  7536,   8418) |***+
-Info: [  8418,   9300) |**********+
-Info: [  9300,  10182) |*******+
-Info: [ 10182,  11064) |*********+
-Info: [ 11064,  11946) |****************+
-Info: [ 11946,  12828) |*********+
-Info: [ 12828,  13710) |***+
-Info: [ 13710,  14592) |*****+
-Info: [ 14592,  15474) |*******+
-Info: [ 15474,  16356) |*****************+
-Info: [ 16356,  17238) |*************+
-Info: [ 17238,  18120) |************************+
-Info: [ 18120,  19002) |************************************************************ 
-Info: Checksum: 0x4a01b6c8
+Info: [ 21362,  22244) |*****+
+Info: [ 22244,  23126) |***+
+Info: [ 23126,  24008) |**+
+Info: [ 24008,  24890) |**+
+Info: [ 24890,  25772) |*+
+Info: [ 25772,  26654) |+
+Info: [ 26654,  27536) | 
+Info: [ 27536,  28418) |***+
+Info: [ 28418,  29300) |**********+
+Info: [ 29300,  30182) |*******+
+Info: [ 30182,  31064) |*********+
+Info: [ 31064,  31946) |****************+
+Info: [ 31946,  32828) |*********+
+Info: [ 32828,  33710) |***+
+Info: [ 33710,  34592) |*****+
+Info: [ 34592,  35474) |*******+
+Info: [ 35474,  36356) |*****************+
+Info: [ 36356,  37238) |*************+
+Info: [ 37238,  38120) |************************+
+Info: [ 38120,  39002) |************************************************************ 
+Info: Checksum: 0x6522e41d
 Info: Routing globals...
 Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 8
 
@@ -2661,26 +2661,26 @@ Info: Setting up routing queue.
 Info: Routing 9259 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      589        410 |  589   410 |      9011|       0.54       0.54|
-Info:       2000 |     1048        951 |  459   541 |      8621|       0.46       1.00|
-Info:       3000 |     1540       1459 |  492   508 |      8219|       0.53       1.52|
-Info:       4000 |     2173       1826 |  633   367 |      7936|       0.48       2.01|
-Info:       5000 |     2711       2288 |  538   462 |      7512|       0.36       2.37|
-Info:       6000 |     3265       2734 |  554   446 |      7265|       0.69       3.07|
-Info:       7000 |     3874       3125 |  609   391 |      6936|       0.38       3.44|
-Info:       8000 |     4489       3510 |  615   385 |      6629|       0.28       3.72|
-Info:       9000 |     5026       3973 |  537   463 |      6294|       0.44       4.16|
-Info:      10000 |     5192       4463 |  166   490 |      5471|       0.12       4.28|
-Info:      11000 |     5341       5268 |  149   805 |      4633|       0.20       4.48|
-Info:      12000 |     5425       6077 |   84   809 |      3717|       0.11       4.59|
-Info:      13000 |     5509       6901 |   84   824 |      2816|       0.14       4.73|
-Info:      14000 |     5575       7825 |   66   924 |      1894|       0.17       4.89|
-Info:      15000 |     5650       8717 |   75   892 |       974|       0.31       5.20|
-Info:      16000 |     5707       9606 |   57   889 |        39|       0.38       5.58|
-Info:      16038 |     5707       9642 |    0    36 |         0|       0.01       5.59|
+Info:       1000 |      589        410 |  589   410 |      9011|       0.72       0.72|
+Info:       2000 |     1048        951 |  459   541 |      8621|       0.63       1.35|
+Info:       3000 |     1540       1459 |  492   508 |      8219|       0.73       2.08|
+Info:       4000 |     2173       1826 |  633   367 |      7936|       0.67       2.75|
+Info:       5000 |     2711       2288 |  538   462 |      7512|       0.50       3.25|
+Info:       6000 |     3265       2734 |  554   446 |      7265|       0.94       4.19|
+Info:       7000 |     3874       3125 |  609   391 |      6936|       0.53       4.72|
+Info:       8000 |     4489       3510 |  615   385 |      6629|       0.38       5.10|
+Info:       9000 |     5026       3973 |  537   463 |      6294|       0.56       5.66|
+Info:      10000 |     5192       4463 |  166   490 |      5471|       0.15       5.81|
+Info:      11000 |     5341       5268 |  149   805 |      4633|       0.25       6.06|
+Info:      12000 |     5425       6077 |   84   809 |      3717|       0.13       6.19|
+Info:      13000 |     5509       6901 |   84   824 |      2816|       0.16       6.35|
+Info:      14000 |     5575       7825 |   66   924 |      1894|       0.18       6.53|
+Info:      15000 |     5650       8717 |   75   892 |       974|       0.33       6.85|
+Info:      16000 |     5707       9606 |   57   889 |        39|       0.44       7.29|
+Info:      16038 |     5707       9642 |    0    36 |         0|       0.01       7.30|
 Info: Routing complete.
-Info: Router1 time 5.59s
-Info: Checksum: 0xcaa83eeb
+Info: Router1 time 7.30s
+Info: Checksum: 0xa6ac508d
 
 Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
 Info:       type curr  total name
@@ -2698,7 +2698,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  8.84 Source __mrr_7_MULT18X18D_P9_P27_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  8.84 Net __mrr_7_MULT18X18D_P9_P27_CCU2C_B1$CCU2_FCI_INT (51,31) -> (51,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P27_CCU2C_B1$CCU2_COMB1.FCI
@@ -2710,7 +2710,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  8.91 Source __mrr_7_MULT18X18D_P9_P29_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  8.91 Net __mrr_7_MULT18X18D_P9_P29_CCU2C_B1$CCU2_FCI_INT (51,31) -> (51,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P29_CCU2C_B1$CCU2_COMB1.FCI
@@ -2722,7 +2722,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  8.98 Source __mrr_7_MULT18X18D_P9_P31_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  8.98 Net __mrr_7_MULT18X18D_P9_P31_CCU2C_B1$CCU2_FCI_INT (51,31) -> (51,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P31_CCU2C_B1$CCU2_COMB1.FCI
@@ -2734,7 +2734,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  9.05 Source __mrr_7_MULT18X18D_P9_P33_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  9.05 Net __mrr_7_MULT18X18D_P9_P33_CCU2C_B1$CCU2_FCI_INT (52,31) -> (52,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P33_CCU2C_B1$CCU2_COMB1.FCI
@@ -2746,7 +2746,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  9.12 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  9.12 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1$CCU2_FCI_INT (52,31) -> (52,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1$CCU2_COMB1.FCI
@@ -2758,7 +2758,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.07  9.19 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  9.19 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN$CCU2_FCI_INT (52,31) -> (52,31)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2770,7 +2770,7 @@ Info:                               /home/runner/oss-cad-suite/lib/../share/yosy
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:150.7-154.6
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232.32-232.125
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:174.32-174.77
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:174.32-174.77
 Info:      logic  0.44  9.64 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.F
 Info:    routing  1.13  10.77 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0 (52,31) -> (52,30)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_CCU2C_B1$CCU2_COMB0.B
@@ -2786,7 +2786,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.56 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P23_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.56 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P23_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_FCI_INT (56,29) -> (56,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P23_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2796,7 +2796,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.63 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P25_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.63 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P25_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_FCI_INT (56,29) -> (56,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P25_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2806,7 +2806,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.70 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P27_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.70 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P27_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_FCI_INT (56,29) -> (56,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P27_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2816,7 +2816,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.78 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.78 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_FCI_INT (57,29) -> (57,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2826,7 +2826,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.85 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.85 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1$CCU2_FCI_INT (57,29) -> (57,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2836,7 +2836,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.92 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  13.92 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1$CCU2_FCI_INT (57,29) -> (57,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1$CCU2_COMB1.FCI
@@ -2846,7 +2846,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  13.99 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  13.99 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN$CCU2_FCI_INT (57,29) -> (57,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2856,7 +2856,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  14.06 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN_S1_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  14.06 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN_S1_CCU2C_S1$CCU2_FCI_INT (58,29) -> (58,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P31_CCU2C_A1_S0_CCU2C_B0_S1_CCU2C_B1_S1_CCU2C_S1_COUT_CCU2C_CIN_S1_CCU2C_S1$CCU2_COMB1.FCI
@@ -2866,7 +2866,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.07  14.13 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P21_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  14.13 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P21_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1$CCU2_FCI_INT (58,29) -> (58,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P21_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1$CCU2_COMB1.FCI
@@ -2876,7 +2876,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:177.32-177.123
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:177.32-177.123
 Info:      logic  0.44  14.57 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P21_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_S1$CCU2_COMB0.F
 Info:    routing  1.13  15.71 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P21_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1_S1[2] (58,29) -> (58,28)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.A
@@ -2891,7 +2891,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178.33-178.58
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178.33-178.58
 Info:      logic  0.07  16.23 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  16.23 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (58,28) -> (58,28)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2901,7 +2901,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178.33-178.58
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178.33-178.58
 Info:      logic  0.07  16.30 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  16.30 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT$CCU2_FCI_INT (59,28) -> (59,28)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2911,7 +2911,7 @@ Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:178.33-178.58
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:178.33-178.58
 Info:      logic  0.44  16.74 Source __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1_CCU2C_S0$CCU2_COMB0.F
 Info:    routing  1.05  17.79 Net __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_A1_MULT18X18D_P17_P29_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_B1_S1[2] (59,28) -> (60,29)
 Info:                          Sink __mrr_7_MULT18X18D_P9_P35_CCU2C_B1_COUT_CCU2C_CIN_S1_CCU2C_B1_A1_CCU2C_S1_A1_MULT18X18D_P1_P25_CCU2C_A1_S1_CCU2C_A1_S1_CCU2C_B1_S1_CCU2C_S0_S1_CCU2C_A0_S1_LUT4_Z.C
@@ -2934,7 +2934,7 @@ Info:     source  0.00  0.00 Source rst_n$tr_io.O
 Info:    routing  1.08  1.08 Net rst_n$TRELLIS_IO_IN (112,0) -> (112,9)
 Info:                          Sink rst_n_LUT4_D.D
 Info:                          Defined in:
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:4.29-4.34
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:4.29-4.34
 Info:      logic  0.24  1.31 Source rst_n_LUT4_D.F
 Info:    routing  6.43  7.75 Net rst_n_LUT4_D_Z (112,9) -> (58,39)
 Info:                          Sink __mri_9_MULT18X18D_P9_P20_CCU2C_B0_A1_MULT18X18D_P3_P7_CCU2C_A1_S0_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_B0_TRELLIS_FF_Q_2.LSR
@@ -2947,10 +2947,10 @@ Info:   clk-to-q  0.52  0.52 Source out_o_TRELLIS_FF_Q_4.Q
 Info:    routing  5.94  6.46 Net out_o[3]$TRELLIS_IO_OUT (52,39) -> (13,95)
 Info:                          Sink out_o[3]$tr_io.I
 Info:                          Defined in:
-Info:                               /tmp/hills_pnr_K3_stagecut_seq_3igqjqs6/K3_stagecut_seq.v:114.29-114.34
+Info:                               /tmp/hills_pnr_K3_stagecut_seq_on1rqnsk/K3_stagecut_seq.v:114.29-114.34
 Info: 0.52 ns logic, 5.94 ns routing
 
-Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 51.54 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 51.54 MHz (PASS at 25.00 MHz)
 
 Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 8.17 ns
 Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 6.46 ns
@@ -2959,25 +2959,25 @@ Info: Slack histogram:
 Info:  legend: times are in ps
 Info:          * represents 11 endpoint(s)
 Info:          + represents [1,11) endpoint(s)
-Info: [   597,   1521) |**+
-Info: [  1521,   2445) |****+
-Info: [  2445,   3369) |+
-Info: [  3369,   4293) |+
-Info: [  4293,   5217) |**+
-Info: [  5217,   6141) |*+
-Info: [  6141,   7065) |*+
-Info: [  7065,   7989) |+
-Info: [  7989,   8913) |*+
-Info: [  8913,   9837) |**+
-Info: [  9837,  10761) |**+
-Info: [ 10761,  11685) |*******+
-Info: [ 11685,  12609) |***************+
-Info: [ 12609,  13533) |*****************+
-Info: [ 13533,  14457) |********+
-Info: [ 14457,  15381) |******+
-Info: [ 15381,  16305) |***********+
-Info: [ 16305,  17229) |************+
-Info: [ 17229,  18153) |*******************+
-Info: [ 18153,  19077) |************************************************************ 
+Info: [ 20597,  21521) |**+
+Info: [ 21521,  22445) |****+
+Info: [ 22445,  23369) |+
+Info: [ 23369,  24293) |+
+Info: [ 24293,  25217) |**+
+Info: [ 25217,  26141) |*+
+Info: [ 26141,  27065) |*+
+Info: [ 27065,  27989) |+
+Info: [ 27989,  28913) |*+
+Info: [ 28913,  29837) |**+
+Info: [ 29837,  30761) |**+
+Info: [ 30761,  31685) |*******+
+Info: [ 31685,  32609) |***************+
+Info: [ 32609,  33533) |*****************+
+Info: [ 33533,  34457) |********+
+Info: [ 34457,  35381) |******+
+Info: [ 35381,  36305) |***********+
+Info: [ 36305,  37229) |************+
+Info: [ 37229,  38153) |*******************+
+Info: [ 38153,  39077) |************************************************************ 
 
 Info: Program finished normally.

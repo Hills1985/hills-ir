@@ -1,0 +1,77 @@
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] Removing directory '/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc'.
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] Copy '/tmp/hills_sby_K5__5balki8/miter_ev_bms_traction_cbf_3out_o0.v' to '/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc/src/miter_ev_bms_traction_cbf_3out_o0.v'.
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: smtbmc bitwuzla
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] Removing directory '/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover'.
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] Copy '/tmp/hills_sby_K5__5balki8/miter_ev_bms_traction_cbf_3out_o0.v' to '/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover/src/miter_ev_bms_traction_cbf_3out_o0.v'.
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: smtbmc bitwuzla
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] base: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] base: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] base: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] base: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] prep: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] prep: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] prep: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] smt2: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] prep: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] smt2: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] smt2: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover; yosys-smtbmc -s bitwuzla --presat --unroll -c --noprogress -t 11  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] smt2: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: starting process "cd /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 11  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Reached cover statement in step 9 at ev_bms_traction_cbf_3out_o0_equiv_miter: miter_ev_bms_traction_cbf_3out_o0.v:312.7-312.44 (_witness_.cover_miter_ev_bms_traction_cbf_3out_o0_v_312_cover_23)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: ##   0:00:00  Status: passed
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] engine_0: Status returned by engine: pass
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] summary: engine_0 did not produce any traces
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_bmc] DONE (PASS, rc=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: ##   0:00:00  Status: passed
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: finished (returncode=0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] engine_0: Status returned by engine: pass
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] summary: cover trace: /tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover/engine_0/trace0.vcd
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] summary:   reached cover statement ev_bms_traction_cbf_3out_o0_equiv_miter._witness_.cover_miter_ev_bms_traction_cbf_3out_o0_v_312_cover_23 at miter_ev_bms_traction_cbf_3out_o0.v:312.7-312.44 step 9
+SBY 10:51:14 [/tmp/hills_sby_K5__5balki8/K5_ev_bms_traction_cbf_3out_cover] DONE (PASS, rc=0)
+

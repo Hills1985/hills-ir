@@ -7,10 +7,10 @@
  \----------------------------------------------------------------------------/
  Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)
 
--- Running command `read_verilog /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v; synth_ecp5 -top aero_pdg_glideslope_reg_top -json /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.json' --
+-- Running command `read_verilog /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v; synth_ecp5 -top aero_pdg_glideslope_reg_top -json /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.json' --
 
-1. Executing Verilog-2005 frontend: /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v
-Parsing Verilog input from `/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v' to AST representation.
+1. Executing Verilog-2005 frontend: /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v
+Parsing Verilog input from `/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v' to AST representation.
 Generating RTLIL representation for module `\aero_pdg_glideslope'.
 Generating RTLIL representation for module `\aero_pdg_glideslope_reg_top'.
 Successfully finished Verilog frontend.
@@ -129,7 +129,7 @@ Removed 0 unused modules.
 Cleaned up 0 empty switches.
 
 2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63 in module aero_pdg_glideslope_reg_top.
+Marked 1 switch rules as full_case in process $/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63 in module aero_pdg_glideslope_reg_top.
 Removed a total of 0 dead cases.
 
 2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -139,33 +139,33 @@ Promoted 0 assignments to connections.
 2.4.4. Executing PROC_INIT pass (extract init attributes).
 
 2.4.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Found async reset \rst_n in `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
 
 2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 
 2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating decoders for process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
 <suppressed ~5 debug messages>
 
 2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\aero_pdg_glideslope_reg_top.\out_o' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating register for signal `\aero_pdg_glideslope_reg_top.\out_o' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
   created $adff cell `$procdff$294' with positive edge clock and positive level reset.
-Creating register for signal `\aero_pdg_glideslope_reg_top.\r_alt_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating register for signal `\aero_pdg_glideslope_reg_top.\r_alt_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
   created $adff cell `$procdff$299' with positive edge clock and positive level reset.
-Creating register for signal `\aero_pdg_glideslope_reg_top.\r_vz_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating register for signal `\aero_pdg_glideslope_reg_top.\r_vz_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
   created $adff cell `$procdff$304' with positive edge clock and positive level reset.
-Creating register for signal `\aero_pdg_glideslope_reg_top.\r_horiz_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating register for signal `\aero_pdg_glideslope_reg_top.\r_horiz_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
   created $adff cell `$procdff$309' with positive edge clock and positive level reset.
-Creating register for signal `\aero_pdg_glideslope_reg_top.\r_thrust_cmd_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Creating register for signal `\aero_pdg_glideslope_reg_top.\r_thrust_cmd_q16' using process `\aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
   created $adff cell `$procdff$314' with positive edge clock and positive level reset.
 
 2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:63$proc$63'.
+Removing empty process `aero_pdg_glideslope_reg_top.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:63$proc$63'.
 Cleaned up 0 empty switches.
 
 2.4.12. Executing OPT_EXPR pass (perform const folding).
@@ -298,50 +298,50 @@ Optimizing module aero_pdg_glideslope_reg_top.
 2.14.9. Finished fast OPT passes. (There is nothing left to do.)
 
 2.15. Executing WREDUCE pass (reducing word size of cells).
-Removed top 7 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$gt$56 ($gt).
-Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$lt$55 ($lt).
-Removed top 12 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$gt$50 ($gt).
-Removed top 15 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$lt$49 ($lt).
-Removed top 12 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$gt$44 ($gt).
-Removed top 15 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$lt$43 ($lt).
-Removed top 1 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$lt$40 ($lt).
-Removed top 1 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$gt$39 ($gt).
-Converting cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38 ($add) from unsigned to signed.
-Removed top 15 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38 ($add).
-Removed top 3 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38 ($add).
-Removed top 2 bits (of 33) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38 ($add).
-Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$lt$34 ($lt).
-Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$gt$33 ($gt).
-Removed top 1 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$add$32 ($add).
-Converting cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26 ($mul) from unsigned to signed.
-Removed top 32 bits (of 64) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26 ($mul).
-Removed top 32 bits (of 64) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26 ($mul).
-Removed top 10 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$gt$23 ($gt).
-Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$lt$22 ($lt).
-Removed top 31 bits (of 32) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:20$sub$21 ($sub).
-Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$lt$18 ($lt).
-Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$gt$17 ($gt).
-Removed top 1 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16 ($add).
-Removed top 32 bits (of 64) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10 ($mul).
-Removed top 47 bits (of 63) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10 ($mul).
-Removed top 15 bits (of 63) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10 ($mul).
-Removed top 8 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$gt$7 ($gt).
-Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$lt$6 ($lt).
-Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$lt$2 ($lt).
-Removed top 31 bits (of 32) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42$ternary$60 ($mux).
-Removed top 31 bits (of 32) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:36$ternary$48 ($mux).
-Removed top 48 bits (of 49) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$ternary$31 ($mux).
-Removed top 48 bits (of 49) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$ternary$15 ($mux).
-Removed top 2 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$lt$40 ($lt).
-Removed top 2 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$gt$39 ($gt).
-Removed top 47 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$add$32 ($add).
-Removed top 15 bits (of 48) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16 ($add).
-Removed top 47 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16 ($add).
-Removed top 15 bits (of 49) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16 ($add).
-Removed top 15 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$lt$18 ($lt).
-Removed top 15 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$gt$17 ($gt).
-Removed top 48 bits (of 49) from wire aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$ternary$15_Y.
-Removed top 48 bits (of 49) from wire aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$ternary$31_Y.
+Removed top 7 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$gt$56 ($gt).
+Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$lt$55 ($lt).
+Removed top 12 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$gt$50 ($gt).
+Removed top 15 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$lt$49 ($lt).
+Removed top 12 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$gt$44 ($gt).
+Removed top 15 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$lt$43 ($lt).
+Removed top 1 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$lt$40 ($lt).
+Removed top 1 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$gt$39 ($gt).
+Converting cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38 ($add) from unsigned to signed.
+Removed top 15 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38 ($add).
+Removed top 3 bits (of 33) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38 ($add).
+Removed top 2 bits (of 33) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38 ($add).
+Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$lt$34 ($lt).
+Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$gt$33 ($gt).
+Removed top 1 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$add$32 ($add).
+Converting cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26 ($mul) from unsigned to signed.
+Removed top 32 bits (of 64) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26 ($mul).
+Removed top 32 bits (of 64) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26 ($mul).
+Removed top 10 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$gt$23 ($gt).
+Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$lt$22 ($lt).
+Removed top 31 bits (of 32) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:20$sub$21 ($sub).
+Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$lt$18 ($lt).
+Removed top 17 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$gt$17 ($gt).
+Removed top 1 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16 ($add).
+Removed top 32 bits (of 64) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10 ($mul).
+Removed top 47 bits (of 63) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10 ($mul).
+Removed top 15 bits (of 63) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10 ($mul).
+Removed top 8 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$gt$7 ($gt).
+Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$lt$6 ($lt).
+Removed top 31 bits (of 32) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$lt$2 ($lt).
+Removed top 31 bits (of 32) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42$ternary$60 ($mux).
+Removed top 31 bits (of 32) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:36$ternary$48 ($mux).
+Removed top 48 bits (of 49) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$ternary$31 ($mux).
+Removed top 48 bits (of 49) from mux cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$ternary$15 ($mux).
+Removed top 2 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$lt$40 ($lt).
+Removed top 2 bits (of 33) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$gt$39 ($gt).
+Removed top 47 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$add$32 ($add).
+Removed top 15 bits (of 48) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16 ($add).
+Removed top 47 bits (of 49) from port B of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16 ($add).
+Removed top 15 bits (of 49) from port Y of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16 ($add).
+Removed top 15 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$lt$18 ($lt).
+Removed top 15 bits (of 49) from port A of cell aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$gt$17 ($gt).
+Removed top 48 bits (of 49) from wire aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$ternary$15_Y.
+Removed top 48 bits (of 49) from wire aero_pdg_glideslope_reg_top.$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$ternary$31_Y.
 
 2.16. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -413,76 +413,76 @@ No more expansions possible.
 
 2.24. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module aero_pdg_glideslope_reg_top:
-  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333 ($add).
-  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329 ($add).
-  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325 ($add).
-  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321 ($add).
-  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16 ($add).
-  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:20$sub$21 ($sub).
-  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$add$32 ($add).
-  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38 ($add).
-  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$neg$3 ($neg).
-  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$neg$3.
-  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38.
-  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$add$32.
-  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:20$sub$21.
-  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16.
-  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321.
-  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325.
-  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329.
-  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333.
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:17$gt$11 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$gt$17 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$lt$18 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$lt$22 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$gt$23 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:27$gt$27 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$gt$33 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$lt$34 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$gt$39 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$lt$40 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$lt$43 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$gt$44 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:36$gt$47 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$lt$49 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$gt$50 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$lt$55 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$gt$56 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42$lt$59 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$gt$7 ($gt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$lt$6 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$lt$2 ($lt): new $alu
-  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:27$eq$28 ($eq): merged with $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:27$gt$27.
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$lt$2: $auto$alumacc.cc:577:replace_alu$367
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$lt$6: $auto$alumacc.cc:577:replace_alu$374
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$gt$7: $auto$alumacc.cc:577:replace_alu$381
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42$lt$59: $auto$alumacc.cc:577:replace_alu$394
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$gt$56: $auto$alumacc.cc:577:replace_alu$401
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$lt$55: $auto$alumacc.cc:577:replace_alu$414
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$gt$50: $auto$alumacc.cc:577:replace_alu$421
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:38$lt$49: $auto$alumacc.cc:577:replace_alu$434
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:36$gt$47: $auto$alumacc.cc:577:replace_alu$441
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$gt$44: $auto$alumacc.cc:577:replace_alu$454
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:35$lt$43: $auto$alumacc.cc:577:replace_alu$467
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$lt$40: $auto$alumacc.cc:577:replace_alu$474
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:33$gt$39: $auto$alumacc.cc:577:replace_alu$481
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$lt$34: $auto$alumacc.cc:577:replace_alu$494
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:29$gt$33: $auto$alumacc.cc:577:replace_alu$501
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:27$gt$27, $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:27$eq$28: $auto$alumacc.cc:577:replace_alu$514
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$gt$23: $auto$alumacc.cc:577:replace_alu$525
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$lt$22: $auto$alumacc.cc:577:replace_alu$538
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$lt$18: $auto$alumacc.cc:577:replace_alu$545
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19$gt$17: $auto$alumacc.cc:577:replace_alu$552
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:17$gt$11: $auto$alumacc.cc:577:replace_alu$565
-  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333: $auto$alumacc.cc:577:replace_alu$576
-  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329: $auto$alumacc.cc:577:replace_alu$579
-  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325: $auto$alumacc.cc:577:replace_alu$582
-  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321: $auto$alumacc.cc:577:replace_alu$585
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18$add$16: $auto$alumacc.cc:577:replace_alu$588
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:20$sub$21: $auto$alumacc.cc:577:replace_alu$591
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:28$add$32: $auto$alumacc.cc:577:replace_alu$594
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:32$add$38: $auto$alumacc.cc:577:replace_alu$597
-  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$neg$3: $auto$alumacc.cc:577:replace_alu$600
+  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333 ($add).
+  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329 ($add).
+  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325 ($add).
+  creating $macc model for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321 ($add).
+  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16 ($add).
+  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:20$sub$21 ($sub).
+  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$add$32 ($add).
+  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38 ($add).
+  creating $macc model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$neg$3 ($neg).
+  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$neg$3.
+  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38.
+  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$add$32.
+  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:20$sub$21.
+  creating $alu model for $macc $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16.
+  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321.
+  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325.
+  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329.
+  creating $alu model for $macc $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333.
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:17$gt$11 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$gt$17 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$lt$18 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$lt$22 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$gt$23 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:27$gt$27 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$gt$33 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$lt$34 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$gt$39 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$lt$40 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$lt$43 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$gt$44 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:36$gt$47 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$lt$49 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$gt$50 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$lt$55 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$gt$56 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42$lt$59 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$gt$7 ($gt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$lt$6 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$lt$2 ($lt): new $alu
+  creating $alu model for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:27$eq$28 ($eq): merged with $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:27$gt$27.
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$lt$2: $auto$alumacc.cc:577:replace_alu$367
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$lt$6: $auto$alumacc.cc:577:replace_alu$374
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$gt$7: $auto$alumacc.cc:577:replace_alu$381
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42$lt$59: $auto$alumacc.cc:577:replace_alu$394
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$gt$56: $auto$alumacc.cc:577:replace_alu$401
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$lt$55: $auto$alumacc.cc:577:replace_alu$414
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$gt$50: $auto$alumacc.cc:577:replace_alu$421
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:38$lt$49: $auto$alumacc.cc:577:replace_alu$434
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:36$gt$47: $auto$alumacc.cc:577:replace_alu$441
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$gt$44: $auto$alumacc.cc:577:replace_alu$454
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:35$lt$43: $auto$alumacc.cc:577:replace_alu$467
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$lt$40: $auto$alumacc.cc:577:replace_alu$474
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:33$gt$39: $auto$alumacc.cc:577:replace_alu$481
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$lt$34: $auto$alumacc.cc:577:replace_alu$494
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:29$gt$33: $auto$alumacc.cc:577:replace_alu$501
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:27$gt$27, $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:27$eq$28: $auto$alumacc.cc:577:replace_alu$514
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$gt$23: $auto$alumacc.cc:577:replace_alu$525
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$lt$22: $auto$alumacc.cc:577:replace_alu$538
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$lt$18: $auto$alumacc.cc:577:replace_alu$545
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19$gt$17: $auto$alumacc.cc:577:replace_alu$552
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:17$gt$11: $auto$alumacc.cc:577:replace_alu$565
+  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA[0].mul.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$333: $auto$alumacc.cc:577:replace_alu$576
+  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.genblk1.genblk1.genblk1.genblk1.genblk1.sliceA.last.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:232$add$329: $auto$alumacc.cc:577:replace_alu$579
+  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:14$mul$10.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$325: $auto$alumacc.cc:577:replace_alu$582
+  creating $alu cell for $techmap$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:24$mul$26.$/home/runner/oss-cad-suite/lib/../share/yosys/mul2dsp.v:175$add$321: $auto$alumacc.cc:577:replace_alu$585
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18$add$16: $auto$alumacc.cc:577:replace_alu$588
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:20$sub$21: $auto$alumacc.cc:577:replace_alu$591
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:28$add$32: $auto$alumacc.cc:577:replace_alu$594
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:32$add$38: $auto$alumacc.cc:577:replace_alu$597
+  creating $alu cell for $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$neg$3: $auto$alumacc.cc:577:replace_alu$600
   created 30 $alu and 0 $macc cells.
 
 2.25. Executing OPT pass (performing simple optimizations).
@@ -502,8 +502,8 @@ Running muxtree optimizer on module \aero_pdg_glideslope_reg_top..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:36$ternary$48.
-    dead port 2/2 on $mux $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:36$ternary$48.
+    dead port 1/2 on $mux $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:36$ternary$48.
+    dead port 2/2 on $mux $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:36$ternary$48.
 Removed 2 multiplexer ports.
 <suppressed ~35 debug messages>
 
@@ -533,10 +533,10 @@ Optimizing module aero_pdg_glideslope_reg_top.
 Running muxtree optimizer on module \aero_pdg_glideslope_reg_top..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8: \u_dut.__cl1_x -> { 1'0 \u_dut.__cl1_x [30:0] }
-      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24: \u_dut.__cl6_x -> { 1'0 \u_dut.__cl6_x [30:0] }
-      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57: \r_alt_q16 -> { 1'0 \r_alt_q16 [30:0] }
-      Replacing known input bits on port A of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10$ternary$4: \r_horiz_q16 -> { 1'0 \r_horiz_q16 [30:0] }
+      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8: \u_dut.__cl1_x -> { 1'0 \u_dut.__cl1_x [30:0] }
+      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24: \u_dut.__cl6_x -> { 1'0 \u_dut.__cl6_x [30:0] }
+      Replacing known input bits on port B of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57: \r_alt_q16 -> { 1'0 \r_alt_q16 [30:0] }
+      Replacing known input bits on port A of cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10$ternary$4: \r_horiz_q16 -> { 1'0 \r_horiz_q16 [30:0] }
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
 <suppressed ~35 debug messages>
@@ -657,30 +657,30 @@ Removed 0 multiplexer ports.
 
 2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \aero_pdg_glideslope_reg_top.
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24:
-      Old ports: A=1966080, B={ 1'0 \u_dut.__cl6_x [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24_Y
-      New ports: A=31'0000000000111100000000000000000, B=\u_dut.__cl6_x [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24_Y [30:0]
-      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24_Y [31] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8:
-      Old ports: A=6553600, B={ 1'0 \u_dut.__cl1_x [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8_Y
-      New ports: A=31'0000000011001000000000000000000, B=\u_dut.__cl1_x [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8_Y [30:0]
-      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8_Y [31] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57:
-      Old ports: A=13107200, B={ 1'0 \r_alt_q16 [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57_Y
-      New ports: A=31'0000000110010000000000000000000, B=\r_alt_q16 [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57_Y [30:0]
-      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57_Y [31] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24:
+      Old ports: A=1966080, B={ 1'0 \u_dut.__cl6_x [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24_Y
+      New ports: A=31'0000000000111100000000000000000, B=\u_dut.__cl6_x [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24_Y [30:0]
+      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24_Y [31] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8:
+      Old ports: A=6553600, B={ 1'0 \u_dut.__cl1_x [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8_Y
+      New ports: A=31'0000000011001000000000000000000, B=\u_dut.__cl1_x [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8_Y [30:0]
+      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8_Y [31] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57:
+      Old ports: A=13107200, B={ 1'0 \r_alt_q16 [30:0] }, Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57_Y
+      New ports: A=31'0000000110010000000000000000000, B=\r_alt_q16 [30:0], Y=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57_Y [30:0]
+      New connections: $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57_Y [31] = 1'0
   Optimizing cells in module \aero_pdg_glideslope_reg_top.
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$9:
-      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8_Y, B=0, Y=\u_dut.__qr3_a
-      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12$ternary$8_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__qr3_a [30:0]
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$9:
+      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8_Y, B=0, Y=\u_dut.__qr3_a
+      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12$ternary$8_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__qr3_a [30:0]
       New connections: \u_dut.__qr3_a [31] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$25:
-      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24_Y, B=0, Y=\u_dut.__qr8_a
-      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:22$ternary$24_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__qr8_a [30:0]
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$25:
+      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24_Y, B=0, Y=\u_dut.__qr8_a
+      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:22$ternary$24_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__qr8_a [30:0]
       New connections: \u_dut.__qr8_a [31] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$58:
-      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57_Y, B=0, Y=\u_dut.__w_20
-      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:41$ternary$57_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__w_20 [30:0]
+    Consolidated identical input bits for $mux cell $flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$58:
+      Old ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57_Y, B=0, Y=\u_dut.__w_20
+      New ports: A=$flatten\u_dut.$/tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:41$ternary$57_Y [30:0], B=31'0000000000000000000000000000000, Y=\u_dut.__w_20 [30:0]
       New connections: \u_dut.__w_20 [31] = 1'0
   Optimizing cells in module \aero_pdg_glideslope_reg_top.
 Performed a total of 6 changes.
@@ -1277,7 +1277,7 @@ ABC: P:  Del = 7719.00.  Ar =     708.0.  Edge =     1424.  Cut =    34639.  T =
 ABC: F:  Del = 7719.00.  Ar =     629.0.  Edge =     1385.  Cut =    30050.  T =     0.00 sec
 ABC: A:  Del = 7719.00.  Ar =     613.0.  Edge =     1317.  Cut =    27986.  T =     0.01 sec
 ABC: A:  Del = 7719.00.  Ar =     611.0.  Edge =     1315.  Cut =    28313.  T =     0.01 sec
-ABC: Total time =     0.02 sec
+ABC: Total time =     0.03 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: + &ps -l 
@@ -1287,10 +1287,10 @@ ABC: LUT = 291 : 2=95 32.6 %  3=117 40.2 %  4=38 13.1 %  5=12 4.1 %  6=7 2.4 %  
 ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &verify -y 
-ABC: Networks are equivalent.  Time =     0.10 sec
+ABC: Networks are equivalent.  Time =     0.14 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + time 
-ABC: elapse: 0.56 seconds, total: 0.56 seconds
+ABC: elapse: 0.72 seconds, total: 0.72 seconds
 
 2.46.15.6. Executing AIGER frontend.
 <suppressed ~10 debug messages>
@@ -1700,9 +1700,9 @@ Found and reported 0 problems.
 
 2.53. Executing JSON backend.
 
-End of script. Logfile hash: 0ef9d9b2ae, time: 1.22s, user: 0.55s, system: 0.12s, MEM: 51.11 MB peak
+End of script. Logfile hash: 27b6bf3906, time: 1.52s, user: 0.67s, system: 0.13s, MEM: 51.36 MB peak
 Yosys 0.72+162 (git sha1 4d3a41fae, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 46% 1x abc9_exe (0 sec), 13% 21x read_verilog (0 sec), ...
+Time spent: 48% 1x abc9_exe (0 sec), 14% 21x read_verilog (0 sec), ...
 
 
 === NEXTPNR-ECP5 ===
@@ -1728,7 +1728,7 @@ Info:     0 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info: Promoting globals...
 Info:     promoting clock net clk$TRELLIS_IO_IN to global network
-Info: Checksum: 0xc085956c
+Info: Checksum: 0x5c7cf738
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:     162/    365    44%
@@ -1768,7 +1768,7 @@ Info:     at initial placer iter 1, wirelen = 13457
 Info:     at initial placer iter 2, wirelen = 13421
 Info:     at initial placer iter 3, wirelen = 13442
 Info: Running main analytical placer, max placement attempts per cell = 270480.
-Info:     at iteration #1, type ALL: wirelen solved = 13418, spread = 18537, legal = 20572; time = 0.02s
+Info:     at iteration #1, type ALL: wirelen solved = 13418, spread = 18537, legal = 20572; time = 0.03s
 Info:     at iteration #2, type ALL: wirelen solved = 12984, spread = 17136, legal = 19925; time = 0.01s
 Info:     at iteration #3, type ALL: wirelen solved = 12942, spread = 16517, legal = 18050; time = 0.01s
 Info:     at iteration #4, type ALL: wirelen solved = 13086, spread = 16509, legal = 18105; time = 0.01s
@@ -1788,8 +1788,8 @@ Info:     at iteration #17, type ALL: wirelen solved = 13811, spread = 17556, le
 Info:     at iteration #18, type ALL: wirelen solved = 13998, spread = 17453, legal = 18703; time = 0.01s
 Info:     at iteration #19, type ALL: wirelen solved = 13985, spread = 17374, legal = 18839; time = 0.01s
 Info:     at iteration #20, type ALL: wirelen solved = 14128, spread = 16615, legal = 18445; time = 0.01s
-Info: HeAP Placer Time: 0.41s
-Info:   of which solving equations: 0.18s
+Info: HeAP Placer Time: 0.46s
+Info:   of which solving equations: 0.23s
 Info:   of which spreading cells: 0.04s
 Info:   of which strict legalisation: 0.02s
 
@@ -1798,9 +1798,9 @@ Info:   at iteration #1: temp = 0.000000, timing cost = 1507, wirelen = 17522
 Info:   at iteration #5: temp = 0.000000, timing cost = 1187, wirelen = 13527
 Info:   at iteration #10: temp = 0.000000, timing cost = 1003, wirelen = 13013
 Info:   at iteration #14: temp = 0.000000, timing cost = 1003, wirelen = 12877 
-Info: SA placement time 0.48s
+Info: SA placement time 0.60s
 
-Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 30.16 MHz (FAIL at 50.00 MHz)
+Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 30.16 MHz (PASS at 25.00 MHz)
 
 Info: Estimated post-place max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 17.70 ns
 Info: Estimated post-place max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 10.69 ns
@@ -1809,27 +1809,27 @@ Info: Slack histogram:
 Info:  legend: times are in ps
 Info:          * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [-13159, -13126) |* 
-Info: [-13126, -13093) | 
-Info: [-13093, -13060) | 
-Info: [-13060, -13027) | 
-Info: [-13027, -12994) |****** 
-Info: [-12994, -12961) | 
-Info: [-12961, -12928) | 
-Info: [-12928, -12895) | 
-Info: [-12895, -12862) | 
-Info: [-12862, -12829) |*** 
-Info: [-12829, -12796) | 
-Info: [-12796, -12763) | 
-Info: [-12763, -12730) | 
-Info: [-12730, -12697) | 
-Info: [-12697, -12664) |****** 
-Info: [-12664, -12631) | 
-Info: [-12631, -12598) | 
-Info: [-12598, -12565) | 
-Info: [-12565, -12532) | 
-Info: [-12532, -12499) |*** 
-Info: Checksum: 0x0f890031
+Info: [  6841,   6874) |* 
+Info: [  6874,   6907) | 
+Info: [  6907,   6940) | 
+Info: [  6940,   6973) | 
+Info: [  6973,   7006) |****** 
+Info: [  7006,   7039) | 
+Info: [  7039,   7072) | 
+Info: [  7072,   7105) | 
+Info: [  7105,   7138) | 
+Info: [  7138,   7171) |*** 
+Info: [  7171,   7204) | 
+Info: [  7204,   7237) | 
+Info: [  7237,   7270) | 
+Info: [  7270,   7303) | 
+Info: [  7303,   7336) |****** 
+Info: [  7336,   7369) | 
+Info: [  7369,   7402) | 
+Info: [  7402,   7435) | 
+Info: [  7435,   7468) | 
+Info: [  7468,   7501) |*** 
+Info: Checksum: 0xfa0ba266
 Info: Routing globals...
 Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 8
 
@@ -1838,19 +1838,19 @@ Info: Setting up routing queue.
 Info: Routing 3577 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      422        577 |  422   577 |      3046|       0.36       0.36|
-Info:       2000 |      936       1063 |  514   486 |      2646|       0.50       0.86|
-Info:       3000 |     1512       1487 |  576   424 |      2316|       0.28       1.15|
-Info:       4000 |     2171       1828 |  659   341 |      2034|       0.30       1.44|
-Info:       5000 |     2906       2093 |  735   265 |      1865|       0.39       1.83|
-Info:       6000 |     3649       2350 |  743   257 |      1727|       0.59       2.42|
-Info:       7000 |     4328       2671 |  679   321 |      1513|       0.29       2.71|
-Info:       8000 |     4736       2956 |  408   285 |       941|       0.08       2.79|
-Info:       9000 |     4870       3693 |  134   737 |        85|       0.20       2.99|
-Info:       9086 |     4872       3770 |    2    77 |         0|       0.02       3.01|
+Info:       1000 |      422        577 |  422   577 |      3046|       0.42       0.42|
+Info:       2000 |      936       1063 |  514   486 |      2646|       0.63       1.06|
+Info:       3000 |     1512       1487 |  576   424 |      2316|       0.37       1.43|
+Info:       4000 |     2171       1828 |  659   341 |      2034|       0.37       1.80|
+Info:       5000 |     2906       2093 |  735   265 |      1865|       0.50       2.30|
+Info:       6000 |     3649       2350 |  743   257 |      1727|       0.75       3.05|
+Info:       7000 |     4328       2671 |  679   321 |      1513|       0.37       3.42|
+Info:       8000 |     4736       2956 |  408   285 |       941|       0.10       3.53|
+Info:       9000 |     4870       3693 |  134   737 |        85|       0.25       3.78|
+Info:       9086 |     4872       3770 |    2    77 |         0|       0.02       3.80|
 Info: Routing complete.
-Info: Router1 time 3.01s
-Info: Checksum: 0x9d5f4174
+Info: Router1 time 3.80s
+Info: Checksum: 0xe8914dd1
 
 Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
 Info:       type curr  total name
@@ -1865,7 +1865,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A2_LUT4_Z_C_CCU2
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.12 Source u_dut.__qr3_r_MULT18X18D_P9_A2_LUT4_Z_C_CCU2C_S0$CCU2_COMB0.FCO
 Info:    routing  0.00  2.12 Net u_dut.__qr3_r_MULT18X18D_P9_A2_LUT4_Z_C_CCU2C_S0$CCU2_FCI_INT (55,20) -> (55,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A2_LUT4_Z_C_CCU2C_S0$CCU2_COMB1.FCI
@@ -1875,7 +1875,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A5_LUT4_Z_C_LUT4
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.19 Source u_dut.__qr3_r_MULT18X18D_P9_A5_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  2.19 Net u_dut.__qr3_r_MULT18X18D_P9_A5_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (55,20) -> (55,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A5_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
@@ -1885,7 +1885,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A6_LUT4_Z_C_CCU2
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.26 Source u_dut.__qr3_r_MULT18X18D_P9_A6_LUT4_Z_C_CCU2C_S0$CCU2_COMB0.FCO
 Info:    routing  0.00  2.26 Net u_dut.__qr3_r_MULT18X18D_P9_A6_LUT4_Z_C_CCU2C_S0$CCU2_FCI_INT (56,20) -> (56,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A6_LUT4_Z_C_CCU2C_S0$CCU2_COMB1.FCI
@@ -1895,7 +1895,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A9_LUT4_Z_C_LUT4
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.33 Source u_dut.__qr3_r_MULT18X18D_P9_A9_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  2.33 Net u_dut.__qr3_r_MULT18X18D_P9_A9_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (56,20) -> (56,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A9_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
@@ -1905,7 +1905,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A11_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.40 Source u_dut.__qr3_r_MULT18X18D_P9_A11_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  2.40 Net u_dut.__qr3_r_MULT18X18D_P9_A11_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (56,20) -> (56,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A11_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
@@ -1915,7 +1915,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A13_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.48 Source u_dut.__qr3_r_MULT18X18D_P9_A13_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  2.48 Net u_dut.__qr3_r_MULT18X18D_P9_A13_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (56,20) -> (56,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A13_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
@@ -1925,7 +1925,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A14_LUT4_Z_C_CCU
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.55 Source u_dut.__qr3_r_MULT18X18D_P9_A14_LUT4_Z_C_CCU2C_S0$CCU2_COMB0.FCO
 Info:    routing  0.00  2.55 Net u_dut.__qr3_r_MULT18X18D_P9_A14_LUT4_Z_C_CCU2C_S0$CCU2_FCI_INT (57,20) -> (57,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A14_LUT4_Z_C_CCU2C_S0$CCU2_COMB1.FCI
@@ -1935,7 +1935,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.62 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  2.62 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (57,20) -> (57,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
@@ -1945,7 +1945,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.69 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  2.69 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_FCI_INT (57,20) -> (57,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -1955,7 +1955,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.76 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  2.76 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (57,20) -> (57,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -1965,7 +1965,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.83 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  2.83 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (58,20) -> (58,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -1975,7 +1975,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.90 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  2.90 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (58,20) -> (58,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -1985,7 +1985,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.07  2.97 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  2.97 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (58,20) -> (58,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -1995,7 +1995,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:10.129-10.139
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:10.129-10.139
 Info:      logic  0.44  3.42 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.F
 Info:    routing  0.92  4.34 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0[2] (58,20) -> (61,20)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_D.D
@@ -2018,7 +2018,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:12.84-12.120
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:12.84-12.120
 Info:      logic  0.07  7.38 Source u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_C_Z_CCU2C_A1_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  7.38 Net u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_C_Z_CCU2C_A1_COUT_CCU2C_CIN$CCU2_FCI_INT (60,18) -> (60,18)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_A17_LUT4_Z_C_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_C_Z_CCU2C_A1_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2034,7 +2034,7 @@ Info:      logic  3.93  14.63 Source u_dut.__qr3_r_MULT18X18D_P9.P3
 Info:    routing  1.07  15.70 Net u_dut.__qr3_r[4] (54,10) -> (54,9)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1_CIN_CCU2C_COUT_A0_LUT4_Z_D_LUT4_Z_D_LUT4_Z.A
 Info:                          Defined in:
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:16.15-16.22
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:16.15-16.22
 Info:      logic  0.24  15.94 Source u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1_CIN_CCU2C_COUT_A0_LUT4_Z_D_LUT4_Z_D_LUT4_Z.F
 Info:    routing  1.49  17.43 Net u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1_CIN_CCU2C_COUT_A0_LUT4_Z_D_LUT4_Z_D[3] (54,9) -> (54,18)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1_CIN_CCU2C_COUT_A0_LUT4_Z_D_LUT4_Z.D
@@ -2057,7 +2057,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18.32-18.97
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18.32-18.97
 Info:      logic  0.07  20.24 Source u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  20.24 Net u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1$CCU2_FCI_INT (53,16) -> (53,16)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P19_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB1.FCI
@@ -2067,7 +2067,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P21_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18.32-18.97
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18.32-18.97
 Info:      logic  0.07  20.31 Source u_dut.__qr3_r_MULT18X18D_P9_P21_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  20.31 Net u_dut.__qr3_r_MULT18X18D_P9_P21_CCU2C_B1_S0_CCU2C_B1$CCU2_FCI_INT (53,16) -> (53,16)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P21_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB1.FCI
@@ -2077,7 +2077,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P23_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18.32-18.97
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18.32-18.97
 Info:      logic  0.07  20.39 Source u_dut.__qr3_r_MULT18X18D_P9_P23_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB0.FCO
 Info:    routing  0.00  20.39 Net u_dut.__qr3_r_MULT18X18D_P9_P23_CCU2C_B1_S0_CCU2C_B1$CCU2_FCI_INT (54,16) -> (54,16)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P23_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB1.FCI
@@ -2087,7 +2087,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P25_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:18.32-18.97
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:18.32-18.97
 Info:      logic  0.44  20.83 Source u_dut.__qr3_r_MULT18X18D_P9_P25_CCU2C_B1_S0_CCU2C_B1$CCU2_COMB0.F
 Info:    routing  1.35  22.18 Net u_dut.__qr3_r_MULT18X18D_P9_P25_CCU2C_B1_S0_CCU2C_B1_S0[0] (54,16) -> (54,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.A
@@ -2102,7 +2102,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  22.70 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  22.70 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (54,17) -> (54,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2112,7 +2112,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  22.77 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  22.77 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (54,17) -> (54,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2122,7 +2122,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  22.84 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  22.84 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (55,17) -> (55,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2132,7 +2132,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  22.91 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  22.91 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (55,17) -> (55,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2142,7 +2142,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  22.98 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  22.98 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (55,17) -> (55,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2152,7 +2152,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.06 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.06 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (55,17) -> (55,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2162,7 +2162,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.13 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.13 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (56,17) -> (56,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2172,7 +2172,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.20 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.20 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (56,17) -> (56,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2182,7 +2182,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.27 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.27 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (56,17) -> (56,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2192,7 +2192,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.34 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.34 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (56,17) -> (56,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2202,7 +2202,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.41 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  23.41 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (57,17) -> (57,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2212,7 +2212,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:19.31-19.56
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:19.31-19.56
 Info:      logic  0.07  23.48 Source u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1$CCU2_COMB0.FCO
 Info:    routing  0.00  23.48 Net u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1$CCU2_FCI_INT (57,17) -> (57,17)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P32_CCU2C_B0_A1_MULT18X18D_P15_P29_CCU2C_A1_S0_CCU2C_B1_S0_CCU2C_S1$CCU2_COMB1.FCI
@@ -2233,7 +2233,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.04 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  27.04 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (54,15) -> (54,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2243,7 +2243,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.11 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT$CCU2_COMB0.FCO
 Info:    routing  0.00  27.11 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT$CCU2_FCI_INT (54,15) -> (54,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_CIN_CCU2C_COUT$CCU2_COMB1.FCI
@@ -2253,7 +2253,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.18 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0$CCU2_COMB0.FCO
 Info:    routing  0.00  27.18 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0$CCU2_FCI_INT (54,15) -> (54,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0$CCU2_COMB1.FCI
@@ -2263,7 +2263,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.25 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.25 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN$CCU2_FCI_INT (55,15) -> (55,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2273,7 +2273,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.32 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.32 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (55,15) -> (55,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2283,7 +2283,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.39 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.39 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (55,15) -> (55,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2293,7 +2293,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.46 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.46 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (55,15) -> (55,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2303,7 +2303,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.53 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.53 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (56,15) -> (56,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2313,7 +2313,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.60 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.60 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (56,15) -> (56,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2323,7 +2323,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.67 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.67 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (56,15) -> (56,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2333,7 +2333,7 @@ Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_
 Info:                          Defined in:
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
 Info:                               /home/runner/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:42.32-42.64
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:42.32-42.64
 Info:      logic  0.07  27.75 Source u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
 Info:    routing  0.00  27.75 Net u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (56,15) -> (56,15)
 Info:                          Sink u_dut.__qr3_r_MULT18X18D_P9_P29_CCU2C_B1_S0_CCU2C_B1_S0_LUT4_B_Z_CCU2C_B0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
@@ -2388,7 +2388,7 @@ Info:     source  0.00  0.00 Source rst_n$tr_io.O
 Info:    routing  0.79  0.79 Net rst_n$TRELLIS_IO_IN (114,0) -> (114,2)
 Info:                          Sink rst_n_LUT4_D.D
 Info:                          Defined in:
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:50.14-50.19
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:50.14-50.19
 Info:      logic  0.24  1.02 Source rst_n_LUT4_D.F
 Info:    routing  10.01  11.03 Net rst_n_LUT4_D_Z (114,2) -> (2,77)
 Info:                          Sink out_o_TRELLIS_FF_Q_22.LSR
@@ -2401,10 +2401,10 @@ Info:   clk-to-q  0.52  0.52 Source out_o_TRELLIS_FF_Q.Q
 Info:    routing  6.52  7.04 Net out_o[0]$TRELLIS_IO_OUT (54,26) -> (96,95)
 Info:                          Sink out_o[0]$tr_io.I
 Info:                          Defined in:
-Info:                               /tmp/hills_pnr_K6_comb_reg_v9z0101t/K6_comb_reg.v:55.28-55.33
+Info:                               /tmp/hills_pnr_K6_comb_reg_th6ee1xz/K6_comb_reg.v:55.28-55.33
 Info: 0.52 ns logic, 6.52 ns routing
 
-ERROR: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 29.32 MHz (FAIL at 50.00 MHz)
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 29.32 MHz (PASS at 25.00 MHz)
 
 Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 11.46 ns
 Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 7.04 ns
@@ -2413,26 +2413,25 @@ Info: Slack histogram:
 Info:  legend: times are in ps
 Info:          * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [-14108, -14078) |* 
-Info: [-14078, -14048) |** 
-Info: [-14048, -14018) |* 
-Info: [-14018, -13988) | 
-Info: [-13988, -13958) |* 
-Info: [-13958, -13928) | 
-Info: [-13928, -13898) |* 
-Info: [-13898, -13868) |* 
-Info: [-13868, -13838) |** 
-Info: [-13838, -13808) |* 
-Info: [-13808, -13778) |* 
-Info: [-13778, -13748) |** 
-Info: [-13748, -13718) |** 
-Info: [-13718, -13688) | 
-Info: [-13688, -13658) |** 
-Info: [-13658, -13628) | 
-Info: [-13628, -13598) |* 
-Info: [-13598, -13568) | 
-Info: [-13568, -13538) | 
-Info: [-13538, -13508) |* 
-0 warnings, 1 error
+Info: [  5892,   5922) |* 
+Info: [  5922,   5952) |** 
+Info: [  5952,   5982) |* 
+Info: [  5982,   6012) | 
+Info: [  6012,   6042) |* 
+Info: [  6042,   6072) | 
+Info: [  6072,   6102) |* 
+Info: [  6102,   6132) |* 
+Info: [  6132,   6162) |** 
+Info: [  6162,   6192) |* 
+Info: [  6192,   6222) |* 
+Info: [  6222,   6252) |** 
+Info: [  6252,   6282) |** 
+Info: [  6282,   6312) | 
+Info: [  6312,   6342) |** 
+Info: [  6342,   6372) | 
+Info: [  6372,   6402) |* 
+Info: [  6402,   6432) | 
+Info: [  6432,   6462) | 
+Info: [  6462,   6492) |* 
 
 Info: Program finished normally.

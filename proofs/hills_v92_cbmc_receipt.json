@@ -1,9 +1,9 @@
 {
   "schema": "hills_v92_cbmc_v1",
-  "timestamp_utc": "2026-12-31T10:46:43.635321+00:00",
+  "timestamp_utc": "2026-12-31T11:08:13.301048+00:00",
   "cbmc_version": "5.95.1 (cbmc-5.95.1)",
   "timeout_sec_per_check": 90,
-  "pass_c99_64bit": 0,
+  "pass_c99_64bit": 1,
   "pass_mcu32_pure32": 0,
   "total_kernels": 6,
   "scope_note": "Proves bit-equivalence of emitted C99/MCU32 functions against independent 64-bit mathematical reference over all int32_t inputs under --unwind 50 --unwinding-assertions. Does not cover Rust/WASM/RTL emitters.",
@@ -12,18 +12,17 @@
       "id": "K1",
       "kernel_fn": "hills_grade_1000",
       "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K1_c99_64bit.c",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K1_c99_64bit.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
-      "elapsed_sec": 90.012,
+      "elapsed_sec": 90.083,
       "returncode": -1,
       "status": "TIMEOUT",
       "log_file": "proofs/cbmc/K1_c99_64bit.log",
       "summary_tail": [
-        "Runtime Symex: 0.00487961s",
-        "Runtime Postprocess Equation: 1.458e-05s",
-        "Runtime Convert SSA: 0.0266126s",
-        "Runtime Post-process: 4.311e-06s",
+        "Runtime Symex: 0.00319767s",
+        "Runtime Postprocess Equation: 7.671e-06s",
+        "Runtime Convert SSA: 0.000825638s",
         "[TIMEOUT after 90s]"
       ]
     },
@@ -31,18 +30,17 @@
       "id": "K1",
       "kernel_fn": "hills_grade_1000",
       "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K1_mcu32_pure32.c",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K1_mcu32_pure32.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
-      "elapsed_sec": 90.09,
+      "elapsed_sec": 90.024,
       "returncode": -1,
       "status": "TIMEOUT",
       "log_file": "proofs/cbmc/K1_mcu32_pure32.log",
       "summary_tail": [
-        "Runtime Symex: 0.00596464s",
-        "Runtime Postprocess Equation: 1.6893e-05s",
-        "Runtime Convert SSA: 0.0250302s",
-        "Runtime Post-process: 3.25e-06s",
+        "Runtime Symex: 0.00479224s",
+        "Runtime Postprocess Equation: 3.284e-05s",
+        "Runtime Convert SSA: 0.00133314s",
         "[TIMEOUT after 90s]"
       ]
     },
@@ -50,18 +48,17 @@
       "id": "K2",
       "kernel_fn": "iot_kalman_anomaly_2out_o0",
       "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K2_c99_64bit.c",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K2_c99_64bit.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
-      "elapsed_sec": 90.093,
+      "elapsed_sec": 90.092,
       "returncode": -1,
       "status": "TIMEOUT",
       "log_file": "proofs/cbmc/K2_c99_64bit.log",
       "summary_tail": [
-        "Runtime Symex: 0.00378836s",
-        "Runtime Postprocess Equation: 1.1837e-05s",
-        "Runtime Convert SSA: 0.0187781s",
-        "Runtime Post-process: 3.539e-06s",
+        "Runtime Symex: 0.00427029s",
+        "Runtime Postprocess Equation: 1.1517e-05s",
+        "Runtime Convert SSA: 0.00108944s",
         "[TIMEOUT after 90s]"
       ]
     },
@@ -69,132 +66,125 @@
       "id": "K2",
       "kernel_fn": "iot_kalman_anomaly_2out_o0",
       "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K2_mcu32_pure32.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.078,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K2_mcu32_pure32.log",
-      "summary_tail": [
-        "Runtime Symex: 0.00504633s",
-        "Runtime Postprocess Equation: 1.7947e-05s",
-        "Runtime Convert SSA: 0.0179824s",
-        "Runtime Post-process: 3.532e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K3",
-      "kernel_fn": "aiot_auto_cbf_shield",
-      "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K3_c99_64bit.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.042,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K3_c99_64bit.log",
-      "summary_tail": [
-        "Runtime Symex: 0.0203167s",
-        "Runtime Postprocess Equation: 8.6593e-05s",
-        "Runtime Convert SSA: 0.0819154s",
-        "Runtime Post-process: 3.649e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K3",
-      "kernel_fn": "aiot_auto_cbf_shield",
-      "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K3_mcu32_pure32.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.083,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K3_mcu32_pure32.log",
-      "summary_tail": [
-        "Runtime Symex: 0.0357777s",
-        "Runtime Postprocess Equation: 0.000172569s",
-        "Runtime Convert SSA: 0.083662s",
-        "Runtime Post-process: 3.893e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K4",
-      "kernel_fn": "robot_foc_cbf_3out_o0",
-      "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K4_c99_64bit.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.09,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K4_c99_64bit.log",
-      "summary_tail": [
-        "Runtime Symex: 0.0231763s",
-        "Runtime Postprocess Equation: 0.000102214s",
-        "Runtime Convert SSA: 0.113572s",
-        "Runtime Post-process: 3.132e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K4",
-      "kernel_fn": "robot_foc_cbf_3out_o0",
-      "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K4_mcu32_pure32.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.095,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K4_mcu32_pure32.log",
-      "summary_tail": [
-        "Runtime Symex: 0.0387079s",
-        "Runtime Postprocess Equation: 0.000242132s",
-        "Runtime Convert SSA: 0.111811s",
-        "Runtime Post-process: 3.513e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K5",
-      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
-      "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K5_c99_64bit.c",
-      "unwind_bound": 50,
-      "timeout_sec": 90,
-      "elapsed_sec": 90.086,
-      "returncode": -1,
-      "status": "TIMEOUT",
-      "log_file": "proofs/cbmc/K5_c99_64bit.log",
-      "summary_tail": [
-        "Runtime Symex: 0.00644759s",
-        "Runtime Postprocess Equation: 2.2312e-05s",
-        "Runtime Convert SSA: 0.0330895s",
-        "Runtime Post-process: 3.169e-06s",
-        "[TIMEOUT after 90s]"
-      ]
-    },
-    {
-      "id": "K5",
-      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
-      "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K5_mcu32_pure32.c",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K2_mcu32_pure32.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
       "elapsed_sec": 90.096,
       "returncode": -1,
       "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K2_mcu32_pure32.log",
+      "summary_tail": [
+        "Runtime Symex: 0.00531334s",
+        "Runtime Postprocess Equation: 1.7116e-05s",
+        "Runtime Convert SSA: 0.00155556s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K3",
+      "kernel_fn": "aiot_auto_cbf_shield",
+      "mode": "c99_64bit",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K3_c99_64bit.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.092,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K3_c99_64bit.log",
+      "summary_tail": [
+        "Runtime Symex: 0.0567688s",
+        "Runtime Postprocess Equation: 0.000216728s",
+        "Runtime Convert SSA: 0.0245288s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K3",
+      "kernel_fn": "aiot_auto_cbf_shield",
+      "mode": "mcu32_pure32",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K3_mcu32_pure32.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.093,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K3_mcu32_pure32.log",
+      "summary_tail": [
+        "Runtime Symex: 0.109775s",
+        "Runtime Postprocess Equation: 0.000397851s",
+        "Runtime Convert SSA: 0.0485425s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K4",
+      "kernel_fn": "robot_foc_cbf_3out_o0",
+      "mode": "c99_64bit",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K4_c99_64bit.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.096,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K4_c99_64bit.log",
+      "summary_tail": [
+        "Runtime Symex: 0.0944274s",
+        "Runtime Postprocess Equation: 0.000229216s",
+        "Runtime Convert SSA: 0.0306928s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K4",
+      "kernel_fn": "robot_foc_cbf_3out_o0",
+      "mode": "mcu32_pure32",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K4_mcu32_pure32.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.104,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K4_mcu32_pure32.log",
+      "summary_tail": [
+        "Runtime Symex: 0.143888s",
+        "Runtime Postprocess Equation: 0.000491693s",
+        "Runtime Convert SSA: 0.0550291s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K5",
+      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
+      "mode": "c99_64bit",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K5_c99_64bit.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.095,
+      "returncode": -1,
+      "status": "TIMEOUT",
+      "log_file": "proofs/cbmc/K5_c99_64bit.log",
+      "summary_tail": [
+        "Runtime Symex: 0.0283714s",
+        "Runtime Postprocess Equation: 7.3551e-05s",
+        "Runtime Convert SSA: 0.00263299s",
+        "[TIMEOUT after 90s]"
+      ]
+    },
+    {
+      "id": "K5",
+      "kernel_fn": "ev_bms_traction_cbf_3out_o0",
+      "mode": "mcu32_pure32",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K5_mcu32_pure32.c",
+      "unwind_bound": 50,
+      "timeout_sec": 90,
+      "elapsed_sec": 90.094,
+      "returncode": -1,
+      "status": "TIMEOUT",
       "log_file": "proofs/cbmc/K5_mcu32_pure32.log",
       "summary_tail": [
-        "Runtime Symex: 0.00779392s",
-        "Runtime Postprocess Equation: 2.6581e-05s",
-        "Runtime Convert SSA: 0.033947s",
-        "Runtime Post-process: 3.494e-06s",
+        "Runtime Symex: 0.0371989s",
+        "Runtime Postprocess Equation: 7.8738e-05s",
+        "Runtime Convert SSA: 0.00663094s",
         "[TIMEOUT after 90s]"
       ]
     },
@@ -202,37 +192,37 @@
       "id": "K6",
       "kernel_fn": "aero_pdg_glideslope",
       "mode": "c99_64bit",
-      "command": "cbmc --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K6_c99_64bit.c",
+      "command": "cbmc --z3 --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K6_c99_64bit.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
-      "elapsed_sec": 90.019,
-      "returncode": -1,
-      "status": "TIMEOUT",
+      "elapsed_sec": 42.201,
+      "returncode": 0,
+      "status": "PASS",
       "log_file": "proofs/cbmc/K6_c99_64bit.log",
       "summary_tail": [
-        "Runtime Symex: 0.00580585s",
-        "Runtime Postprocess Equation: 1.7181e-05s",
-        "Runtime Convert SSA: 0.0239784s",
-        "Runtime Post-process: 3.227e-06s",
-        "[TIMEOUT after 90s]"
+        "Runtime Postprocess Equation: 5.2599e-05s",
+        "Runtime Convert SSA: 0.00281433s",
+        "Runtime Solver: 42.024s",
+        "Runtime decision procedure: 42.0301s",
+        "[main.assertion.1] line 214 assertion y_hills == y_ref: SUCCESS",
+        "VERIFICATION SUCCESSFUL"
       ]
     },
     {
       "id": "K6",
       "kernel_fn": "aero_pdg_glideslope",
       "mode": "mcu32_pure32",
-      "command": "cbmc -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K6_mcu32_pure32.c",
+      "command": "cbmc --z3 -DHILLS_PURE_32BIT_MCU --unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check K6_mcu32_pure32.c",
       "unwind_bound": 50,
       "timeout_sec": 90,
-      "elapsed_sec": 90.095,
+      "elapsed_sec": 90.094,
       "returncode": -1,
       "status": "TIMEOUT",
       "log_file": "proofs/cbmc/K6_mcu32_pure32.log",
       "summary_tail": [
-        "Runtime Symex: 0.00777643s",
-        "Runtime Postprocess Equation: 2.4998e-05s",
-        "Runtime Convert SSA: 0.0231229s",
-        "Runtime Post-process: 2.937e-06s",
+        "Runtime Symex: 0.0211736s",
+        "Runtime Postprocess Equation: 0.000101193s",
+        "Runtime Convert SSA: 0.0068895s",
         "[TIMEOUT after 90s]"
       ]
     }
