@@ -1,0 +1,7 @@
+'HillsV8.sat32_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV8.sadd32_comm' depends on axioms: [propext]
+'HillsV8.qmul16_rne_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV8.mem_mask_in_bounds' does not depend on any axioms
+'HillsV8.eval_lower_expr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV8.eval_lower_stmt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HillsV8.qtype_expr_deterministic' does not depend on any axioms

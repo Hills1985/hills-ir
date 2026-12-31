@@ -1,0 +1,56 @@
+{
+  "schema": "hills-ir.v6.4.mutation_ablation_receipt",
+  "generated_utc": "2026-12-31T05:00:58Z",
+  "hills_version": "6.4.0",
+  "runs_n": 5,
+  "timing_ms": {
+    "median": 1023.93,
+    "mean": 1033.89,
+    "min": 1008.38,
+    "max": 1083.17,
+    "ci95_low": 995.09,
+    "ci95_high": 1072.69,
+    "all_runs": [
+      1044.77,
+      1083.17,
+      1023.93,
+      1009.2,
+      1008.38
+    ]
+  },
+  "total_mutants": 60,
+  "z3_smt_detected": 60,
+  "z3_smt_detection_rate_pct": 100.0,
+  "stratified_diff_detected": 52,
+  "stratified_diff_detection_rate_pct": 86.67,
+  "benign_controls": 12,
+  "benign_false_positives": 0,
+  "false_positive_rate_pct": 0.0,
+  "per_class": {
+    "C1_overflow_and_saturation": {
+      "mutants": 12,
+      "z3_smt_detected": 12,
+      "stratified_diff_detected": 6
+    },
+    "C2_rne_rounding_ties": {
+      "mutants": 12,
+      "z3_smt_detected": 12,
+      "stratified_diff_detected": 12
+    },
+    "C3_sign_int32min_div": {
+      "mutants": 12,
+      "z3_smt_detected": 12,
+      "stratified_diff_detected": 10
+    },
+    "C4_branch_boundary_mcdc": {
+      "mutants": 12,
+      "z3_smt_detected": 12,
+      "stratified_diff_detected": 12
+    },
+    "C5_tmr_voter_faults": {
+      "mutants": 12,
+      "z3_smt_detected": 12,
+      "stratified_diff_detected": 12
+    }
+  }
+}

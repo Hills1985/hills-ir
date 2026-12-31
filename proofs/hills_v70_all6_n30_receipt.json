@@ -1,0 +1,321 @@
+{
+  "schema": "hills_v70_all6_n30_v1",
+  "timestamp_utc": "2026-12-31T06:10:48.045Z",
+  "runs_n": 30,
+  "evals_per_run": 200000,
+  "all_6_kernels_bit_exact": true,
+  "kernels": [
+    {
+      "id": "K1",
+      "name": "hills_grade_1000",
+      "arity": 4,
+      "text_bytes_gcc_c99": 257,
+      "text_bytes_gcc_mcu32": 240,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 5.3176,
+          "mean": 5.4325,
+          "std": 0.4059,
+          "ci95_lo": 5.281,
+          "ci95_hi": 5.5841
+        },
+        "checksum": 467
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 3.6979,
+          "mean": 3.7243,
+          "std": 0.1282,
+          "ci95_lo": 3.6764,
+          "ci95_hi": 3.7721
+        },
+        "checksum": 467
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 1.9992,
+          "mean": 2.0327,
+          "std": 0.0518,
+          "ci95_lo": 2.0134,
+          "ci95_hi": 2.0521
+        },
+        "checksum": 467
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 1.6517,
+          "mean": 1.6828,
+          "std": 0.0525,
+          "ci95_lo": 1.6632,
+          "ci95_hi": 1.7024
+        },
+        "checksum": 467
+      },
+      "all_4_builds_bit_exact": true
+    },
+    {
+      "id": "K2",
+      "name": "iot_kalman_anomaly_2out",
+      "arity": 4,
+      "text_bytes_gcc_c99": 85,
+      "text_bytes_gcc_mcu32": 85,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0.0001,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "all_4_builds_bit_exact": true
+    },
+    {
+      "id": "K3",
+      "name": "aiot_auto_cbf_shield",
+      "arity": 5,
+      "text_bytes_gcc_c99": 1160,
+      "text_bytes_gcc_mcu32": 2109,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 30.7253,
+          "mean": 30.7429,
+          "std": 0.0969,
+          "ci95_lo": 30.7068,
+          "ci95_hi": 30.7791
+        },
+        "checksum": -125054
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 104.9964,
+          "mean": 105.2379,
+          "std": 0.8522,
+          "ci95_lo": 104.9197,
+          "ci95_hi": 105.5561
+        },
+        "checksum": -125054
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 46.9135,
+          "mean": 46.9656,
+          "std": 0.1521,
+          "ci95_lo": 46.9088,
+          "ci95_hi": 47.0223
+        },
+        "checksum": -125054
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 112.8807,
+          "mean": 113.1422,
+          "std": 0.7545,
+          "ci95_lo": 112.8605,
+          "ci95_hi": 113.4239
+        },
+        "checksum": -125054
+      },
+      "all_4_builds_bit_exact": true
+    },
+    {
+      "id": "K4",
+      "name": "robot_foc_cbf_3out",
+      "arity": 5,
+      "text_bytes_gcc_c99": 85,
+      "text_bytes_gcc_mcu32": 85,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 8.5869,
+          "mean": 8.6055,
+          "std": 0.0881,
+          "ci95_lo": 8.5726,
+          "ci95_hi": 8.6383
+        },
+        "checksum": 0
+      },
+      "all_4_builds_bit_exact": true
+    },
+    {
+      "id": "K5",
+      "name": "ev_bms_traction_cbf_3out",
+      "arity": 5,
+      "text_bytes_gcc_c99": 85,
+      "text_bytes_gcc_mcu32": 85,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 0.0001,
+          "mean": 0.0001,
+          "std": 0,
+          "ci95_lo": 0.0001,
+          "ci95_hi": 0.0001
+        },
+        "checksum": 0
+      },
+      "all_4_builds_bit_exact": true
+    },
+    {
+      "id": "K6",
+      "name": "aero_pdg_glideslope",
+      "arity": 4,
+      "text_bytes_gcc_c99": 422,
+      "text_bytes_gcc_mcu32": 456,
+      "gcc_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 3.392,
+          "mean": 3.4035,
+          "std": 0.0499,
+          "ci95_lo": 3.3848,
+          "ci95_hi": 3.4221
+        },
+        "checksum": 382192
+      },
+      "gcc_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 8.9852,
+          "mean": 9.0141,
+          "std": 0.1088,
+          "ci95_lo": 8.9735,
+          "ci95_hi": 9.0547
+        },
+        "checksum": 382192
+      },
+      "clang_c99_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 1.7402,
+          "mean": 1.7686,
+          "std": 0.0529,
+          "ci95_lo": 1.7489,
+          "ci95_hi": 1.7884
+        },
+        "checksum": 382192
+      },
+      "clang_mcu32_O3": {
+        "ns_per_eval": {
+          "n": 30,
+          "median": 3.1106,
+          "mean": 3.1139,
+          "std": 0.0518,
+          "ci95_lo": 3.0945,
+          "ci95_hi": 3.1332
+        },
+        "checksum": 382192
+      },
+      "all_4_builds_bit_exact": true
+    }
+  ]
+}

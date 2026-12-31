@@ -1,7 +1,7 @@
 {
   "name": "hills-ir",
-  "version": "6.3.0",
-  "description": "HILLS v6.3.0: Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics DO-178C MC/DC, MISRA C:2023, and Radiation-Tolerant FPGA Pipelines.",
+  "version": "9.1.0",
+  "description": "HILLS v6.4.0: Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics DO-178C MC/DC, MISRA C:2023, and Radiation-Tolerant FPGA Pipelines.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
@@ -40,7 +40,8 @@
     "CITATION.cff"
   ],
   "scripts": {
-    "test": "node tests/verify_v63_avionics_do178c_misra_q3232_space.mjs"
+    "test": "node tests/verify_v63_avionics_do178c_misra_q3232_space.mjs",
+    "verify:v64": "node tests/verify_v63_avionics_do178c_misra_q3232_space.mjs && python proofs/prove_v63_seq_div_sqrt_unbounded.py && node tools/emit_v64_verified_artifacts.mjs && python proofs/run_v64_mutation_ablation.py"
   },
   "keywords": [
     "compiler",

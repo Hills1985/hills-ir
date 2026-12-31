@@ -1,0 +1,40 @@
+﻿
+=== 1/4 Avionics DO-178C MC/DC & MISRA C:2023 ===
+LOCAL_V63_AVIONICS_DO178C_MISRA_Q3232_OK {
+  "hills_version": "6.3.0",
+  "z3_q32_32_proof": "Z3_Q32_32_FULL_2POW128_3LEMMA_PROOF_PASS|ms=158.84",
+  "misra_c2023_static_audit_all6_compliant": true,
+  "do178c_mcdc_summaries": {
+    "aero_pdg_glideslope": {
+      "total_atomic_conditions": 14,
+      "reachable_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 2,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 1226.76
+    },
+    "ev_bms_traction_cbf_3out": {
+      "total_atomic_conditions": 15,
+      "reachable_mcdc_verified": 12,
+      "defensive_bounds_proven_unsat": 3,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 2337.9
+    },
+    "iot_kalman_anomaly_2out": {
+      "total_atomic_conditions": 5,
+      "reachable_mcdc_verified": 4,
+      "defensive_bounds_proven_unsat": 1,
+      "reachable_mcdc_coverage_pct": 100,
+      "z3_solve_ms": 319.57
+    }
+  }
+}
+EXIT_CODE=0
+=== 2/4 Unbounded Z3 Radix-2 qdiv16 & qsqrt16 Proofs ===
+Z3_V63_UNBOUNDED_SEQ_DIV_SQRT_PASS|total_ms=2944.33|qdiv_ms=2502.82|qsqrt_ms=426.25|fsmd_ms=14.03
+EXIT_CODE=0
+=== 3/4 Emit Real .hills/.c/.h/.v/.sby/.sv/.lean & Dedup Ratios ===
+EMIT_V64_ARTIFACTS_OK|files=77|exts={".h":2,".c":18,".sv":6,".lean":11,".sby":6,".hills":6,".v":28}|receipt=proofs/hills_v64_dedup_artifact_ratio.json
+EXIT_CODE=0
+=== 4/4 60-Mutant + 12-Benign-Control Ablation (n=5) ===
+MUTATION_ABLATION_V64|PASS|mutants=60|z3=60/60(100.0%)|diff=52/60(86.67%)|fpr=0.0%|n=5_median=1023.93ms
+EXIT_CODE=0

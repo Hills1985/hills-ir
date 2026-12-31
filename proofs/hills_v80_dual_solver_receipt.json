@@ -1,0 +1,101 @@
+{
+  "schema": "hills_v80_dual_solver_audit_v1",
+  "timestamp_utc": "2026-12-31T06:46:36.060130+00:00",
+  "z3_version": "5.5.0",
+  "cvc5_version": "1.5.0",
+  "obligations_total": 10,
+  "obligations_passed": 10,
+  "all_dual_solver_unsat": true,
+  "results": [
+    {
+      "obligation": "sadd32_pure32_vs_i64_spec",
+      "description": "Pure-32-bit branchless overflow-mask hills_sadd32 == sat32(sext64(a)+sext64(b)) over all 2^64 pairs",
+      "z3_verdict": "unsat",
+      "z3_ms": 17.446,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 10.081,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "ssub32_pure32_vs_i64_spec",
+      "description": "Pure-32-bit branchless overflow-mask hills_ssub32 == sat32(sext64(a)-sext64(b)) over all 2^64 pairs",
+      "z3_verdict": "unsat",
+      "z3_ms": 14.309,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 9.634,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "hills_sar_portable_vs_bvashr",
+      "description": "Portable uint32 complement hills_sar(a, s) == bvashr(a, s & 31) over all 2^64 pairs",
+      "z3_verdict": "unsat",
+      "z3_ms": 24.825,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 22.69,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "qmul16_rne_hi_lo_vs_i64_spec",
+      "description": "Pure-32-bit (hi, lo) RNE rounding + saturation == 64-bit exact floor+RNE spec over all 2^64 (hi,lo) product words",
+      "z3_verdict": "unsat",
+      "z3_ms": 13.72,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 19.56,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "qdiv16_pure32_rem_no_u32_overflow",
+      "description": "Pure-32-bit restoring qdiv16 step invariant: rem < ub <= 2^31 implies (rem<<1)|bit fits in uint32 without wrap AND post-step rem' < ub",
+      "z3_verdict": "unsat",
+      "z3_ms": 30.755,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 141.969,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "qsqrt16_peak_rem_fits_u32",
+      "description": "Radix-2 qsqrt16 invariant: for all x in [1, 2^31-1], exact root <= 11,863,283 and peak shifted remainder <= 47,453,135 < 2^26",
+      "z3_verdict": "unsat",
+      "z3_ms": 192.177,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 147.911,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "sdot4_i8_exact_closed_interval",
+      "description": "4-lane signed int8 dot product lies in attained closed interval [-65024, 65536]",
+      "z3_verdict": "unsat",
+      "z3_ms": 1357.669,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 6591.479,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "clamp_preserves_interval_bv",
+      "description": "For all 32-bit x, lo, hi with lo <= hi, hills_clamp(x, lo, hi) lies in [lo, hi] and is idempotent",
+      "z3_verdict": "unsat",
+      "z3_ms": 23.81,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 12.594,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "abs32_total_nonneg_bv",
+      "description": "Total hills_abs(x) handles INT32_MIN -> INT32_MAX without UB and always returns a non-negative i32 >= 0",
+      "z3_verdict": "unsat",
+      "z3_ms": 27.155,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 8.19,
+      "dual_solver_pass": true
+    },
+    {
+      "obligation": "qmul16_rne_negative_ties_to_even",
+      "description": "For all negative 64-bit products p < 0 on exact half-way boundary (p & 0xFFFF == 0x8000) within representable range, qmul16_rne always produces an even result (bit 0 == 0)",
+      "z3_verdict": "unsat",
+      "z3_ms": 2.355,
+      "cvc5_verdict": "unsat",
+      "cvc5_ms": 5.091,
+      "dual_solver_pass": true
+    }
+  ]
+}

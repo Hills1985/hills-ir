@@ -1,0 +1,554 @@
+{
+  "schema": "hills-ir.v6.4.dedup_artifact_ratio_and_manifest",
+  "generated_utc": "2026-12-31T05:00:53.315Z",
+  "hills_version": "6.4.0",
+  "total_emitted_files": 77,
+  "counts_by_extension": {
+    ".h": 2,
+    ".c": 18,
+    ".sv": 6,
+    ".lean": 11,
+    ".sby": 6,
+    ".hills": 6,
+    ".v": 28
+  },
+  "note": "Honest deduplicated specification-to-verified-artifact ratio: each backend is counted once per kernel without repeating runtime helpers across projected output lanes.",
+  "per_kernel_ratios": [
+    {
+      "id": "K1",
+      "kernel": "hills_grade_1000",
+      "num_outputs": 1,
+      "src_tokens": 102,
+      "dedup_target_count": 20,
+      "per_target_min_x": 2.56,
+      "per_target_max_x": 36.37,
+      "five_target_safety_stack_x": 125.36,
+      "all_dedup_targets_x": 329.84,
+      "wcet_ops": 33
+    },
+    {
+      "id": "K2",
+      "kernel": "iot_kalman_anomaly_2out",
+      "num_outputs": 2,
+      "src_tokens": 110,
+      "dedup_target_count": 20,
+      "per_target_min_x": 2.34,
+      "per_target_max_x": 32.98,
+      "five_target_safety_stack_x": 111.84,
+      "all_dedup_targets_x": 293.94,
+      "wcet_ops": 32
+    },
+    {
+      "id": "K3",
+      "kernel": "aiot_auto_cbf_shield",
+      "num_outputs": 1,
+      "src_tokens": 198,
+      "dedup_target_count": 20,
+      "per_target_min_x": 3.38,
+      "per_target_max_x": 25.57,
+      "five_target_safety_stack_x": 85.95,
+      "all_dedup_targets_x": 245.16,
+      "wcet_ops": 135
+    },
+    {
+      "id": "K4",
+      "kernel": "robot_foc_cbf_3out",
+      "num_outputs": 3,
+      "src_tokens": 254,
+      "dedup_target_count": 20,
+      "per_target_min_x": 3.25,
+      "per_target_max_x": 22.1,
+      "five_target_safety_stack_x": 70.07,
+      "all_dedup_targets_x": 202.81,
+      "wcet_ops": 157
+    },
+    {
+      "id": "K5",
+      "kernel": "ev_bms_traction_cbf_3out",
+      "num_outputs": 3,
+      "src_tokens": 228,
+      "dedup_target_count": 20,
+      "per_target_min_x": 1.69,
+      "per_target_max_x": 16.98,
+      "five_target_safety_stack_x": 61.16,
+      "all_dedup_targets_x": 165.57,
+      "wcet_ops": 55
+    },
+    {
+      "id": "K6",
+      "kernel": "aero_pdg_glideslope",
+      "num_outputs": 1,
+      "src_tokens": 151,
+      "dedup_target_count": 20,
+      "per_target_min_x": 2.2,
+      "per_target_max_x": 24.89,
+      "five_target_safety_stack_x": 87.55,
+      "all_dedup_targets_x": 234.51,
+      "wcet_ops": 45
+    }
+  ],
+  "files": [
+    {
+      "path": "artifacts_v64/c/hills_q32_32_pure32.h",
+      "bytes": 4323,
+      "tokens": 1331,
+      "sha256": "f6583945bbcda33c00f32cd64c03051a41720a250dc278aded1a96cb8bad9c3b"
+    },
+    {
+      "path": "artifacts_v64/c/hills_runtime_v64.h",
+      "bytes": 10036,
+      "tokens": 3175,
+      "sha256": "dec9cc1e5663d175f2ebb781fa020efb17fa21fd7448ff062fe405031b2a25cf"
+    },
+    {
+      "path": "artifacts_v64/c/K1_hills_grade_1000_mcu32.c",
+      "bytes": 15403,
+      "tokens": 4451,
+      "sha256": "f480004a4baa0dba02a944977116f32a8693ee6ab4e3eb28b88bc5cf5a0b41ef"
+    },
+    {
+      "path": "artifacts_v64/c/K1_hills_grade_1000_misra.c",
+      "bytes": 8186,
+      "tokens": 2408,
+      "sha256": "b5020664d843552ababacafc114e57f70f2e9db8a8e2b0d5e09d07fbdd789a1f"
+    },
+    {
+      "path": "artifacts_v64/c/K1_hills_grade_1000.c",
+      "bytes": 9323,
+      "tokens": 2938,
+      "sha256": "55f5fbc25b1a04e276348256e490c10c1491cd9434be60cf086725df0e57d8f9"
+    },
+    {
+      "path": "artifacts_v64/c/K2_iot_kalman_anomaly_2out_mcu32.c",
+      "bytes": 15468,
+      "tokens": 4458,
+      "sha256": "4b504dc6f6b4feb595994857701898a8a596b3f594d05bad6af74af089fe08ea"
+    },
+    {
+      "path": "artifacts_v64/c/K2_iot_kalman_anomaly_2out_misra.c",
+      "bytes": 8044,
+      "tokens": 2316,
+      "sha256": "59e00111ab437db789de1b8fd083764ef4407e0a7e297785eb95c27521c0601e"
+    },
+    {
+      "path": "artifacts_v64/c/K2_iot_kalman_anomaly_2out.c",
+      "bytes": 9133,
+      "tokens": 2856,
+      "sha256": "22b39db7499f1dcae27f15ec31a5a8d3e957966748091b2a3fe4214d934ec28d"
+    },
+    {
+      "path": "artifacts_v64/c/K3_aiot_auto_cbf_shield_mcu32.c",
+      "bytes": 15898,
+      "tokens": 4578,
+      "sha256": "31465839227dc8e5ac137c88557709bfd007512f6e49e03407130ba219672b15"
+    },
+    {
+      "path": "artifacts_v64/c/K3_aiot_auto_cbf_shield_misra.c",
+      "bytes": 8684,
+      "tokens": 2526,
+      "sha256": "4b27dd5c0bcb9fee38589d403698089054884a7cf2fa665033a165063b6ed49f"
+    },
+    {
+      "path": "artifacts_v64/c/K3_aiot_auto_cbf_shield.c",
+      "bytes": 9699,
+      "tokens": 3044,
+      "sha256": "c8ab702ceb3e7b347f43635354138a42f4a59f9035176ee120c2c6c0f2a392d3"
+    },
+    {
+      "path": "artifacts_v64/c/K4_robot_foc_cbf_3out_mcu32.c",
+      "bytes": 16383,
+      "tokens": 4778,
+      "sha256": "ea202c739219de84ce9cd1eb99c85c4b5153c527ea379f2069c0eaf30d3bfdc2"
+    },
+    {
+      "path": "artifacts_v64/c/K4_robot_foc_cbf_3out_misra.c",
+      "bytes": 8921,
+      "tokens": 2622,
+      "sha256": "42d21b783ee248534d478e0cf5e2200bb7bbf6d9d18cccf04bc6d751a8b65e1a"
+    },
+    {
+      "path": "artifacts_v64/c/K4_robot_foc_cbf_3out.c",
+      "bytes": 9815,
+      "tokens": 3098,
+      "sha256": "25b77e2320416c56c6541fa2b7416b0e212a4e58a4332ee2c6176e2fc61f4648"
+    },
+    {
+      "path": "artifacts_v64/c/K5_ev_bms_traction_cbf_3out_mcu32.c",
+      "bytes": 16495,
+      "tokens": 4744,
+      "sha256": "4402498b0020851a342df29e38ee619bdf1161cb7d566ed8be6e7d71c76210d0"
+    },
+    {
+      "path": "artifacts_v64/c/K5_ev_bms_traction_cbf_3out_misra.c",
+      "bytes": 8921,
+      "tokens": 2588,
+      "sha256": "eddaa44db18af79c47cd324e7eadabc7c6c9ec3cbdf61eb04066be96412578c4"
+    },
+    {
+      "path": "artifacts_v64/c/K5_ev_bms_traction_cbf_3out.c",
+      "bytes": 9829,
+      "tokens": 3077,
+      "sha256": "d684afabaebc6df98fa5c6575fb2691f1579c7bb97c3017c6e36101d2f3f4c1c"
+    },
+    {
+      "path": "artifacts_v64/c/K6_aero_pdg_glideslope_mcu32.c",
+      "bytes": 15560,
+      "tokens": 4486,
+      "sha256": "a3cbd854168aee4425086e6ad2f8e26997f46276c88b40e56098f04e7d16cd20"
+    },
+    {
+      "path": "artifacts_v64/c/K6_aero_pdg_glideslope_misra.c",
+      "bytes": 8455,
+      "tokens": 2464,
+      "sha256": "3d6d25848556d37b9c6b28aa1a1f346fa4dadfca3292f2cb1a9244ef2aa08ed6"
+    },
+    {
+      "path": "artifacts_v64/c/K6_aero_pdg_glideslope.c",
+      "bytes": 9517,
+      "tokens": 2986,
+      "sha256": "fa9ee3f8ba4fa597b82e6d62c0f46c25b2319ff2e1d677cd6a860e8e81928d74"
+    },
+    {
+      "path": "artifacts_v64/formal/K1_hills_grade_1000_miter.sv",
+      "bytes": 14758,
+      "tokens": 4131,
+      "sha256": "0e4c3f217072ed6b3a373228c5581b0c9723624e3764b471306e8d0246cb9834"
+    },
+    {
+      "path": "artifacts_v64/formal/K1_hills_grade_1000.lean",
+      "bytes": 6617,
+      "tokens": 1926,
+      "sha256": "eb4892e7bb9d2b46f11bb4b4338f49727f81cbe60f5b373d2c5892f22d1c5342"
+    },
+    {
+      "path": "artifacts_v64/formal/K1_hills_grade_1000.sby",
+      "bytes": 250,
+      "tokens": 49,
+      "sha256": "454945460165187e9a09309f667b88d86f0ca90c10f3ec9f3c10ed508ce7472f"
+    },
+    {
+      "path": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out_lane1.lean",
+      "bytes": 6437,
+      "tokens": 1835,
+      "sha256": "4b8ffde708dc00f4a543fcc4c31d3afcec03ee1dec5294013ab58494c38b1286"
+    },
+    {
+      "path": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out_miter.sv",
+      "bytes": 13857,
+      "tokens": 3687,
+      "sha256": "069df963330d952b428f32663515c104532e8bdb01dd34f98c4ea463399730d7"
+    },
+    {
+      "path": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out.lean",
+      "bytes": 6436,
+      "tokens": 1835,
+      "sha256": "e89f9b0328027db38ac78bd2000a0af7fae462345e00bdc3a83e009e7a1bbaa7"
+    },
+    {
+      "path": "artifacts_v64/formal/K2_iot_kalman_anomaly_2out.sby",
+      "bytes": 280,
+      "tokens": 49,
+      "sha256": "8493419f676da4e9527fdc10471bc953de6f265b8b9e83af93dd12a3d45d685f"
+    },
+    {
+      "path": "artifacts_v64/formal/K3_aiot_auto_cbf_shield_miter.sv",
+      "bytes": 55436,
+      "tokens": 15271,
+      "sha256": "cca74b21ed663a8f0adbb75f16eba621565fca431e54d31f2ca69c6484961818"
+    },
+    {
+      "path": "artifacts_v64/formal/K3_aiot_auto_cbf_shield.lean",
+      "bytes": 7384,
+      "tokens": 2128,
+      "sha256": "778cc74ef0bebd0c527a368840ea413642875fc1eedebee7da700833af1a4354"
+    },
+    {
+      "path": "artifacts_v64/formal/K3_aiot_auto_cbf_shield.sby",
+      "bytes": 262,
+      "tokens": 49,
+      "sha256": "d96746708cb55ae6b6dd9288a45a47c6179162bc786397515c3930a4cda167f1"
+    },
+    {
+      "path": "artifacts_v64/formal/K4_robot_foc_cbf_3out_lane1.lean",
+      "bytes": 7566,
+      "tokens": 2196,
+      "sha256": "93e64fa80474f4a1681e3d4832de831ca9212c792b7bda8d5c4b1a7785169acf"
+    },
+    {
+      "path": "artifacts_v64/formal/K4_robot_foc_cbf_3out_lane2.lean",
+      "bytes": 7506,
+      "tokens": 2181,
+      "sha256": "3e63909ce67feb739517125a076af6c8ec7b024f00246c933eb8bc601eb73584"
+    },
+    {
+      "path": "artifacts_v64/formal/K4_robot_foc_cbf_3out_miter.sv",
+      "bytes": 60289,
+      "tokens": 16924,
+      "sha256": "2e22de8a233643e513dba82fee5740b7b20931d1482c0f0b88110138cf60e96b"
+    },
+    {
+      "path": "artifacts_v64/formal/K4_robot_foc_cbf_3out.lean",
+      "bytes": 7554,
+      "tokens": 2194,
+      "sha256": "2d1d60b9e304bc3d243ffb1ca6000e793c84adabb10f5585002a69e32db7c8ea"
+    },
+    {
+      "path": "artifacts_v64/formal/K4_robot_foc_cbf_3out.sby",
+      "bytes": 265,
+      "tokens": 49,
+      "sha256": "f05122f1327536a89ca5ddc878386f81df3ac84df5d105f4d4d2dc2c3417be10"
+    },
+    {
+      "path": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out_lane1.lean",
+      "bytes": 7656,
+      "tokens": 2176,
+      "sha256": "264217e02cea4ec9467d7f328db056d801ac156dc29c0e07c5f59ea7edb74f7b"
+    },
+    {
+      "path": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out_lane2.lean",
+      "bytes": 7647,
+      "tokens": 2176,
+      "sha256": "ed69c4e46c022db0b85675f625f1462b182b60f8fad839a688aeec5cd5b7033c"
+    },
+    {
+      "path": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out_miter.sv",
+      "bytes": 19669,
+      "tokens": 5608,
+      "sha256": "a984519288ed36692c46655a9e9cea972da9827e2bfe99e52055a8c6e42efa5a"
+    },
+    {
+      "path": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out.lean",
+      "bytes": 7644,
+      "tokens": 2176,
+      "sha256": "f197cd8d6a2f2a3df1de836a33a264fbcbf01892f9fcea0ccb8b43f78e0f3c92"
+    },
+    {
+      "path": "artifacts_v64/formal/K5_ev_bms_traction_cbf_3out.sby",
+      "bytes": 283,
+      "tokens": 49,
+      "sha256": "fdf222c2ecf499a26f2d14e6760cbd575a2bde00d728a85f2f9717996c36fbf0"
+    },
+    {
+      "path": "artifacts_v64/formal/K6_aero_pdg_glideslope_miter.sv",
+      "bytes": 16768,
+      "tokens": 4734,
+      "sha256": "30c373e90b4418adf9636d3796966f1b9ea2a37a20b4aee04adaa85d064e41c9"
+    },
+    {
+      "path": "artifacts_v64/formal/K6_aero_pdg_glideslope.lean",
+      "bytes": 7018,
+      "tokens": 2014,
+      "sha256": "d9aec8b240eb889c14cb3c5b0f307d22340c08b1341d48ceeca527cc997abfaf"
+    },
+    {
+      "path": "artifacts_v64/formal/K6_aero_pdg_glideslope.sby",
+      "bytes": 259,
+      "tokens": 49,
+      "sha256": "2a5eddb19dc0250752cc6ba1ab67c9a9e400941ddeb79ab53e18bba83517808a"
+    },
+    {
+      "path": "artifacts_v64/hills/K1_hills_grade_1000.hills",
+      "bytes": 434,
+      "tokens": 102,
+      "sha256": "d0f7bc4cf144a4d35335ab3b3d34c2a4034b3a6e4d0be8685dc2bf0304315241"
+    },
+    {
+      "path": "artifacts_v64/hills/K2_iot_kalman_anomaly_2out.hills",
+      "bytes": 478,
+      "tokens": 110,
+      "sha256": "6073bf75dce12102fc93176ae5efb91d9874b1aac2fc7ab4003a5ae3959c17a7"
+    },
+    {
+      "path": "artifacts_v64/hills/K3_aiot_auto_cbf_shield.hills",
+      "bytes": 771,
+      "tokens": 198,
+      "sha256": "22355e67a37c1847fda3753c7eb39bc1bc3978709a94b306c54da9ddf63e7c2c"
+    },
+    {
+      "path": "artifacts_v64/hills/K4_robot_foc_cbf_3out.hills",
+      "bytes": 906,
+      "tokens": 254,
+      "sha256": "5f4fd627750e231914918f74fd977b9df92d3f521c7d82dfd6e8567930d6ed24"
+    },
+    {
+      "path": "artifacts_v64/hills/K5_ev_bms_traction_cbf_3out.hills",
+      "bytes": 902,
+      "tokens": 228,
+      "sha256": "87ee138318c0be6ddd03426ee837682a8b00c4e41517fd3417ae99b014a979a8"
+    },
+    {
+      "path": "artifacts_v64/hills/K6_aero_pdg_glideslope.hills",
+      "bytes": 646,
+      "tokens": 151,
+      "sha256": "d7b99a7a5ef4ce14720fa2b8a77e0eb57ec057412a836f548fb4e61718786ebc"
+    },
+    {
+      "path": "artifacts_v64/rtl/K1_hills_grade_1000_axi.v",
+      "bytes": 4992,
+      "tokens": 1347,
+      "sha256": "dcae527643b730122826e8abce44339bd1b7bcb24d95fc2b2ede62be44ac0024"
+    },
+    {
+      "path": "artifacts_v64/rtl/K1_hills_grade_1000_fsm.v",
+      "bytes": 4702,
+      "tokens": 1318,
+      "sha256": "76e30d9186e57172762226efd353c7c5008987f94b13567ca336168abea1fb6e"
+    },
+    {
+      "path": "artifacts_v64/rtl/K1_hills_grade_1000_scrub_tmr.v",
+      "bytes": 21630,
+      "tokens": 5151,
+      "sha256": "b5f31411efebe0be1b2535be7de421e0e595f92484ee365f3c716205a335b88b"
+    },
+    {
+      "path": "artifacts_v64/rtl/K1_hills_grade_1000_stagecut.v",
+      "bytes": 4590,
+      "tokens": 1188,
+      "sha256": "afb0500346915d249515f5c145351dab2a536d797ebb58df92921ca647573c93"
+    },
+    {
+      "path": "artifacts_v64/rtl/K1_hills_grade_1000_v2005.v",
+      "bytes": 2977,
+      "tokens": 955,
+      "sha256": "787c001006b201b1a8c1f108db9dd89f1e142d7b20e378cee597a438b35ecd9d"
+    },
+    {
+      "path": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_axi.v",
+      "bytes": 4685,
+      "tokens": 1199,
+      "sha256": "f3d7f9cf80822bc02db2f6915526866adbb4d4f6142cd9a498fc453d6eaa2014"
+    },
+    {
+      "path": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_fsm.v",
+      "bytes": 4395,
+      "tokens": 1170,
+      "sha256": "56a98211d54bedae3afe83e0642eb08497d77c80a3e4473030fd3e069e64331d"
+    },
+    {
+      "path": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_scrub_tmr.v",
+      "bytes": 27422,
+      "tokens": 6218,
+      "sha256": "78db9501ed618dbb7efcda1f72ea2f2331fde8ad2df3f9046c717bb9b786b3aa"
+    },
+    {
+      "path": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_stagecut.v",
+      "bytes": 5272,
+      "tokens": 1265,
+      "sha256": "6f8c900eea31fc712e8c8b69dd33c3194dc8803518cd5782b671a27376385311"
+    },
+    {
+      "path": "artifacts_v64/rtl/K2_iot_kalman_anomaly_2out_v2005.v",
+      "bytes": 2636,
+      "tokens": 807,
+      "sha256": "4b2f7172808b3d1ff8b16d3bfc0305317f22b6507b9c2cd981f40ef46f1bff56"
+    },
+    {
+      "path": "artifacts_v64/rtl/K3_aiot_auto_cbf_shield_axi.v",
+      "bytes": 18564,
+      "tokens": 5062,
+      "sha256": "cd04750a4aa65ed9cb22f82dfd3260af9ff2e1d06fec6fc3b92e695f4e39e20a"
+    },
+    {
+      "path": "artifacts_v64/rtl/K3_aiot_auto_cbf_shield_fsm.v",
+      "bytes": 18274,
+      "tokens": 5033,
+      "sha256": "f2105be415513cfe2a8f532dc9a0123151d56874d65fad0f2086add0e0d837ef"
+    },
+    {
+      "path": "artifacts_v64/rtl/K3_aiot_auto_cbf_shield_stagecut.v",
+      "bytes": 13172,
+      "tokens": 3875,
+      "sha256": "05a57c3e224da3ed8c62ea6d593dfe328aed9efc2006f295fa3694a9037339a2"
+    },
+    {
+      "path": "artifacts_v64/rtl/K3_aiot_auto_cbf_shield_v2005.v",
+      "bytes": 16454,
+      "tokens": 4633,
+      "sha256": "298e14b25ac834f82204a1c74822a6d0ddb08a4e835500b1667833aff1ec9a22"
+    },
+    {
+      "path": "artifacts_v64/rtl/K4_robot_foc_cbf_3out_axi.v",
+      "bytes": 20181,
+      "tokens": 5613,
+      "sha256": "b460d2bb675277ccbd94e7de6280f7ec4bd92e80388e4c006e641ff3cec14bde"
+    },
+    {
+      "path": "artifacts_v64/rtl/K4_robot_foc_cbf_3out_fsm.v",
+      "bytes": 19891,
+      "tokens": 5584,
+      "sha256": "33e5d7d1776d5940775a1dd98e41ab68742b269dfe9ad0a140fabca5fc701f00"
+    },
+    {
+      "path": "artifacts_v64/rtl/K4_robot_foc_cbf_3out_stagecut.v",
+      "bytes": 14996,
+      "tokens": 4469,
+      "sha256": "732df06f528fb08709b737be39d28b2d2bc93b1682710ecd8f1fcf259140bb05"
+    },
+    {
+      "path": "artifacts_v64/rtl/K4_robot_foc_cbf_3out_v2005.v",
+      "bytes": 18090,
+      "tokens": 5184,
+      "sha256": "a4794dc57abc8929c555d834f252bcc338615fb13f7a77530f71983132eb4f09"
+    },
+    {
+      "path": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_axi.v",
+      "bytes": 6637,
+      "tokens": 1841,
+      "sha256": "7f5848248c690f309d1020619f2cfd7198286202c62581a05ac31da2b579e6ce"
+    },
+    {
+      "path": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_fsm.v",
+      "bytes": 6347,
+      "tokens": 1812,
+      "sha256": "3496662023d32b8cc14a4e008eb1bea00c972150a9b5b818cc7cec90da7e5761"
+    },
+    {
+      "path": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_scrub_tmr.v",
+      "bytes": 42785,
+      "tokens": 10052,
+      "sha256": "f3ef680438c44c9fc63a746b8dab747639f3ec61375b7cc28f6d6178ccc9b536"
+    },
+    {
+      "path": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_stagecut.v",
+      "bytes": 8136,
+      "tokens": 2065,
+      "sha256": "b52d979ee04d1776f638a5fbbfc3f494a5ea7a122e52b724b429838dae64c4c6"
+    },
+    {
+      "path": "artifacts_v64/rtl/K5_ev_bms_traction_cbf_3out_v2005.v",
+      "bytes": 4436,
+      "tokens": 1412,
+      "sha256": "dbdfac341ccbb264b6cc0687ffc29c92c6045e808ba9b57f1f9d483db9e1ee1b"
+    },
+    {
+      "path": "artifacts_v64/rtl/K6_aero_pdg_glideslope_axi.v",
+      "bytes": 5660,
+      "tokens": 1548,
+      "sha256": "1c19735b9e16123433dd6912b9863e2ae6bb64527b9b27aa58993fa1b6759144"
+    },
+    {
+      "path": "artifacts_v64/rtl/K6_aero_pdg_glideslope_fsm.v",
+      "bytes": 5370,
+      "tokens": 1519,
+      "sha256": "67772b3d8eadcc6f9279a423bcd567526cbdb1c904a75e14bd03e8338a630d6e"
+    },
+    {
+      "path": "artifacts_v64/rtl/K6_aero_pdg_glideslope_scrub_tmr.v",
+      "bytes": 25717,
+      "tokens": 6255,
+      "sha256": "cc6c4b88a0b4cf9b02d04b2ca55f1edb504f3d61b99e8a479f19472ed6229f73"
+    },
+    {
+      "path": "artifacts_v64/rtl/K6_aero_pdg_glideslope_stagecut.v",
+      "bytes": 5555,
+      "tokens": 1453,
+      "sha256": "061ad5d0989a72bb3d821b1c992e3f0f9f2be0cb973c31007f64dd7608e37890"
+    },
+    {
+      "path": "artifacts_v64/rtl/K6_aero_pdg_glideslope_v2005.v",
+      "bytes": 3681,
+      "tokens": 1156,
+      "sha256": "1e9248fc6e48199c26b0d7af60ae220dc3502a3a453277b353cd308f716d5acc"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+name: Build HILLS ESL Camera-Ready PDF (pdflatex + Overfull Check)
+
+on:
+  push:
+    branches: [ v9.0-research-upgrade, main ]
+    paths:
+      - 'paper/HILLS_ESL.tex'
+      - '.github/workflows/build-v90-pdf.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-esl-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live (IEEEtran + TikZ + poppler-utils)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-publishers texlive-pictures texlive-fonts-recommended poppler-utils
+      - name: Compile paper/HILLS_ESL.tex (2 passes) & Audit Overfull hbox / Page Count
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error HILLS_ESL.tex
+          pdflatex -interaction=nonstopmode -halt-on-error HILLS_ESL.tex
+          echo "=== PAGE COUNT ==="
+          pdfinfo HILLS_ESL.pdf | grep Pages | tee HILLS_ESL_audit.txt
+          echo "=== OVERFULL HBOX COUNT ==="
+          (grep -c "Overfull \\\\hbox" HILLS_ESL.log || true) | tee -a HILLS_ESL_audit.txt
+          (grep "Overfull \\\\hbox" HILLS_ESL.log || true) >> HILLS_ESL_audit.txt
+          cat HILLS_ESL_audit.txt
+      - name: Commit paper/HILLS_ESL.pdf & audit log back ([skip ci])
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git add paper/HILLS_ESL.pdf paper/HILLS_ESL_audit.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(esl): compile paper/HILLS_ESL.pdf and Overfull/page audit [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          fi

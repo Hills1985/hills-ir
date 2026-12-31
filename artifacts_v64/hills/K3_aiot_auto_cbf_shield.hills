@@ -1,0 +1,12 @@
+kernel aiot_auto_cbf_shield(feat_i8x4: i32, w_i8x4: i32, speed_q16: i32, dist_q16: i32, iq_q16: i32) -> i32 {
+  let raw_nn: i32 = sdot4_i8(feat_i8x4, w_i8x4, 0);
+  let cmd_q16: i32 = clamp(raw_nn << 6, -0x5_0000, 0x5_0000);
+  let v_pos: i32 = clamp(speed_q16, 0, 0x28_0000);
+  let d_stop: i32 = sadd32(qmul16_rne(v_pos, v_pos) >> 1, v_pos >> 1);
+  let iq_clamped: i32 = clamp(iq_q16, -0x5_0000, 0x5_0000);
+  let mag_sq: i32 = sadd32(qmul16_rne(cmd_q16, cmd_q16), qmul16_rne(iq_clamped, iq_clamped));
+  let mag_i: i32 = qsqrt16(mag_sq);
+  let safe_cmd: i32 = ct_select(mag_i > 0x5_0000, qdiv16(qmul16_rne(cmd_q16, 0x5_0000), clamp(mag_i, 0x1_0000, 0x7FFF_FFFF)), cmd_q16);
+  let need_brake: i32 = dist_q16 <= d_stop;
+  return ct_select(need_brake, -0x5_0000, safe_cmd);
+}

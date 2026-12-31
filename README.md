@@ -1,4 +1,4 @@
-# HILLS: Hardware-Integrated Lossless Lowering Specification (`v6.3.0`)
+# HILLS: Hardware-Integrated Lossless Lowering Specification (`v6.4.0`)
 
 **Author:** Wing Hong Chan (Hong Kong, ORCID: [0009-0005-6666-8470](https://orcid.org/0009-0005-6666-8470))  
 **License:** MIT (see [`LICENSE`](./LICENSE) and [`CITATION.cff`](./CITATION.cff))

@@ -1,0 +1,29 @@
+name: HILLS v6.4 Reproducibility & Formal Gate CI
+
+on:
+  push:
+    branches: [ main, v6.4-fyp-upgrade ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Z3 solver
+        run: pip install z3-solver
+      - name: Run full one-command verification chain (reproduce.sh)
+        run: bash reproduce.sh
+      - name: Compile emitted MISRA C artifacts with strict GCC flags
+        run: |
+          for f in artifacts_v64/c/*_misra.c; do
+            echo "Checking $f"
+            gcc -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wstrict-prototypes -Werror -Iartifacts_v64/c -c "$f" -o /tmp/check.o
+          done

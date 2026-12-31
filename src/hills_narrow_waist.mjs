@@ -177,7 +177,19 @@ export function parseExpr(str, isPython = false) {
     pos++;
     return t;
   };
+  let astDepth = 0;
+  const MAX_AST_DEPTH = 64;
   function parsePrimary() {
+    if (++astDepth > MAX_AST_DEPTH) {
+      throw new Error(`HILLS_DEPTH_ERR: expression nesting exceeds ${MAX_AST_DEPTH}`);
+    }
+    try {
+      return parsePrimaryInner();
+    } finally {
+      astDepth--;
+    }
+  }
+  function parsePrimaryInner() {
     const t = peek();
     if (!t) throw new Error("HILLS_PARSE_ERR: unexpected EOF");
     if (t.k === "op" && t.v === "-") {
@@ -235,6 +247,18 @@ export function parseExpr(str, isPython = false) {
         }
         if (t.v === "sabs32" && args.length === 1) {
           return { op: "call", fn: "abs", args };
+        }
+        const ALLOWED_INTRINSIC_ARITY = {
+          qmul16: 2, sqmul16: 2, qmul16_rne: 2, qdiv16: 2, qsqrt16: 1,
+          sadd32: 2, ssub32: 2, smul32: 2, sdiv32: 2,
+          sdot4_i8: 3, tdot8: 3, clamp: 3, ct_select: 3,
+          abs: 1, mul_cmp: 4, mem_load: 1, mem_store: 2,
+        };
+        if (!(t.v in ALLOWED_INTRINSIC_ARITY)) {
+          throw new Error(`HILLS_INTRINSIC_ERR: unknown intrinsic '${t.v}'`);
+        }
+        if (args.length !== ALLOWED_INTRINSIC_ARITY[t.v]) {
+          throw new Error(`HILLS_ARITY_ERR: '${t.v}' expects ${ALLOWED_INTRINSIC_ARITY[t.v]} args, got ${args.length}`);
         }
         return { op: "call", fn: t.v, args };
       }

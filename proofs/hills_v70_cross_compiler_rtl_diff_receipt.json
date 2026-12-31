@@ -1,0 +1,309 @@
+{
+  "schema": "hills_v70_cross_compiler_rtl_diff_v1",
+  "timestamp_utc": "2026-12-31T06:10:35.713Z",
+  "environment": {
+    "node": "v20.20.2",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+  },
+  "sw_vectors_per_kernel": 10000,
+  "rtl_vectors_per_kernel": 1000,
+  "total_mismatches": 0,
+  "all_pass": true,
+  "kernels": [
+    {
+      "kernel": "K1_grade_1000",
+      "ir_name": "hills_grade_1000",
+      "arity": 4,
+      "semantic_sha256": "983837064a56393f232059f2b91cce08faa91c7e81a211357e5d309ebc0b543c",
+      "targets": {
+        "wasm": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "rust_O": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "verilog2005_iverilog": {
+          "vectors": 1000,
+          "mismatches": 0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "kernel": "K3_aiot_cbf_shield",
+      "ir_name": "aiot_auto_cbf_shield",
+      "arity": 5,
+      "semantic_sha256": "dc5ff9edd23fb886f3edb0637b1750d8c261a7f8ae5496338dc83183ff56e72c",
+      "targets": {
+        "wasm": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "rust_O": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "verilog2005_iverilog": {
+          "vectors": 1000,
+          "mismatches": 0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "kernel": "K6_aero_pdg_glideslope",
+      "ir_name": "aero_pdg_glideslope",
+      "arity": 4,
+      "semantic_sha256": "9ae8195075c65111dfb816c388d14afb02e1733ec7ba122c0ec469fff87a4832",
+      "targets": {
+        "wasm": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "rust_O": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "verilog2005_iverilog": {
+          "vectors": 1000,
+          "mismatches": 0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "kernel": "K_game_score_assign",
+      "ir_name": "game_score",
+      "arity": 4,
+      "semantic_sha256": "0d1ff72a772c5d1d11020d3de8eca96082093c21b9b90a67d1248e4d95ea522e",
+      "targets": {
+        "wasm": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "gcc_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O0": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_O3": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_Os": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "clang_mcu32_O2": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "rust_O": {
+          "vectors": 10000,
+          "mismatches": 0,
+          "pass": true
+        },
+        "verilog2005_iverilog": {
+          "vectors": 1000,
+          "mismatches": 0,
+          "pass": true
+        }
+      }
+    }
+  ]
+}

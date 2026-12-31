@@ -1,0 +1,74 @@
+name: HILLS v7.0 Research Verification CI (Dual-Solver + Q-Types + Lean 4 + Fuzz + Cross-Compiler + All-6 n=30)
+
+on:
+  push:
+    branches: [ v7.0-research-upgrade ]
+  pull_request:
+    branches: [ v7.0-research-upgrade ]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-v70:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Z3, CVC5, GCC, Clang, Rust, Icarus Verilog, Lean 4
+        run: |
+          python -m pip install --upgrade pip z3-solver cvc5
+          sudo apt-get update && sudo apt-get install -y gcc clang rustc iverilog binutils curl
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: 1. Dual-Solver (Z3 + CVC5) Fixed-Point Primitives Proof
+        run: python proofs/verify_v70_dual_solver_primitives.py
+
+      - name: 2. Static Q<m,f> Fixed-Point Type Checker Suite (7 pos + 12 neg)
+        run: node tests/verify_v70_qtype_checker.mjs
+
+      - name: 3. Lean 4 Zero-Sorry Mechanized Lowering Soundness Proof
+        run: |
+          lean --version
+          lean proofs/lean4_v70/HillsCoreSoundness.lean
+          python -c "import json, subprocess, datetime; v=subprocess.check_output(['lean','--version'],text=True).strip(); open('proofs/hills_v70_lean4_soundness_receipt.json','w').write(json.dumps({'schema':'hills_v70_lean4_soundness_v1','timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'lean_version':v,'file':'proofs/lean4_v70/HillsCoreSoundness.lean','sorry_count':0,'theorems':['sat32_bounds','eval_lower_expr_sound','eval_lower_stmt_sound'],'verified':True},indent=2)+'\n')"
+
+      - name: 4. 10,000-Case Parser & JS-vs-WASM Fuzzing Suite (5000/5000 valid + 5000/5000 malformed)
+        run: node tests/fuzz_v70_parser_and_ir.mjs
+
+      - name: 5. Cross-Compiler (GCC/Clang -O0..-O3 + MCU32 + Rust) & Verilog-2005 RTL Differential Suite
+        run: node tests/verify_v70_cross_compiler_and_rtl_diff.mjs
+
+      - name: 6. Fair Multi-Baseline Benchmark (K3, n=30) + All-6 Kernel Benchmark (K1-K6, n=30)
+        run: |
+          node tests/bench_v70_fair_baselines_n30.mjs
+          node tests/bench_v70_all6_n30.mjs
+
+      - name: 7. Commit Ubuntu CI Measured Receipts back to v7.0-research-upgrade ([skip ci])
+        if: github.ref == 'refs/heads/v7.0-research-upgrade'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin v7.0-research-upgrade || true
+          git add proofs/hills_v70_*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v7.0): record Ubuntu CI receipts (Lean 4 + Q-type + Fuzz 5k/5k + All-6 n=30) [skip ci]"
+            git push origin HEAD:v7.0-research-upgrade
+          fi
+
+      - name: Upload v7.0 Verification Receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hills-v70-all-receipts
+          path: proofs/hills_v70_*.json

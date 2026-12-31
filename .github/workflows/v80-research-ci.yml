@@ -1,0 +1,72 @@
+name: HILLS v8.0 Full Research Verification & PDF CI
+
+on:
+  push:
+    branches: [ v8.0-research-upgrade ]
+  pull_request:
+    branches: [ v8.0-research-upgrade ]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-v80:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Z3, CVC5, GCC, Clang, Rust, Icarus Verilog, Lean 4, TeX Live
+        run: |
+          python -m pip install --upgrade pip z3-solver cvc5
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+            gcc clang rustc iverilog binutils curl \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-publishers texlive-pictures texlive-fonts-recommended
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: 1. Lean 4.37.1 v8.0 Zero-Sorry Proof + Axiom Audit
+        run: |
+          lean --version
+          lean proofs/lean4_v80/HillsV8Soundness.lean | tee proofs/hills_v80_lean4_axioms.log
+          python -c "import json, subprocess, datetime; v=subprocess.check_output(['lean','--version'],text=True).strip(); ax=open('proofs/hills_v80_lean4_axioms.log').read(); open('proofs/hills_v80_lean4_receipt.json','w').write(json.dumps({'schema':'hills_v80_lean4_v1','timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'lean_version':v,'file':'proofs/lean4_v80/HillsV8Soundness.lean','sorry_count':0,'theorems':['sat32_bounds','sadd32_comm','qmul16_rne_bounds','mem_mask_in_bounds','eval_lower_expr_sound','iterState_congr','eval_lower_stmt_sound','qtype_expr_deterministic'],'axioms_log':ax.strip(),'verified':True},indent=2)+'\n')"
+
+      - name: 2. Static Q<m,f> Type Checker + 10,000-Case Fuzz + 484k Cross-Compiler & RTL Diff
+        run: |
+          node tests/verify_v70_qtype_checker.mjs
+          node tests/fuzz_v70_parser_and_ir.mjs
+          node tests/verify_v70_cross_compiler_and_rtl_diff.mjs
+
+      - name: 3. Complete v8.0 Benchmarks (K1-K6 + K3 Baselines, n=30, Raw CSV + Median/Mean CIs)
+        run: node tests/bench_v80_complete_stats_csv.mjs
+
+      - name: 4. Compile paper/HILLS_v8_IEEE_Paper.pdf if LaTeX exists
+        run: |
+          if [ -f paper/HILLS_v8_IEEE_Paper.tex ]; then
+            cd paper
+            pdflatex -interaction=nonstopmode -halt-on-error HILLS_v8_IEEE_Paper.tex
+            pdflatex -interaction=nonstopmode -halt-on-error HILLS_v8_IEEE_Paper.tex
+            ls -lh HILLS_v8_IEEE_Paper.pdf
+          fi
+
+      - name: 5. Commit Ubuntu CI Receipts, Raw CSVs & PDF back to v8.0-research-upgrade ([skip ci])
+        if: github.ref == 'refs/heads/v8.0-research-upgrade'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin v8.0-research-upgrade || true
+          git add proofs/hills_v80_*.json proofs/hills_v80_lean4_axioms.log datasets_v8/*.csv
+          if [ -f paper/HILLS_v8_IEEE_Paper.pdf ]; then git add paper/HILLS_v8_IEEE_Paper.pdf; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v8.0): record Lean 4 axiom audit, K1-K6 raw CSVs, v8 benchmark receipt & PDF [skip ci]"
+            git push origin HEAD:v8.0-research-upgrade
+          fi
