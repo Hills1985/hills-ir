@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ v7.0-research-upgrade ]
 
+permissions:
+  contents: write
+
 jobs:
   verify-v70:
     runs-on: ubuntu-latest
@@ -24,7 +27,7 @@ jobs:
       - name: Install Z3, CVC5, GCC, Clang, Rust, Icarus Verilog
         run: |
           python -m pip install --upgrade pip z3-solver cvc5
-          sudo apt-get update && sudo apt-get install -y gcc clang rustc iverilog
+          sudo apt-get update && sudo apt-get install -y gcc clang rustc iverilog binutils
 
       - name: 1. Dual-Solver (Z3 + CVC5) Fixed-Point Primitives Proof
         run: python proofs/verify_v70_dual_solver_primitives.py
@@ -35,19 +38,23 @@ jobs:
       - name: 3. Cross-Compiler (GCC/Clang -O0..-O3 + MCU32 + Rust) & Verilog-2005 RTL Differential Suite
         run: node tests/verify_v70_cross_compiler_and_rtl_diff.mjs
 
-      - name: 4. Print Receipt Summaries
-        if: always()
+      - name: 4. Fair Multi-Baseline Benchmark Suite (n = 30, 95% CI, .text code size)
+        run: node tests/bench_v70_fair_baselines_n30.mjs
+
+      - name: 5. Commit Ubuntu CI Measured Receipts back to v7.0-research-upgrade ([skip ci])
+        if: github.ref == 'refs/heads/v7.0-research-upgrade'
         run: |
-          echo "=== DUAL SOLVER RECEIPT ==="
-          cat proofs/hills_v70_dual_solver_receipt.json || true
-          echo "=== PARSER FUZZ RECEIPT ==="
-          cat proofs/hills_v70_parser_fuzz_receipt.json || true
-          echo "=== CROSS COMPILER + RTL DIFF RECEIPT ==="
-          cat proofs/hills_v70_cross_compiler_rtl_diff_receipt.json || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proofs/hills_v70_cross_compiler_rtl_diff_receipt.json proofs/hills_v70_fair_baselines_n30_receipt.json
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v7.0): record Ubuntu CI measured receipts (cross-compiler/RTL diff + n=30 baselines) [skip ci]"
+            git push origin HEAD:v7.0-research-upgrade
+          fi
 
       - name: Upload v7.0 Verification Receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hills-v70-sprint2-receipts
+          name: hills-v70-sprint3-receipts
           path: proofs/hills_v70_*.json
