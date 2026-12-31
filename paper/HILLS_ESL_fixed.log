@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 11:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.31)  31 DEC 2026 11:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -729,9 +729,6 @@ m/n/10 ,
  []
 
 
-Underfull \vbox (badness 3989) has occurred while \output is active []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 98--99
 \OT1/ptm/m/n/10 (7 axiom-audited; \OT1/pcr/m/n/10 iterState_congr \OT1/ptm/m/n/
 10 is a helper)
@@ -789,37 +786,31 @@ Underfull \hbox (badness 5741) in paragraph at lines 100--101
  []
 
 
-Underfull \hbox (badness 1571) in paragraph at lines 100--101
-\OT1/pcr/m/n/10 Bitwuzla 0.9.1\OT1/ptm/m/n/10 ), all \OT1/ptm/b/n/10 6/6 for-ma
-l RTL miters \OT1/ptm/m/n/10 pass
+Underfull \hbox (badness 3088) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 2005 mod-ule matches its 4-stage AXI-Stream pipeline
  []
 
 
-Underfull \hbox (badness 4752) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 both BMC and non-vacuity \OT1/pcr/m/n/10 cover \OT1/ptm/m/n/10 
-checks in \OT1/ptm/b/n/10 0.47--
+Underfull \hbox (badness 1931) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 Sep-a-rately, mono-lithic C99 emit-ter trans-la-tion val-i-da-t
+ion
  []
 
 
-Underfull \hbox (badness 7186) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 Verilog-2005 mod-ule matches its 4-stage AXI-Stream
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 in-puts. Sep-a-rately, bounded C99 emit-ter trans-la-tion
- []
-
-
-Underfull \hbox (badness 7099) in paragraph at lines 100--101
-\OT1/ptm/m/n/10 val-i-da-tion with \OT1/pcr/m/n/10 CBMC 5.95.1 --z3 \OT1/ptm/m/
-n/10 (\OT1/pcr/m/n/10 --unwind 50
+Underfull \hbox (badness 5652) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 with \OT1/pcr/m/n/10 CBMC 5.95.1 --smt2 \OT1/ptm/m/n/10 and \OT
+1/pcr/m/n/10 Bitwuzla 0.9.1
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/pcr/m/n/10 --unwinding-assertions\OT1/ptm/m/n/10 ) against an in-de-pen-de
-nt
+\OT1/ptm/m/n/10 (\OT1/pcr/m/n/10 --unwind 50 --unwinding-assertions\OT1/ptm/m/n
+/10 ) against
+ []
+
+
+Underfull \hbox (badness 2591) in paragraph at lines 100--101
+\OT1/ptm/m/n/10 bud-get (0 coun-terex-am-ples/failures; full emit-ter re-mains
  []
 
 
@@ -953,11 +944,11 @@ L3 programming layer <2024-01-22>
 Here is how much of TeX's memory you used:
  14761 strings out of 476182
  297389 string characters out of 5795594
- 1960975 words of memory out of 5000000
+ 1959975 words of memory out of 5000000
  36489 multiletter control sequences out of 15000+600000
  606827 words of font info for 133 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 102i,19n,107p,2152b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,19n,107p,2254b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/
@@ -979,7 +970,7 @@ pe1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times
 /utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on HILLS_ESL_fixed.pdf (4 pages, 282122 bytes).
+Output written on HILLS_ESL_fixed.pdf (4 pages, 282389 bytes).
 PDF statistics:
  136 PDF objects out of 1000 (max. 8388607)
  83 compressed objects within 1 object stream
