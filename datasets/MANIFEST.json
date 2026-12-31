@@ -168,6 +168,46 @@
       "source_sha256": "e71148697470e16137f2b13223f61ee3ee435e9e983a830b5de4f3b7c04aad77",
       "source_receipt": "proofs/hills_v92_fair_all6_linux_receipt.json",
       "notes": "Single co-located GitHub-hosted Ubuntu 24.04 runner (AMD EPYC 9V74); K2/K4/K5 evaluate projected lane 0."
+    },
+    {
+      "path": "datasets/all6_unified_naive32_linux_n30.csv",
+      "sha256": "e70fd9fbfb488c92b03f97a8b344d1fb2aa3dd3fa1b594338faefdb0a0427f5f",
+      "row_count": 1800,
+      "header": [
+        "kernel",
+        "configuration",
+        "compiler",
+        "host",
+        "run_idx",
+        "ns_per_eval",
+        "fnv1a_hex",
+        "xor_checksum",
+        "source_file",
+        "source_row"
+      ],
+      "paper_backing": "Unified single-host Linux GCC 15 / Clang 21 six-kernel fair baselines including unprotected naive32 failure-mode baseline",
+      "kernels": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "n_runs": 30,
+      "evals_per_run": 500000,
+      "host_os": "linux 7.0.0-1020-azure x64",
+      "host_cpu": "AMD EPYC 9V45 96-Core Processor",
+      "compilers": {
+        "gcc": "gcc (GCC) 15.3.0",
+        "clang": "Debian clang version 21.1.8 (++20251221033036+2078da43e25a-1~exp1~20251221153213.50)"
+      },
+      "checksum_definition": "Untimed byte-wise 32-bit FNV-1a over 500,000 int32 outputs + timed-loop XOR accumulator (units: ns/eval).",
+      "units": "ns_per_eval",
+      "source_dataset": "datasets_v93/unified_fair_all6_n30_raw.csv",
+      "source_sha256": "6b0b34eed3a5a061dbea22bbfff96f44a3e753f81b0319d5f2e6b09684ca3f2c",
+      "source_receipt": "proofs/hills_v93_unified_fair_all6_receipt.json",
+      "notes": "Single co-located GitHub-hosted Ubuntu 24.04 runner using gcc:15 and silkeh/clang:21 containers; K2/K4/K5 evaluate projected lane 0."
     }
   ],
   "raw_datasets": [
@@ -198,6 +238,13 @@
       "row_count": 1440,
       "receipt": "proofs/hills_v92_fair_all6_linux_receipt.json",
       "receipt_timestamp_utc": "2026-12-31T10:29:23.093Z"
+    },
+    {
+      "path": "datasets_v93/unified_fair_all6_n30_raw.csv",
+      "sha256": "6b0b34eed3a5a061dbea22bbfff96f44a3e753f81b0319d5f2e6b09684ca3f2c",
+      "row_count": 1800,
+      "receipt": "proofs/hills_v93_unified_fair_all6_receipt.json",
+      "receipt_timestamp_utc": "2026-12-31T12:11:46.053Z"
     }
   ]
 }

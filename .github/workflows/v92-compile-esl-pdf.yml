@@ -30,8 +30,10 @@ jobs:
           pdflatex -interaction=nonstopmode HILLS_ESL_fixed.tex
           PAGES=$(pdfinfo HILLS_ESL_fixed.pdf | awk '/^Pages:/ {print $2}')
           OVERFULL=$(grep -c "Overfull" HILLS_ESL_fixed.log || true)
+          INVQ=$(pdftotext HILLS_ESL_fixed.pdf - | grep -c "¿" || true)
           echo "PAGES=$PAGES" | tee HILLS_ESL_fixed_build_check.txt
           echo "OVERFULL_COUNT=$OVERFULL" | tee -a HILLS_ESL_fixed_build_check.txt
+          echo "INVERTED_Q_COUNT=$INVQ" | tee -a HILLS_ESL_fixed_build_check.txt
           grep "Overfull" HILLS_ESL_fixed.log >> HILLS_ESL_fixed_build_check.txt || true
           cat HILLS_ESL_fixed_build_check.txt
       - name: Commit compiled PDF, log, and build check back to branch

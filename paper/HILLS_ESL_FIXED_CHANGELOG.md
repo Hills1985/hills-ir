@@ -113,3 +113,27 @@ tectonic -X compile HILLS_ESL_fixed.tex --keep-logs     # tectonic 0.17.0 → 4 
   - Reconciled stale `reports/hardware_validation.md` against `proofs/hills_v90_hw_validation_receipt.json` (Run `52934520736`) and added all v9.2 receipts.
   - Preserved original `paper/HILLS_ESL.tex` untouched; compiled `paper/HILLS_ESL_fixed.pdf` on Ubuntu `pdflatex` verifying **strictly 4 pages** and **0 Overfull `\hbox`**; rebuilt `paper/hills_v9.1.0_zenodo_mit_artifact_updated.zip`.
   - **Author-Gated Open Items**: Zenodo new-version upload (concept DOI `10.5281/zenodo.25801904` still resolves to v6.3.0 until author uploads), IEEE PDF eXpress check, and physical STM32/ECP5 board power/cycle measurements.
+
+
+---
+
+## v9.3 Maximum-Effort Upgrade & Canonical Datasets Layer (2026-12-31)
+
+- **Task 1 — 12/12 CBMC + Bitwuzla Consistency (Run `52962065970`, commit `74c39e4`)**:
+  - Re-ran all 12 `(kernel, mode)` checks (`K1--K6` $\times$ `{c99_64bit, mcu32_pure32}`) with `CBMC 5.95.1 --smt2` + `Bitwuzla 0.9.1` (600 s/check, `--unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check`).
+  - Automated consistency gate verified 12/12 entries present (incl. `K4`) and 12/12 fresh Bitwuzla logs matching `unsat` / `TIMEOUT`: **4/4 non-division C99 PASS** (`K1`: `1.021 s`, `K2`: `0.546 s`, `K5`: `0.205 s`, `K6`: `0.138 s`) + **`K6` MCU32 PASS** (`251.546 s`); 7/12 TIMEOUT at 600 s (0 failures).
+- **Task 2 — SBY `mode prove` + `K3/K4` Stage-Cut Verification (`proofs/hills_v93_sby_upgrade_receipt.json`)**:
+  - `mode prove` ($k$-induction, depth 15, `smtbmc bitwuzla`): **5/6 PASS** (`K1`: `3.54 s`, `K2`: `1.03 s`, `K3`: `31.68 s`, `K5`: `2.31 s`, `K6`: `1.55 s`); `K4` TIMEOUT at 60 s (retains bounded depth-11 BMC + cover PASS).
+  - `K3/K4` sequential stage-cut RTL: 1,000-vector Icarus simulation achieves **0 mismatches** with deterministic latency **96 / 99 cycles** (non-pipelined II 97 / 100 cycles); 106-cycle SBY miter timed out at 180 s (disclosed honestly).
+- **Task 3 — `nextpnr-ecp5` Smaller Devices & LUT4 Audit (`proofs/hills_v93_nextpnr_small_receipt.json`)**:
+  - Audited exact `Total LUT4s` vs `TRELLIS_COMB` (`LUT4+CCU2C`) on `LFE5U-85F` (`339/529/2,025/2,574/699/1,054` LUT4 vs `373/573/2,181/2,772/761/1,140` COMB).
+  - `LFE5U-25F` (CABGA381, 28 DSPs, 25 MHz): **4/4 non-division kernels PASS** (`K1`: `26.83 MHz`, `K2`: `32.67 MHz`, `K5`: `26.86 MHz`, `K6`: `30.27 MHz`, `4--8/28` DSPs).
+- **Task 4 — Unified Linux GCC 15.3.0 / Clang 21.1.8 + `naive32` (`proofs/hills_v93_unified_fair_all6_receipt.json`, `datasets_v93/`)**:
+  - Ran `gcc:15` (GCC `15.3.0`) + `silkeh/clang:21` (Clang `21.1.8`) containers on one Ubuntu 24.04 runner ($n=30 \times 500{,}000$): 6/6 exact fixed-point configs match identically by FNV-1a; unprotected wrapping `naive32` diverges on **6/6** kernels; `float32` diverges on `K1--K4`.
+- **Task 5 — Lean 4.37.1 Extension (`proofs/lean4_v80/HillsV92SoundnessExt.lean`, Run `52963279284` / `bf20510`)**:
+  - Added 10 new zero-`sorry`, zero-custom-axiom theorems covering `qdiv16`, `qsqrt16` ($\le 11{,}863{,}283$), `abs32`, `hills_sar`, `sdot4` ($\in [-65{,}024, 65{,}536]$), 13-op `ExtExpr`, and full 5-type `QType5` determinism (`0` axioms).
+- **Task 6 — Real Open-Source Kernel Port (`artifacts_v64/hills/K7_libfixmath_pi_ctrl.hills`, `proofs/hills_v93_real_kernel_k7_receipt.json`)**:
+  - Ported `libfixmath` (MIT License) Q16.16 linear blend + anti-windup PI controller (`libfixmath_pi_lerp`): Q-format PASS, 10,000-vec JS/WASM/C99/MCU32 FNV-1a `b15b5662` (0 mismatches), 1,000-vec Icarus RTL 0 mismatches, ARM Cortex-M0+ MCU32 0 `libgcc` (1,020 B `.text`).
+- **Task 7 & Canonical Datasets Layer**:
+  - Built deterministic canonical `datasets/` + `datasets/MANIFEST.json` + `datasets/README.md` + `tools/build_canonical_datasets.py` (`--verify` PASS) + `VERSION_MAP.md` + `9.2.0` version unification (`package.json`, `CITATION.cff`, `README.md`).
+  - Fixed Abstract word count ($\le 250$ words), Table II `¿` glyph (`$>$156`), `LUT4 (COMB)` label, SBY `mode prove` / depth-11 wording, Table IV GCC 15.3 / Clang 21.1 + `naive32` numbers, and canonical `datasets/` availability line; verified `PAGES=4`, `OVERFULL_COUNT=0`, `INVERTED_Q_COUNT=0`; built `paper/HILLS_artifact_v9.2.zip`.
