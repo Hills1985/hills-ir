@@ -114,13 +114,12 @@ theorem qsqrt16_bounds (x : Int) (hx : x ≤ I32_MAX) :
         omega
       have hsq : Nat.sqrt (x.toNat * 65536) * Nat.sqrt (x.toNat * 65536) ≤ x.toNat * 65536 :=
         Nat.sqrt_le (x.toNat * 65536)
-      have hbound : Nat.sqrt (x.toNat * 65536) ≤ 11863283 := by
-        by_contra hgt
-        have hge : 11863284 ≤ Nat.sqrt (x.toNat * 65536) := by omega
-        have hmul : 11863284 * 11863284 ≤ Nat.sqrt (x.toNat * 65536) * Nat.sqrt (x.toNat * 65536) :=
-          Nat.mul_le_mul hge hge
-        omega
-      omega
+      have hbound : Nat.sqrt (x.toNat * 65536) ≤ 11863283 :=
+        Nat.le_of_not_lt fun hgt =>
+          have hmul : 11863284 * 11863284 ≤ Nat.sqrt (x.toNat * 65536) * Nat.sqrt (x.toNat * 65536) :=
+            Nat.mul_le_mul hgt hgt
+          by omega
+      exact Int.ofNat_le.mpr hbound
 
 theorem abs32_nonneg (x : Int) : 0 ≤ abs32Spec x := by
   unfold abs32Spec I32_MIN I32_MAX
