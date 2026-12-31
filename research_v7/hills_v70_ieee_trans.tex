@@ -1,0 +1,187 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+
+\title{HILLS: A Total Fixed-Point Narrow-Waist IR with Automated Per-Kernel SMT Validation for Deterministic Software--Hardware Compilation}
+
+\author{Wing~Hong~Chan%
+\thanks{W.~H.~Chan is an Independent Researcher in Hong Kong (ORCID: 0009-0005-6666-8470). Artifact repository and CI receipts: \protect\url{https://github.com/Hills1985/hills-ir} (branch \texttt{v7.0-research-upgrade}).}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Safety-critical cyber-physical kernels---such as motor field-oriented control (FOC) shields, braking distance guards, and aerospace glideslope monitors---frequently execute across heterogeneous software and hardware substrates, including hosted C99, freestanding 32-bit microcontrollers, WebAssembly, Rust, and FPGA RTL. Conventional C99 and floating-point toolchains undermine cross-substrate determinism through signed-integer undefined behavior (UB), compiler-dependent floating-point contraction (FMA), and semantic drift across optimization levels. We present \textbf{HILLS}, a restricted, total, single-type (\texttt{i32}) fixed-point narrow-waist intermediate representation (IR) with explicit saturating and round-to-nearest-even (Q16.16 and Q32.32) arithmetic semantics. Rather than relying on complex IR optimization passes, HILLS pairs zero-optimization syntax-directed lowering with automated per-kernel SMT validation. Across independent Z3~5.5.0 and CVC5~1.5.0 bit-vector proofs, all 7 core fixed-point and pure-32-bit primitive equivalence obligations are proved \texttt{UNSAT} over their complete input domains. On an independent Ubuntu~24.04 CI runner (GCC~15.2.0, Clang~21.1.8, Rust~1.100.1, Icarus Verilog~12.0), end-to-end differential verification across 4 representative kernels and 13 target configurations---spanning WebAssembly, GCC and Clang at \texttt{-O0/-O2/-O3/-Os}, pure-32-bit MCU mode, Safe Rust, and Verilog-2005 RTL simulation---achieves \textbf{0 bit mismatches across 484,000 evaluations}. A 60-mutant ablation ($n=5$) demonstrates 100.0\% Z3 detection (60/60) versus 86.67\% for 64-vector stratified testing (52/60) with 0.0\% false positives (0/12). On $n=30$ fair-baseline benchmarks ($1.5\times10^7$ evaluations/baseline), HILLS C99 achieves 28.52~ns/eval median latency under GCC~\texttt{-O3} (1.40$\times$ faster than hand-written saturating Q16.16 at 40.00~ns/eval), while honestly exhibiting a 10.1$\times$ slowdown relative to Clang~\texttt{-O3} hardware \texttt{float32} \texttt{sqrtss} (4.44~ns/eval) and 2.58$\times$--4.69$\times$ larger \texttt{.text} code size on square-root/division kernels. We explicitly scope our guarantees: compiler-body soundness is not mechanized in Lean~4/Coq, physical board power is unmeasured, and Apple Metal MSL remains emit-only.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fixed-point arithmetic, intermediate representation, deterministic compilation, SMT verification, software--hardware co-design, differential testing, Verilog RTL.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{D}{eterministic} numerical execution across heterogeneous compute substrates is a foundational requirement for safety-critical embedded, robotic, and aerospace systems. Yet standard toolchains break bit-exact equivalence in two well-documented ways: (i) ISO C99 treats signed integer overflow and invalid shifts as undefined behavior (UB), permitting aggressive optimizer divergence~\cite{dietz2015}; and (ii) IEEE-754 \texttt{float32} compilation varies across compilers and GPUs due to fused multiply-add (FMA) contraction and reduction reassociation.
+
+General-purpose verified compilers such as CompCert~\cite{leroy2009} establish mechanized proofs for CPU targets but do not provide a unified total fixed-point IR spanning WebAssembly, Safe Rust, pure-32-bit MCUs, and synthesizable Verilog RTL. Conversely, high-level synthesis (HLS) and hardware IRs such as MLIR/CIRCT~\cite{lattner2021,zhao2024kcirct} focus on hardware generation rather than bit-exact lockstep with hosted software targets.
+
+\textbf{Central Thesis.} By restricting safety-critical kernels to a total, bounded, single-type (\texttt{i32}) fixed-point narrow-waist IR with explicit saturating and round-to-nearest-even (RNE) semantics---and eliminating general IR optimization passes in favor of direct syntax-directed lowering backed by automated per-kernel SMT validation---HILLS achieves bit-exact determinism across software compilers and synthesizable RTL while catching overflow, rounding, and boundary defects missed by stratified testing.
+
+\textbf{Contributions.} We focus strictly on the audited Layer~A core compiler of \texttt{hills-ir} (excluding legacy v1--v5 application modules) and contribute:
+\begin{enumerate}
+  \item \emph{Total Fixed-Point Narrow-Waist IR and Formal Semantics}: An alpha-canonical \texttt{i32} IR with bounded loops ($\le 64$), masked 256-word scratchpad memory, and disambiguated Q16.16/Q32.32 primitives (\texttt{qmul16}, \texttt{sqmul16}, \texttt{qmul16\_rne}, \texttt{qdiv16}, \texttt{qsqrt16}, \texttt{sdot4\_i8}).
+  \item \emph{Dual-Solver Primitive Proofs and Per-Kernel SMT Gating}: Independent Z3~5.5.0 and CVC5~1.5.0 proofs of 7 core primitive equivalences (including pure-32-bit \texttt{qdiv16} non-overflow at $b=I_{\min}$), paired with a 60-mutant + 12-benign-control ablation ($n=5$).
+  \item \emph{Reproducible Cross-Compiler, SW--RTL, and Fair-Baseline Evidence}: Independent Ubuntu CI verification (Run~\texttt{52910807240}) covering 484,000 cross-compiler/RTL differential evaluations (0 mismatches), 10,000 parser/IR fuzz cases (openly disclosing 1 front-end allowlist defect \texttt{V7-F1}), and $n=30$ fair-baseline benchmarks with 95\% confidence intervals and \texttt{.text} code-size measurements.
+\end{enumerate}
+
+\section{Background and Motivation}
+Safety-critical coding standards such as NASA's Power of 10~\cite{holzmann2006} and MISRA~C:2023~\cite{misra2023} mandate static loop bounds, absence of dynamic memory allocation, and elimination of integer overflow UB. In fixed-point Q16.16 control laws (e.g., stopping distance $d_{\text{stop}} = \frac{1}{2}v^2 + \frac{1}{2}v$), naive 32-bit multiplication \texttt{(v * v) >> 16} silently wraps negative whenever $v > 46{,}340$ ($0.707\text{ m/s}$). On bare-metal 32-bit MCUs lacking 64-bit hardware multipliers (e.g., Cortex-M0+, RV32IMC), naive \texttt{int64\_t} helpers pull in external \texttt{libgcc} routines. HILLS resolves both constraints at the IR level via explicit saturating operators and a proved pure-32-bit lowering mode (\texttt{-DHILLS\_PURE\_32BIT\_MCU}).
+
+\section{HILLS Layer~A Architecture}
+Direct source inspection of \texttt{hills-ir} (\texttt{src/hills\_narrow\_waist.mjs}, 2,589~LOC; \texttt{hills\_hal\_sal\_v60.mjs}, 1,553~LOC; \texttt{hills\_v61\_formal\_budget.mjs}, 528~LOC; \texttt{hills\_v62\_multicore\_hdl.mjs}, 1,400~LOC; \texttt{hills\_v63\_avionics\_space.mjs}, 1,182~LOC; and \texttt{hills\_portable\_core.py}, 1,210~LOC) establishes a five-stage pipeline:
+\begin{enumerate}
+  \item \emph{Multi-Dialect Surface Parser}: Parses \texttt{.hills}, Python, TypeScript/JS, C99, and Java subsets using dialect-aware precedence tables (\texttt{PREC\_C} vs.\ \texttt{PREC\_PY}, resolving \texttt{x \& 1 == 0} divergence).
+  \item \emph{Alpha-Canonical IR}: Normalizes identifiers into canonical \texttt{p0..pn}, \texttt{v0..vm} names and computes content-addressed \texttt{semanticSha256}.
+  \item \emph{Static Analysis Gate}: Enforces static loop bounds ($\le 64$), masked memory indices (\texttt{idx \& 255}), static \texttt{@budget} limits, and lightweight MISRA static checks.
+  \item \emph{Per-Kernel Formal Emitters}: Invokes Z3/CVC5 primitive and MC/DC proofs and emits Lean~4 and SymbiYosys miter files (\texttt{artifacts\_v64/formal/}).
+  \item \emph{Zero-Optimization Direct Lowering}: Performs syntax-directed emission to C99, pure-32-bit MCU C99, MISRA C99, Safe Rust (\texttt{\#![no\_std] \#![forbid(unsafe\_code)]}), hand-encoded WebAssembly~1.0 binary, Verilog-2005 RTL, and auxiliary GPU/managed targets.
+\end{enumerate}
+
+Intentionally performing \emph{zero} general IR optimization passes minimizes the trusted lowering surface, trading away compiler-level algebraic optimizations in exchange for transparent semantic correspondence.
+
+\section{Formal Semantic Model}
+Let $\mathbb{Z}_{32} = [I_{\min}, I_{\max}] = [-2^{31}, 2^{31}-1]$, $\mathrm{wrap}_{32}(x) = ((x + 2^{31}) \bmod 2^{32}) - 2^{31}$, and $\mathrm{sat}_{32}(x) = \min(I_{\max}, \max(I_{\min}, x))$. Every register, parameter, and 256-word scratchpad cell holds an element of $\mathbb{Z}_{32}$.
+
+\subsection{Total Binary and Fixed-Point Operations}
+All binary operators are total on $\mathbb{Z}_{32}^2$: wrapping $+,-,*$ lower to \texttt{uint32\_t} arithmetic in C99; division/remainder guard $b=0$ and $(I_{\min},-1)$; shifts mask shift counts by \texttt{\& 31u}; and arithmetic right shift (\texttt{hills\_sar}) uses unsigned bitwise complement to avoid implementation-defined signed shifts.
+
+For Q16.16 fixed-point multiplication with exact product $p = a \cdot b \in \mathbb{Z}$, HILLS explicitly distinguishes three operators:
+\begin{align}
+  \mathrm{qmul16}(a,b) &= \mathrm{wrap}_{32}\!\left(\lfloor p / 2^{16} \rfloor\right), \\
+  \mathrm{sqmul16}(a,b) &= \mathrm{sat}_{32}\!\left(\lfloor p / 2^{16} \rfloor\right), \\
+  \mathrm{qmul16\_rne}(a,b) &= \mathrm{sat}_{32}\!\left(q_0 + \mathbf{1}[r > 2^{15} \lor (r = 2^{15} \land q_0 \text{ odd})]\right),
+\end{align}
+where $q_0 = \lfloor p / 2^{16} \rfloor$ and $r = p \bmod 2^{16}$. Saturating division $\mathrm{qdiv16}(a,b)$ returns $I_{\max}$ ($a>0$), $I_{\min}$ ($a<0$), or $0$ ($a=0$) when $b=0$, and $\mathrm{sat}_{32}(\mathrm{trunc}_0(a\cdot 2^{16}/b))$ otherwise. Square root $\mathrm{qsqrt16}(x)$ returns $0$ for $x \le 0$ and $\lfloor \sqrt{x\cdot 2^{16}} \rfloor \in [256, 11{,}863{,}283]$ for $x \in [1, I_{\max}]$, with peak shifted remainder $4\cdot 11{,}863{,}283 + 3 = 47{,}453{,}135 < 2^{26}$, fitting strictly within \texttt{uint32\_t}.
+
+\subsection{Theorem Status and Honest Boundaries}
+\begin{itemize}
+  \item \emph{Theorem 1 (Pure-32-bit Primitive Equivalence, Proved)}: Pure-32-bit C99 implementations of \texttt{sadd32}, \texttt{ssub32}, \texttt{hills\_sar}, \texttt{qmul16\_rne}, \texttt{qdiv16} step invariant, \texttt{qsqrt16} remainder bound, and \texttt{sdot4\_i8} closed interval $[-65{,}024, 65{,}536]$ match their mathematical specifications over all $\mathbb{Z}_{32}/\mathbb{Z}_{32}^2$ inputs (proved \texttt{UNSAT} in both Z3 and CVC5).
+  \item \emph{Conjecture 1 (Compiler-Body Soundness, Unproved)}: Mechanized proof that the JavaScript emitters preserve semantics for all valid IR programs remains open future work; current evidence relies on per-kernel SMT validation and cross-compiler/RTL differential testing.
+\end{itemize}
+
+\section{Correctness and Verification}
+\subsection{Dual-Solver SMT Primitive Proofs (Z3~5.5.0 + CVC5~1.5.0)}
+To eliminate single-solver trust risk, \texttt{proofs/verify\_v70\_dual\_solver\_primitives.py} executes 7 identical SMT-LIB~2.6 (\texttt{QF\_BV}) obligations in both Z3~\cite{demoura2008} and CVC5~\cite{barbosa2022}. Table~\ref{tab:dual_solver} summarizes the measured verdicts and runtimes: all 7 obligations return \texttt{unsat} in both solvers. Notably, \texttt{qdiv16\_pure32\_rem\_no\_u32\_overflow} proves that even for $b = I_{\min}$ ($u_b = 2^{31}$), the inductive condition $\text{rem} < u_b$ guarantees $(\text{rem} \ll 1) \mid \text{bit} \le 2^{32}-1$ without \texttt{uint32\_t} wrap.
+
+\begin{table}[t]
+\centering
+\caption{Dual-Solver (\texttt{QF\_BV}) Primitive Proof Results (Z3~5.5.0 vs.\ CVC5~1.5.0)}
+\label{tab:dual_solver}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Proof Obligation & Z3 (ms) & CVC5 (ms) \\
+\midrule
+\texttt{sadd32\_pure32\_vs\_i64\_spec} & \texttt{unsat} (18.52) & \texttt{unsat} (18.14) \\
+\texttt{ssub32\_pure32\_vs\_i64\_spec} & \texttt{unsat} (15.61) & \texttt{unsat} (9.24) \\
+\texttt{hills\_sar\_portable\_vs\_bvashr} & \texttt{unsat} (22.84) & \texttt{unsat} (21.22) \\
+\texttt{qmul16\_rne\_hi\_lo\_vs\_i64\_spec} & \texttt{unsat} (12.70) & \texttt{unsat} (17.83) \\
+\texttt{qdiv16\_pure32\_rem\_no\_u32\_overflow} & \texttt{unsat} (28.05) & \texttt{unsat} (129.88) \\
+\texttt{qsqrt16\_peak\_rem\_fits\_u32} & \texttt{unsat} (190.81) & \texttt{unsat} (153.74) \\
+\texttt{sdot4\_i8\_exact\_closed\_interval} & \texttt{unsat} (1342.47) & \texttt{unsat} (5951.98) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-Compiler and Software--RTL Differential Verification}
+On independent GitHub Actions Ubuntu~24.04 (Run~\texttt{52910807240}, AMD EPYC~9V45, GCC~15.2.0, Clang~21.1.8, Rust~1.100.1, Icarus Verilog~12.0), \texttt{tests/verify\_v70\_cross\_compiler\_and\_rtl\_diff.mjs} evaluates 4 representative kernels (\texttt{K1\_grade\_1000}, \texttt{K3\_aiot\_cbf\_shield}, \texttt{K6\_aero\_pdg\_glideslope}, and \texttt{game\_score}) across 13 target configurations: WebAssembly~1.0, GCC and Clang at \texttt{-O0/-O2/-O3/-Os}, GCC/Clang \texttt{-DHILLS\_PURE\_32BIT\_MCU}, Safe Rust \texttt{-O} (10,000 vectors/kernel each = 480,000 software evaluations), and Verilog-2005 RTL simulated via \texttt{iverilog/vvp} (1,000 vectors/kernel = 4,000 RTL evaluations). Across all \textbf{484,000 evaluations}, \textbf{0 bit mismatches} occur relative to the reference evaluator.
+
+\subsection{Parser/IR Fuzzing and Honest Defect Disclosure}
+\texttt{tests/fuzz\_v70\_parser\_and\_ir.mjs} executes 10,000 cases (1,145.05~ms): 5,000 randomly generated valid \texttt{.hills} kernels parse with 0 failures and 0 alpha-renaming \texttt{semanticSha256} mismatches; 200 random kernels executed in JS vs.\ WASM (1,600 vectors) yield 0 bit mismatches. Across 5,000 malformed inputs, 0 uncaught crashes occur and 4,583 are cleanly rejected, but 417 inputs containing \texttt{unknown\_fn(...)} are accepted at parse time and only rejected downstream (logged honestly as front-end defect \texttt{V7-F1}).
+
+\subsection{Mutation Ablation and MC/DC Synthesis}
+Across 60 injected mutants (5 fault classes $\times$ 12) plus 12 semantics-preserving benign controls ($n=5$ runs), the Z3 symbolic gate detects \textbf{60/60 (100.0\%)} with \textbf{0/12 (0.0\%)} false positives (median 1,020.28~ms, 95\% CI $[994.33, 1{,}102.98]$~ms), whereas 64-vector stratified differential testing detects only \textbf{52/60 (86.67\%)}, missing 6 upper-clamp overflow mutants and 2 \texttt{INT32\_MIN} sign mutants. Separately, Z3 DO-178C MC/DC synthesis covers 28/28 reachable condition pairs (plus 6 UNSAT defensive bounds) on branching control kernels K2, K5, and K6.
+
+\section{Experimental Methodology}
+We evaluate runtime latency, throughput, compilation latency, and \texttt{.text} object code size on \texttt{K3\_aiot\_cbf\_shield} (our most complex single-output kernel, exercising \texttt{sdot4\_i8}, \texttt{qmul16\_rne}, \texttt{qsqrt16}, \texttt{qdiv16}, \texttt{sadd32}, \texttt{clamp}, and \texttt{ct\_select}) using $n=30$ independent timed runs $\times$ 500,000 evaluations/run ($1.5\times10^7$ evaluations/baseline) with 10,000 warm-up iterations and \texttt{CLOCK\_MONOTONIC} on Ubuntu~24.04 (Run~\texttt{52910807240}). We report medians, means, standard deviations, and two-tailed 95\% Student-$t$ confidence intervals ($t_{0.975,29}=2.04523$) across five fair baselines compiled with both GCC~15.2.0~\texttt{-O3} and Clang~21.1.8~\texttt{-O3}.
+
+\section{Results and Discussion}
+Table~\ref{tab:baselines} reports the measured $n=30$ results from \texttt{proofs/hills\_v70\_fair\_baselines\_n30\_receipt.json}.
+
+\begin{table}[t]
+\centering
+\caption{Fair Multi-Baseline Performance on \texttt{K3} ($n=30 \times 500{,}000$ Evals, Ubuntu~24.04, \texttt{-O3})}
+\label{tab:baselines}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Baseline (Compiler) & Med.\ (ns) & 95\% CI (ns) & MEvals/s & Checksum \\
+\midrule
+HILLS C99 (GCC 15.2) & \textbf{28.52} & $[28.32, 28.84]$ & \textbf{35.07} & \texttt{-239450} \\
+HILLS MCU32 (GCC 15.2) & 87.71 & $[87.74, 93.46]$ & 11.40 & \texttt{-239450} \\
+Hand-Sat Q16 (GCC 15.2) & 40.00 & $[39.57, 40.23]$ & 25.00 & \texttt{-239450} \\
+Strict \texttt{float32} (GCC 15.2) & 21.61 & $[21.42, 21.75]$ & 46.27 & \texttt{-238974}$^\dagger$ \\
+Naive 32b Wrap (GCC 15.2) & 7.26 & $[7.19, 7.29]$ & 137.79 & \texttt{-272751}$^\ddagger$ \\
+\midrule
+HILLS C99 (Clang 21.1) & 44.76 & $[44.66, 45.12]$ & 22.34 & \texttt{-239450} \\
+HILLS MCU32 (Clang 21.1) & 100.57 & $[99.85, 100.81]$ & 9.94 & \texttt{-239450} \\
+Hand-Sat Q16 (Clang 21.1) & 22.64 & $[22.43, 23.25]$ & 44.16 & \texttt{-239450} \\
+Strict \texttt{float32} (Clang 21.1) & \textbf{4.44} & $[4.41, 4.49]$ & \textbf{225.46} & \texttt{-238974}$^\dagger$ \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize $^\dagger$Float rounding drift vs.\ Q16.16. $^\ddagger$Corrupted by silent 32-bit overflow.}
+\end{tabular}
+\end{table}
+
+\textbf{Bit-Exactness vs.\ Compiler Sensitivity.} All four HILLS builds (\texttt{gcc}/\texttt{clang} $\times$ \texttt{64-bit}/\texttt{mcu32}) and the hand-written saturating Q16.16 baseline produce the exact checksum \texttt{-239450} across $1.5\times10^7$ evaluations, whereas strict \texttt{float32} drifts (\texttt{-238974}) and naive 32-bit wrapping corrupts outputs (\texttt{-272751}). Under GCC~15.2, HILLS C99 (28.52~ns) is 1.40$\times$ faster than hand-written saturating Q16.16 (40.00~ns) and within 1.32$\times$ of strict \texttt{float32} (21.61~ns). Under Clang~21.1, however, hardware \texttt{sqrtss} lowers \texttt{float32} to 4.44~ns (10.1$\times$ faster than HILLS's 24-step integer \texttt{qsqrt16}).
+
+\textbf{Compile Time and Code Size.} HILLS compiles \texttt{K3} to all 9 core targets in a median of \textbf{0.94~ms} ($n=30$, 95\% CI $[0.72, 1.68]$~ms). Compiled \texttt{.text} sizes under GCC~\texttt{-O3} are 257~B / 240~B for \texttt{K1} (C99 / MCU32), 422~B / 456~B for \texttt{K6}, and 1,160~B / 2,109~B for \texttt{K3} versus 495~B (hand-sat) and 450~B (\texttt{float32}), reflecting the code-size cost of inlined software square-root and division loops.
+
+\section{Threats to Validity}
+\begin{itemize}
+  \item \emph{Internal Validity}: Benchmarks ran on a shared cloud CI VM (AMD EPYC~9V45); $n=30$ repetitions with tight 95\% CIs mitigate jitter, though bare-metal cycle-counter measurements remain future work.
+  \item \emph{Construct Validity}: Icarus Verilog validates behavioral Verilog-2005 RTL, not post-route gate-level SDF timing or physical FPGA/MCU power consumption (mW).
+  \item \emph{External Validity}: HILLS intentionally excludes dynamic memory, floating-point, and loops $>64$; results apply strictly to narrow-waist safety kernels, not general-purpose programs.
+  \item \emph{Formal Scope}: Compiler-body soundness (Conjecture~1) is unmechanized, no static Q-format type system exists yet, and Apple \texttt{metal\_msl} awaits macOS hardware.
+\end{itemize}
+
+\section{Related Work}
+CompCert~\cite{leroy2009} pioneers mechanized compiler verification for C, Alive2~\cite{lopes2021} validates LLVM optimizations via Z3, and Lean-MLIR~\cite{bhat2024} mechanizes MLIR rewrites in Lean~4. Verus~\cite{lattuada2023,lattuada2024} advances SMT-backed Rust verification, while WebAssembly~\cite{haas2017} and Halide~\cite{ragankelley2013} address portable execution and scheduling. Recent work automates MC/DC test generation~\cite{sartaj2024,lee2025,zaeske2024,zrelli2025}, formalizes CIRCT hardware IRs~\cite{zhao2024kcirct}, and automates Yosys TMR~\cite{young2024}. HILLS occupies a complementary niche: a zero-optimization total fixed-point narrow-waist IR uniting dual-solver primitive proofs, per-kernel SMT gating, and bit-exact SW--RTL lowering.
+
+\section{Conclusion and Future Work}
+We presented HILLS Layer~A, demonstrating that a total fixed-point narrow-waist IR backed by dual-solver Z3/CVC5 primitive proofs and per-kernel SMT gating achieves zero bit divergence across 484,000 cross-compiler (GCC/Clang \texttt{-O0..-O3}, MCU32, Rust, WASM) and Verilog-2005 RTL evaluations. Future work includes: (i) fixing front-end intrinsic allowlist validation (\texttt{V7-F1}); (ii) adding a static Q-format dependent type system; (iii) mechanizing emitter soundness (Conjecture~1) in Lean~4; and (iv) measuring physical STM32/ECP5 board power.
+
+\emph{Generative AI Disclosure (IEEE PSPB \S8.2.1.B.9)}: Google Gemini assisted under author supervision with script authoring, CI automation, and manuscript drafting; all formal proofs, CI receipts, and technical claims were independently verified by the author.
+
+\begin{thebibliography}{17}
+\bibitem{dietz2015} W.~Dietz, P.~Li, J.~Regehr, and V.~Adve, ``Understanding integer overflow in C/C++,'' \emph{ACM Trans. Softw. Eng. Methodol.}, vol.~25, no.~1, pp.~1--29, Nov. 2015.
+\bibitem{leroy2009} X.~Leroy, ``Formal verification of a realistic compiler,'' \emph{Commun. ACM}, vol.~52, no.~7, pp.~107--115, Jul. 2009.
+\bibitem{lattner2021} C.~Lattner \emph{et al.}, ``MLIR: Scaling compiler infrastructure for domain specific computation,'' in \emph{Proc. IEEE/ACM CGO}, Feb. 2021, pp.~2--14.
+\bibitem{zhao2024kcirct} Z.~Zhao \emph{et al.}, ``K-CIRCT: Formal semantics for CIRCT hardware IR,'' 2024--2026.
+\bibitem{holzmann2006} G.~J.~Holzmann, ``The power of 10: Rules for developing safety-critical code,'' \emph{Computer}, vol.~39, no.~6, pp.~95--97, Jun. 2006.
+\bibitem{misra2023} MISRA Consortium, \emph{MISRA C:2023 Guidelines for the Use of the C Language in Critical Systems}, 2023.
+\bibitem{demoura2008} L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{Proc. TACAS}, Mar. 2008, pp.~337--340.
+\bibitem{barbosa2022} H.~Barbosa \emph{et al.}, ``cvc5: A versatile and industrial-strength SMT solver,'' in \emph{Proc. TACAS}, Apr. 2022, pp.~415--442.
+\bibitem{lopes2021} N.~P.~Lopes \emph{et al.}, ``Alive2: Bounded translation validation for LLVM,'' in \emph{Proc. ACM SIGPLAN PLDI}, Jun. 2021, pp.~65--79.
+\bibitem{bhat2024} S.~Bhat \emph{et al.}, ``Verifying peephole rewriting in SSA compiler IRs,'' in \emph{Proc. ITP}, 2024.
+\bibitem{lattuada2023} A.~Lattuada \emph{et al.}, ``Verus: Verifying Rust programs using linear ghost types,'' \emph{Proc. ACM Program. Lang. (OOPSLA)}, vol.~7, Oct. 2023.
+\bibitem{lattuada2024} A.~Lattuada \emph{et al.}, ``Verus: A practical foundation for systems verification,'' in \emph{Proc. ACM SOSP}, Nov. 2024.
+\bibitem{haas2017} A.~Haas \emph{et al.}, ``Bringing the Web up to speed with WebAssembly,'' in \emph{Proc. ACM SIGPLAN PLDI}, Jun. 2017, pp.~185--200.
+\bibitem{ragankelley2013} J.~Ragan-Kelley \emph{et al.}, ``Halide: A language and compiler for optimizing parallelism, locality, and recomputation in image processing pipelines,'' in \emph{Proc. ACM SIGPLAN PLDI}, Jun. 2013, pp.~519--530.
+\bibitem{sartaj2024} H.~Sartaj \emph{et al.}, ``Automated test case generation for OCL-based MC/DC,'' \emph{arXiv:2401.03469} / \emph{STVR}, 2024--2025.
+\bibitem{lee2025} S.~Lee and W.~Nam, ``Automated unique-cause MC/DC test generation,'' \emph{arXiv:2507.14687} / \emph{IEEE Access}, 2025--2026.
+\bibitem{zaeske2024} W.~Zaeske \emph{et al.}, ``MC/DC coverage in Rust for airborne systems,'' \emph{arXiv:2409.08708} / \emph{JAIS}, 2024--2025.
+\bibitem{zrelli2025} S.~Zrelli \emph{et al.}, ``Formal verification and DO-178C compliance for autonomous UAVs,'' \emph{arXiv:2509.16844}, 2025.
+\bibitem{young2024} J.~Young, ``TaMaRa: Automated triple modular redundancy pass in Yosys,'' 2024--2025.
+\end{thebibliography}
+
+\end{document}
