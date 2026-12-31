@@ -6,7 +6,7 @@ authors:
   - family-names: "Chan"
     given-names: "Wing Hong"
     orcid: "https://orcid.org/0009-0005-6666-8470"
-version: "6.4.0"
+version: "9.1.0"
 date-released: "2026-12-31"
 license: "MIT"
 repository-code: "https://github.com/Hills1985/hills-ir"
