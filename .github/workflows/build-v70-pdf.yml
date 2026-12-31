@@ -1,0 +1,51 @@
+name: Build HILLS v7.0 IEEE Transactions PDF (pdflatex)
+
+on:
+  push:
+    branches: [ v7.0-research-upgrade ]
+    paths:
+      - 'research_v7/hills_v70_ieee_trans.tex'
+      - '.github/workflows/build-v70-pdf.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live (IEEEtran + pdflatex)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-publishers \
+            texlive-fonts-recommended
+
+      - name: Compile hills_v70_ieee_trans.tex with pdflatex (2 passes)
+        working-directory: research_v7
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error hills_v70_ieee_trans.tex
+          pdflatex -interaction=nonstopmode -halt-on-error hills_v70_ieee_trans.tex
+          ls -lh hills_v70_ieee_trans.pdf
+
+      - name: Commit compiled PDF back to v7.0-research-upgrade ([skip ci])
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research_v7/hills_v70_ieee_trans.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "ci(v7.0): compile IEEE Transactions PDF via pdflatex [skip ci]"
+            git push origin HEAD:v7.0-research-upgrade
+          fi
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hills-v70-ieee-trans-pdf
+          path: research_v7/hills_v70_ieee_trans.pdf
