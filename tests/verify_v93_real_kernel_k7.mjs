@@ -17,7 +17,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { compileNarrowWaistV62, evalIrDeterministic } from "../src/hills_narrow_waist.mjs";
+import { compileNarrowWaistV62 } from "../src/hills_narrow_waist.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -55,8 +55,9 @@ async function main() {
   const N = 10000;
   const vecs = Array.from({ length: N }, () => [nextI32(), nextI32(), nextI32(), nextI32(), nextI32()]);
 
-  // 1. JS interpreter
-  const jsOut = vecs.map((v) => evalIrDeterministic(ir, v) | 0);
+  // 1. Emitted JS target
+  const jsFn = new Function(`${lane.targets.js.replace(/export\s+function\s+/g, "function ")}\nreturn ${ir.name};`)();
+  const jsOut = vecs.map((v) => jsFn(...v) | 0);
   const jsFnv = fnv1a32(jsOut);
 
   // 2. WASM

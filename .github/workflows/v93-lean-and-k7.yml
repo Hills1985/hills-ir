@@ -5,6 +5,8 @@ on:
     branches: ["v9.2-esl-final-experiments"]
     paths:
       - ".github/workflows/v93-lean-and-k7.yml"
+      - "proofs/lean4_v80/HillsV92SoundnessExt.lean"
+      - "tests/verify_v93_real_kernel_k7.mjs"
   workflow_dispatch:
 
 permissions:
