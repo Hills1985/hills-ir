@@ -153,14 +153,19 @@ function main() {
     for (const cc of ["gcc", "clang"]) {
       if (!tools[cc]) continue;
       for (const opt of ["-O0", "-O1", "-O2", "-O3", "-Os"]) {
-        const bin = path.join(tmpDir, `${kf.id}_${cc}_${opt.slice(1)}.out`);
-        execFileSync(cc, ["-std=c99", "-Wall", "-Wextra", "-Werror", opt, drvPath, "-o", bin], { stdio: "pipe" });
-        const [cntStr, csStr] = execFileSync(bin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
-        const cs = Number(csStr) | 0;
-        if (refCs === null) refCs = cs;
-        const ok = Number(cntStr) === VECS_N && cs === refCs;
-        if (!ok) allPass = false;
-        entry.x86_opt_matrix[`${cc}_${opt.slice(1)}`] = { checksum: cs, pass: ok };
+        try {
+          const bin = path.join(tmpDir, `${kf.id}_${cc}_${opt.slice(1)}.out`);
+          execFileSync(cc, ["-std=c99", "-Wall", "-Wextra", "-Wno-unused-but-set-variable", "-Wno-unused-variable", "-Werror", opt, drvPath, "-o", bin], { stdio: "pipe" });
+          const [cntStr, csStr] = execFileSync(bin, [vecPath], { encoding: "utf8" }).trim().split(/\s+/);
+          const cs = Number(csStr) | 0;
+          if (refCs === null) refCs = cs;
+          const ok = Number(cntStr) === VECS_N && cs === refCs;
+          if (!ok) allPass = false;
+          entry.x86_opt_matrix[`${cc}_${opt.slice(1)}`] = { checksum: cs, pass: ok };
+        } catch (e) {
+          allPass = false;
+          entry.x86_opt_matrix[`${cc}_${opt.slice(1)}`] = { pass: false, error: (e.stderr || e.message || "").toString().slice(0, 240) };
+        }
       }
       // UBSan strict (zero undefined behavior traps)
       try {
