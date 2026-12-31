@@ -135,7 +135,7 @@ All v8.0 benchmarks run on Ubuntu~24.04 (AMD EPYC~9V45, Run~\texttt{52918309474}
   xticklabel style={font=\scriptsize},
   ylabel style={font=\scriptsize},
   yticklabel style={font=\scriptsize},
-  ymin=0, ymax=175,
+  ymin=0, ymax=195,
   legend style={at={(0.02,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
   nodes near coords,
   nodes near coords style={font=\tiny, rotate=90, anchor=west},
@@ -149,29 +149,29 @@ All v8.0 benchmarks run on Ubuntu~24.04 (AMD EPYC~9V45, Run~\texttt{52918309474}
 \label{fig:latency}
 \end{figure}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{\texttt{K3} Fair Multi-Baseline Statistics ($n=30$, Run~\texttt{52918309474}, \texttt{-O3})}
+\caption{\texttt{K3} Fair Multi-Baseline Statistics ($n=30 \times 500{,}000$ Evals/Baseline, Ubuntu~24.04, Run~\texttt{52918309474}, \texttt{-O3})}
 \label{tab:k3}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Baseline (Compiler) & Med.\ [95\% CI] & Mean [95\% CI] & Checksum \\
+Baseline (Compiler) & Median (ns) & Order-Stat 95\% CI (Median) & Mean $\pm$ SD (ns) & Student-$t$ 95\% CI (Mean) & Checksum \\
 \midrule
-HILLS C99 (GCC) & \textbf{38.06} $[38.02,38.08]$ & 38.06 $[38.03,38.09]$ & \texttt{-173344} \\
-HILLS MCU32 (GCC) & 125.34 $[125.31,125.45]$ & 125.59 $[125.41,125.77]$ & \texttt{-173344} \\
-Hand-Sat Q16 (GCC) & 51.51 $[51.48,51.56]$ & 51.55 $[51.49,51.62]$ & \texttt{-173344} \\
-Strict \texttt{f32} (GCC) & 26.66 $[26.60,26.72]$ & 26.68 $[26.62,26.73]$ & \texttt{-182595}$^\dagger$ \\
+HILLS C99 (GCC 15.2) & \textbf{38.06} & $[38.02, 38.08]$ & 38.06 $\pm$ 0.08 & $[38.03, 38.09]$ & \texttt{-173344} \\
+HILLS MCU32 (GCC 15.2) & 125.34 & $[125.31, 125.45]$ & 125.59 $\pm$ 0.48 & $[125.41, 125.77]$ & \texttt{-173344} \\
+Hand-Sat Q16 (GCC 15.2) & 51.51 & $[51.48, 51.56]$ & 51.55 $\pm$ 0.16 & $[51.49, 51.62]$ & \texttt{-173344} \\
+Strict \texttt{float32} (GCC 15.2) & 26.66 & $[26.60, 26.72]$ & 26.68 $\pm$ 0.15 & $[26.62, 26.73]$ & \texttt{-182595}$^\dagger$ \\
 \midrule
-HILLS C99 (Clang) & 57.83 $[57.79,57.90]$ & 57.90 $[57.80,58.00]$ & \texttt{-173344} \\
-HILLS MCU32 (Clang) & 138.39 $[138.28,139.59]$ & 141.00 $[138.81,143.19]$ & \texttt{-173344} \\
-Hand-Sat Q16 (Clang) & 31.57 $[31.56,31.63]$ & 31.60 $[31.57,31.62]$ & \texttt{-173344} \\
-Strict \texttt{f32} (Clang) & \textbf{9.33} $[9.32,9.36]$ & 9.35 $[9.33,9.38]$ & \texttt{-182595}$^\dagger$ \\
+HILLS C99 (Clang 21.1) & 57.83 & $[57.79, 57.90]$ & 57.90 $\pm$ 0.28 & $[57.80, 58.00]$ & \texttt{-173344} \\
+HILLS MCU32 (Clang 21.1) & 138.39 & $[138.28, 139.59]$ & 141.00 $\pm$ 5.87 & $[138.81, 143.19]$ & \texttt{-173344} \\
+Hand-Sat Q16 (Clang 21.1) & 31.57 & $[31.56, 31.63]$ & 31.60 $\pm$ 0.06 & $[31.57, 31.62]$ & \texttt{-173344} \\
+Strict \texttt{float32} (Clang 21.1) & \textbf{9.33} & $[9.32, 9.36]$ & 9.35 $\pm$ 0.07 & $[9.33, 9.38]$ & \texttt{-182595}$^\dagger$ \\
 \bottomrule
-\multicolumn{4}{l}{\scriptsize $^\dagger$Float rounding drift relative to exact Q16.16.}
+\multicolumn{6}{l}{\scriptsize $^\dagger$Float rounding drift relative to exact Q16.16. Every CI strictly brackets its estimator (\texttt{in=True}); raw data in \texttt{datasets\_v8/k3\_baselines\_n30\_raw.csv}.}
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{table}[t]
 \centering
