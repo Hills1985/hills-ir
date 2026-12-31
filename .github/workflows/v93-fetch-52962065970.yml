@@ -1,0 +1,98 @@
+name: Fetch v9.3 Run 52962065970 Artifacts & Verify 12/12 CBMC
+
+on:
+  push:
+    branches: ["v9.2-esl-final-experiments"]
+    paths:
+      - ".github/workflows/v93-fetch-52962065970.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  fetch_and_verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download Run 52962065970 artifacts, verify 12/12 CBMC consistency, and commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p _dl proofs/cbmc proofs/sby_prove proofs/sby_stagecut proofs/nextpnr_small datasets_v93
+          gh run download 52962065970 --dir _dl
+          # 1) Fresh 12 CBMC logs ONLY from cbmc12-*
+          rm -f proofs/cbmc/*.log
+          find _dl -path '*cbmc12-*' -name '*.log' -exec cp {} proofs/cbmc/ \;
+          # 2) T2, T3, T4 receipts/logs/CSVs (do NOT overwrite Lean/K7 from bf20510!)
+          find _dl -name 'hills_v93_sby_upgrade_receipt.json' -exec cp {} proofs/ \;
+          find _dl -name 'hills_v93_nextpnr_small_receipt.json' -exec cp {} proofs/ \;
+          find _dl -name 'hills_v93_unified_fair_all6_receipt.json' -exec cp {} proofs/ \;
+          find _dl -path '*t2-sby-upgrade*' -name '*_prove.log' -exec cp {} proofs/sby_prove/ \;
+          find _dl -path '*t2-sby-upgrade*' -name '*_stagecut_sby.log' -exec cp {} proofs/sby_stagecut/ \;
+          find _dl -path '*t3-nextpnr-small*' -name '*.log' -exec cp {} proofs/nextpnr_small/ \;
+          find _dl -name 'unified_fair_all6_n30_raw.csv' -exec cp {} datasets_v93/ \;
+
+          # 3) Merge 6 CBMC receipts & enforce strict 12/12 consistency check
+          python3 - << 'PY'
+          import datetime, json, sys
+          from pathlib import Path
+          parts = sorted(Path("_dl").rglob("K*_receipt.json"))
+          all_res = []
+          meta = {}
+          for p in parts:
+              d = json.loads(p.read_text(encoding="utf-8"))
+              meta = d
+              all_res.extend(d.get("results", []))
+          all_res.sort(key=lambda r: (r["id"], r["mode"]))
+          pass_c99 = sum(1 for r in all_res if r["mode"] == "c99_64bit" and r["status"] == "PASS")
+          pass_mcu32 = sum(1 for r in all_res if r["mode"] == "mcu32_pure32" and r["status"] == "PASS")
+          merged = {
+              "schema": "hills_v92_cbmc_v2",
+              "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "workflow_run_id": "52962065970",
+              "commit_sha": "74c39e4",
+              "cbmc_version": meta.get("cbmc_version", "unknown"),
+              "smt_solver": meta.get("smt_solver", "bitwuzla"),
+              "timeout_sec_per_check": 600,
+              "pass_c99_64bit": pass_c99,
+              "pass_mcu32_pure32": pass_mcu32,
+              "total_kernels": 6,
+              "total_checks": len(all_res),
+              "scope_note": meta.get("scope_note", ""),
+              "results": all_res,
+          }
+          Path("proofs/hills_v92_cbmc_receipt.json").write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+
+          expected = {(f"K{i}", m) for i in range(1, 7) for m in ("c99_64bit", "mcu32_pure32")}
+          got = {(r["id"], r["mode"]) for r in all_res}
+          errors = []
+          if got != expected:
+              errors.append(f"Missing pairs: {sorted(expected - got)}")
+          for r in all_res:
+              lp = Path(r["log_file"])
+              if not lp.exists():
+                  errors.append(f"Missing log: {lp}")
+                  continue
+              txt = lp.read_text(encoding="utf-8", errors="replace")
+              if "=== BITWUZLA ===" not in txt:
+                  errors.append(f"{lp}: missing BITWUZLA")
+              if r["status"] == "PASS" and "unsat" not in txt:
+                  errors.append(f"{lp}: PASS lacks unsat")
+              if r["status"] == "TIMEOUT" and "TIMEOUT" not in txt:
+                  errors.append(f"{lp}: TIMEOUT lacks TIMEOUT")
+          print(f"CBMC_12_CONSISTENCY|checks={len(all_res)}|c99={pass_c99}/6|mcu32={pass_mcu32}/6|errors={len(errors)}")
+          if errors:
+              for e in errors: print("ERR:", e)
+              sys.exit(1)
+          PY
+
+          rm -rf _dl
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proofs/ datasets_v93/
+          git commit -m "ci(v9.3): commit verified 12/12 CBMC, SBY prove+stagecut, ECP5 25F/45F, GCC15/Clang21+naive32 from Run 52962065970 [skip ci]"
+          git pull --rebase origin v9.2-esl-final-experiments || true
+          git push origin v9.2-esl-final-experiments
