@@ -1,6 +1,6 @@
 {
   "schema": "hills_v90_hw_validation_v1",
-  "timestamp_utc": "2026-12-31T08:25:23.503Z",
+  "timestamp_utc": "2026-12-31T08:53:25.255Z",
   "tools": {
     "arm_none_eabi_gcc": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
     "arm_linux_gcc": "arm-linux-gnueabihf-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
@@ -22,54 +22,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "clang_O0": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "clang_O1": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "clang_O2": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "clang_O3": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         },
         "clang_Os": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": 793,
+          "checksum": 3714968414,
           "ub_traps": 0,
           "pass": true
         }
@@ -91,12 +91,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": 793,
+          "checksum": 3714968414,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": 793,
+          "checksum": 3714968414,
           "bit_exact_vs_x86": true
         }
       },
@@ -106,10 +106,10 @@
       },
       "yosys_ecp5_synth": {
         "status": "SYNTHESIZED_ESTIMATE",
-        "total_cells": null,
-        "lut4": 0,
-        "ccu2c": 0,
-        "mult18x18d": 0
+        "total_cells": 253,
+        "lut4": 155,
+        "ccu2c": 2,
+        "mult18x18d": 119
       }
     },
     {
@@ -118,54 +118,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "clang_O0": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "clang_O1": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "clang_O2": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "clang_O3": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         },
         "clang_Os": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "ub_traps": 0,
           "pass": true
         }
@@ -187,12 +187,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": -1701307717,
+          "checksum": 3351712818,
           "bit_exact_vs_x86": true
         }
       },
@@ -202,10 +202,10 @@
       },
       "yosys_ecp5_synth": {
         "status": "SYNTHESIZED_ESTIMATE",
-        "total_cells": null,
-        "lut4": 0,
-        "ccu2c": 0,
-        "mult18x18d": 0
+        "total_cells": 360,
+        "lut4": 170,
+        "ccu2c": 2,
+        "mult18x18d": 199
       }
     },
     {
@@ -214,54 +214,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "clang_O0": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "clang_O1": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "clang_O2": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "clang_O3": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         },
         "clang_Os": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": -81954,
+          "checksum": 1930326867,
           "ub_traps": 0,
           "pass": true
         }
@@ -284,12 +284,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": -81954,
+          "checksum": 1930326867,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": -81954,
+          "checksum": 1930326867,
           "bit_exact_vs_x86": true
         }
       },
@@ -298,8 +298,11 @@
         "warnings": 0
       },
       "yosys_ecp5_synth": {
-        "status": "SYNTH_TIMEOUT_OR_ERR",
-        "detail": "spawnSync yosys ETIMEDOUT"
+        "status": "SYNTHESIZED_ESTIMATE",
+        "total_cells": 26715,
+        "lut4": 14496,
+        "ccu2c": 2,
+        "mult18x18d": 6372
       }
     },
     {
@@ -308,54 +311,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "clang_O0": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "clang_O1": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "clang_O2": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "clang_O3": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         },
         "clang_Os": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": -287614,
+          "checksum": 2524570377,
           "ub_traps": 0,
           "pass": true
         }
@@ -378,12 +381,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": -287614,
+          "checksum": 2524570377,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": -287614,
+          "checksum": 2524570377,
           "bit_exact_vs_x86": true
         }
       },
@@ -393,10 +396,10 @@
       },
       "yosys_ecp5_synth": {
         "status": "SYNTHESIZED_ESTIMATE",
-        "total_cells": null,
-        "lut4": 0,
-        "ccu2c": 0,
-        "mult18x18d": 0
+        "total_cells": 20500,
+        "lut4": 10977,
+        "ccu2c": 2,
+        "mult18x18d": 6415
       }
     },
     {
@@ -405,54 +408,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "clang_O0": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "clang_O1": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "clang_O2": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "clang_O3": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         },
         "clang_Os": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": 9563,
+          "checksum": 1189475876,
           "ub_traps": 0,
           "pass": true
         }
@@ -474,12 +477,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": 9563,
+          "checksum": 1189475876,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": 9563,
+          "checksum": 1189475876,
           "bit_exact_vs_x86": true
         }
       },
@@ -489,10 +492,10 @@
       },
       "yosys_ecp5_synth": {
         "status": "SYNTHESIZED_ESTIMATE",
-        "total_cells": null,
-        "lut4": 0,
-        "ccu2c": 0,
-        "mult18x18d": 0
+        "total_cells": 656,
+        "lut4": 336,
+        "ccu2c": 2,
+        "mult18x18d": 257
       }
     },
     {
@@ -501,54 +504,54 @@
       "vectors": 10000,
       "x86_opt_matrix": {
         "gcc_O0": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "gcc_O1": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "gcc_O2": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "gcc_O3": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "gcc_Os": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "clang_O0": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "clang_O1": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "clang_O2": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "clang_O3": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         },
         "clang_Os": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "pass": true
         }
       },
       "ubsan": {
         "gcc": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "ub_traps": 0,
           "pass": true
         },
         "clang": {
-          "checksum": 0,
+          "checksum": 1234420997,
           "ub_traps": 0,
           "pass": true
         }
@@ -570,12 +573,12 @@
       "qemu_arm": {
         "c99_64bit": {
           "vectors": 10000,
-          "checksum": 0,
+          "checksum": 1234420997,
           "bit_exact_vs_x86": true
         },
         "pure_32bit_mcu": {
           "vectors": 10000,
-          "checksum": 0,
+          "checksum": 1234420997,
           "bit_exact_vs_x86": true
         }
       },
@@ -585,10 +588,10 @@
       },
       "yosys_ecp5_synth": {
         "status": "SYNTHESIZED_ESTIMATE",
-        "total_cells": null,
-        "lut4": 0,
-        "ccu2c": 0,
-        "mult18x18d": 0
+        "total_cells": 925,
+        "lut4": 458,
+        "ccu2c": 2,
+        "mult18x18d": 305
       }
     }
   ]
