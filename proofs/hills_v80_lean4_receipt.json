@@ -1,0 +1,19 @@
+{
+  "schema": "hills_v80_lean4_v1",
+  "timestamp_utc": "2026-12-31T06:48:00.716198+00:00",
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "file": "proofs/lean4_v80/HillsV8Soundness.lean",
+  "sorry_count": 0,
+  "theorems": [
+    "sat32_bounds",
+    "sadd32_comm",
+    "qmul16_rne_bounds",
+    "mem_mask_in_bounds",
+    "eval_lower_expr_sound",
+    "iterState_congr",
+    "eval_lower_stmt_sound",
+    "qtype_expr_deterministic"
+  ],
+  "axioms_log": "'HillsV8.sat32_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HillsV8.sadd32_comm' depends on axioms: [propext]\n'HillsV8.qmul16_rne_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HillsV8.mem_mask_in_bounds' does not depend on any axioms\n'HillsV8.eval_lower_expr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HillsV8.eval_lower_stmt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HillsV8.qtype_expr_deterministic' does not depend on any axioms",
+  "verified": true
+}
