@@ -27,18 +27,24 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install GCC, Clang, CBMC, Z3, and YoWASP (Yosys/SBY/nextpnr-ecp5)
+      - name: Install GCC, Clang, CBMC, Z3, and OSS CAD Suite (Yosys/SBY/Bitwuzla/nextpnr-ecp5)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc clang cbmc z3 python3-pip
-          python3 -m pip install --break-system-packages -q yowasp-yosys yowasp-sby yowasp-nextpnr-ecp5
+          sudo apt-get install -y -qq gcc clang cbmc z3 curl jq
+          OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
+          echo "Downloading OSS CAD Suite: $OSS_URL"
+          curl -sSL "$OSS_URL" -o /tmp/oss-cad-suite.tgz
+          tar -xzf /tmp/oss-cad-suite.tgz -C "$HOME"
+          rm -f /tmp/oss-cad-suite.tgz
+          echo "$HOME/oss-cad-suite/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/oss-cad-suite/bin:$PATH"
           gcc --version | head -n 1
           clang --version | head -n 1
           cbmc --version
-          z3 --version
-          yowasp-yosys -V
-          yowasp-sby --version || true
-          yowasp-nextpnr-ecp5 --version || true
+          yosys -V
+          sby --version || true
+          bitwuzla --version || true
+          nextpnr-ecp5 --version || true
 
       - name: T1 — Linux Single-Host Six-Kernel Fair Baselines (GCC + Clang, n=30x500k)
         run: node tests/bench_v92_fair_all6_linux.mjs
