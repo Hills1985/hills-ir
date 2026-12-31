@@ -218,7 +218,7 @@ function runBench(compiler, extraFlags, srcCode, fnName, tmpDir, tag) {
   const binPath = path.join(tmpDir, `bench_${tag}.out`);
   const fullSrc = `${srcCode}\n#define BENCH_FN ${fnName}\n${BENCH_DRIVER_C}\n`;
   fs.writeFileSync(cPath, fullSrc, "utf8");
-  execFileSync(compiler, ["-std=c99", "-O3", ...extraFlags, cPath, "-lm", "-o", binPath], { stdio: "pipe" });
+  execFileSync(compiler, ["-std=c99", "-D_POSIX_C_SOURCE=199309L", "-O3", ...extraFlags, cPath, "-lm", "-o", binPath], { stdio: "pipe" });
   const out = execFileSync(binPath, [String(N_RUNS), String(EVALS_PER_RUN)], { encoding: "utf8" });
   const nsPerEval = [];
   let checksum = 0;
