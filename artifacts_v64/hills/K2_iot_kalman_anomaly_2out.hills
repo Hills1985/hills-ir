@@ -1,0 +1,8 @@
+kernel iot_kalman_anomaly_2out(raw_sample_q16: i32, prev_est_q16: i32, gain_q16: i32, thresh_q16: i32) -> (i32, i32) {
+  let k_clamped: i32 = clamp(gain_q16, 0x0_0400, 0x1_0000);
+  let innov: i32 = ssub32(raw_sample_q16, prev_est_q16);
+  let est_q16: i32 = sadd32(prev_est_q16, qmul16_rne(k_clamped, innov));
+  let err_abs: i32 = sabs32(ssub32(raw_sample_q16, est_q16));
+  let wake_irq: i32 = err_abs >= clamp(thresh_q16, 0x0_1000, 0x7FFF_FFFF);
+  return (est_q16, wake_irq);
+}

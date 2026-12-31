@@ -1,0 +1,8 @@
+kernel hills_grade_1000(hard_fails: i32, deduct_i8x4: i32, weights_i8x4: i32, scale_q16: i32) -> i32 {
+  let weighted_raw = sdot4_i8(deduct_i8x4, weights_i8x4, 0);
+  let pos_pen = clamp(weighted_raw, 0, 32767);
+  let scaled_q16 = qmul16_rne(pos_pen << 16, clamp(scale_q16, 0, 262144));
+  let total_deduct = clamp(scaled_q16 >> 16, 0, 1000);
+  let base_score = 1000 - total_deduct;
+  return ct_select(hard_fails > 0, 0, base_score);
+}

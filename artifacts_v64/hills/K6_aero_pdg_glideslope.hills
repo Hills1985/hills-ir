@@ -1,0 +1,10 @@
+kernel aero_pdg_glideslope(alt_q16: i32, vz_q16: i32, horiz_q16: i32, thrust_cmd_q16: i32) -> i32 {
+  let h_abs: i32 = clamp(sabs32(horiz_q16), 0, 0x64_0000);
+  let alt_floor: i32 = qmul16_rne(h_abs, 0x0000_999A);
+  let v_down: i32 = clamp(-vz_q16, 0, 0x1E_0000);
+  let brake_thrust: i32 = sadd32(0x1_0000, qmul16_rne(v_down, v_down) >> 2);
+  let base_thrust: i32 = clamp(thrust_cmd_q16, 0x0_8000, 0x5_0000);
+  let guided: i32 = ct_select(brake_thrust > base_thrust, clamp(brake_thrust, 0x0_8000, 0x5_0000), base_thrust);
+  let cone_violated: i32 = clamp(alt_q16, 0, 0xC8_0000) < alt_floor;
+  return ct_select(cone_violated, 0x5_0000, guided);
+}
