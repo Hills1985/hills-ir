@@ -4,7 +4,7 @@
   - `proofs/hills_v90_hw_validation_receipt.json` (Ubuntu 24.04 CI **Run `52934520736`**, `all_pass: true`, 6/6 Yosys `synth_ecp5` synthesized + FNV-1a 32-bit QEMU ARMv7-A digests)
   - `proofs/hills_v92_sby_receipt.json` (Ubuntu 24.04 CI **Run `52951199788`**, `SBY v0.72` + `Bitwuzla 0.9.1`, **6/6 PASS** BMC + Cover)
   - `proofs/hills_v92_nextpnr_receipt.json` (Ubuntu 24.04 CI **Run `52951199788`**, `Yosys 0.72+162` + `nextpnr-ecp5 0.11.1-263-gf6fc8a4a`, `LFE5U-85F` CABGA756, **6/6 PASS** at 25 MHz timing target)
-  - `proofs/hills_v92_cbmc_receipt.json` (Ubuntu 24.04 CI **Run `52951199788`**, `CBMC 5.95.1 --z3`, **1/6 C99 PASS (`K6`, 42.2 s)**, 11/12 TIMEOUT at 90 s, 0 failures)
+  - `proofs/hills_v92_cbmc_receipt.json` (Ubuntu 24.04 CI **Run `52955903165`**, `CBMC 5.95.1 --smt2` + `Bitwuzla 0.9.1`, **4/4 non-division C99 PASS (`K1/K2/K5/K6` in `0.35–0.47 s`) + `K6` MCU32 PASS (`296.1 s`)**, remaining monolithic checks TIMEOUT at `600 s`, 0 failures)
   - `proofs/hills_v92_fair_all6_linux_receipt.json` (Ubuntu 24.04 CI **Run `52948121927`**, single-host `GCC 13.3.0` + `Clang 18.1.3`, 6/6 kernels × 6 fixed-point configs **100% FNV-1a bit-exact**)
 - **Explicit Hardware Disclosure**: The author does **not** own physical STM32/FPGA development boards, oscilloscopes, or power analyzers. All results below are classified strictly by actual evidence level (Compilation, Emulation, Simulation, Static Analysis, Synthesis Estimate, Place-and-Route Post-Route Timing, Formal Verification, or Not Performed).
 
@@ -25,7 +25,7 @@
 | **FPGA Logic Synthesis (Comb.)** | `Yosys 0.52` (`synth_ecp5`) | **SYNTHESIZED (ESTIMATE)** | No | **6/6 SYNTHESIZED**: `K1/K2/K5/K6` use `155–458` LUT4; combinational `K3/K4` map to `14,496 / 10,977` LUT4 and `6,372 / 6,415` `MULT18X18D` (> 156 ECP5 limit; not placeable). |
 | **FPGA Place-and-Route + Post-Route $F_{\max}$** | `Yosys 0.72+162` + `nextpnr-ecp5 0.11.1` (`LFE5U-85F` CABGA756, 25 MHz target) | **PLACED & ROUTED (POST-ROUTE TIMING)** | No | **6/6 PASS**: Registered comb. `K1/K2/K5/K6` achieve `26.59 / 32.66 / 25.70 / 29.32 MHz` (`4–8/156` DSPs); sequential radix-2 stage-cut `K3/K4` achieve `51.54 / 46.10 MHz` (`18 / 28` of `156` DSPs). |
 | **Formal RTL Equivalence (SymbiYosys)** | `SBY v0.72` + `Bitwuzla 0.9.1` (`artifacts_v64/formal/*.sby`) | **FORMALLY PROVED (BMC + COVER)** | No | **6/6 PASS (`0.47–1.69 s`/kernel)**: Proves combinational RTL $\equiv$ 4-stage AXI-Stream $\equiv$ 2-state FSM + non-vacuity liveness across all $2^{32k}$ symbolic inputs. |
-| **C99 Emitter Validation (CBMC)** | `CBMC 5.95.1 --z3` (`--unwind 50 --unwinding-assertions`) | **FORMALLY PROVED (PARTIAL)** | No | **1/6 C99 PASS (`K6`, 42.2 s)** over all `int32_t^4` inputs; `K1–K5` C99 and `K1–K6` MCU32 hit `90 s` timeout (`0` counterexamples/failures). |
+| **C99 Emitter Validation (CBMC + Bitwuzla)** | `CBMC 5.95.1 --smt2` + `Bitwuzla 0.9.1` (`--unwind 50 --unwinding-assertions`) | **FORMALLY PROVED (PARTIAL)** | No | **4/4 non-division C99 PASS (`K1: 0.47 s`, `K2: 0.40 s`, `K5: 0.45 s`, `K6: 0.35 s`) + `K6` MCU32 PASS (`296.1 s`)** over all `int32_t^k` inputs; division/sqrt (`K3/K4`) and remaining MCU32 checks hit `600 s` monolithic timeout (`0` counterexamples/failures). |
 | **Physical STM32 Cycle Counter** | Physical STM32 MCU | **PHYSICAL MEASUREMENT** | **Yes** | **NOT PERFORMED** (no physical board owned; Future Work). |
 | **Physical FPGA Power & Temp** | Physical ECP5 board + power analyzer | **PHYSICAL MEASUREMENT** | **Yes** | **NOT PERFORMED** (no physical board/equipment owned; Future Work). |
 

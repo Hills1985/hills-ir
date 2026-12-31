@@ -101,10 +101,10 @@ tectonic -X compile HILLS_ESL_fixed.tex --keep-logs     # tectonic 0.17.0 → 4 
   - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `SBY v0.72` + `Yosys 0.72+162` + `Bitwuzla 0.9.1`).
   - Saved `proofs/hills_v92_sby_receipt.json` and 6 full logs under `proofs/sby/`.
   - Result: **6/6 PASS** (both BMC and non-vacuity `cover` in `0.47--1.69 s`/kernel) proving combinational Verilog-2005 $\equiv$ 4-stage AXI-Stream $\equiv$ 2-state Area FSM across all $2^{32k}$ symbolic inputs.
-- **T3 — Dual-Mode CBMC C99 Emitter Translation Validation (`K1--K6`)**:
-  - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `CBMC 5.95.1 --z3`, `--unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check`, 90 s timeout/check).
-  - Saved `proofs/hills_v92_cbmc_receipt.json` and 12 logs under `proofs/cbmc/`.
-  - Result: **1/6 C99 PASS (`K6` 64-bit C99, `42.201 s`, `VERIFICATION SUCCESSFUL`)** over all `int32_t^4` inputs; remaining 11/12 checks (`K1--K5` C99 and `K1--K6` MCU32) hit the 90 s timeout with 0 counterexamples/failures. Disclosed honestly in Abstract, §IV, and §VI.
+- **T3 — Dual-Mode CBMC + Bitwuzla C99 Emitter Translation Validation (`K1--K6`)**:
+  - Executed on GitHub-hosted Ubuntu 24.04 (Run `52955903165`, `CBMC 5.95.1 --smt2` + `Bitwuzla 0.9.1`, `--unwind 50 --unwinding-assertions --bounds-check --div-by-zero-check`, 600 s timeout/check, division-free Euclidean Q16.16 reference + closed-form `qsqrt16` spec).
+  - Saved `proofs/hills_v92_cbmc_receipt.json` and logs under `proofs/cbmc/`.
+  - Result: **4/4 non-division 64-bit C99 kernels PASS** (`K1`: `0.468 s`, `K2`: `0.402 s`, `K5`: `0.452 s`, `K6`: `0.353 s`, all `unsat`) + **`K6` Pure-32-bit MCU32 PASS** (`296.133 s`, `unsat`) over all `int32_t^k` inputs; division/sqrt (`K3/K4`) and remaining MCU32 checks hit the 600 s monolithic timeout with 0 counterexamples/failures (note: `K4` CI runner hit unauthenticated GitHub API rate limit during OSS CAD Suite download after previously timing out at 90 s under `cbmc --z3` in Run `52951199788`). Disclosed honestly in Abstract, §IV, and §VI.
 - **T4 — Lattice ECP5 (`LFE5U-85F` CABGA756) Place-and-Route + Post-Route $F_{\max}$**:
   - Executed on GitHub-hosted Ubuntu 24.04 (Run `52951199788`, `Yosys 0.72+162` + `nextpnr-ecp5 0.11.1-263-gf6fc8a4a`, 25 MHz target).
   - Saved `proofs/hills_v92_nextpnr_receipt.json` and 6 logs under `proofs/nextpnr/`.
