@@ -1,0 +1,203 @@
+{
+  "schema": "hills_canonical_datasets_manifest_v1",
+  "snapshot_version": "9.2.0",
+  "policy": "Two-tier provenance: raw versioned CSVs (datasets_v8/, datasets_v91/, datasets_v92/, datasets_v93/) are immutable evidence; canonical datasets/*.csv are deterministically derived via tools/build_canonical_datasets.py.",
+  "canonical_schema": [
+    "kernel",
+    "configuration",
+    "compiler",
+    "host",
+    "run_idx",
+    "ns_per_eval",
+    "fnv1a_hex",
+    "xor_checksum",
+    "source_file",
+    "source_row"
+  ],
+  "canonical_datasets": [
+    {
+      "path": "datasets/k3_baselines_linux_n30.csv",
+      "sha256": "d5c99eb7a682031da1556607467b20ecd082d17f2ecdd2467a71dc6860febf9d",
+      "row_count": 240,
+      "header": [
+        "kernel",
+        "configuration",
+        "compiler",
+        "host",
+        "run_idx",
+        "ns_per_eval",
+        "fnv1a_hex",
+        "xor_checksum",
+        "source_file",
+        "source_row"
+      ],
+      "paper_backing": "Table III (K3 detailed multi-baseline statistics, GCC 15.2 / Clang 21.1, n=30)",
+      "kernels": [
+        "K3"
+      ],
+      "n_runs": 30,
+      "evals_per_run": 500000,
+      "host_os": "linux 7.0.0-1024-azure x64",
+      "host_cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "compilers": {
+        "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      },
+      "checksum_definition": "Timed-loop XOR accumulator over 500,000 deterministic xorshift32 int32 outputs (units: ns/eval). FNV-1a cross-checked in all6_fair_baselines_linux_n30.csv.",
+      "units": "ns_per_eval",
+      "source_dataset": "datasets_v8/k3_baselines_n30_raw.csv",
+      "source_sha256": "a1a61aec3b972b357af12c8184b40cd953387881555e4dd6cce8eabe8afe6122",
+      "source_receipt": "proofs/hills_v80_benchmark_receipt.json",
+      "notes": "Single co-located GitHub-hosted Ubuntu 24.04 runner (GCC 15.2.0 / Clang 21.1.8)."
+    },
+    {
+      "path": "datasets/all6_hills_linux_n30.csv",
+      "sha256": "288d8b2adb5d63861674e4f83a6e00386da35053c24d4250c85a9c2b4f225ed2",
+      "row_count": 720,
+      "header": [
+        "kernel",
+        "configuration",
+        "compiler",
+        "host",
+        "run_idx",
+        "ns_per_eval",
+        "fnv1a_hex",
+        "xor_checksum",
+        "source_file",
+        "source_row"
+      ],
+      "paper_backing": "Legacy HILLS-only six-kernel Linux n=30 latency reference (GCC 15.2 / Clang 21.1)",
+      "kernels": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "n_runs": 30,
+      "evals_per_run": 500000,
+      "host_os": "linux 7.0.0-1024-azure x64",
+      "host_cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "compilers": {
+        "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "clang": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      },
+      "checksum_definition": "Timed-loop XOR accumulator over 500,000 outputs (units: ns/eval).",
+      "units": "ns_per_eval",
+      "source_dataset": "datasets_v8/all6_kernels_n30_raw.csv",
+      "source_sha256": "a35e74bc8ba69471c22a8ce7c5be599dd13d07b75dbe425a2e5e6213822efeb7",
+      "source_receipt": "proofs/hills_v80_benchmark_receipt.json",
+      "notes": "Single-host Linux CI; K2/K4/K5 evaluate projected lane 0."
+    },
+    {
+      "path": "datasets/all6_fair_baselines_windows_n30.csv",
+      "sha256": "0bb972e1f235a955ec29bf250e1f7b0b7a95d765d20e0ef82d79702ed1ce6289",
+      "row_count": 720,
+      "header": [
+        "kernel",
+        "configuration",
+        "compiler",
+        "host",
+        "run_idx",
+        "ns_per_eval",
+        "fnv1a_hex",
+        "xor_checksum",
+        "source_file",
+        "source_row"
+      ],
+      "paper_backing": "Second-host Windows MinGW GCC 16.2.0 six-kernel fair-baseline replication (cited in Sec. V)",
+      "kernels": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "n_runs": 30,
+      "evals_per_run": 500000,
+      "host_os": "win32 10.0.26300 x64",
+      "host_cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+      "compilers": {
+        "gcc": "gcc (GCC) 16.2.0"
+      },
+      "checksum_definition": "Untimed byte-wise 32-bit FNV-1a over 500,000 int32 outputs + timed-loop XOR accumulator (units: ns/eval).",
+      "units": "ns_per_eval",
+      "source_dataset": "datasets_v91/fair_all6_n30_raw.csv",
+      "source_sha256": "5f3615c575c64c6659ca0cfec6771b39136fdf80971b21b18e47f68ce871f82c",
+      "source_receipt": "proofs/hills_v91_fair_all6_n30_receipt.json",
+      "notes": "Second-host Windows x86-64 replication; compare within-host ratios only; K2/K4/K5 evaluate projected lane 0."
+    },
+    {
+      "path": "datasets/all6_fair_baselines_linux_n30.csv",
+      "sha256": "59661db35b1b76a4cdc0620c75569d0049567877423f3e3283994bf6482f0a22",
+      "row_count": 1440,
+      "header": [
+        "kernel",
+        "configuration",
+        "compiler",
+        "host",
+        "run_idx",
+        "ns_per_eval",
+        "fnv1a_hex",
+        "xor_checksum",
+        "source_file",
+        "source_row"
+      ],
+      "paper_backing": "Table IV (Single-host Linux six-kernel fair baselines, GCC 13.3.0 / Clang 18.1.3, n=30)",
+      "kernels": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "n_runs": 30,
+      "evals_per_run": 500000,
+      "host_os": "linux 7.0.0-1020-azure x64",
+      "host_cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compilers": {
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      },
+      "checksum_definition": "Untimed byte-wise 32-bit FNV-1a over 500,000 int32 outputs + timed-loop XOR accumulator (units: ns/eval).",
+      "units": "ns_per_eval",
+      "source_dataset": "datasets_v92/fair_all6_linux_n30_raw.csv",
+      "source_sha256": "e71148697470e16137f2b13223f61ee3ee435e9e983a830b5de4f3b7c04aad77",
+      "source_receipt": "proofs/hills_v92_fair_all6_linux_receipt.json",
+      "notes": "Single co-located GitHub-hosted Ubuntu 24.04 runner (AMD EPYC 9V74); K2/K4/K5 evaluate projected lane 0."
+    }
+  ],
+  "raw_datasets": [
+    {
+      "path": "datasets_v8/k3_baselines_n30_raw.csv",
+      "sha256": "a1a61aec3b972b357af12c8184b40cd953387881555e4dd6cce8eabe8afe6122",
+      "row_count": 240,
+      "receipt": "proofs/hills_v80_benchmark_receipt.json",
+      "receipt_timestamp_utc": "2026-12-31T06:48:35.216Z"
+    },
+    {
+      "path": "datasets_v8/all6_kernels_n30_raw.csv",
+      "sha256": "a35e74bc8ba69471c22a8ce7c5be599dd13d07b75dbe425a2e5e6213822efeb7",
+      "row_count": 720,
+      "receipt": "proofs/hills_v80_benchmark_receipt.json",
+      "receipt_timestamp_utc": "2026-12-31T06:48:35.216Z"
+    },
+    {
+      "path": "datasets_v91/fair_all6_n30_raw.csv",
+      "sha256": "5f3615c575c64c6659ca0cfec6771b39136fdf80971b21b18e47f68ce871f82c",
+      "row_count": 720,
+      "receipt": "proofs/hills_v91_fair_all6_n30_receipt.json",
+      "receipt_timestamp_utc": "2026-12-31T09:23:01.283Z"
+    },
+    {
+      "path": "datasets_v92/fair_all6_linux_n30_raw.csv",
+      "sha256": "e71148697470e16137f2b13223f61ee3ee435e9e983a830b5de4f3b7c04aad77",
+      "row_count": 1440,
+      "receipt": "proofs/hills_v92_fair_all6_linux_receipt.json",
+      "receipt_timestamp_utc": "2026-12-31T10:29:23.093Z"
+    }
+  ]
+}

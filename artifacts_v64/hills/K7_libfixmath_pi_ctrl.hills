@@ -1,10 +1,8 @@
-// K7 — Real Open-Source Fixed-Point Kernel Port: libfixmath-style Q16.16 Linear Interpolation + Anti-Windup PI Controller
+// K7 — Real Open-Source Fixed-Point Kernel Port: libfixmath-style Q16.16 Linear Blend + Anti-Windup PI Controller
 // Upstream reference: libfixmath (MIT License, https://github.com/PetteriAimonen/libfixmath,
-//   fix16_lerp32 / fix16_clamp / fix16_mul / fix16_sadd semantics) combined with a standard
-//   embedded motor-control saturating PI regulator with anti-windup clamp.
-// Ported into HILLS total Q16.16 surface syntax for cross-substrate verification.
-kernel libfixmath_pi_lerp(setpoint_q16, meas_q16, integ_prev_q16, kp_q16, ki_q16) {
-  let err_q16 = sadd32(setpoint_q16, ssub32(0, meas_q16));
+//   fix16_lerp32 / fix16_clamp / fix16_mul / fix16_sadd semantics) combined with an anti-windup PI regulator.
+kernel libfixmath_pi_lerp(setpoint_q16: i32, meas_q16: i32, integ_prev_q16: i32, kp_q16: i32, ki_q16: i32) -> i32 {
+  let err_q16 = ssub32(setpoint_q16, meas_q16);
   let err_clamped = clamp(err_q16, -655360, 655360);
   let kp_safe = clamp(kp_q16, 0, 524288);
   let ki_safe = clamp(ki_q16, 0, 131072);
@@ -13,7 +11,6 @@ kernel libfixmath_pi_lerp(setpoint_q16, meas_q16, integ_prev_q16, kp_q16, ki_q16
   let i_next = clamp(sadd32(integ_prev_q16, i_step), -327680, 327680);
   let raw_out = sadd32(p_term, i_next);
   let out_clamped = clamp(raw_out, -327680, 327680);
-  // libfixmath-style Q16.16 linear blend (alpha = 0.75 = 49152) between previous integrator and PI output
   let diff_q16 = ssub32(out_clamped, integ_prev_q16);
   let blended = sadd32(integ_prev_q16, qmul16_rne(diff_q16, 49152));
   return clamp(blended, -327680, 327680);

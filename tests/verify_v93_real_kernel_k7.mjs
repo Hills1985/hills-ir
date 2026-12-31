@@ -42,7 +42,7 @@ async function main() {
   const ir = lane.ir;
   const c99 = lane.targets.c99;
   const rtl = lane.targets.verilog2005;
-  const wasmBytes = lane.targets.wasm_bytes;
+  const wasmBytes = lane.targets.wasm;
 
   // Deterministic 10,000 vectors
   let xs = 0x70b34c41 >>> 0;

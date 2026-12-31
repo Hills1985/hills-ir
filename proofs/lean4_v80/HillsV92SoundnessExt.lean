@@ -145,7 +145,15 @@ theorem int8_mul_bounds (a b : Int) (ha : -128 ≤ a ∧ a ≤ 127) (hb : -128 �
   have h2 : 0 ≤ (127 - a) * (127 - b) := Int.mul_nonneg (by omega) (by omega)
   have h3 : 0 ≤ (a + 128) * (127 - b) := Int.mul_nonneg (by omega) (by omega)
   have h4 : 0 ≤ (127 - a) * (b + 128) := Int.mul_nonneg (by omega) (by omega)
-  constructor <;> nlinarith
+  have e1 : (a + 128) * (b + 128) = a * b + 128 * a + 128 * b + 16384 := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]; omega
+  have e2 : (127 - a) * (127 - b) = 16129 - 127 * a - 127 * b + a * b := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]; omega
+  have e3 : (a + 128) * (127 - b) = 127 * a - a * b + 16256 - 128 * b := by
+    rw [Int.add_mul, Int.mul_sub, Int.mul_sub]; omega
+  have e4 : (127 - a) * (b + 128) = 127 * b + 16256 - a * b - 128 * a := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add]; omega
+  omega
 
 theorem sdot4_bounds (a0 a1 a2 a3 b0 b1 b2 b3 : Int)
     (ha0 : -128 ≤ a0 ∧ a0 ≤ 127) (ha1 : -128 ≤ a1 ∧ a1 ≤ 127)

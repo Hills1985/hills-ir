@@ -1,36 +1,35 @@
 cff-version: 1.2.0
-title: "HILLS v6.4: A Verified Fixed-Point Narrow-Waist IR for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines"
+title: "HILLS: A Total Fixed-Point IR with Static Q-Format Typing and SMT/Lean Verification"
 message: "If you use HILLS in academic work or software, please cite it using the metadata below."
 type: software
 authors:
   - family-names: "Chan"
     given-names: "Wing Hong"
     orcid: "https://orcid.org/0009-0005-6666-8470"
-version: "9.1.0"
+version: "9.2.0"
 date-released: "2026-12-31"
 license: "MIT"
 repository-code: "https://github.com/Hills1985/hills-ir"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25801904"
+    description: "Zenodo concept DOI for HILLS (all versions)."
+  - type: doi
     value: "10.5281/zenodo.25801905"
-    description: "Prior v6.3.0 4-page English preprint deposit on Zenodo; v6.4.0 Zenodo version DOI pending upload."
+    description: "Prior v6.3.0 Zenodo deposit."
 keywords:
   - "intermediate representation"
   - "fixed-point arithmetic"
-  - "formal equivalence"
-  - "avionics MC/DC"
-  - "MISRA C:2023"
-  - "control barrier functions"
-  - "radiation-hardened FPGA"
-  - "triple-modular redundancy"
+  - "Q16.16"
+  - "formal verification"
+  - "Lean 4"
+  - "SMT verification"
+  - "ARM Cortex-M0+"
+  - "Verilog RTL"
 abstract: >-
-  HILLS (Hardware-Integrated Lossless Lowering Specification) v6.4.0 is a verified
-  multi-output fixed-point (i32, Q16.16, and pure-32-bit dual-limb Q32.32) narrow-waist
-  intermediate representation pairing symbolic Z3 bit-vector proofs, automated DO-178C
-  unique-cause observable MC/DC test synthesis (K2, K5, K6), Lean 4.37.1 non-vacuity
-  theorems, and SymbiYosys RTL equivalence with code generation across 20 general targets
-  (deduplicated specification-to-verified-artifact ratio: 1.69x-36.37x per target,
-  61.16x-125.36x across a 5-target safety stack, and 165.57x-329.84x across all 20
-  deduplicated core targets), MISRA C:2023 (K1-K6), bare-metal ARM Cortex-M0+ / RISC-V
-  RV32IMC (K2-K6), occupancy-saturating multi-core CPU/GPU backends, and stage-cut/radix-2/
-  per-stage self-scrubbing TMR FPGA pipelines.
+  HILLS (Hardware-Integrated Lossless Lowering Specification) is a restricted, total
+  Q16.16 fixed-point narrow-waist intermediate representation combining explicit saturating
+  and round-to-nearest-even semantics, static Q-format compatibility typing, dual-solver
+  Z3/CVC5 primitive proofs, Lean 4.37.1 abstract-model verification, SymbiYosys RTL miters,
+  and zero-optimization lowering to C99, pure-32-bit MCU C99, Safe Rust, WebAssembly, and
+  Verilog-2005 RTL.

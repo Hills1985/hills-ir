@@ -1,14 +1,6 @@
 name: HILLS v9.3 Max-Effort Parallel Upgrade (Tasks 1-6)
 
 on:
-  push:
-    branches: ["v9.2-esl-final-experiments"]
-    paths:
-      - ".github/workflows/v93-max-effort-upgrade.yml"
-      - "proofs/run_v93_*.py"
-      - "tests/bench_v93_unified_naive32.mjs"
-      - "tests/verify_v93_real_kernel_k7.mjs"
-      - "proofs/lean4_v80/HillsV92SoundnessExt.lean"
   workflow_dispatch:
 
 permissions:
