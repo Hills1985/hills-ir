@@ -12,6 +12,9 @@ license: "MIT"
 repository-code: "https://github.com/Hills1985/hills-ir"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25834395"
+    description: "Zenodo v9.2.0 release deposit (4-page IEEE ESL manuscript + HILLS_artifact_v9.2.zip)."
+  - type: doi
     value: "10.5281/zenodo.25801904"
     description: "Zenodo concept DOI for HILLS (all versions)."
   - type: doi

@@ -1,6 +1,6 @@
 # HILLS Revision & Provenance Map (`VERSION_MAP.md`)
 
-Public snapshot version: **`9.2.0`** (Zenodo concept DOI: `10.5281/zenodo.25801904`; repository: `https://github.com/Hills1985/hills-ir`).
+Public snapshot version: **`9.2.0`** (Zenodo v9.2.0 DOI: `10.5281/zenodo.25834395`; Concept DOI: `10.5281/zenodo.25801904`; repository: `https://github.com/Hills1985/hills-ir`).
 
 Internal receipts and raw datasets retain their historical version prefixes (`v64`, `v70`, `v80`, `v90`, `v91`, `v92`, `v93`) as immutable provenance evidence. Public-facing benchmark CSVs are exposed without version clutter under [`datasets/`](./datasets/) with machine-checkable metadata in [`datasets/MANIFEST.json`](./datasets/MANIFEST.json).
 
