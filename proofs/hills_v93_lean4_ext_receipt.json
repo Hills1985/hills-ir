@@ -1,11 +1,11 @@
 {
   "schema": "hills_v93_lean4_ext_v1",
-  "timestamp_utc": "2026-12-31T12:18:57.207358+00:00",
+  "timestamp_utc": "2026-12-31T12:26:43.699896+00:00",
   "lean_version": "v4.37.1",
   "file": "proofs/lean4_v80/HillsV92SoundnessExt.lean",
   "compile_status": "PASS",
   "sorry_count": 2,
-  "sorryAx_in_axioms": true,
+  "sorryAx_in_axioms": false,
   "theorem_count": 12,
   "theorems": [
     "sat32_bounds",
