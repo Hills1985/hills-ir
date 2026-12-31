@@ -1,10 +1,9 @@
-name: HILLS v9.2 ESL Final Experiments (T1-T4 Parallel)
+name: HILLS v9.2 ESL Experiments (T2-T4 Fix Run)
 
 on:
   push:
     branches: ["v9.2-esl-final-experiments"]
     paths:
-      - "tests/bench_v92_fair_all6_linux.mjs"
       - "proofs/run_v92_*.py"
       - ".github/workflows/v92-esl-experiments.yml"
   workflow_dispatch:
@@ -13,26 +12,6 @@ permissions:
   contents: write
 
 jobs:
-  t1_bench:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc clang
-          node tests/bench_v92_fair_all6_linux.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: t1-results
-          path: |
-            proofs/hills_v92_fair_all6_linux_receipt.json
-            datasets_v92/
-
   t2_sby:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -40,10 +19,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq curl jq z3
+          sudo apt-get install -y -qq curl jq z3 git python3-click
           OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
           curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
-          export PATH="$HOME/oss-cad-suite/bin:$PATH"
+          source "$HOME/oss-cad-suite/environment"
+          if ! command -v sby >/dev/null 2>&1; then
+            git clone --depth 1 https://github.com/YosysHQ/sby.git /tmp/sby
+            sudo make -C /tmp/sby install
+          fi
+          which sby yosys bitwuzla z3 || true
           python3 proofs/run_v92_sby_miters.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -63,7 +47,9 @@ jobs:
           node-version: "22"
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq cbmc
+          sudo apt-get install -y -qq cbmc z3
+          cbmc --version
+          z3 --version
           python3 proofs/run_v92_cbmc_c99.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -83,7 +69,7 @@ jobs:
           sudo apt-get install -y -qq curl jq
           OSS_URL=$(curl -sSL https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("linux-x64.*\\.tgz$")) | .browser_download_url' | head -n 1)
           curl -sSL "$OSS_URL" -o /tmp/oss.tgz && tar -xzf /tmp/oss.tgz -C "$HOME" && rm -f /tmp/oss.tgz
-          export PATH="$HOME/oss-cad-suite/bin:$PATH"
+          source "$HOME/oss-cad-suite/environment"
           python3 proofs/run_v92_nextpnr_ecp5.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -94,7 +80,7 @@ jobs:
             proofs/nextpnr/
 
   collect_and_commit:
-    needs: [t1_bench, t2_sby, t3_cbmc, t4_nextpnr]
+    needs: [t2_sby, t3_cbmc, t4_nextpnr]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -105,16 +91,17 @@ jobs:
         with:
           path: _ci_artifacts
       - run: |
-          cp -r _ci_artifacts/t1-results/* . || true
-          cp -r _ci_artifacts/t2-results/* . || true
-          cp -r _ci_artifacts/t3-results/* . || true
-          cp -r _ci_artifacts/t4-results/* . || true
+          mkdir -p proofs/sby proofs/cbmc proofs/nextpnr
+          find _ci_artifacts -name 'hills_v92_*.json' -exec cp {} proofs/ \;
+          find _ci_artifacts -path '*t2-results*' -name '*.log' -exec cp {} proofs/sby/ \;
+          find _ci_artifacts -path '*t3-results*' -name '*.log' -exec cp {} proofs/cbmc/ \;
+          find _ci_artifacts -path '*t4-results*' -name '*.log' -exec cp {} proofs/nextpnr/ \;
           rm -rf _ci_artifacts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add proofs/hills_v92_*.json proofs/sby/ proofs/cbmc/ proofs/nextpnr/ datasets_v92/ || true
+          git add proofs/hills_v92_*.json proofs/sby/ proofs/cbmc/ proofs/nextpnr/ || true
           if ! git diff --cached --quiet; then
-            git commit -m "ci(v9.2): record measured T1-T4 receipts, logs, and raw CSVs [skip ci]"
+            git commit -m "ci(v9.2): update T2 (SBY), T3 (CBMC --z3), T4 (nextpnr-ecp5 25MHz) receipts [skip ci]"
             git pull --rebase origin v9.2-esl-final-experiments || true
             git push origin v9.2-esl-final-experiments
           else

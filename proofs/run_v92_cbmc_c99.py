@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "proofs" / "cbmc"
 RECEIPT_PATH = ROOT / "proofs" / "hills_v92_cbmc_receipt.json"
 TIMEOUT_SEC = 90
+SOLVER_FLAGS = ["--z3"]
 
 KERNELS = [
     ("K1", "artifacts_v64/hills/K1_hills_grade_1000.hills", "ref_k1", 4),
@@ -202,6 +203,7 @@ def main():
                 c_file.write_text(harness_src, encoding="utf-8")
                 cmd = [
                     cbmc_bin,
+                    *SOLVER_FLAGS,
                     *extra_defs,
                     "--unwind", "50",
                     "--unwinding-assertions",
@@ -242,7 +244,7 @@ def main():
                     "id": kid,
                     "kernel_fn": hills_fn,
                     "mode": mode_name,
-                    "command": " ".join(["cbmc", *extra_defs, "--unwind", "50", "--unwinding-assertions", "--bounds-check", "--div-by-zero-check", f"{kid}_{mode_name}.c"]),
+                    "command": " ".join(["cbmc", *SOLVER_FLAGS, *extra_defs, "--unwind", "50", "--unwinding-assertions", "--bounds-check", "--div-by-zero-check", f"{kid}_{mode_name}.c"]),
                     "unwind_bound": 50,
                     "timeout_sec": TIMEOUT_SEC,
                     "elapsed_sec": elapsed,

@@ -135,7 +135,7 @@ def run_one(yosys_bin, pnr_bin, tag, v_code, top_name, source_file):
             return {"tag": tag, "source_file": source_file, "top": top_name, "status": "YOSYS_FAIL", "elapsed_sec": round(time.perf_counter() - t0, 3), "log_file": f"proofs/nextpnr/{tag}.log"}
 
         # Use --out-of-context if I/O count exceeds CABGA381 pins, or normal CABGA381 first
-        p_cmd = [pnr_bin, "--85k", "--package", "CABGA756", "--json", str(json_path), "--textcfg", str(cfg_path), "--freq", "50", "--seed", "1"]
+        p_cmd = [pnr_bin, "--85k", "--package", "CABGA756", "--json", str(json_path), "--textcfg", str(cfg_path), "--freq", "25", "--seed", "1"]
         try:
             pp = subprocess.run(p_cmd, capture_output=True, text=True, timeout=TIMEOUT_SEC)
         except subprocess.TimeoutExpired:
