@@ -25,7 +25,7 @@ jobs:
 
       - name: Install Z3, CVC5, YoWASP Yosys, GCC, Rust & Icarus Verilog
         run: |
-          python -m pip install --upgrade pip z3-solver cvc5 yowasp-yosys
+          python -m pip install --upgrade pip numpy z3-solver cvc5 yowasp-yosys
           sudo apt-get update && sudo apt-get install -y gcc rustc iverilog
 
       - name: v1.0 - v4.3 formal proofs, 9-target lockstep, Yosys SAT, lossless & aerospace suites
