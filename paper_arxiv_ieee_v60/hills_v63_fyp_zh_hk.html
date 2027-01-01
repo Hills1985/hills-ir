@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<title>HILLS v6.3 — 畢業論文（FYP）理論與方法學專論</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 19mm 22mm 19mm;
+    @top-left {
+      content: "HILLS v6.3 畢業論文專論：理論與方法學（最誠實去重口徑）";
+      font-family: "Microsoft JhengHei", "PMingLiU", Georgia, sans-serif;
+      font-size: 8.2pt;
+      color: #555;
+    }
+    @top-right {
+      content: "W. H. Chan (ORCID: 0009-0005-6666-8470)";
+      font-family: Georgia, "Microsoft JhengHei", serif;
+      font-size: 8.2pt;
+      color: #555;
+    }
+    @bottom-center {
+      content: "第 " counter(page) " 頁 ／ 共 " counter(pages) " 頁";
+      font-family: "Microsoft JhengHei", sans-serif;
+      font-size: 8.8pt;
+      color: #444;
+    }
+  }
+  @page :first {
+    margin: 20mm 19mm 19mm 19mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang HK", Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.62;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+  }
+
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 252mm;
+    text-align: left;
+  }
+  .cover-top {
+    border-top: 4.5px solid #16324f;
+    padding-top: 10mm;
+  }
+  .cover-kicker {
+    font-size: 9.2pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #2b6cb0;
+    margin-bottom: 4.5mm;
+  }
+  .cover-title {
+    font-size: 20pt;
+    line-height: 1.32;
+    font-weight: 700;
+    color: #0e2238;
+    margin: 0 0 3.5mm 0;
+  }
+  .cover-subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.8pt;
+    line-height: 1.42;
+    color: #3a5068;
+    font-style: italic;
+    margin: 0 0 7mm 0;
+  }
+  .cover-meta {
+    border-left: 3.5px solid #2b6cb0;
+    padding: 2.5mm 0 2.5mm 4.5mm;
+    font-size: 9.6pt;
+    line-height: 1.68;
+    color: #1e293b;
+    margin-bottom: 6mm;
+  }
+  .cover-abstract {
+    background: #f5f8fb;
+    border: 1px solid #d4e0ec;
+    border-radius: 4px;
+    padding: 4.2mm 5.2mm;
+    font-size: 9.2pt;
+    line-height: 1.56;
+    text-align: justify;
+    margin-bottom: 4.5mm;
+  }
+  .cover-abstract h3 {
+    margin: 0 0 1.8mm 0;
+    font-size: 9.4pt;
+    color: #16324f;
+    border-bottom: 1px solid #d4e0ec;
+    padding-bottom: 1mm;
+  }
+  .candor-box {
+    background: #fffdf5;
+    border: 1px solid #e0c97f;
+    border-left: 4px solid #b7791f;
+    border-radius: 3px;
+    padding: 3.6mm 5mm;
+    font-size: 8.8pt;
+    line-height: 1.52;
+    text-align: justify;
+  }
+  .candor-box strong { color: #744210; }
+  .cover-footer {
+    border-top: 1px solid #cbd5e0;
+    padding-top: 2.8mm;
+    font-size: 8.5pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Headings */
+  h1.chapter {
+    page-break-before: always;
+    font-size: 15.2pt;
+    color: #0e2238;
+    border-bottom: 2px solid #16324f;
+    padding-bottom: 2.2mm;
+    margin: 0 0 4.5mm 0;
+    text-align: left;
+    break-after: avoid;
+  }
+  h1.chapter-first { page-break-before: auto; }
+  .chapter-num {
+    display: block;
+    font-size: 8.8pt;
+    letter-spacing: 1.2px;
+    color: #2b6cb0;
+    margin-bottom: 0.8mm;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 11.6pt;
+    color: #16324f;
+    margin: 5.5mm 0 2.2mm 0;
+    text-align: left;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: #2a4365;
+    margin: 4mm 0 1.6mm 0;
+    text-align: left;
+    break-after: avoid;
+  }
+  p { margin: 0 0 2.8mm 0; }
+  ul, ol { margin: 0 0 3.2mm 0; padding-left: 6.2mm; }
+  li { margin-bottom: 1.2mm; }
+
+  /* Code & Pseudocode */
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #f1f5f9;
+    padding: 0.3pt 2.4pt;
+    border-radius: 2px;
+    color: #0f172a;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    line-height: 1.44;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.2px solid #2b6cb0;
+    padding: 3.2mm 4.2mm;
+    margin: 2.8mm 0 3.8mm 0;
+    white-space: pre-wrap;
+    break-inside: avoid;
+    text-align: left;
+  }
+
+  /* Formal Boxes */
+  .formal-box {
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #16324f;
+    background: #f8fafc;
+    padding: 3mm 4.2mm;
+    margin: 3.2mm 0 3.8mm 0;
+    break-inside: avoid;
+  }
+  .formal-box.theorem {
+    border-left-color: #1e40af;
+    background: #f4f7fe;
+  }
+  .formal-box.proof {
+    border-left-color: #475569;
+    background: #ffffff;
+    font-size: 9.4pt;
+  }
+  .formal-box.algo {
+    border-left-color: #0f766e;
+    background: #f0fdfa;
+  }
+  .formal-box.remark {
+    border-left-color: #b7791f;
+    background: #fffdf5;
+  }
+  .formal-label {
+    font-weight: 700;
+    font-size: 9.4pt;
+    color: #0e2238;
+    margin-bottom: 1.2mm;
+    display: block;
+  }
+  .qed {
+    float: right;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2.4mm 0 3mm 0;
+    padding: 1.4mm 3mm;
+    background: #fafcff;
+    border-radius: 3px;
+    break-inside: avoid;
+  }
+  .eq-body {
+    flex: 1;
+    text-align: center;
+    font-family: Cambria, "Times New Roman", "Microsoft JhengHei", serif;
+    font-size: 10.2pt;
+  }
+  .eq-num {
+    font-size: 9pt;
+    color: #475569;
+    min-width: 14mm;
+    text-align: right;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3.2mm 0 4.2mm 0;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    break-inside: avoid;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #16324f;
+    margin-bottom: 1.6mm;
+  }
+  th, td {
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 1.6mm 1.8mm;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: #edf2f7;
+    border-top: 1.8px solid #16324f;
+    border-bottom: 1.4px solid #16324f;
+    font-weight: 700;
+    color: #0e2238;
+  }
+  tbody tr:nth-child(even) { background: #fafcff; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Figures */
+  .figure {
+    margin: 3.6mm 0 4.2mm 0;
+    padding: 2.8mm;
+    border: 1px solid #d4e0ec;
+    background: #ffffff;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .fig-caption {
+    margin-top: 2mm;
+    font-size: 8.5pt;
+    color: #334155;
+    text-align: justify;
+    line-height: 1.42;
+  }
+  .fig-caption strong { color: #0e2238; }
+
+  /* TOC */
+  .toc-box { page-break-after: always; }
+  .toc-list { list-style: none; padding: 0; margin: 3mm 0 5mm 0; }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #cbd5e1;
+    padding: 1.2mm 0;
+    font-size: 9.5pt;
+  }
+  .toc-list li.toc-ch {
+    font-weight: 700;
+    color: #0e2238;
+    margin-top: 2mm;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .toc-list li.toc-sub {
+    padding-left: 5.5mm;
+    color: #334155;
+    font-size: 9pt;
+  }
+
+  /* References */
+  .ref-list {
+    padding-left: 7mm;
+    font-size: 8.6pt;
+    line-height: 1.44;
+    font-family: Georgia, "Times New Roman", "Microsoft JhengHei", serif;
+  }
+  .ref-list li { margin-bottom: 1.6mm; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面頁 ==================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-kicker">榮譽學位畢業論文技術專論（FYP Technical Monograph）&bull; 理論與方法學篇</div>
+    <h1 class="cover-title">HILLS v6.3：面向多核心／GPU 安全護欄、航太 MC/DC 驗證與抗輻射 FPGA 流水線之可驗證定點窄腰中間表示法</h1>
+    <div class="cover-subtitle">HILLS v6.3: A Verified Fixed-Point Narrow-Waist Intermediate Representation for Multi-Core/GPU Safety Shields, Avionics MC/DC, and Radiation-Tolerant FPGA Pipelines</div>
+
+    <div class="cover-meta">
+      <strong>作者：</strong>Wing Hong Chan（ORCID：<code>0009-0005-6666-8470</code>）<br>
+      <strong>地點與日期：</strong>香港 &bull; 2026 年 12 月<br>
+      <strong>開源 MIT 代碼與證明倉庫：</strong><code>https://github.com/Hills1985/hills-ir</code><br>
+      <strong>預印本與存證 DOI：</strong><code>10.5281/zenodo.25801905</code>
+    </div>
+
+    <div class="cover-abstract">
+      <h3>中文摘要（Abstract）</h3>
+      在安全關鍵資訊物理系統（Cyber-Physical Systems）中——涵蓋可驗證獎勵強化學習（RLVR）防作弊評分、電動車與機械人控制障礙函數（Control Barrier Function, CBF）安全護欄、以至航太與深空抗輻射導航——將同一條數學保護算式同時部署到 32 位元微控制器（MCU）、多核心 CPU、GPU、WebAssembly 沙盒及現場可程式化邏輯閘陣列（FPGA）時，普遍面臨嚴重的「跨平台靜默語義漂移」：C/C++ 有號 32 位元整數溢位屬未定義行為（UB）、Python 與 C/Rust 對負數除法捨入方向相反、無 64 位元整數單元的 32 位元單片機與 WebGPU（WGSL）無法原生執行 64 位元中間乘積，而 IEEE-754 單精度浮點數（<code>float32</code>）在 GPU 融合乘加（FMA）優化下亦會產生 1&ndash;4 ULP 尾數漂移（在地月軌道 3.84&times;10<sup>8</sup>&thinsp;m 尺度更放大至每 ULP 32 公尺誤差）。<br><br>
+      本畢業論文專論系統性地建立 <strong>HILLS v6.3（Hardware-Integrated Lossless Lowering Specification）</strong>之形式化理論與工程方法學：透過靜態有界、零動態記憶體的純函數定點（<code>i32</code>、<code>Q16.16</code> 及純 32 位元雙肢 <code>Q32.32</code>）多輸出窄腰中間表示法，於編譯期強制通過 Z3 位元向量證明、自動化 DO-178C 唯一原因可觀測 MC/DC 測試向量合成、無外部依賴 Lean&nbsp;4.37.1 非空真見證及 SymbiYosys／Yosys 閘級等價檢查，再統一降階至 20 個軟硬體目標。按<strong>最嚴謹去重詞元口徑</strong>（每個後端共用輔助函式只計一次），其規格至實作詞元槓桿為單一自包含目標 <strong>8.6&times;&ndash;26.9&times;</strong>、五目標安全關鍵棧（MCU C + AVX2/OpenMP + CUDA + Verilog RTL + Lean 4）<strong>72.1&times;</strong>、全 20 去重後端總和 <strong>343.4&times;</strong>。在總計 2.75&times;10<sup>10</sup> 次純 v6.3 實測評估下，19/20 目標零位元差異、全部 14 個 Lattice ECP5 網表佈線閉合（26.40&ndash;52.45&thinsp;MHz），且逐級自清洗三模冗餘（Scrub-TMR）在 10<sup>9</sup> 次交錯三通道質子突發故障注入下達 100% 存活率。
+    </div>
+
+    <div class="candor-box">
+      <strong>學術誠信與驗證邊界聲明（Verification Scope Separation）：</strong>
+      本專論嚴守嚴謹工程寫法，明確劃分三類證據層級：
+      <strong>（甲）形式化數學證明</strong>（Z3 <code>UNSAT</code> 覆蓋 2<sup>64</sup>&ndash;2<sup>128</sup> 輸入域、Lean&nbsp;4.37.1 <code>0 sorry</code> 經 <code>leanchecker</code> 核驗、SymbiYosys 12 拍三模等價證明 2<sup>128</sup>&ndash;2<sup>160</sup> 輸入及 Yosys 93.0&thinsp;ms 閘級 SAT）；
+      <strong>（乙）真機／實跑量測</strong>（19/20 目標真機零位元差異、2.75&times;10<sup>10</sup> 次評估跨 8/12 執行緒 CPU、GTX&nbsp;1650 Vulkan WGSL、Ada L4、Ampere A100、Verilator 與 <code>nextpnr-ecp5</code> 14 網表閉合、以及零 64 位元 <code>libgcc</code> 呼叫之 ARM Cortex-M0+ / RISC-V <code>RV32IMC</code> 機器碼）；
+      <strong>（丙）僅產碼待測／未來工作</strong>（第 20 目標 Apple <code>metal_msl</code> 尚待 macOS 真機實測；實體 STM32 / ECP5 電路板功耗量測及門級 SDF／實體質子束輻射實驗列作後續工作）。
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span>HILLS v6.3 畢業論文技術專論（繁體中文版）</span>
+    <span>授權條款：CC BY 4.0（論文正文）／ MIT（開源代碼與證明）</span>
+  </div>
+</section>
+
+<!-- ==================== 目錄與符號表 ==================== -->
+<section class="toc-box">
+  <h1 class="chapter chapter-first"><span class="chapter-num">目錄與符號表</span>目錄（Table of Contents）</h1>
+  <ul class="toc-list">
+    <li class="toc-ch"><span>第 1 章 &mdash; 緒論、問題定義與研究邊界</span><span>Ch. 1</span></li>
+    <li class="toc-sub"><span>1.1 安全關鍵系統之跨平台靜默語義漂移</span><span>1.1</span></li>
+    <li class="toc-sub"><span>1.2 窄腰中間表示法哲學與四大工程邊界</span><span>1.2</span></li>
+    <li class="toc-sub"><span>1.3 與現有編譯器及定點庫之橫向定位</span><span>1.3</span></li>
+
+    <li class="toc-ch"><span>第 2 章 &mdash; 文獻回顧與相關工作</span><span>Ch. 2</span></li>
+    <li class="toc-sub"><span>2.1 形式化編譯與翻譯驗證（CompCert、Alive2、Z3、Lean 4）</span><span>2.1</span></li>
+    <li class="toc-sub"><span>2.2 控制障礙函數、航太 MC/DC 與空間抗輻射硬體</span><span>2.2</span></li>
+
+    <li class="toc-ch"><span>第 3 章 &mdash; 形式化語言理論與總定點微積分（Theory）</span><span>Ch. 3</span></li>
+    <li class="toc-sub"><span>3.1 .hills 抽象語法（BNF）與靜態完好性（@budget WCET）</span><span>3.1</span></li>
+    <li class="toc-sub"><span>3.2 I<sub>32</sub>、Q16.16 與純 32 位元雙肢 Q32.32 總算術定義</span><span>3.2</span></li>
+    <li class="toc-sub"><span>3.3 五大核心正確性定理與推導證明（含演算法 1 偽代碼）</span><span>3.3</span></li>
+
+    <li class="toc-ch"><span>第 4 章 &mdash; 驗證架構與多平台硬體降階方法學（Methodology）</span><span>Ch. 4</span></li>
+    <li class="toc-sub"><span>4.1 四層自動化逐核心翻譯驗證閘門（Z3、Lean 4、DO-178C MC/DC、SymbiYosys）</span><span>4.1</span></li>
+    <li class="toc-sub"><span>4.2 20 目標降階矩陣與最誠實去重詞元槓桿口徑</span><span>4.2</span></li>
+    <li class="toc-sub"><span>4.3 裸機 32 位元 MCU、線程不變樹狀雜湊（演算法 2）與 Scrub-TMR FPGA</span><span>4.3</span></li>
+
+    <li class="toc-ch"><span>第 5 章 &mdash; 實驗設計、六大安全核心與實證結果分析</span><span>Ch. 5</span></li>
+    <li class="toc-sub"><span>5.1 六大領域安全核心規格（K1&ndash;K6）與公平基線對照方法</span><span>5.1</span></li>
+    <li class="toc-sub"><span>5.2 多核 CPU／A100／L4 對拍、14 個 ECP5 網表與 10<sup>9</sup> 輻射故障實測</span><span>5.2</span></li>
+
+    <li class="toc-ch"><span>第 6 章 &mdash; 威脅有效性、系統限制與未來工作</span><span>Ch. 6</span></li>
+    <li class="toc-ch"><span>附錄 A &mdash; 真實 .hills 核心代碼範例與開源復現指令</span><span>App. A</span></li>
+    <li class="toc-ch"><span>參考文獻（References）</span><span>Ref.</span></li>
+  </ul>
+
+  <h2>主要數學與工程符號表（List of Symbols）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">符號</th>
+        <th style="width:42%">數學／工程定義</th>
+        <th style="width:40%">取值範圍或精度邊界</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>&Iopf;<sub>32</sub></code></td><td>有號 32 位元整數集合</td><td>[&minus;2<sup>31</sup>, 2<sup>31</sup>&minus;1] &cap; &Zopf;</td></tr>
+      <tr><td><code>Q16.16</code></td><td>有號 32 位元定點格式（16 位小數）</td><td>&plusmn;32,767.99998，步長 2<sup>&minus;16</sup> &approx; 1.53&times;10<sup>&minus;5</sup></td></tr>
+      <tr><td><code>Q32.32</code></td><td>純 32 位元雙肢 64 位定點格式</td><td>&plusmn;2.15&times;10<sup>9</sup>&thinsp;m，步長 2<sup>&minus;32</sup> &approx; 0.233&thinsp;nm</td></tr>
+      <tr><td><code>clamp<sub>32</sub>(z)</code></td><td>32 位元飽和截斷算子</td><td>min(2<sup>31</sup>&minus;1, max(&minus;2<sup>31</sup>, <em>z</em>))</td></tr>
+      <tr><td><code>ULP</code></td><td>最低有效位單位（Unit in the Last Place）</td><td>單步 RNE 量化誤差 &le; 0.5&thinsp;ULP</td></tr>
+      <tr><td><code>WCET</code></td><td>最壞情況執行時間／靜態算子上限</td><td>由 <code>@budget</code> 於編譯期靜態保證</td></tr>
+      <tr><td><code>MC/DC</code></td><td>修正條件／判定覆蓋（DO-178C &sect;6.4.4.3）</td><td>唯一原因可觀測輸入對 (<strong>x</strong><sup>+</sup>, <strong>x</strong><sup>&minus;</sup>)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== 第 1 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 1 章</span>緒論、問題定義與研究邊界</h1>
+
+<h2>1.1 安全關鍵系統之跨平台靜默語義漂移</h2>
+<p>在現代安全關鍵控制、邊緣 AI 推理與航太飛控架構中，同一條核心安全保護邏輯往往需要同時執行於多種截然不同的運算載體之上：例如於雲端 GPU 進行大規模可驗證獎勵強化學習（RLVR）訓練與評估，於車載或機械人 32 位元微控制器（MCU）執行 1&thinsp;kHz 閉環控制障礙函數（CBF）保護，於瀏覽器 WebAssembly 沙盒進行視覺化數碼孿生模擬，並於抗輻射 FPGA 上執行硬體多數決投票 [1, 2, 3]。</p>
+
+<p>然而，直接以傳統通用程式語言分別撰寫各平台實作，會引發四類難以靠抽樣單元測試完全捕獲的<strong>跨平台靜默語義漂移（Silent Cross-Substrate Semantic Divergence）</strong>：</p>
+<ol>
+  <li><strong>有號整數溢位未定義行為（UB）：</strong>C/C++ 標準將有號 32 位元整數溢位定義為 UB [4]。在未受保護的 <code>Q16.16</code> 煞車距離算式 <code>(v * v) &gt;&gt; 16</code> 中，只要速度超過 0.707&thinsp;m/s（整數表示 46,341），平方即超過 2<sup>31</sup>&minus;1 翻轉為負數，令緊急煞車條件誤判失效（10<sup>9</sup> 次實測漏煞 259,977,291 至 380,940,396 次）。</li>
+  <li><strong>跨語言除法與位移不對稱：</strong>負數整數除法在 Python 採向下取整（向 &minus;&infin;），在 C99/Rust/WASM/Verilog 則向零截斷；負數右移在 C99 更屬實作定義行為。</li>
+  <li><strong>32 位元平台缺乏原生 64 位元整數單元：</strong>裸機 ARM Cortex-M0+、RISC-V <code>RV32IMC</code> 及 WebGPU（WGSL）並無原生 64 位元整數乘法／除法指令；貿然使用 <code>int64_t</code> 會在單片機引入龐大緩慢的軟體 <code>libgcc</code> 模擬庫，甚至於 WGSL 直接無法編譯。</li>
+  <li><strong>浮點數 FMA 融合乘加與大尺度精度漂移：</strong>IEEE-754 <code>float32</code> 在 GPU 編譯器自動啟用 FMA 融合後與 CPU 嚴格捨入相差 1&ndash;4 ULP，導致航太三晶片逐位元投票在 10<sup>9</sup> 幀內觸發 37,182 次假故障警報、RLVR 64 路批次歸約在 15,625,000 組中出現 13,975,961 組漂移，且於地月軌道尺度（3.84&times;10<sup>8</sup>&thinsp;m）產生每 ULP 高達 32 公尺的定位誤差。</li>
+</ol>
+
+<h2>1.2 窄腰中間表示法哲學與四大工程邊界</h2>
+<p>與其嘗試為龐大複雜的通用語言（如完整 C++ 或 Python）建立跨 20 個硬體目標的形式化證明，<strong>HILLS v6.3</strong> 採取<strong>窄腰中間表示法（Narrow-Waist IR）</strong>設計哲學：將語言嚴格收束於「靜態有界、無動態記憶體、純函數多輸出定點安全核心」，並由外層宿主語言透過標準 C-ABI／FFI 介面（FFI C-ABI wrapper）呼叫。為杜絕過度宣稱，本專論於開首明確劃定四大工程邊界：</p>
+<ul>
+  <li><strong>邊界一（有界純函數定點域）：</strong>僅支援 <em>f</em> : &Iopf;<sub>32</sub><sup><em>k</em></sup> &rarr; &Iopf;<sub>32</sub><sup><em>m</em></sup>（1 &le; <em>m</em> &le; 8）、固定迴圈上限 <em>N</em> &le; 64 與零堆記憶體（Zero-Heap）。不適用於動態字串、無界圖結構或需大指數浮點科學矩陣運算之場景。</li>
+  <li><strong>邊界二（逐位元等價 vs. 實數定點量化）：</strong>「零位元差異（Zero Bit-Differences）」指各編譯目標輸出之 32/64 位元組完全一致；相對於連續實數域 &Ropf; 之單步捨入誤差，於偶數捨入（RNE）下受控於 &le; 0.5&thinsp;ULP。</li>
+  <li><strong>邊界三（DO-330 TQL-5 驗證定位與抗輻射物理製程）：</strong>本系統產出嚴格 MISRA C:2023 代碼、Z3 自動合成之 DO-178C MC/DC 向量（屬 DO-330 TQL-5 驗證工具範疇，並非已獲 RTCA/FAA 認證之 TQL-1 編譯器）及抗單粒子翻轉（SEU/MBU）邏輯電路；物理總游離輻射劑量（TID）與單粒子鎖死（SEL）防護仍須依賴抗輻射半導體製程。</li>
+  <li><strong>邊界四（目標實跑清單透明化）：</strong>明確區分已真機實跑驗證之 19/20 目標（加裸機 ARM M0+ / RISC-V <code>RV32IMC</code> 目標檔）與僅完成源碼輸出、待 macOS 真機驗證之 Apple <code>metal_msl</code>。</li>
+</ul>
+
+<h2>1.3 與現有編譯器及定點庫之橫向定位</h2>
+<table>
+  <caption>表 1.1：HILLS v6.3 與代表性形式化編譯器、中間表示法及工業定點庫之系統比較。</caption>
+  <thead>
+    <tr>
+      <th style="width:15%">系統／工具</th>
+      <th style="width:21%">驗證典範</th>
+      <th style="width:21%">支援運算載體</th>
+      <th style="width:20%">數值模型與資源限制</th>
+      <th style="width:23%">相對 HILLS v6.3 之主要取捨</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CompCert</strong> [5]</td>
+      <td>Coq 機械化證明編譯器本體</td>
+      <td>主流 CPU ISA（x86/ARM/RV）</td>
+      <td>完整 C 子集（含 UB 檢查）</td>
+      <td>編譯器本體證明更強；未覆蓋 GPU/WASM/FPGA/MC-DC。</td>
+    </tr>
+    <tr>
+      <td><strong>Alive2</strong> [6]</td>
+      <td>LLVM 最佳化有界 SMT 驗證</td>
+      <td>LLVM IR 最佳化通道</td>
+      <td>LLVM 位元向量與 poison</td>
+      <td>驗證編譯通道改寫；不直接合成 RTL 或裸機 MCU 代碼。</td>
+    </tr>
+    <tr>
+      <td><strong>MLIR / Halide</strong> [1, 8]</td>
+      <td>排程與演算法分離（無 SMT 閘）</td>
+      <td>CPU、GPU、AI 加速器</td>
+      <td>浮點與張量管線</td>
+      <td>張量表達力廣；無強制逐位元定點一致與 Scrub-TMR。</td>
+    </tr>
+    <tr>
+      <td><strong>libfixmath</strong></td>
+      <td>手寫 C 定點庫（無形式證明）</td>
+      <td>C99 CPU / MCU</td>
+      <td><code>Q16.16</code>（依賴 <code>int64_t</code>）</td>
+      <td>單核快 5.05&times;（用 64 位指令）；缺形式證明與 20 目標一致。</td>
+    </tr>
+    <tr>
+      <td><strong>HILLS v6.3</strong></td>
+      <td>逐核心 Z3 + Lean 4.37.1 + SymbiYosys + MC/DC</td>
+      <td>20 目標（MCU/AVX2/CUDA/WGSL/WASM/ECP5）</td>
+      <td>總算術 <code>i32</code>/<code>Q16.16</code>/<code>Q32.32</code>；零堆記憶體</td>
+      <td>窄腰核心限定；逐核心翻譯驗證（非機械化證明編譯器本體）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 第 2 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 2 章</span>文獻回顧與相關工作</h1>
+
+<h2>2.1 形式化編譯與逐核心翻譯驗證</h2>
+<p>安全關鍵軟體編譯之最高黃金標準為 CompCert [5]，其透過 Coq 證明助理機械化驗證整個 C 編譯器本體之語義保持性，但將同一架構擴展至 20 種軟硬體後端（含 CUDA、WGSL、WebAssembly 及三種 Verilog RTL）之工程成本極為高昂。相對地，Alive2 [6] 展示了<strong>翻譯驗證（Translation Validation）</strong>的實用路徑：不證明編譯器所有可能路徑，而是對每次實際編譯產生的輸入／輸出對調用 SMT 求解器（如 Microsoft Z3 [7] 或 Bitwuzla [11]）驗證語義等價。HILLS v6.3 結合翻譯驗證與輔助定理證明器 Lean&nbsp;4 [9]：既由 Z3 進行全輸入域位元向量 <code>UNSAT</code> 證明，再由獨立無依賴的 Lean&nbsp;4.37.1 核對非空真見證（Non-Vacuity Witness），杜絕錯誤前提導致的空泛證明。</p>
+
+<h2>2.2 控制障礙函數、航太 MC/DC 與空間抗輻射硬體</h2>
+<p>在即時機器人與自動駕駛領域，Ames 等人 [12] 提出控制障礙函數（CBF）以數學不變集約束控制輸入；Blackmore 等人 [13] 則將凸優化滑翔斜率（Glideslope）約束引入行星動力下降導航。此類安全護欄體積精巧（十數至數十行算式），正切合 Holzmann [3] 提出之「安全關鍵程式碼十誡（Power of 10）」（固定迴圈上界、禁動態配置、強制邊界檢查）。在航太軟體認證標準 DO-178C（&sect;6.4.4.3）下，A 級安全關鍵系統必須證明每一原子條件均能獨立影響判定結果（MC/DC）。而在太空輻射環境中，傳統僅於輸出端設置單一多數決投票器之三模冗餘（Output-Only TMR），在面對跨時脈週期接連擊中不同通道之交錯質子突發事件（Staggered Proton Bursts）時仍會產生雙通道同時錯亂；透過開源綜合套件 Yosys [10] 在每個內部流水線暫存器邊界插入逐級投票清洗（Per-Stage Scrubbing），並配合擴展漢明碼 SECDED(39,32) 保護 SRAM，方能有效切斷錯誤累積路徑。</p>
+
+<!-- ==================== 第 3 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 3 章</span>形式化語言理論與總定點微積分（Theory）</h1>
+
+<h2>3.1 <code>.hills</code> 抽象語法（BNF）與靜態完好性</h2>
+<p>HILLS v6.3 核心語言支援十進制與硬體常用之十六進制（<code>0x</code>）、二進制（<code>0b</code>）、八進制（<code>0o</code>）整數字面量，並原生支援多輸出元組返回（1 &le; <em>m</em> &le; 8），使單一核心內的 <code>qsqrt16</code> 與 <code>qdiv16</code> 等高昂非線性算子可跨多個控制輸出共享中間結果，於雙軸機械人 FOC 核心（K4）實測將 WCET 總算子數由 458 降至 157（縮減 <strong>2.92&times;</strong>）。</p>
+
+<pre>Program   ::= Kernel+
+Kernel    ::= Attr* "kernel" Ident "(" ParamList ")" "-&gt;" RetType "{" Stmt* Return "}"
+Attr      ::= "@budget(" IntLit ")" | "@ensures(" Expr "," Expr ")" | "@ensures(" Pred ")"
+ParamList ::= (Ident ":" ("i32" | "q16")) ("," Ident ":" ("i32" | "q16"))*
+RetType   ::= "i32" | "(" ("i32" | "q16") ("," ("i32" | "q16")){0,7} ")"
+Stmt      ::= "let" Ident ":" ("i32" | "q16") "=" Expr ";"
+            | "if" "(" Pred ")" "{" Stmt+ "}" ("else" "{" Stmt+ "}")?
+            | "for" Ident "in" "0.." IntLit "{" Stmt+ "}"        (* 靜態常數上界：1 &lt;= N &lt;= 64 *)
+Return    ::= "return" Expr ";" | "return" "(" Expr ("," Expr){0,7} ")" ";"
+Expr      ::= IntLit | HexLit | BinLit | OctLit | Ident
+            | ("sadd32" | "ssub32" | "smul32" | "sdiv32" | "sqmul16" | "qmul16_rne" | "qdiv16") "(" Expr "," Expr ")"
+            | ("sabs32" | "qsqrt16") "(" Expr ")"
+            | "clamp" "(" Expr "," Expr "," Expr ")"
+            | "sdot4_i8" "(" Expr "," Expr "," Expr ")"
+            | "ct_select" "(" Pred "," Expr "," Expr ")"</pre>
+
+<div class="formal-box">
+  <span class="formal-label">定義 3.1（靜態完好性與 <code>@budget</code> WCET 可判定終止性）</span>
+  核心 <em>K</em> 在型別環境 &Gamma; 下稱為<strong>靜態完好（Statically Well-Formed）</strong>，若且唯若：(i) 所有區域變數於使用前已完成型別宣告與初始化；(ii) 所有迴圈上界 <em>N</em> 均為編譯期常數且滿足 1 &le; <em>N</em> &le; 64，可無歧義展開為有限有向無環圖（DAG）；(iii) 零動態記憶體配置、零遞迴、零指標運算；(iv) 靜態加權算子總成本 Cost(<em>K</em>) &le; <code>@budget</code>。由此可判定任何合法核心在所有軟硬體平台上均於嚴格有限步數 <em>O</em>(Cost(<em>K</em>)) 內必達終止。
+</div>
+
+<h2>3.2 <code>I<sub>32</sub></code>、<code>Q16.16</code> 與雙肢 <code>Q32.32</code> 總算術定義</h2>
+<p>HILLS 內每一個算子皆為定義於整個 &Iopf;<sub>32</sub> = [&minus;2<sup>31</sup>, 2<sup>31</sup>&minus;1] 上之<strong>全函數（Total Function）</strong>，不存在任何未定義行為。定義飽和截斷算子：</p>
+
+<div class="eq-row">
+  <div class="eq-body">
+    clamp<sub>32</sub>(<em>z</em>) = min(2<sup>31</sup> &minus; 1, max(&minus;2<sup>31</sup>, <em>z</em>)), &nbsp;&nbsp;&forall;<em>z</em> &isin; &Zopf;.
+  </div>
+  <div class="eq-num">(3.1)</div>
+</div>
+
+<p>所有基礎算子依此定義：<code>sadd32</code>(<em>a, b</em>) = clamp<sub>32</sub>(<em>a + b</em>)、<code>ssub32</code>(<em>a, b</em>) = clamp<sub>32</sub>(<em>a &minus; b</em>)、<code>sabs32</code>(<em>a</em>) = clamp<sub>32</sub>(|<em>a</em>|)（顯式將 <code>INT32_MIN</code> 映射至 2<sup>31</sup>&minus;1 避免溢位 UB），而 <code>sdiv32</code>(<em>a, b</em>) 於 <em>b</em> = 0 時回傳 0、於 (&minus;2<sup>31</sup>, &minus;1) 時飽和回傳 2<sup>31</sup>&minus;1，其餘向零截斷。</p>
+
+<h2>3.3 五大核心正確性定理與推導證明</h2>
+
+<div class="formal-box theorem">
+  <span class="formal-label">定理 3.1（封裝四路 INT8 點積無溢位邊界 &mdash; <code>sdot4_i8</code>）</span>
+  對任意兩個以 32 位元字組封裝之四路有號位元組向量 <em>a<sub>j</sub>, b<sub>j</sub></em> &isin; [&minus;128, 127]（<em>j</em> &isin; {0, 1, 2, 3}）及累加器 <em>c</em> &isin; &Iopf;<sub>32</sub>，其內積和 &Sigma;<sub><em>j</em>=0</sub><sup>3</sup> <em>a<sub>j</sub> b<sub>j</sub></em> 嚴格落於 [&minus;65,024, 65,536]，在執行最終飽和加 <code>sadd32</code> 之前永不溢位 32 位元有號整數。
+</div>
+<div class="formal-box proof">
+  <span class="formal-label">證明</span>
+  單路乘積下界為 (&minus;128)&times;127 = &minus;16,256，上界為 (&minus;128)&times;(&minus;128) = 16,384；四路求和得 [&minus;65,024, 65,536] &sub; [&minus;2<sup>17</sup>, 2<sup>17</sup>] &sub; &Iopf;<sub>32</sub>。故可無損映射至 CUDA <code>__dp4a</code>、WASM <code>SIMD128</code> 及四組 8&times;8 RTL 乘法器。 <span class="qed">&#9633;</span>
+</div>
+
+<div class="formal-box theorem">
+  <span class="formal-label">定理 3.2（24 步純 32 位元恢復式開方餘數上界 &mdash; <code>qsqrt16</code>）</span>
+  定義 <code>qsqrt16</code>(<em>x</em>) = &lfloor;&radic;(max(0, <em>x</em>) &middot; 2<sup>16</sup>)&rfloor;。以 24 步二進制數位對恢復式開方執行時，每步移位後之非負餘數嚴格小於 47,453,131 &lt; 2<sup>26</sup> &ll; 2<sup>31</sup>&minus;1，全程無需任何 64 位元整數暫存器。
+</div>
+<div class="formal-box proof">
+  <span class="formal-label">證明</span>
+  當 <em>x</em> &le; 0 時輸出為 0。當 0 &lt; <em>x</em> &le; 2<sup>31</sup>&minus;1 時，<em>x</em> &middot; 2<sup>16</sup> &lt; 2<sup>47</sup>，故精確整數根滿足 <em>r</em> &le; 11,863,282 &lt; 2<sup>24</sup>，恰需 24 位元輸出。第 <em>k</em> 步（0 &le; <em>k</em> &le; 23）恆維持 0 &le; <em>rem<sub>k</sub></em> &le; 2<em>r<sub>k</sub></em>；左移兩位並併入下組位元對後，峰值餘數 <em>rem'</em> &le; 4(2<em>r<sub>k</sub></em>) + 3 &le; 4&times;11,863,282 + 3 = 47,453,131 &lt; 2<sup>26</sup>，絕不溢位 <code>int32_t</code>。已由 Z3 窮舉全部 2<sup>32</sup> 個輸入於 0.44&thinsp;s 證明成立。 <span class="qed">&#9633;</span>
+</div>
+
+<div class="formal-box theorem">
+  <span class="formal-label">定理 3.3（偶數捨入定點乘法 <code>qmul_rne<sub>W</sub></code> 與 16 肢純 32 位元 <code>Q32.32</code> 精確性）</span>
+  將精確乘積分解為 <em>p</em> = <em>a &middot; b</em> = 2<sup><em>W</em></sup> <em>q</em><sub>0</sub> + <em>r</em>（0 &le; <em>r</em> &lt; 2<sup><em>W</em></sup>；<code>Q16.16</code> 取 <em>W</em>=16，<code>Q32.32</code> 取 <em>W</em>=32），定義最接近偶數捨入（Round-to-Nearest-Even, RNE）乘法：
+  <div class="eq-row" style="margin:2mm 0">
+    <div class="eq-body">
+      qmul_rne<sub><em>W</em></sub>(<em>a, b</em>) = clamp<sub>2<em>W</em></sub>(<em>q</em><sub>0</sub> + &Iopf;[<em>r</em> &gt; 2<sup><em>W</em>&minus;1</sup> &or; (<em>r</em> = 2<sup><em>W</em>&minus;1</sup> &and; (<em>q</em><sub>0</sub> &amp; 1) = 1)]).
+    </div>
+    <div class="eq-num">(3.2)</div>
+  </div>
+  對 <code>Q32.32</code> 以 16 組 16&times;16 &rarr; 32 位元無號分肢乘積計算，每個進位累加和嚴格 &le; 65,535 + 65,535<sup>2</sup> + 65,535 = 2<sup>32</sup>&minus;1，無需 64 位元指令即可在全部 2<sup>128</sup> 組輸入對上與硬體 128 位元運算逐位元等價（三條組合 Z3 引理 164.3&thinsp;ms 證畢）。
+</div>
+
+<div class="formal-box algo">
+  <span class="formal-label">演算法 1：純 32 位元 16 肢無溢位 <code>Q32.32</code> 偶數捨入乘法（<code>q32_32_mul_rne</code>）</span>
+<pre style="margin:1.5mm 0 0 0; border-left-color:#0f766e;">輸入：有號 64 位元雙字對 (a_hi, a_lo), (b_hi, b_lo)   // 以純 uint32_t 儲存
+輸出：飽和偶數捨入 Q32.32 結果 (out_hi, out_lo)
+ 1. sign &larr; (a_hi &lt; 0) XOR (b_hi &lt; 0);  |a|, |b| 拆分為四個 16-bit 肢體 a[0..3], b[0..3]
+ 2. 宣告 8 個 16-bit 結果肢體 acc[0..7] &larr; 0
+ 3. for i = 0 to 3:
+ 4.   carry &larr; 0
+ 5.   for j = 0 to 3:
+ 6.     t &larr; acc[i+j] + (uint32_t)a[i] * (uint32_t)b[j] + carry   // 上界 &le; 2^32 - 1，零溢位
+ 7.     acc[i+j] &larr; t &amp; 0xFFFF;  carry &larr; t &gt;&gt; 16
+ 8.   acc[i+4] &larr; carry
+ 9. 取出商 q0 = acc[2..5] 與餘數 r = acc[0..1]（32-bit）；若 r &gt; 2^31 或 (r == 2^31 且 q0 為奇數) 則 q0++
+10. 若高位 acc[6..7] &ne; 0 或正負號超界，飽和回傳 INT64_MAX / INT64_MIN；否則還原符號回傳</pre>
+</div>
+
+<div class="formal-box theorem">
+  <span class="formal-label">定理 3.4（48 拍 Radix-2 移位減法除法歸納不變量 &mdash; <code>qdiv16</code>）</span>
+  對 <code>Q16.16</code> 定點除法 &lfloor;(<em>a</em> &middot; 2<sup>16</sup>) / <em>b</em>&rfloor;（除零回傳 0、溢位飽和），令無號 48 位元被除數為 <em>D</em> = |<em>a</em>| &middot; 2<sup>16</sup>，經 48 拍 Radix-2 移位減法於每拍 <em>t</em> &isin; {0, &hellip;, 48} 維持歸納不變量：
+  <div class="eq-row" style="margin:2mm 0">
+    <div class="eq-body">
+      <em>q<sub>t</sub></em> &middot; |<em>b</em>| + <em>rem<sub>t</sub></em> = &lfloor;<em>D</em> / 2<sup>48&minus;<em>t</em></sup>&rfloor; &nbsp;&nbsp;&and;&nbsp;&nbsp; 0 &le; <em>rem<sub>t</sub></em> &lt; |<em>b</em>|.
+    </div>
+    <div class="eq-num">(3.3)</div>
+  </div>
+  Z3 於 2.69&thinsp;s 內證明此歸納不變量對全部 2<sup>64</sup> 輸入對成立（<code>UNSAT</code>），徹底取代無法佈線的單拍 64 位元組合除法器。
+</div>
+
+<div class="formal-box theorem">
+  <span class="formal-label">定理 3.5（免查表擴展漢明碼 (39,32) SECDED 軌道記憶體編解碼）</span>
+  採用 6 位漢明校驗位加 1 位總偶校驗位（最小距離 <em>d</em><sub>min</sub> = 4），Z3 於 255.0&thinsp;ms 窮舉驗證全部 2<sup>32</sup> 有效負載 &times;（39 種單比特翻轉 + 741 種雙比特翻轉）達 100% 單錯糾正與 100% 雙錯檢出；以預計算 <em>O</em>(1) 校驗遮罩 XOR 歸約取代逐位元迴圈，將 10<sup>9</sup> 次試驗耗時由 49.81&thinsp;s 加速至 4.49&thinsp;s（<strong>11.1&times;</strong> 加速）。
+</div>
+
+<!-- ==================== 第 4 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 4 章</span>驗證架構與多平台硬體降階方法學（Methodology）</h1>
+
+<h2>4.1 四層自動化逐核心翻譯驗證閘門</h2>
+<p>HILLS v6.3 編譯管線（圖 4.1）於產出目標檔前強制執行四層獨立形式化驗證閘門：任何一層失敗即中止編譯並回傳反例，在編譯期即攔截 AI 生成常見之算術幻覺（5/5 注入幻覺全數於編譯期拒收）：</p>
+<ol>
+  <li><strong>Z3 SMT 位元向量證明（Layer 1）：</strong>檢查每條算式無 UB、驗證 <code>@ensures</code> 後置條件對全 2<sup>32<em>k</em></sup> 空間 <code>UNSAT</code>，並證明純 32 位元 <code>Q32.32</code> 與 SECDED 數學等價。</li>
+  <li><strong>DO-178C 唯一原因可觀測 MC/DC 合成（Layer 2）：</strong>對每一 <code>clamp</code>、<code>ct_select</code> 與關係謂詞 <em>C<sub>i</sub></em>，由 Z3 求解滿足 <em>C<sub>i</sub></em>(<strong>x</strong><sup>+</sup>) &ne; <em>C<sub>i</sub></em>(<strong>x</strong><sup>&minus;</sup>)、其餘條件相同且輸出分支可觀測不同（<em>t</em> &ne; <em>f</em>）的測試對；若求解 <code>UNSAT</code>，則正式歸類為不可達防禦性邊界（DO-178C &sect;6.4.4.3.d）。全部合成向量經編譯後之 MISRA C:2023 執行檔實跑達 100.0% 可達 MC/DC 覆蓋率（0 不符）。</li>
+  <li><strong>無外部依賴 Lean 4.37.1 非空真見證（Layer 3）：</strong>為 11 條多輸出車道生成獨立 <code>BitVec 32</code> 模組，透過核心歸約 <code>rfl</code> 證實規格非空（排除矛盾前提假證），經 <code>leanchecker</code> 檢驗 <code>0 sorry</code>。</li>
+  <li><strong>SymbiYosys 三模等價與 Yosys 閘級 SAT（Layer 4）：</strong>以 Bitwuzla 證明 12 拍三模 Verilog 輸出等價（2<sup>128</sup>&ndash;2<sup>160</sup> 輸入，0.82&ndash;2.72&thinsp;s），並以 93.0&thinsp;ms Yosys 閘級 SAT 核對綜合後網表一致。</li>
+</ol>
+
+<div class="figure">
+  <svg viewBox="0 0 740 202" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Microsoft JhengHei','Segoe UI',sans-serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#16324f"/>
+      </marker>
+    </defs>
+    <rect x="8" y="64" width="136" height="68" rx="6" fill="#edf2f7" stroke="#16324f" stroke-width="1.6"/>
+    <text x="76" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#0e2238">.hills 元組核心</text>
+    <text x="76" y="102" text-anchor="middle" font-size="8.4" fill="#334155">I32^k -&gt; I32^m (m&lt;=8)</text>
+    <text x="76" y="116" text-anchor="middle" font-size="8.2" fill="#475569">@budget / @ensures / 0x</text>
+    <line x1="144" y1="98" x2="176" y2="98" stroke="#16324f" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="178" y="10" width="336" height="180" rx="7" fill="#f4f7fe" stroke="#1e40af" stroke-width="1.8"/>
+    <text x="346" y="29" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">HILLS v6.3 四層自動化形式驗證與 MC/DC 閘門</text>
+
+    <rect x="192" y="40" width="148" height="59" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="266" y="57" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e2238">1. Z3 位元向量證明</text>
+    <text x="266" y="72" text-anchor="middle" font-size="8.1" fill="#334155">無 UB + @ensures UNSAT</text>
+    <text x="266" y="86" text-anchor="middle" font-size="8.1" fill="#334155">Q32.32(2^128) &amp; SECDED</text>
+
+    <rect x="352" y="40" width="148" height="59" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="426" y="57" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e2238">2. DO-178C MC/DC</text>
+    <text x="426" y="72" text-anchor="middle" font-size="8.1" fill="#334155">唯一原因可觀測輸入對</text>
+    <text x="426" y="86" text-anchor="middle" font-size="8.1" fill="#334155">不可達防禦邊界 UNSAT</text>
+
+    <rect x="192" y="113" width="148" height="59" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="266" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e2238">3. Lean 4.37.1 核驗</text>
+    <text x="266" y="145" text-anchor="middle" font-size="8.1" fill="#334155">BitVec 32，零 sorry</text>
+    <text x="266" y="159" text-anchor="middle" font-size="8.1" fill="#334155">非空真見證 (leanchecker)</text>
+
+    <rect x="352" y="113" width="148" height="59" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="426" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0e2238">4. SymbiYosys + SAT</text>
+    <text x="426" y="145" text-anchor="middle" font-size="8.1" fill="#334155">三模 Verilog 12 拍等價</text>
+    <text x="426" y="159" text-anchor="middle" font-size="8.1" fill="#334155">2^128-2^160 + 93ms SAT</text>
+
+    <line x1="514" y1="48" x2="552" y2="36" stroke="#16324f" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="514" y1="98" x2="552" y2="98" stroke="#16324f" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="514" y1="148" x2="552" y2="160" stroke="#16324f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="555" y="10" width="176" height="51" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+    <text x="643" y="29" text-anchor="middle" font-size="9.2" font-weight="700" fill="#065f46">裸機 MCU 與航太 C</text>
+    <text x="643" y="43" text-anchor="middle" font-size="8.1" fill="#065f46">MISRA C:2023, M0+, RV32IMC</text>
+    <text x="643" y="55" text-anchor="middle" font-size="7.8" fill="#047857">零 64-bit libgcc 呼叫</text>
+
+    <rect x="555" y="73" width="176" height="51" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="643" y="92" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e3a8a">滿載多核 CPU / GPU</text>
+    <text x="643" y="106" text-anchor="middle" font-size="8.1" fill="#1e3a8a">AVX2, Rust, A100/L4, WGSL</text>
+    <text x="643" y="118" text-anchor="middle" font-size="7.8" fill="#1d4ed8">線程不變樹狀雜湊對拍</text>
+
+    <rect x="555" y="136" width="176" height="51" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+    <text x="643" y="155" text-anchor="middle" font-size="9.2" font-weight="700" fill="#78350f">ECP5 與太空 FPGA RTL</text>
+    <text x="643" y="169" text-anchor="middle" font-size="8.1" fill="#78350f">Stage-Cut, Radix-2, P-PE</text>
+    <text x="643" y="181" text-anchor="middle" font-size="7.8" fill="#b45309">Scrub-TMR + SEFI 看門狗</text>
+  </svg>
+  <div class="fig-caption"><strong>圖 4.1：</strong>HILLS v6.3 逐核心四層形式驗證與多平台硬體降階架構圖。所有核心必須通過四道自動化閘門方會發佈至 MCU、CPU/GPU 及 FPGA 後端。</div>
+</div>
+
+<h2>4.2 20 目標降階矩陣與最誠實去重詞元槓桿口徑</h2>
+<p>單一 <code>.hills</code> 核心可無損降階至 20 個通用目標（C99、純 32 位 MCU C99、AVX2 SIMD、Safe Rust、CUDA、Vulkan WGSL、Python、JavaScript、WASM 1.0、WASM <code>SIMD128</code>、Go、Java、Kotlin、Swift、C#、Luau、SQLite UDF、三模 Verilog、Lean&nbsp;4.37.1 及待 macOS 實測之 <code>metal_msl</code>）與 MISRA C:2023／OpenMP／Scrub-TMR 擴展後端。</p>
+
+<div class="formal-box remark">
+  <span class="formal-label">方法學聲明 &mdash; 最誠實去重詞元槓桿口徑（Deduplicated Token Leverage）</span>
+  若將 3 輸出核心（如 K4 <code>robot_foc_cbf_3out</code>，輸入 254 詞元）按 3 條單輸出車道 &times; 20 目標共 60 份獨立檔案累計詞元，因重複計算了共用定點輔助函式，會把表面槓桿膨脹約 2.1&times;（達 728.8&times;）。本專論嚴格剔除該重複計算，採用<strong>每個後端共用輔助函式只計一次之最誠實去重口徑</strong>：
+  <ul style="margin:1.2mm 0 0 0">
+    <li><strong>單一自包含目標：</strong><strong>8.6&times;&ndash;26.9&times;</strong>（視目標語言詳略，如 C99 對比流水線 Verilog／Lean 4）；</li>
+    <li><strong>典型五目標安全關鍵工程棧</strong>（MCU C + AVX2/OpenMP + CUDA + Verilog RTL + Lean 4）：<strong>72.1&times;</strong>；</li>
+    <li><strong>全部 20 個去重後端總計：</strong><strong>343.4&times;</strong>。</li>
+  </ul>
+</div>
+
+<h2>4.3 裸機 MCU、線程不變樹狀雜湊與逐級自清洗 Scrub-TMR</h2>
+<p><strong>（1）裸機 32 位元 MCU 與 MISRA C:2023：</strong>全部六個核心加純 32 位元 <code>Q32.32</code> 軌道標頭檔均在 <code>gcc -std=c99 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wstrict-prototypes -Werror</code> 下零警告通過，並以 <code>arm-none-eabi-gcc</code>（Cortex-M0+ Thumb-1，210&ndash;1,136 指令）與 <code>riscv64-unknown-elf-gcc</code>（<code>RV32IMC</code>，171&ndash;853 指令）交叉編譯，確認零 64 位元 <code>libgcc</code> 外部符號呼叫。</p>
+
+<p><strong>（2）線程不變標準樹狀雜湊（演算法 2）：</strong>為令 1 至 256+ CPU 執行緒與 89,088&ndash;221,184 GPU 執行緒在 10<sup>9</sup> 向量下輸出逐位元一致之 64 位元雜湊，HILLS 將連續陣列切分為 4,096 元素對齊葉塊並行雜湊，最後按索引順序 0 &rarr; <em>L</em>&minus;1 確定性折疊。</p>
+
+<div class="formal-box algo">
+  <span class="formal-label">演算法 2：線程不變標準樹狀雜湊歸約（Canonical Tree Digest）</span>
+<pre style="margin:1.5mm 0 0 0; border-left-color:#0f766e;">輸入：輸入流長度 N = 10^9，塊大小 B = 4096（葉塊總數 L = ceil(N / B) = 244,141）
+輸出：與執行緒數及軟硬體載體無關之 64-bit 雜湊值 root_digest
+ 1. 階段一（完全並行，無鎖，64-byte 對齊 SoA 記憶體佈局）：
+    parallel_for b = 0 to L - 1:               // OpenMP+AVX2 / Rust scope / CUDA grid-stride
+      h &larr; 0xCBF29CE484222325                   // 固定 64-bit 種子
+      for i = b*B to min((b+1)*B, N) - 1:
+        y[0..m-1] &larr; hills_kernel(X[i])         // 逐位元一致定點評估
+        h &larr; mix64(h, pack_outputs(y))
+      leaf_hash[b] &larr; h
+ 2. 階段二（確定性索引序根折疊）：
+    root_digest &larr; 0x9E3779B97F4A7C15
+    for b = 0 to L - 1: root_digest &larr; mix64(root_digest, leaf_hash[b])
+ 3. 回傳 root_digest</pre>
+</div>
+
+<p><strong>（3）Stage-Cut、48 拍 Radix-2 與逐級自清洗 Scrub-TMR RTL（圖 4.2）：</strong>針對純乘加 DAG 插入拓撲層級暫存器（<em>II</em>=1）與參數化 <code>P_CORES</code> 空間陣列（4-PE 達 156.88&thinsp;MSamples/s）；對含開方／除法核心則實例化 24 拍開方 + 48 拍 Radix-2 狀態機（FSMD）；空間級核心更於每級流水線暫存器均加上 <code>(* keep = "true" *)</code> 三倍冗餘與級間 2-of-3 投票清洗及 SEFI 看門狗，避免交錯質子突發在多級間累積成雙通道同時失靈。</p>
+
+<div class="figure">
+  <svg viewBox="0 0 740 144" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Microsoft JhengHei','Segoe UI',sans-serif;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    </defs>
+    <text x="80" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0e2238">第 1 級流水線（三通道）</text>
+    <rect x="18" y="22" width="124" height="23" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="80" y="37" text-anchor="middle" font-size="8.2" fill="#1e3a8a">通道 A：ALU1 + Reg A</text>
+    <rect x="18" y="53" width="124" height="23" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="80" y="68" text-anchor="middle" font-size="8.2" fill="#991b1b">通道 B：遭遇 SEU 翻轉！</text>
+    <rect x="18" y="84" width="124" height="23" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="80" y="99" text-anchor="middle" font-size="8.2" fill="#1e3a8a">通道 C：ALU1 + Reg C</text>
+
+    <line x1="142" y1="33" x2="188" y2="58" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="142" y1="64" x2="188" y2="64" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr2)"/>
+    <line x1="142" y1="95" x2="188" y2="70" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+    <rect x="190" y="40" width="110" height="49" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="245" y="57" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">級間清洗投票 V1</text>
+    <text x="245" y="70" text-anchor="middle" font-size="7.9" fill="#047857">2-of-3 逐位元多數決</text>
+    <text x="245" y="82" text-anchor="middle" font-size="7.7" fill="#065f46">即時修復通道 B 錯位</text>
+
+    <line x1="300" y1="58" x2="346" y2="33" stroke="#047857" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="300" y1="64" x2="346" y2="64" stroke="#047857" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="300" y1="70" x2="346" y2="95" stroke="#047857" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+    <text x="410" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0e2238">第 2 級流水線（三通道）</text>
+    <rect x="348" y="22" width="124" height="23" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="410" y="37" text-anchor="middle" font-size="8.2" fill="#991b1b">通道 A：遭遇 SEU 翻轉！</text>
+    <rect x="348" y="53" width="124" height="23" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="410" y="68" text-anchor="middle" font-size="8.2" fill="#1e3a8a">通道 B：已清洗恢復正確</text>
+    <rect x="348" y="84" width="124" height="23" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="410" y="99" text-anchor="middle" font-size="8.2" fill="#1e3a8a">通道 C：ALU2 + Reg C</text>
+
+    <line x1="472" y1="33" x2="518" y2="58" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr2)"/>
+    <line x1="472" y1="64" x2="518" y2="64" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="472" y1="95" x2="518" y2="70" stroke="#334155" stroke-width="1.2" marker-end="url(#arr2)"/>
+
+    <rect x="520" y="40" width="110" height="49" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="575" y="57" text-anchor="middle" font-size="8.8" font-weight="700" fill="#065f46">終端投票 V2</text>
+    <text x="575" y="70" text-anchor="middle" font-size="7.9" fill="#047857">輸出零位元錯誤</text>
+    <text x="575" y="82" text-anchor="middle" font-size="7.7" fill="#065f46">+ SEFI 狀態看門狗</text>
+
+    <line x1="630" y1="64" x2="660" y2="64" stroke="#047857" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <rect x="663" y="45" width="66" height="38" rx="4" fill="#f8fafc" stroke="#16324f" stroke-width="1.4"/>
+    <text x="696" y="62" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0e2238">無錯輸出</text>
+    <text x="696" y="75" text-anchor="middle" font-size="7.8" fill="#334155">0 Bit Diff</text>
+
+    <text x="370" y="132" text-anchor="middle" font-size="8.1" fill="#475569">交錯三通道質子突發（第 1 級擊中 B、第 2 級擊中 A）：Scrub-TMR 100% 存活（10^9/10^9），傳統尾端 TMR 失效 224,547,310 次。</text>
+  </svg>
+  <div class="fig-caption"><strong>圖 4.2：</strong>逐級自清洗空間三模冗餘（Scrub-TMR）流水線架構，已於 Lattice ECP5 商業 FPGA 完成佈線閉合（34.94&thinsp;MHz，1,006 LUT / 576 FF）。</div>
+</div>
+
+<!-- ==================== 第 5 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 5 章</span>實驗設計、六大安全核心與實證結果分析</h1>
+
+<h2>5.1 六大領域安全核心規格（K1&ndash;K6）與公平基線方法</h2>
+<p>實驗橫跨四大真實軟硬體環境：Ubuntu 24.04（12 vCPU AVX2）配 NVIDIA Ada L4（89,088 執行緒）及 Ampere A100-SXM4-40GB（221,184 執行緒）；本地 Windows x86_64（8 執行緒）配 Turing GTX&nbsp;1650（Vulkan WGSL）；Yosys／<code>nextpnr-ecp5</code>／SymbiYosys／Bitwuzla／Verilator 開源 EDA 鏈；以及 ARM Cortex-M0+ 與 RISC-V 交叉編譯器。每組核心均以分層極端邊角案例配合 Xorshift32 [14] 串流執行 <em>N</em> = 10<sup>9</sup> 次測試，累計 <strong>2.75&times;10<sup>10</sup> 次純 v6.3 評估</strong>：</p>
+<ul>
+  <li><strong>K1 AI RLVR 評分核心（<code>hills_grade_1000</code>，<em>k</em>=4, <em>m</em>=1）：</strong>若硬違規旗標 <em>h</em> &ne; 0 即歸零，否則計算 1000 &minus; <code>qmul16_rne</code>(<code>sdot4_i8</code>(<strong>d</strong>, <strong>w</strong>, 0)<sub>+</sub>, &alpha;)。</li>
+  <li><strong>K2 IoT 卡爾曼濾波＋喚醒（<code>iot_kalman_anomaly_2out</code>，<em>k</em>=4, <em>m</em>=2）：</strong>同時輸出濾波狀態估計與閾值喚醒中斷（100% MC/DC：4/4 對）。</li>
+  <li><strong>K3 AIoT CBF 安全護欄（<code>aiot_auto_cbf_shield</code>，<em>k</em>=5, <em>m</em>=1）：</strong>當車距 <em>d</em> &le; <em>d</em><sub>stop</sub>(<em>v</em>) = &lfloor;<em>v</em><sub>+</sub><sup>2</sup>/2&rfloor; + &lfloor;<em>v</em><sub>+</sub>/2&rfloor; [12] 時強制 &minus;5.0<sub>Q16</sub> 緊急制動，否則以 <code>qsqrt16</code> 與 <code>qdiv16</code> 作徑向電流投影。</li>
+  <li><strong>K4 機械人雙軸 FOC 護欄（<code>robot_foc_cbf_3out</code>，<em>k</em>=5, <em>m</em>=3）：</strong>共享單次 <code>qsqrt16</code> 與 <code>qdiv16</code> 同步輸出 (<em>u<sub>d</sub></em>, <em>u<sub>q</sub></em>, <code>brk</code>)，Z3 <code>@ensures</code> 徑向與制動邊界證畢 <code>UNSAT</code>。</li>
+  <li><strong>K5 電動車全電量 BMS＋液壓 AEB 混合制動（<code>ev_bms_traction_cbf_3out</code>，<em>k</em>=5, <em>m</em>=3）：</strong>限制動能回收力矩 <em>u<sub>m</sub></em> &ge; &minus;<em>u</em><sub>bms</sub> 並由液壓補齊 <em>u<sub>f</sub></em> = <em>u<sub>m</sub></em> &minus; <em>u</em><sub>des</sub>，Z3 證明即使 100% 滿電（0% 動能回收）仍守恆完整 5.0<sub>Q16</sub> 減速度（100% MC/DC：12/12 對，3 項防禦邊界 <code>UNSAT</code>）。</li>
+  <li><strong>K6 航太／地月滑翔斜率導航（<code>aero_pdg_glideslope</code>，<em>k</em>=4, <em>m</em>=1 + <code>Q32.32</code>）：</strong>強制高度錐 <em>z<sub>c</sub></em> &ge; 0.6|<em>r<sub>h</sub></em>|<sub><em>c</em></sub> 與二次方減速 [13]（100% MC/DC：12/12 對，2 項防禦邊界 <code>UNSAT</code>）。</li>
+</ul>
+
+<p><strong>單核與多核開銷公平披露：</strong>在單核 CPU 上，HILLS K3 CBF（7.63&thinsp;MEvals/s）因全程採純 32 位元 24 步 <code>qsqrt16</code> 與溢位保護，較採用 <code>int64_t</code> 之單核 <code>libfixmath</code> 風格基線（38.54&thinsp;MEvals/s）慢 <strong>5.05&times;</strong>。開啟 12 執行緒 OpenMP+AVX2 後，HILLS 擴展 7.48&times; 至 57.05&thinsp;MEvals/s（超越單核 <code>libfixmath</code> 1.48&times;；惟須如實指出，若將 <code>libfixmath</code> 同樣多核化，64 位元 x86 吞吐量仍會較高，但缺少形式驗證、裸機零 <code>libgcc</code> 移植性及 20 目標逐位元一致）。</p>
+
+<h2>5.2 多核／GPU 對拍、14 個 ECP5 網表與 10<sup>9</sup> 輻射實測結果</h2>
+
+<table>
+  <caption>表 5.1：六大領域 10<sup>9</sup> 向量多核 CPU 與滿載 NVIDIA A100（221,184 執行緒）／L4（89,088 執行緒）對拍結果。</caption>
+  <thead>
+    <tr>
+      <th>領域套件（每組 <em>N</em> = 10<sup>9</sup>）</th>
+      <th>10<sup>9</sup> 標準樹狀雜湊</th>
+      <th class="num">12 執行緒 CPU</th>
+      <th class="num">A100 融合雜湊</th>
+      <th class="num">L4 峰值算力</th>
+      <th>10<sup>9</sup> 試驗對拍／基線缺陷</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>K1 <code>hills_grade_1000</code></td>
+      <td><code>0x24c06211063b54f9</code></td>
+      <td class="num">437.4 MEv/s</td>
+      <td class="num">5.36 GEv/s (0.19s)</td>
+      <td class="num">61.58 GEv/s</td>
+      <td><strong>0</strong> 跨平台差異</td>
+    </tr>
+    <tr>
+      <td>K2 <code>iot_kalman_2out</code></td>
+      <td><code>0xe02fafef2a138fcf</code></td>
+      <td class="num">270.2 MT/s</td>
+      <td class="num">7.17 GOut/s (0.28s)</td>
+      <td class="num">100% MC/DC</td>
+      <td><strong>0</strong> 差異（4&times;10<sup>9</sup> 輸出）</td>
+    </tr>
+    <tr>
+      <td>K3 <code>aiot_cbf</code></td>
+      <td><code>0xcbd072339f3de102</code></td>
+      <td class="num">57.05 MEv/s</td>
+      <td class="num">4.81 GEv/s (0.21s)</td>
+      <td class="num">17.94 GEv/s</td>
+      <td><strong>0</strong> vs. 259,977,291 UB 漏煞</td>
+    </tr>
+    <tr>
+      <td>K4 <code>robot_foc_3out</code></td>
+      <td><code>0xb9dd37aa5567b8e4</code></td>
+      <td class="num">59.45 MT/s</td>
+      <td class="num">7.67 GOut/s (0.39s)</td>
+      <td class="num">22.13 GOut/s</td>
+      <td><strong>0</strong> 差異（6&times;10<sup>9</sup> 輸出）</td>
+    </tr>
+    <tr>
+      <td>K5 <code>ev_bms_3out</code></td>
+      <td><code>0x778f7cd302f9001c</code></td>
+      <td class="num">225.5 MT/s</td>
+      <td class="num">8.34 GOut/s (0.36s)</td>
+      <td class="num">100% MC/DC</td>
+      <td><strong>0</strong> 誤判（829,591,909 AEB）</td>
+    </tr>
+    <tr>
+      <td>K6 <code>aero_pdg</code> + <code>Q32.32</code></td>
+      <td><code>0xf468316e686055e9</code></td>
+      <td class="num">292.8 MEv/s</td>
+      <td class="num">5.24 GEv/s (0.19s)</td>
+      <td class="num">58.21 GEv/s</td>
+      <td><strong>0</strong> vs. 978,684,318 <code>fp32</code> 米級錯</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>表 5.2：裸機 32 位元 MCU 指令數（零 64 位 <code>libgcc</code> 呼叫）、Lattice ECP5 14 網表佈線閉合與 10<sup>9</sup> 空間輻射故障注入結果。</caption>
+  <thead>
+    <tr>
+      <th>核心／故障測試項目</th>
+      <th class="num">M0+ / RV32 指令數</th>
+      <th class="num">ECP5 LUT / FF</th>
+      <th class="num"><em>f</em><sub>max</sub> (MHz)</th>
+      <th class="num"><em>P</em>-PE 吞吐／存活率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>K1 <code>grade_1000</code></td>
+      <td class="num">&mdash; / &mdash;</td>
+      <td class="num">394 / 179</td>
+      <td class="num">38.92</td>
+      <td class="num">4P: 156.88 MS/s</td>
+    </tr>
+    <tr>
+      <td>K2 <code>iot_kalman2</code></td>
+      <td class="num">263 / 205</td>
+      <td class="num">811 / 326</td>
+      <td class="num">38.24</td>
+      <td class="num">4P: 151.92 MS/s</td>
+    </tr>
+    <tr>
+      <td>K3 <code>aiot_cbf</code>（Radix-2 FSMD）</td>
+      <td class="num">1,136 / 853</td>
+      <td class="num">2,129 / 1,132</td>
+      <td class="num">52.45</td>
+      <td class="num">2P: 1.10 MS/s (44.09 MHz)</td>
+    </tr>
+    <tr>
+      <td>K4 <code>robot_foc3</code>（Radix-2 FSMD）</td>
+      <td class="num">742 / 566</td>
+      <td class="num">2,698 / 1,175</td>
+      <td class="num">43.91</td>
+      <td class="num">2P: 0.97 MS/s (38.62 MHz)</td>
+    </tr>
+    <tr>
+      <td>K5 <code>ev_bms_3out</code></td>
+      <td class="num">210 / 171</td>
+      <td class="num">934 / 297</td>
+      <td class="num">28.09</td>
+      <td class="num">4P: 105.60 MS/s</td>
+    </tr>
+    <tr>
+      <td>K6 <code>aero_pdg</code> / Scrub-TMR</td>
+      <td class="num">355 / 261</td>
+      <td class="num">1,006 / 576 (TMR)</td>
+      <td class="num">37.54 / 34.94</td>
+      <td class="num">4P: 133.96 MS/s</td>
+    </tr>
+    <tr>
+      <td>空間故障：<code>fp32</code> FMA 投票器（10<sup>9</sup> 幀）</td>
+      <td class="num" colspan="2">基線：37,182 次假警報</td>
+      <td class="num" colspan="2"><strong>HILLS Q16.16：0 次假警報</strong></td>
+    </tr>
+    <tr>
+      <td>空間故障：交錯三通道質子突發（10<sup>9</sup> 次）</td>
+      <td class="num" colspan="2">傳統尾端 TMR：224,547,310 次失效</td>
+      <td class="num" colspan="2"><strong>Scrub-TMR：100.0% 存活（0 失效）</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 第 6 章 ==================== -->
+<h1 class="chapter"><span class="chapter-num">第 6 章</span>威脅有效性、系統限制與未來工作</h1>
+
+<h2>6.1 系統限制與威脅有效性（Threats to Validity）</h2>
+<p>基於嚴謹工程態度，本專案明確紀錄以下五項現有邊界與限制：</p>
+<ol>
+  <li><strong>實體開發板功耗與上板實測缺口：</strong>ARM Cortex-M0+／RISC-V <code>RV32IMC</code> 機器碼與 Lattice ECP5 14 個網表目前經由交叉編譯器、<code>nextpnr-ecp5</code> 靜態時序分析與 Verilator 模擬驗證；實際 STM32 與 ECP5 電路板之電流功耗（mW）與實時示波器時序量測尚待後續上板完成。</li>
+  <li><strong>門級 SDF 時序與實體粒子束輻射實驗：</strong>10<sup>9</sup> 次質子突發故障注入屬流水線暫存器級故障模型；後佈線門級標準延遲格式（SDF）單粒子瞬態（SET）脈衝傳播與實體質子／重離子束輻照實驗列為未來研究。</li>
+  <li><strong>逐核心翻譯驗證與非 RTL 後端證明不對稱：</strong>C99、Lean&nbsp;4.37.1 與 Verilog RTL 具全輸入域形式證明，但 Rust、WASM、WGSL、Swift、Kotlin、C# 及 Luau 後端目前依賴 4,096 組分層向量動態對拍，尚未如 CompCert 般機械化證明編譯器自身代碼。</li>
+  <li><strong>第 20 目標 Apple <code>metal_msl</code> 待測：</strong>目前 19/20 通用目標已於真實環境實跑零差異，唯 <code>metal_msl</code> 屬源碼輸出待 macOS Apple Silicon 實機執行。</li>
+  <li><strong>對稱多核與工業 HLS 基線擴充：</strong>後續工作應補齊 12 執行緒 <code>libfixmath</code>、ARM <code>CMSIS-DSP</code> 飽和算子及 Vitis HLS 於同六核心之直接吞吐與面積對照。</li>
+</ol>
+
+<h2>6.2 總結與生成式 AI 輔助透明聲明</h2>
+<p>本專論系統性地闡述了 HILLS v6.3 從形式語法、純 32 位元總定點微積分、四層自動化形式驗證（Z3 + Lean&nbsp;4.37.1 + DO-178C MC/DC + SymbiYosys）到多平台硬體降階與抗輻射 FPGA 流水線之完整理論與方法學，並在 2.75&times;10<sup>10</sup> 次跨平台實測與 14 個閉合 ECP5 網表上取得零位元差異。<em>生成式 AI 輔助聲明（依 IEEE PSPB &sect;8.2.1.B.9）：Google Gemini 曾於作者指導下協助腳本編寫、自動化測試與文稿整理，所有形式化證明、2.75&times;10<sup>10</sup> 次實驗數據與學術論點均由作者獨立核實並負責。</em></p>
+
+<!-- ==================== 附錄 A ==================== -->
+<h1 class="chapter"><span class="chapter-num">附錄 A</span>真實 <code>.hills</code> 核心範例與開源復現指引</h1>
+
+<h2>A.1 真實可編譯 <code>.hills</code> 核心源碼範例</h2>
+<p>以下摘錄自本專案開源倉庫 <code>examples/skill_kernels/game_score.hills</code> 之真實可編譯安全評分核心，展示前置 <code>@ensures</code> 邊界宣告、靜態型別標註與飽和截斷語法：</p>
+
+<pre>@ensures(0, 1000000)
+kernel game_score(hits: i32, misses: i32, combo: i32, time_left: i32) -&gt; i32 {
+  let h: i32 = clamp(hits, 0, 9999);
+  let m: i32 = clamp(misses, 0, 9999);
+  let c: i32 = clamp(combo, 0, 999);
+  let t: i32 = clamp(time_left, 0, 600);
+  let s: i32 = ((((h * 100) - (m * 50)) + (c * 10)) + t);
+  if (s &lt; 0) {
+    s = 0;
+  }
+  if (s &gt; 1000000) {
+    s = 1000000;
+  }
+  return s;
+}</pre>
+
+<h2>A.2 開源倉庫與一鍵復現步驟</h2>
+<p>所有編譯器源碼、Z3／Lean&nbsp;4.37.1／SymbiYosys 證明腳本與 10<sup>9</sup> 次實測收據均以 MIT 條款公開於 GitHub（<code>https://github.com/Hills1985/hills-ir</code>）及 Zenodo 永久存證（<code>DOI: 10.5281/zenodo.25801905</code>）：</p>
+<pre>git clone https://github.com/Hills1985/hills-ir.git
+cd hills-ir
+python proofs/prove_v63_seq_div_sqrt_unbounded.py      # 復現 Z3 48 拍 Radix-2 除法與 24 拍開方無界證明
+python verify_v60_universal_hal_sal_18target.py        # 復現多目標逐位元零差異對拍驗證</pre>
+
+<!-- ==================== 參考文獻 ==================== -->
+<h1 class="chapter"><span class="chapter-num">參考文獻</span>References</h1>
+<ol class="ref-list">
+  <li>C. Lattner <em>et al.</em>, &ldquo;MLIR: Scaling Compiler Infrastructure for Domain Specific Computation,&rdquo; in <em>Proc. IEEE/ACM Int. Symp. Code Gener. Optim. (CGO)</em>, Feb. 2021, pp. 2&ndash;14.</li>
+  <li>A. Haas <em>et al.</em>, &ldquo;Bringing the Web up to Speed with WebAssembly,&rdquo; in <em>Proc. ACM SIGPLAN Conf. Program. Lang. Des. Implement. (PLDI)</em>, Jun. 2017, pp. 185&ndash;200.</li>
+  <li>G. J. Holzmann, &ldquo;The Power of 10: Rules for Developing Safety-Critical Code,&rdquo; <em>Computer</em>, vol. 39, no. 6, pp. 95&ndash;97, Jun. 2006.</li>
+  <li>W. Dietz, P. Li, J. Regehr, and V. Adve, &ldquo;Understanding Integer Overflow in C/C++,&rdquo; <em>ACM Trans. Softw. Eng. Methodol.</em>, vol. 25, no. 1, pp. 1&ndash;29, Nov. 2015.</li>
+  <li>X. Leroy, &ldquo;Formal Verification of a Realistic Compiler,&rdquo; <em>Commun. ACM</em>, vol. 52, no. 7, pp. 107&ndash;115, Jul. 2009.</li>
+  <li>N. P. Lopes, J. Lee, C.-K. Hur, Z. Liu, and J. Regehr, &ldquo;Alive2: Bounded Translation Validation for LLVM,&rdquo; in <em>Proc. ACM SIGPLAN Conf. Program. Lang. Des. Implement. (PLDI)</em>, Jun. 2021, pp. 65&ndash;79.</li>
+  <li>L. de Moura and N. Bj&oslash;rner, &ldquo;Z3: An Efficient SMT Solver,&rdquo; in <em>Proc. Int. Conf. Tools Algorithms Constr. Anal. Syst. (TACAS)</em>, Mar. 2008, pp. 337&ndash;340.</li>
+  <li>J. Ragan-Kelley <em>et al.</em>, &ldquo;Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines,&rdquo; in <em>Proc. ACM SIGPLAN Conf. Program. Lang. Des. Implement. (PLDI)</em>, Jun. 2013, pp. 519&ndash;530.</li>
+  <li>L. de Moura and S. Ullrich, &ldquo;The Lean 4 Theorem Prover and Programming Language,&rdquo; in <em>Proc. Int. Conf. Autom. Deduct. (CADE)</em>, Jul. 2021, pp. 625&ndash;635.</li>
+  <li>C. Wolf, &ldquo;Yosys Open SYnthesis Suite,&rdquo; 2013. Available: <code>https://yosyshq.net/yosys/</code>.</li>
+  <li>A. Niemetz and M. Preiner, &ldquo;Bitwuzla,&rdquo; in <em>Proc. Int. Conf. Comput.-Aided Verif. (CAV)</em>, Jul. 2023, pp. 3&ndash;17.</li>
+  <li>A. D. Ames, X. Xu, J. W. Grizzle, and P. Tabuada, &ldquo;Control Barrier Function Based Quadratic Programs for Safety Critical Systems,&rdquo; <em>IEEE Trans. Autom. Control</em>, vol. 62, no. 8, pp. 3861&ndash;3876, Aug. 2017.</li>
+  <li>L. Blackmore, B. Acikmese, and D. P. Scharf, &ldquo;Minimum-Landing-Error Powered-Descent Guidance for Mars Landing Using Convex Optimization,&rdquo; <em>J. Guid., Control, Dyn.</em>, vol. 33, no. 4, pp. 1161&ndash;1171, Jul. 2010.</li>
+  <li>G. Marsaglia, &ldquo;Xorshift RNGs,&rdquo; <em>J. Stat. Softw.</em>, vol. 8, no. 14, pp. 1&ndash;6, Jul. 2003.</li>
+</ol>
+
+</body>
+</html>
