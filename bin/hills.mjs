@@ -18,6 +18,9 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
+const PKG_VERSION = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf-8")
+).version;
 
 const args = process.argv.slice(2);
 const cmd = args[0] || "info";
@@ -25,7 +28,8 @@ const cmd = args[0] || "info";
 if (cmd === "info" || cmd === "--version" || cmd === "-v") {
   console.log(JSON.stringify({
     name: "hills-ir",
-    version: HILLS_VERSION,
+    version: PKG_VERSION,
+    core_version: HILLS_VERSION,
     author: "Wing Hong Chan (Hong Kong, ORCID: 0009-0005-6666-8470)",
     license: "MIT",
     frontends: ["hills", "python", "typescript", "c99", "java"],
